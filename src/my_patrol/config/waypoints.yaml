@@ -1,0 +1,13 @@
+waypoints:
+  - name: "point1"
+    x: 1.0
+    y: 0.0
+    theta: 0.0
+  - name: "point2"
+    x: 2.0
+    y: 1.0
+    theta: 1.57
+  - name: "point3"
+    x: 1.0
+    y: 2.0
+    theta: 3.14

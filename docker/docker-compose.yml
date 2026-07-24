@@ -1,0 +1,25 @@
+services:
+  ros2-patrol:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: ros2-patrol:latest
+    container_name: ros2-patrol
+    network_mode: host
+    ipc: host
+    pid: host
+    privileged: true
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - ROS_WS=/ros_ws
+      - MAPS_DIR=/ros_ws/src/fishbot_navigation2/maps
+      # CPU 软件渲染 — 兼容所有 GPU，跨机器零配置
+      - LIBGL_ALWAYS_SOFTWARE=1
+      - GALLIUM_DRIVER=llvmpipe
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - ../maps:/ros_ws/src/fishbot_navigation2/maps
+    stdin_open: true
+    tty: true
+    command: bash

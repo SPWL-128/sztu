@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>navigation_manager</name>
+  <version>0.0.0</version>
+  <description>Integrated navigation manager for mapping and patrolling</description>
+  <maintainer email="user@todo.todo">user</maintainer>
+  <license>TODO</license>
+
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav2_simple_commander</depend>
+  <depend>tf2_ros</depend>
+  <depend>slam_toolbox</depend>
+  <depend>nav2_bringup</depend>
+  <depend>fishbot_description</depend>
+  <depend>fishbot_navigation2</depend>
+  <depend>my_patrol</depend>
+  <depend>auto_check</depend>
+  <depend>nav2_map_server</depend>
+  <depend>rviz2</depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

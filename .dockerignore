@@ -1,0 +1,11 @@
+build/
+install/
+log/
+__pycache__/
+*.pyc
+*.pyo
+.git/
+.gitignore
+*.swp
+*.swo
+*~

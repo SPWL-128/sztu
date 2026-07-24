@@ -1,0 +1,95 @@
+# 这是修复后的完整版本 gazebo_sim.launch.py
+from launch import LaunchDescription
+from launch.actions import ExecuteProcess, IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch_ros.actions import Node
+from ament_index_python.packages import get_package_share_directory
+from launch.substitutions import Command
+import os
+
+def generate_launch_description():
+    # 获取包路径
+    pkg_path = get_package_share_directory('fishbot_description')
+    
+    # 机器人描述文件路径 - 优先使用xacro文件
+    urdf_file = os.path.join(pkg_path, 'urdf', 'fishbot.xacro')
+    
+    # 如果xacro不存在，尝试urdf
+    if not os.path.exists(urdf_file):
+        urdf_file = os.path.join(pkg_path, 'urdf', 'fishbot.urdf')
+    
+    # 如果都没有，创建一个简单的URDF
+    if not os.path.exists(urdf_file):
+        print(f"警告: 未找到机器人描述文件 {urdf_file}")
+        # 创建临时URDF
+        temp_urdf = os.path.join(pkg_path, 'urdf', 'simple_fishbot.urdf')
+        with open(temp_urdf, 'w') as f:
+            f.write('''
+<?xml version="1.0"?>
+<robot name="fishbot">
+  <link name="base_link">
+    <visual>
+      <geometry><box size="0.3 0.3 0.2"/></geometry>
+      <material name="blue"><color rgba="0 0 0.8 1"/></material>
+    </visual>
+    <collision><geometry><box size="0.3 0.3 0.2"/></geometry></collision>
+    <inertial>
+      <mass value="5.0"/>
+      <inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1"/>
+    </inertial>
+  </link>
+</robot>''')
+        urdf_file = temp_urdf
+    
+    # 机器人状态发布器
+    robot_state_publisher = Node(
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        name='robot_state_publisher',
+        output='screen',
+        parameters=[{
+            'robot_description': Command(['xacro' if urdf_file.endswith('.xacro') else 'cat', ' ', urdf_file])
+        }]
+    )
+    
+    # Gazebo世界
+    world_path = os.path.join(pkg_path, 'worlds', 'empty.world')
+    if not os.path.exists(world_path):
+        world_path = 'worlds/empty.world'  # 使用默认世界
+    
+    # 启动Gazebo
+    gazebo = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource([
+            get_package_share_directory('gazebo_ros'),
+            '/launch',
+            '/gazebo.launch.py'
+        ]),
+        launch_arguments={'world': world_path}.items()
+    )
+    
+    # 在Gazebo中生成机器人
+    spawn_entity = Node(
+        package='gazebo_ros',
+        executable='spawn_entity.py',
+        arguments=[
+            '-entity', 'fishbot',
+            '-topic', 'robot_description',
+            '-x', '0.0', '-y', '0.0', '-z', '0.1'
+        ],
+        output='screen'
+    )
+    
+    # 发布静态TF（可选）
+    static_tf = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        arguments=['0', '0', '0', '0', '0', '0', 'map', 'odom'],
+        output='screen'
+    )
+    
+    return LaunchDescription([
+        gazebo,
+        robot_state_publisher,
+        spawn_entity,
+        static_tf,
+    ])

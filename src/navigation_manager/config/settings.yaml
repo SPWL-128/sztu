@@ -1,0 +1,13 @@
+# 程序设置
+default:
+  mapping_timeout: 300          # 建图超时时间（秒）
+  auto_save_map: true          # 建图完成后自动询问保存
+  terminal_title_prefix: "ROS2 Nav Manager"
+  
+patrol:
+  loop_count: 0                # 0表示无限循环
+  wait_between_waypoints: 3.0  # 到达目标点后等待时间（秒）
+  
+rviz:
+  mapping_config: "mapping_rviz.rviz"
+  patrol_config: "patrol_rviz.rviz"
