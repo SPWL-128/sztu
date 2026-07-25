@@ -24,8 +24,8 @@ class TerminalManager:
             display = os.environ.get('DISPLAY', ':0')
             xauthority = os.environ.get('XAUTHORITY', '')
 
-            # 允许 root 连接当前 X Server（Docker 内 xhost 由宿主机控制，这里做无害 fallback）
-            os.system('xhost +SI:localuser:root > /dev/null 2>&1')
+            # 允许 root 连接当前 X Server
+            os.system('xhost +local: > /dev/null 2>&1')
 
             # 内部命令：不用 sudo -i（会丢 X11），直接 bash -c（Docker 已是 root）
             inner_cmd = (

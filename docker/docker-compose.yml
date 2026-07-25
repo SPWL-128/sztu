@@ -11,6 +11,7 @@ services:
     privileged: true
     environment:
       - DISPLAY=${DISPLAY}
+      - XAUTHORITY=${XAUTHORITY:-~/.Xauthority}
       - QT_X11_NO_MITSHM=1
       - ROS_WS=/ros_ws
       - MAPS_DIR=/ros_ws/src/fishbot_navigation2/maps
@@ -19,6 +20,7 @@ services:
       - GALLIUM_DRIVER=llvmpipe
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - ${XAUTHORITY:-~/.Xauthority}:/root/.Xauthority:ro
       - ../maps:/ros_ws/src/fishbot_navigation2/maps
     stdin_open: true
     tty: true
