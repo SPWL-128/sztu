@@ -18,6 +18,7 @@ RUN apt-get update && apt-get install -y \
     python3-yaml \
     python3-colcon-common-extensions \
     xterm \
+    x11-xserver-utils \
     && rm -rf /var/lib/apt/lists/*
 
 ENV ROS_WS=/ros_ws

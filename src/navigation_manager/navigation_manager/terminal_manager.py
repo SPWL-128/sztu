@@ -54,7 +54,7 @@ class TerminalManager:
             if shutil.which('xterm'):
                 terminal_cmd = [
                     'xterm', '-T', title,
-                    '-e', f'bash -c "{inner_cmd}"'
+                    '-e', f"bash -c '{inner_cmd}'"
                 ]
             else:
                 terminal_cmd = [
