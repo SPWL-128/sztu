@@ -39,16 +39,23 @@ def generate_launch_description():
         arguments=['-topic', '/robot_description',
                    '-entity', robot_name_in_model, ])
     
-    # 加载并激活控制器（使用定时器延迟，确保 controller_manager 服务已就绪）
+    # 加载并激活控制器（事件触发 + ros2 control 自带重试）
     load_joint_state_controller = launch.actions.ExecuteProcess(
-        cmd=['ros2', 'control', 'load_controller', '--set-state', 'active',
-            'fishbot_joint_state_broadcaster'],
+        cmd=['bash', '-c',
+             'echo "等待 controller_manager..."; '
+             'for i in $(seq 1 30); do '
+             '  ros2 control load_controller --set-state active fishbot_joint_state_broadcaster && break; '
+             '  echo "重试 $i/30..."; sleep 3; '
+             'done'],
         output='screen'
     )
 
     load_fishbot_diff_drive_controller = launch.actions.ExecuteProcess(
-        cmd=['ros2', 'control', 'load_controller', '--set-state', 'active',
-            'fishbot_diff_drive_controller'], 
+        cmd=['bash', '-c',
+             'for i in $(seq 1 30); do '
+             '  ros2 control load_controller --set-state active fishbot_diff_drive_controller && break; '
+             '  echo "重试 $i/30..."; sleep 3; '
+             'done'],
         output='screen')
     
     return launch.LaunchDescription([
@@ -56,13 +63,16 @@ def generate_launch_description():
         robot_state_publisher_node,
         launch_gazebo,
         spawn_entity_node,
-        # 延迟 12 秒后加载控制器，确保 controller_manager 服务已就绪
-        launch.actions.TimerAction(
-            period=12.0,
-            actions=[load_joint_state_controller]
-        ),
-        launch.actions.TimerAction(
-            period=15.0,
-            actions=[load_fishbot_diff_drive_controller]
-        ),
+        # 事件动作，当加载机器人结束后执行
+        launch.actions.RegisterEventHandler(
+            event_handler=launch.event_handlers.OnProcessExit(
+                target_action=spawn_entity_node,
+                on_exit=[load_joint_state_controller],)
+            ),
+        # 事件动作，load_joint_state_controller 完成后加载 diff_drive
+        launch.actions.RegisterEventHandler(
+        event_handler=launch.event_handlers.OnProcessExit(
+            target_action=load_joint_state_controller,
+            on_exit=[load_fishbot_diff_drive_controller],)
+            ),
     ])
