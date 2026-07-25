@@ -27,8 +27,15 @@ class TerminalManager:
             # 允许 root 连接当前 X Server
             os.system('xhost +local: > /dev/null 2>&1')
 
+            # 创建日志目录
+            log_dir = '/tmp/terminal_logs'
+            safe_title = title.replace(' ', '_').replace('[', '').replace(']', '')
+            log_file = f'{log_dir}/{safe_title}_$(date +%H%M%S).log'
+
             # 内部命令：不用 sudo -i（会丢 X11），直接 bash -c（Docker 已是 root）
+            # 同时输出到终端和日志文件，方便排查问题
             inner_cmd = (
+                f'mkdir -p {log_dir}; '
                 f'export DISPLAY={display}; '
                 f'export XAUTHORITY={xauthority}; '
                 f'export LIBGL_ALWAYS_SOFTWARE=1; '
@@ -36,7 +43,11 @@ class TerminalManager:
                 f'cd "{work_dir}" || exit 1; '
                 f'source /opt/ros/humble/setup.bash; '
                 f'source "{work_dir}/install/setup.bash"; '
-                f'{command}; '
+                f'echo "=== 日志开始 $(date) === 命令: {command}" >> {log_file}; '
+                f'{{ {command} 2>&1 | tee -a {log_file}; }} || '
+                f'echo "⚠️ 命令退出码: $?" >> {log_file}; '
+                f'echo "=== 日志结束 $(date) ===" >> {log_file}; '
+                f'echo "📄 日志已保存到: {log_file}"; '
                 f'exec bash'
             )
 
