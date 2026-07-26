@@ -27,7 +27,7 @@ class PatrolHandler:
             print(f"✗ {message}")
             return False
         
-        ws_dir = os.environ.get("ROS_WS", os.path.expanduser("~/final_exam_ws2"))
+        ws_dir = os.environ.get("ROS_WS", os.path.expanduser("~/final_exam_ws"))
         
         try:
             # 终端1: Gazebo仿真
@@ -87,7 +87,7 @@ class PatrolHandler:
             print("启动自动巡逻节点...")
             patrol_process = self.terminal_manager.open_terminal_simple(
                 title="4-自动巡逻节点",
-                command="ros2 run auto_check auto_patrol_node",
+                command="ros2 run auto_check auto_patrol_node --ros-args -p use_sim_time:=true",
                 work_dir=ws_dir
             )
             self.patrol_processes.append(patrol_process)

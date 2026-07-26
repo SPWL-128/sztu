@@ -81,11 +81,11 @@ class AutoPatrolNode(BasicNavigator):
         while rclpy.ok() and (time.time() - tf_start) < tf_timeout:
             rclpy.spin_once(self, timeout_sec=0.1)
             try:
+                # 注意：不能传阻塞超时——lookup 阻塞期间本节点不处理 /tf 回调，
+                # 会把自己饿死导致永远查不到；零超时查询 + 外层 spin_once 轮询即可
                 self.buffer_.lookup_transform(
                     'map', 'base_footprint',
-                    rclpy.time.Time(seconds=0),
-                    rclpy.time.Duration(seconds=0.5)
-                )
+                    rclpy.time.Time())
                 self.get_logger().info("机器人位姿初始化完成，TF已就绪")
                 return True
             except Exception:
@@ -150,9 +150,7 @@ class AutoPatrolNode(BasicNavigator):
         try:
             tf = self.buffer_.lookup_transform(
                 'map', 'base_footprint',
-                rclpy.time.Time(seconds=0),
-                rclpy.time.Duration(seconds=1)
-            )
+                rclpy.time.Time())
             transform = tf.transform
             rotation_euler = euler_from_quaternion([
                 transform.rotation.x,

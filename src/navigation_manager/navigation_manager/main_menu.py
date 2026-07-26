@@ -5,7 +5,7 @@
 import os
 import sys
 import time
-from .terminal_manager import TerminalManager
+from .terminal_manager import TerminalManager, ensure_tmux
 from .map_utils import MapUtils
 from .mapping_handler import MappingHandler
 from .patrol_handler import PatrolHandler
@@ -13,7 +13,7 @@ from .patrol_handler import PatrolHandler
 class MainMenu:
     def __init__(self):
         # 初始化目录
-        self.ws_dir = os.environ.get("ROS_WS", os.path.expanduser("~/final_exam_ws2"))
+        self.ws_dir = os.environ.get("ROS_WS", os.path.expanduser("~/final_exam_ws"))
         self.maps_dir = os.environ.get("MAPS_DIR", os.path.join(self.ws_dir, "src/fishbot_navigation2/maps"))
         
         # 初始化各个模块
@@ -27,7 +27,18 @@ class MainMenu:
         print("\n" + "="*60)
         print("        🤖 ROS2 机器人导航管理系统 - 一键操作版")
         print("="*60)
-    
+
+    def run_diagnostics(self):
+        """启动诊断：X11 连通性（GUI）+ tmux 可用性 + 残留清理"""
+        print("\n--- 环境诊断 ---")
+        print(f"🖥️  tmux 会话: nav (窗口管理)")
+        self.terminal_manager.verify_x11()
+        self.terminal_manager.check_terminal_support()
+        self.terminal_manager.kill_stale_processes()
+        print(f"📁 日志目录: {self.terminal_manager.get_log_dir()}")
+        print("💡 切换窗口: Ctrl+B 然后按窗口编号 (0-9)")
+        print("--- 诊断完成 ---\n")
+
     def show_main_menu(self):
         """显示主菜单"""
         print("\n请选择操作:")
@@ -41,8 +52,13 @@ class MainMenu:
     
     def run(self):
         """运行主菜单循环"""
+        # ★ 关键：首次运行自动创建/attach tmux 会话
+        # 在 tmux 内什么都不做；在 tmux 外创建 session 并 exec 进去
+        ensure_tmux()
+
         self.show_banner()
-        
+        self.run_diagnostics()
+
         while True:
             self.show_main_menu()
             choice = input("请输入选项 (1-5): ").strip()

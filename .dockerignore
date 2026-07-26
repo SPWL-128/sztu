@@ -1,11 +1,22 @@
 build/
 install/
 log/
+maps/
+.git/
+.gitignore
+.claude/
+
+# 包内遗留的嵌套 colcon 产物（历史遗留，禁止带入镜像）
+src/fishbot_description/build/
+src/fishbot_description/install/
+src/fishbot_description/log/
+src/fishbot_navigation2/build/
+src/fishbot_navigation2/install/
+src/fishbot_navigation2/log/
+
 __pycache__/
 *.pyc
 *.pyo
-.git/
-.gitignore
 *.swp
 *.swo
 *~

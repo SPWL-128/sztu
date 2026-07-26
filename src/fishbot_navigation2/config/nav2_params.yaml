@@ -38,6 +38,14 @@ amcl:
     z_rand: 0.5
     z_short: 0.05
     scan_topic: scan
+    # 启动时自动以原点为初始位姿（机器人固定从 (0,0,0) spawn，
+    # 避免依赖 /initialpose 消息的时序竞争导致 AMCL 一直未初始化）
+    set_initial_pose: true
+    initial_pose:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      yaw: 0.0
 
 bt_navigator:
   ros__parameters:

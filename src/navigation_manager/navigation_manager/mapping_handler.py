@@ -28,7 +28,7 @@ class MappingHandler:
         print("="*60)
         
         # 获取工作空间目录
-        ws_dir = os.environ.get("ROS_WS", os.path.expanduser("~/final_exam_ws2"))
+        ws_dir = os.environ.get("ROS_WS", os.path.expanduser("~/final_exam_ws"))
         
         try:
             # 终端1: Gazebo仿真 - 使用root终端
@@ -50,7 +50,7 @@ class MappingHandler:
             print("启动SLAM建图（root权限）...")
             slam_process = self.terminal_manager.open_terminal_simple(
                 title="SLAM建图 [ROOT]",
-                command="ros2 launch slam_toolbox online_async_launch.py slam_params_file:=/opt/ros/humble/share/slam_toolbox/config/mapper_params_online_async.yaml",
+                command="ros2 launch slam_toolbox online_async_launch.py use_sim_time:=true",
                 work_dir=ws_dir
             )
             self.mapping_processes.append(slam_process)
@@ -78,7 +78,7 @@ class MappingHandler:
             print("启动自动建图节点（root权限）...")
             mapping_process = self.terminal_manager.open_terminal_simple(
                 title="自动建图节点 [ROOT]",
-                command="ros2 run my_patrol auto_mapping_node",
+                command="ros2 run my_patrol auto_mapping_node --ros-args -p use_sim_time:=true",
                 work_dir=ws_dir
             )
             self.mapping_processes.append(mapping_process)
@@ -269,7 +269,7 @@ class MappingHandler:
             print("   停止相关ROS2节点...")
             try:
                 # 检查是否有ROS2环境
-                ws_dir = os.environ.get("ROS_WS", os.path.expanduser("~/final_exam_ws2"))
+                ws_dir = os.environ.get("ROS_WS", os.path.expanduser("~/final_exam_ws"))
                 cmd = f"cd {ws_dir} && . /opt/ros/humble/setup.bash && . install/setup.bash && ros2 node list 2>/dev/null | grep -E 'auto_mapping_node' || true"
                 result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
                 
@@ -296,30 +296,29 @@ class MappingHandler:
     def stop_auto_mapping_node(self):
         """停止自动建图节点，让机器人停止运动"""
         print("\n🛑 正在停止自动建图节点...")
-        
+
         try:
-            # 1. 先尝试停止终端进程
-            if self.auto_mapping_process and self.auto_mapping_process.poll() is None:
-                print("   终止自动建图节点的终端进程...")
-                self.auto_mapping_process.terminate()
+            # 1. 通过 tmux 关闭自动建图窗口（如果追踪到了窗口编号）
+            if isinstance(self.auto_mapping_process, int) and self.auto_mapping_process > 0:
+                print(f"   关闭 tmux 窗口 {self.auto_mapping_process} (自动建图节点)...")
+                import subprocess
+                subprocess.run(
+                    f'tmux kill-window -t nav:{self.auto_mapping_process} 2>/dev/null || true',
+                    shell=True
+                )
                 time.sleep(1)
-                
-                if self.auto_mapping_process.poll() is None:
-                    print("   强制杀死自动建图节点的终端进程...")
-                    self.auto_mapping_process.kill()
-                    time.sleep(1)
-            
+
             # 2. 通过命令行确保进程被杀死
             self.stop_auto_mapping_node_by_cmd()
-            
+
             # 3. 等待地图数据稳定
             print("⏳ 等待5秒让地图数据稳定...")
             for i in range(5, 0, -1):
                 print(f"   {i}秒...")
                 time.sleep(1)
-            
+
             return True
-            
+
         except Exception as e:
             print(f"❌ 停止自动建图节点失败: {e}")
             return False

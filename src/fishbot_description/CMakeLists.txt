@@ -24,7 +24,7 @@ if(BUILD_TESTING)
 endif()
 
 
-install(DIRECTORY launch urdf config world
+install(DIRECTORY launch urdf config world models
   DESTINATION share/${PROJECT_NAME}
 )
 

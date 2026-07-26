@@ -85,7 +85,7 @@ class MapUtils:
             # 构建完整的保存命令
             save_cmd = (
                 "bash -c '"
-                f"cd {os.environ.get('ROS_WS', os.path.expanduser('~/final_exam_ws2'))} && "
+                f"cd {os.environ.get('ROS_WS', os.path.expanduser('~/final_exam_ws'))} && "
                 ". /opt/ros/humble/setup.bash && "
                 ". install/setup.bash && "
                 f"ros2 run nav2_map_server map_saver_cli -f {map_path} "

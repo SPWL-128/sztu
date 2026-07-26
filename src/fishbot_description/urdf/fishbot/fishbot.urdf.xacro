@@ -19,11 +19,12 @@
     <xacro:wheel_xacro wheel_name="right" xyz="0 -0.10 -0.06" />
     <xacro:caster_xacro caster_name="front" xyz="0.08 0.0 -0.076" />
     <xacro:caster_xacro caster_name="back" xyz="-0.08 0.0 -0.076" />
-    <!-- Gazebo 插件 -->
-    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/plugins/gazebo_control_plugin.xacro" />
-    <!-- <xacro:gazebo_control_plugin /> -->
-    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/fishbot.ros2_control.xacro" />
-    <xacro:fishbot_ros2_control />
+     <!-- Gazebo 插件：使用原生 diff_drive 插件，无需 ros2_control -->
+     <xacro:include filename="$(find fishbot_description)/urdf/fishbot/plugins/gazebo_control_plugin.xacro" />
+     <xacro:gazebo_control_plugin />
+     <!-- 以下 ros2_control 方案已禁用，因为 controller_manager 在 Docker 中有兼容问题 -->
+     <!-- <xacro:include filename="$(find fishbot_description)/urdf/fishbot/fishbot.ros2_control.xacro" /> -->
+     <!-- <xacro:fishbot_ros2_control /> -->
     <xacro:include filename="$(find fishbot_description)/urdf/fishbot/plugins/gazebo_sensor_plugin.xacro" />
     <xacro:gazebo_sensor_plugin />
 </robot>

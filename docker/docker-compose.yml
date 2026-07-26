@@ -5,22 +5,27 @@ services:
       dockerfile: docker/Dockerfile
     image: ros2-patrol:latest
     container_name: ros2-patrol
+    # host 网络方便 DDS 通信与 X11；ipc: host 供 X11 MIT-SHM / DDS 共享内存使用。
+    # 注意：不要加 pid: host / privileged —— 程序内部有按名称清理进程的逻辑
+    # (pkill gazebo/ros2 等)，与宿主共享 PID 空间会误杀宿主进程。
     network_mode: host
     ipc: host
-    pid: host
-    privileged: true
     environment:
-      - DISPLAY=${DISPLAY}
-      - XAUTHORITY=${XAUTHORITY:-~/.Xauthority}
+      - DISPLAY=${DISPLAY:-:0}
       - QT_X11_NO_MITSHM=1
       - ROS_WS=/ros_ws
       - MAPS_DIR=/ros_ws/src/fishbot_navigation2/maps
       # CPU 软件渲染 — 兼容所有 GPU，跨机器零配置
       - LIBGL_ALWAYS_SOFTWARE=1
       - GALLIUM_DRIVER=llvmpipe
+      # Gazebo 稳定性：禁用在线模型库（已停服，访问会阻塞传感器初始化）
+      - GAZEBO_MODEL_DATABASE_URI=
+      - SVGA_VGPU10=0
+    shm_size: '2gb'
     volumes:
+      # X11 socket — 供 Gazebo / RViz GUI 使用（终端走 tmux，不需要 X11）
       - /tmp/.X11-unix:/tmp/.X11-unix:ro
-      - ${XAUTHORITY:-~/.Xauthority}:/root/.Xauthority:ro
+      # 地图持久化：容器内保存的地图落到宿主机 maps/ 目录
       - ../maps:/ros_ws/src/fishbot_navigation2/maps
     stdin_open: true
     tty: true

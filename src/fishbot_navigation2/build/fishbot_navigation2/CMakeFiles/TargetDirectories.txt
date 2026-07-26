@@ -1,9 +1,0 @@
-/home/vboxuser/final_exam_ws/src/fishbot_navigation2/build/fishbot_navigation2/CMakeFiles/uninstall.dir
-/home/vboxuser/final_exam_ws/src/fishbot_navigation2/build/fishbot_navigation2/CMakeFiles/fishbot_navigation2_uninstall.dir
-/home/vboxuser/final_exam_ws/src/fishbot_navigation2/build/fishbot_navigation2/CMakeFiles/test.dir
-/home/vboxuser/final_exam_ws/src/fishbot_navigation2/build/fishbot_navigation2/CMakeFiles/edit_cache.dir
-/home/vboxuser/final_exam_ws/src/fishbot_navigation2/build/fishbot_navigation2/CMakeFiles/rebuild_cache.dir
-/home/vboxuser/final_exam_ws/src/fishbot_navigation2/build/fishbot_navigation2/CMakeFiles/list_install_components.dir
-/home/vboxuser/final_exam_ws/src/fishbot_navigation2/build/fishbot_navigation2/CMakeFiles/install.dir
-/home/vboxuser/final_exam_ws/src/fishbot_navigation2/build/fishbot_navigation2/CMakeFiles/install/local.dir
-/home/vboxuser/final_exam_ws/src/fishbot_navigation2/build/fishbot_navigation2/CMakeFiles/install/strip.dir
