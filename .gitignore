@@ -1,0 +1,29 @@
+# ---------- 构建产物 ----------
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+**/build/
+**/install/
+**/log/
+
+# ---------- 运行日志（保留目录占位） ----------
+logs/*
+!logs/.gitkeep
+
+# ---------- Python ----------
+*.pyc
+__pycache__/
+.pytest_cache/
+
+# ---------- 仿真抓帧 / 截图 ----------
+captures/
+notes/frames/
+
+# ---------- YOLO 数据集 ----------
+# 图片和标签体积大、可由脚本重建；data.yaml 与生成脚本入库
+datasets/**/images/
+datasets/**/labels/
+
+# ---------- 临时文件 ----------
+*.tmp
+*.swp

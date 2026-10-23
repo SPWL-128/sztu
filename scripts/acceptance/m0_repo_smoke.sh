@@ -1,0 +1,174 @@
+#!/usr/bin/env bash
+# M0：工程基线冒烟。
+# 检查文档/目录/配置/隔离/git/可执行位；不启动 Gazebo。
+set -uo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+MILESTONE="m0_repo"
+# shellcheck source=lib.sh
+source "$HERE/lib.sh"
+
+log "M0 repo smoke: $ROOT"
+
+# ---------- 1. 必需文件与目录 ----------
+for f in \
+  README.md AGENTS.md agent.md .gitignore .gitattributes \
+  docs/README.md docs/00-charter.md docs/01-architecture.md docs/02-interfaces.md \
+  docs/03-roadmap.md docs/04-world-map.md docs/05-status.md docs/06-runbook.md \
+  docs/07-issues.md docs/08-verification.md \
+  docs/adr/0001-single-world-namespaces.md docs/adr/0002-map-strategy.md \
+  docs/adr/0003-yolo-obb-6d-pose.md docs/adr/0004-attach-grasp.md \
+  docs/adr/0005-vendoring-independence.md docs/adr/0006-fleet-coordination.md \
+  config/robots.yaml config/world_layout.yaml config/fleet.yaml config/mission.yaml \
+  config/perception.yaml config/navigation.yaml config/localization.yaml \
+  scripts/env.sh scripts/start_bg.sh scripts/stop_all.sh scripts/check_isolation.sh \
+  scripts/collect_env.sh scripts/acceptance/lib.sh scripts/acceptance/_template.sh \
+  ros2_ws/README.md ros2_ws/vendor_manifest.yaml tools/README.md notes/README.md; do
+  check_file "$f"
+done
+
+for d in docs docs/adr config worlds models maps weights ros2_ws ros2_ws/src \
+         scripts scripts/acceptance tools notes datasets evidence logs; do
+  check_dir "$d"
+done
+
+# ---------- 2. 可执行位 ----------
+for f in scripts/env.sh scripts/start_bg.sh scripts/stop_all.sh \
+         scripts/check_isolation.sh scripts/collect_env.sh \
+         scripts/acceptance/m0_repo_smoke.sh scripts/acceptance/_template.sh; do
+  if [ -x "$ROOT/$f" ]; then
+    record "exec:$f" PASS
+  else
+    record "exec:$f" FAIL "not executable"
+  fi
+done
+
+# ---------- 3. YAML 可解析 ----------
+if python3 -c "import yaml" >/dev/null 2>&1; then
+  for f in config/robots.yaml config/world_layout.yaml config/fleet.yaml \
+           config/mission.yaml config/perception.yaml config/navigation.yaml \
+           config/localization.yaml ros2_ws/vendor_manifest.yaml; do
+    check_cmd "yaml:$f" python3 -c "import sys,yaml; yaml.safe_load(open(sys.argv[1], encoding='utf-8'))" "$ROOT/$f"
+  done
+else
+  record "yaml:pyyaml" FAIL "python3 yaml unavailable"
+fi
+
+# ---------- 4. 配置 schema ----------
+check_cmd "schema:config" python3 - "$ROOT" <<'PY'
+import sys
+from pathlib import Path
+import yaml
+
+root = Path(sys.argv[1])
+layout = yaml.safe_load((root / "config/world_layout.yaml").read_text(encoding="utf-8"))
+robots = yaml.safe_load((root / "config/robots.yaml").read_text(encoding="utf-8"))
+mission = yaml.safe_load((root / "config/mission.yaml").read_text(encoding="utf-8"))
+perc = yaml.safe_load((root / "config/perception.yaml").read_text(encoding="utf-8"))
+
+errors = []
+
+floors = layout.get("floors") or []
+if [f.get("id") for f in floors] != ["F1", "F2", "F3"]:
+    errors.append("floors must be F1,F2,F3")
+
+expected_bin = {"F1": "red", "F2": "green", "F3": "blue"}
+seen = set()
+for floor in floors:
+    fid = floor.get("id")
+    bin_ = floor.get("bin") or {}
+    if bin_.get("color") != expected_bin.get(fid):
+        errors.append(f"{fid}: bin color mismatch")
+    for obj in [bin_] + list(floor.get("tables") or []):
+        oid = obj.get("id")
+        if not oid:
+            errors.append(f"{fid}: object missing id")
+        elif oid in seen:
+            errors.append(f"duplicate id: {oid}")
+        else:
+            seen.add(oid)
+    for table in floor.get("tables") or []:
+        cubes = table.get("cubes") or []
+        if not cubes:
+            errors.append(f"{fid}/{table.get('id')}: no cubes")
+        for cube in cubes:
+            cid = cube.get("id")
+            if cid in seen:
+                errors.append(f"duplicate id: {cid}")
+            seen.add(cid)
+            if cube.get("color") not in {"red", "green", "blue"}:
+                errors.append(f"{cid}: bad color")
+            if not (table.get("id") or "").startswith("table"):
+                errors.append(f"{fid}: bad table id {table.get('id')}")
+
+robots_list = robots.get("robots") or []
+if len(robots_list) != 3:
+    errors.append(f"robots must be 3, got {len(robots_list)}")
+for r in robots_list:
+    if r.get("namespace") != "/" + str(r.get("id")):
+        errors.append(f"{r.get('id')}: namespace mismatch")
+    if r.get("floor") not in expected_bin:
+        errors.append(f"{r.get('id')}: bad floor")
+    if r.get("bin_id") not in seen:
+        errors.append(f"{r.get('id')}: unknown bin_id {r.get('bin_id')}")
+    if not str(r.get("frame_prefix", "")).endswith("/"):
+        errors.append(f"{r.get('id')}: frame_prefix must end with /")
+if len({r.get("entity") for r in robots_list}) != 3:
+    errors.append("entity names must be unique")
+if len({r.get("namespace") for r in robots_list}) != 3:
+    errors.append("namespaces must be unique")
+if {r.get("floor") for r in robots_list} != {"F1", "F2", "F3"}:
+    errors.append("robots must cover F1,F2,F3")
+
+if (mission.get("selection") or {}).get("require_detection") is not True:
+    errors.append("mission.selection.require_detection must be true")
+if (mission.get("grasp") or {}).get("attach_after_close") is not True:
+    errors.append("mission.grasp.attach_after_close must be true")
+if (mission.get("safety") or {}).get("max_linear_speed", 1) > 0.35:
+    errors.append("mission.safety.max_linear_speed too high")
+
+classes = (perc.get("classes") or [])
+if classes != ["cube_red", "cube_green", "cube_blue"]:
+    errors.append(f"perception.classes unexpected: {classes}")
+
+if errors:
+    for e in errors:
+        print("SCHEMA ERROR:", e)
+    sys.exit(1)
+print("schema OK: floors=3 robots=3 ids=%d" % len(seen))
+PY
+
+# ---------- 5. 隔离 ----------
+if bash "$ROOT/scripts/check_isolation.sh" >>"$LOG_DIR/commands.log" 2>&1; then
+  record "isolation" PASS
+else
+  record "isolation" FAIL "see logs/commands.log"
+fi
+
+# ---------- 6. Git ----------
+if git -C "$ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  record "git:repo" PASS
+else
+  record "git:repo" FAIL "not a git repo"
+fi
+branch="$(git -C "$ROOT" branch --show-current 2>/dev/null || true)"
+if [ "$branch" = "main" ]; then
+  record "git:branch" PASS "main"
+else
+  record "git:branch" FAIL "expected main, got '$branch'"
+fi
+
+# ---------- 7. 关键禁令 ----------
+if grep -q "build/" "$ROOT/.gitignore" && grep -q "install/" "$ROOT/.gitignore" && grep -q "logs/" "$ROOT/.gitignore"; then
+  record "gitignore:build-artifacts" PASS
+else
+  record "gitignore:build-artifacts" FAIL
+fi
+if grep -q "禁止作弊" "$ROOT/AGENTS.md" && grep -q "physical_target_from_gazebo" "$ROOT/AGENTS.md"; then
+  record "agents:anti-cheat" PASS
+else
+  record "agents:anti-cheat" FAIL
+fi
+
+# ---------- 8. 收尾 ----------
+write_summary "repo_scaffold"

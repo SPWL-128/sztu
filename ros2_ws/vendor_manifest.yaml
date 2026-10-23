@@ -1,0 +1,181 @@
+# exp6 依赖导入清单（vendor manifest）
+# 规则：全部复制进本仓库，禁止 symlink / 运行时 source 其他实验。
+schema_version: 1
+updated: "2026-10-23"
+
+sources:
+  exp4_root: "/home/spwl/week3/exp4/intelligent_robot/ros2_ws/src"
+  exp5_root: "/home/spwl/week3/exp5"
+  exp3_root: "/home/spwl/week3/exp3"
+
+# status: planned | copied | modified | not_imported
+packages:
+  # ---------- 来自 exp4：平台与抓取 ----------
+  - name: go2_piper_description
+    source: exp4_root/go2_piper_description
+    target: ros2_ws/src/go2_piper_description
+    purpose: Go2+Piper 模型、URDF/SDF 生成、控制器配置
+    status: planned
+    modifications:
+      - 生成脚本参数化 namespace / frame_prefix / 实体名（当前硬编码 "/"）
+      - 保持机械臂/夹爪关节名与链路不变
+  - name: go2_piper_wbc
+    source: exp4_root/go2_piper_wbc
+    target: ros2_ws/src/go2_piper_wbc
+    purpose: 四足 WBC 策略、Piper 数值 IK
+    status: planned
+    modifications:
+      - 参数化话题与 TF 前缀；速度上限按 exp6 安全参数
+  - name: go2_piper_gazebo_plugins
+    source: exp4_root/go2_piper_gazebo_plugins
+    target: ros2_ws/src/go2_piper_gazebo_plugins
+    purpose: 运行时 fixed joint 吸附、底盘锁定
+    status: planned
+    modifications:
+      - 去掉双侧接触门控（直接吸附）
+      - 服务名、模型名、link 名参数化
+  - name: go2_piper_policy_controller
+    source: exp4_root/go2_piper_policy_controller
+    target: ros2_ws/src/go2_piper_policy_controller
+    purpose: 200 Hz PD 内环
+    status: planned
+    modifications:
+      - 控制器名/关节接口参数化
+  - name: go2_piper_interfaces
+    source: exp4_root/go2_piper_interfaces
+    target: ros2_ws/src/go2_piper_interfaces
+    purpose: 平台已有消息/动作（DetectedObject、PickTransport）
+    status: planned
+    modifications:
+      - 仅作为底层接口保留；任务层使用 exp6_interfaces
+  - name: FAST_LIO_ROS2
+    source: exp4_root/FAST_LIO_ROS2
+    target: ros2_ws/src/FAST_LIO_ROS2
+    purpose: 3D 里程计与配准点云
+    status: planned
+    modifications:
+      - 配置复制到 config/localization.yaml 对应参数；话题加命名空间
+  - name: open3d_loc
+    source: exp4_root/open3d_loc
+    target: ros2_ws/src/open3d_loc
+    purpose: PCD 全局定位（ICP）
+    status: planned
+    modifications:
+      - map/odom/base frame 与话题参数化
+  - name: livox_laser_simulation
+    source: exp4_root/livox_laser_simulation
+    target: ros2_ws/src/livox_laser_simulation
+    purpose: MID-360 仿真
+    status: planned
+    modifications:
+      - 话题命名空间参数化
+  - name: pcd_to_nav2_map
+    source: exp4_root/pcd_to_nav2_map
+    target: ros2_ws/src/pcd_to_nav2_map
+    purpose: 离线 PCD → 2D 地图（备用/可视化）
+    status: planned
+    modifications: []
+  - name: go2_piper_bringup
+    source: exp4_root/go2_piper_bringup
+    target: ros2_ws/src/exp6_bringup
+    purpose: 仅参考 launch 组织与部分资产；到期后重写为 exp6_bringup
+    status: planned
+    modifications:
+      - 不直接复制 mission/coordinator 逻辑
+      - 世界与地图替换为 exp6 资产
+  - name: go2_piper_navigation_config
+    source: exp4_root/go2_piper_navigation_config
+    target: ros2_ws/src/exp6_navigation_config
+    purpose: twist_mux 配置模式；Nav2 仅作备用
+    status: planned
+    modifications:
+      - 去掉 2D Nav2 依赖，保留 twist_mux 模式
+  - name: go2_piper_mission
+    source: exp4_root/go2_piper_mission
+    target: tools/reference/exp4_mission
+    purpose: 仅作几何/IK/状态机参考，不进入运行时
+    status: not_imported
+  - name: go2_piper_perception
+    source: exp4_root/go2_piper_perception
+    target: tools/reference/exp4_perception
+    purpose: HSV + 深度反投影参考
+    status: not_imported
+  - name: unitree-go2-ros2
+    source: exp4_root/unitree-go2-ros2
+    target: ros2_ws/src/unitree-go2-ros2
+    purpose: CHAMP 参考；仅在确认 WBC 依赖时导入
+    status: not_imported
+  - name: go2_2d_nav / velodyne_simulator
+    source: exp4_root
+    target: —
+    purpose: 2D 导航与 VLP-16，exp6 不使用
+    status: not_imported
+
+  # ---------- 来自 exp5：3D 规划器与世界 ----------
+  - name: nav3d_core
+    source: exp5_root/3D-Nav-Dynamic-EGO/core
+    target: ros2_ws/src/nav3d/core
+    purpose: 3D A*/JPS、体素地图、轨迹
+    status: planned
+    modifications:
+      - 不改算法；桥接层做命名空间适配
+  - name: nav3d_tools
+    source: exp5_root/3D-Nav-Dynamic-EGO/tools
+    target: ros2_ws/src/nav3d/tools
+    purpose: PCD 加载/工具
+    status: planned
+    modifications: []
+  - name: nav3d_ros2_bridge
+    source: exp5_root/3D-Nav-Dynamic-EGO/ros2_bridge/nav3d_ros2_bridge
+    target: ros2_ws/src/nav3d/ros2_bridge/nav3d_ros2_bridge
+    purpose: 3D 规划 ROS2 接口
+    status: planned
+    modifications:
+      - 话题/节点/TF 参数化（每机一实例）
+      - 保持 /nav3d/{start,goal,status,trajectory,current_pose,local_pointcloud} 语义
+  - name: Building_world
+    source: exp5_root/reference/3D-Nav-ROS2/src/unitree_guide/unitree_ros/unitree_gazebo/worlds/Building.world
+    target: worlds/exp6_building.world
+    purpose: 大世界
+    status: planned
+    modifications:
+      - 物理步长 2 ms / 500 Hz
+      - 增加家具 include 与 exp6 命名
+  - name: Building_model
+    source: exp5_root/reference/3D-Nav-ROS2/src/unitree_guide/unitree_ros/unitree_gazebo/models/Building
+    target: models/Building
+    purpose: 建筑 mesh（dae/stl/obj/texture）
+    status: planned
+    modifications: []
+  - name: building2_9_pcd
+    source: exp5_root/reference/3D-Nav-ROS2/PCT_planner/rsc/pcd/building2_9.pcd
+    target: maps/exp6_prior.pcd
+    purpose: 先验 3D 地图（2,000,000 点，约 48 MB）
+    status: planned
+    modifications:
+      - 不改内容；另生成 exp6_prior_with_furniture.pcd
+
+  # ---------- 来自 exp3：视觉训练流程 ----------
+  - name: exp3_yolo_pipeline
+    source: exp3_root/scripts
+    target: tools/reference/exp3_vision
+    purpose: 数据集采集/HSV 标注/训练脚本参考
+    status: not_imported
+    modifications:
+      - exp6 重写为 OBB 三色流程（tools/README.md 定义）
+  - name: exp3_yolo_weights
+    source: exp3_root/weights/exp3_yolo.pt
+    target: —
+    purpose: 二类检测（红方块/蓝小车），exp6 不直接使用
+    status: not_imported
+
+system_dependencies:
+  - ros-humble-gazebo-ros
+  - ros-humble-ros2-control / ros-humble-ros2-controllers
+  - ros-humble-controller-manager
+  - ros-humble-twist-mux
+  - ros-humble-nav2-msgs
+  - ros-humble-octomap-msgs
+  - libpcl-dev
+  - python3-open3d（或 pip open3d）
+  - ultralytics + torch（CPU）

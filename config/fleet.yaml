@@ -1,0 +1,26 @@
+# 机队协调参数（M6 使用；M0 仅定契约）
+schema_version: 1
+state_rate_hz: 1.0
+
+assignment:
+  strategy: floor_colour          # 一狗一层；后续可扩展 least_loaded
+  max_tasks_per_robot: 1
+  allow_cross_floor: false        # 狗不能上楼，明确禁止
+  retry_after_failure: 1
+  requeue_on_timeout: true
+
+timeouts:
+  task_seconds: 300.0
+  pick_seconds: 60.0
+  navigation_seconds: 180.0
+  observe_seconds: 30.0
+
+resources:
+  lock_ttl_seconds: 120.0
+  lock_on: [table_grasp_stance, bin_stance]
+  enable_mutex: true
+
+world_model:
+  stale_after_seconds: 120.0
+  publish_rate_hz: 1.0
+  trust_perception_over_prior: true

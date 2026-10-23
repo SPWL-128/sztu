@@ -1,0 +1,7 @@
+*.pcd   -text -diff
+*.pt    binary
+*.pgm   binary
+*.stl   binary
+*.zip   -text -diff
+*.dae   -text -diff
+*.obj   -text -diff

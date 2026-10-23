@@ -1,0 +1,33 @@
+# exp6 机器人注册表（M0 模板；坐标与实体名在 M1 实测后冻结）
+schema_version: 1
+domain_id: 92
+gazebo_master_uri: "http://localhost:11360"
+
+robots:
+  - id: robot1
+    entity: go2_piper_1
+    namespace: /robot1
+    frame_prefix: "robot1/"
+    floor: F1
+    bin_id: bin_red_f1
+    model: exp6_go2_piper
+    controller_manager: /robot1/controller_manager
+    spawn: null            # [x, y, z, yaw] 待 M1 实测
+  - id: robot2
+    entity: go2_piper_2
+    namespace: /robot2
+    frame_prefix: "robot2/"
+    floor: F2
+    bin_id: bin_green_f2
+    model: exp6_go2_piper
+    controller_manager: /robot2/controller_manager
+    spawn: null
+  - id: robot3
+    entity: go2_piper_3
+    namespace: /robot3
+    frame_prefix: "robot3/"
+    floor: F3
+    bin_id: bin_blue_f3
+    model: exp6_go2_piper
+    controller_manager: /robot3/controller_manager
+    spawn: null

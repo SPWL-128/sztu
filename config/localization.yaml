@@ -1,0 +1,34 @@
+# 全局定位参数（open3d_loc；每机独立实例）
+schema_version: 1
+map_frame: map
+odom_frame: camera_init          # 运行时加 <ns>/ 前缀
+base_frame: base
+odom_topic: /Odometry            # 运行时加 <ns>/ 前缀
+scan_topic: /cloud_registered
+pcd_path: maps/exp6_prior_with_furniture.pcd
+
+initial_pose:
+  source: spawn_pose             # spawn_pose | manual | global_search
+  manual: null                   # [x, y, z, roll, pitch, yaw]
+
+icp:
+  method: point_to_plane
+  voxel_coarse: 0.15
+  voxel_fine: 0.10
+  iterations: 30
+  initial_scales: [6.0, 4.0, 1.0]
+  initialization_fitness_threshold: 0.50
+  tracking_fitness_threshold: 0.50
+  required_initial_successes: 2
+
+runtime:
+  localization_interval: 2.5     # s；三机同场可放宽到 5.0
+  minimum_scan_frames: 10
+  crop_extent: [60.0, 60.0, 40.0]
+  maximum_source_points: 80000
+  maximum_target_points: 400000   # 三机同场可降到 150000
+
+verification:
+  max_xy_error_m: 0.15
+  max_yaw_error_deg: 10.0
+  require_ground_truth_check: true

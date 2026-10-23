@@ -1,0 +1,38 @@
+# 3D 导航参数（nav3d 适配层；M2 使用）
+schema_version: 1
+planner:
+  mode: 3d
+  traversability: ground
+  resolution: 0.5
+  search_algorithm: astar
+  ground_snap_radius_cells: 12
+  ground_robot_radius: 0.25
+  inflation_radius: 0.0
+  use_octomap_map: false
+
+map:
+  pcd_path: maps/exp6_prior_with_furniture.pcd
+  frame_id: map
+  occupancy_grid_min_z: 0.2
+  occupancy_grid_max_z: 0.9
+
+local_grid:
+  enabled: true
+  resolution: 0.2
+  ray_clearing: true
+  max_observation_age_sec: 5.0
+
+controller:
+  enabled: true
+  control_dt: 0.1
+  max_speed: 0.30
+  max_yaw_rate: 0.30
+  goal_tolerance: 0.20
+  motion_model: diff_drive
+  command_frame: body
+
+safety:
+  enabled: true
+  local_replan_enabled: true
+  emergency_stop_horizon: 0.35
+  replan_cooldown_sec: 1.0

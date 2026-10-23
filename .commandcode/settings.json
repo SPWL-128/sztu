@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(python3 -c  import sys,json for line in sys.stdin: line=line.strip() if not line: continue try: o=json.loads(line) except: print('RAW:',line[:300]); continue t=o.get('type') or o.get('role') ts=o.get('timestamp') or o.get('ts') or '' msg=json.dumps(o.get('message') or o.get('content') or o, ensure_ascii=False) print(f'[{ts}] {t}: {msg[:400]}') )",
+      "Shell(grep:*)",
+      "Shell(sed:*)",
+      "Shell(python3 -c  import sys,json for l in sys.stdin: try: o=json.loads(l); print(o.get('timestamp','?')) except: pass )",
+      "Shell(env)",
+      "Shell(echo:*)",
+      "Shell(getent:*)",
+      "Shell(curl -s -o /dev/null -w status=%{http_code} dns=%{time_namelookup}s connect=%{time_connect}s tls=%{time_appconnect}s total=%{time_total}s\\n --max-time 10 https://api.commandcode.ai/ 2 >& 1)",
+      "Shell(cat:*)",
+      "Shell(ps:*)",
+      "Shell(ss:*)",
+      "Shell(ip:*)",
+      "Shell(d=~/.local/share/io.github.clash-verge-rev.clash-verge-rev/logs; ls -t $d 2>/dev/null | head -5; f=$(ls -t $d/*.log 2>/dev/null | head -1); echo \"=== 日志: $f ===\"; grep -iE 'commandcode|198\\.18\\.0\\.16' \"$f\" 2>/dev/null | tail -25 || echo \"(无相关记录)\")",
+      "Shell(d=~/.local/share/io.github.clash-verge-rev.clash-verge-rev/logs; for f in \"$d\"/2026-10-23_08-23-18.log \"$d\"/service/*.log; do [ -f \"$f\" ] || continue; echo \"=== $f ($(wc -l < \"$f\") lines) ===\"; grep -iE 'commandcode|198\\.18\\.0\\.16' \"$f\" | tail -12; done)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

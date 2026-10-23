@@ -1,0 +1,38 @@
+# 单机任务参数（初值来自经验，M4/M5 实测后冻结）
+schema_version: 1
+
+navigation:
+  position_tolerance: 0.20       # m
+  yaw_tolerance: 0.20            # rad
+  observation_distance: 1.20     # m，桌前景观察点
+  bin_standoff: 0.40             # m，筐前站位
+  retry_count: 1
+
+grasp:
+  grasp_standoff: 0.38           # m，机械臂基座到方块水平距离
+  approach_height: 0.10          # m，预抓取高度
+  lift_height: 0.08              # m，抬升验收高度
+  pregrasp_align_tolerance: 0.015  # m，平面对准容差
+  descend_speed: 0.03            # m/s
+  gripper_open: [0.048, -0.048]
+  gripper_closed: [0.020, -0.020]
+  attach_after_close: true
+  max_reach: 0.54                # m
+
+place:
+  drop_height_above_rim: 0.05    # m
+  settle_time: 1.5               # s
+  verify_inside_bin: true
+
+selection:
+  require_detection: true        # 必须先检测到目标颜色
+  min_confidence: 0.40
+  stable_frames: 3
+  max_detection_attempts: 3
+
+safety:
+  max_linear_speed: 0.30         # m/s
+  max_angular_speed: 0.30        # rad/s
+  max_roll: 0.30                 # rad
+  max_pitch: 0.40                # rad
+  estop_on_attitude_violation: true
