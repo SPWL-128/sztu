@@ -7,8 +7,10 @@
 ```
 ros2_ws/
 ├── src/
-│   ├── exp6_interfaces/        # 自研：消息/动作/服务
-│   ├── exp6_navigation/        # 自研：nav3d 技能封装
+│   ├── exp6_common/            # 自研：schema v2 事件写入（M1 最小）
+│   ├── exp6_bringup/           # 自研：M1 世界/家具/三狗/控制器/arm hold
+│   ├── exp6_interfaces/        # 自研：消息/动作/服务（M2 起）
+│   ├── exp6_navigation/        # 自研：nav3d 技能封装（M2 起）
 │   ├── exp6_perception/        # 自研：YOLO-OBB + 6D 位姿
 │   ├── exp6_grasp/             # 自研：IK + attach/detach 技能
 │   ├── exp6_mission/           # 自研：单机任务状态机

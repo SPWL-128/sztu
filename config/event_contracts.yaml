@@ -1,0 +1,91 @@
+# 事件契约：期望事件序列、不变量、超时（ADR-0011 / docs/09-observability.md）
+# 用途：tools/diagnose_run.py 在每次仿真测试后做运行诊断。
+# 边界：诊断结果只用于定位问题，不作为验收 PASS/FAIL；验收仍看真值和实体状态。
+schema_version: 1
+
+common:
+  required_terminal_events: [task.result]
+  max_event_bytes: 4096
+  dropped_events_policy: unknown      # 有丢事件时诊断结果必须是 UNKNOWN
+
+tasks:
+  bringup:
+    required_sequence:
+      - run.start
+      - run.end
+    invariants:
+      - "run.end is terminal"
+    timeouts_s:
+      run.end: 180
+
+  pick_place:
+    required_sequence:
+      - task.assigned
+      - "mission.state:NAV_OBSERVE"
+      - nav.goal_sent
+      - nav.result
+      - perception.detections
+      - "mission.state:SELECT"
+      - stance.planned
+      - nav.goal_sent
+      - nav.result
+      - "mission.state:REVALIDATE"
+      - grasp.ik
+      - grasp.attach
+      - grasp.lift
+      - nav.goal_sent
+      - nav.result
+      - grasp.detach
+      - place.verified
+      - task.result
+    invariants:
+      - "grasp.ik before grasp.attach"
+      - "grasp.attach before grasp.lift"
+      - "grasp.detach before place.verified"
+      - "stance.planned before nav.goal_sent"
+      - "task.result is terminal"
+    timeouts_s:
+      mission.state: 300
+      nav.result: 180
+      grasp.attach: 60
+      place.verified: 30
+
+  navigate:
+    required_sequence:
+      - nav.goal_sent
+      - nav.result
+    invariants:
+      - "nav.result is terminal"
+    timeouts_s:
+      nav.result: 180
+
+  grasp:
+    required_sequence:
+      - grasp.ik
+      - grasp.attach
+      - grasp.lift
+    invariants:
+      - "grasp.ik before grasp.attach"
+      - "grasp.attach before grasp.lift"
+    timeouts_s:
+      grasp.attach: 60
+
+  place:
+    required_sequence:
+      - grasp.detach
+      - place.verified
+    invariants:
+      - "grasp.detach before place.verified"
+    timeouts_s:
+      place.verified: 30
+
+fleet:
+  required_sequence:
+    - task.assigned
+    - task.result
+  invariants:
+    - "no duplicate cube grab"
+    - "resource grant/release paired"
+    - "no cross-floor task when allow_cross_floor=false"
+  timeouts_s:
+    task.result: 300

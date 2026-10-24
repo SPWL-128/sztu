@@ -31,6 +31,17 @@ bash scripts/acceptance/m0_repo_smoke.sh
 
 预期末尾输出 `PASS`，证据写入 `evidence/m0_repo/<timestamp>/summary.json`。
 
+### 3.1 M1 验收
+
+```bash
+cd /home/spwl/week3/exp6
+source scripts/env.sh
+bash scripts/acceptance/m1_world.sh
+```
+
+预期末尾输出 `RESULT: PASS`，证据写入 `evidence/m1_world/<timestamp>/summary.json`。
+该脚本会自行清场、启动 Gazebo、等待 `M1_READY`、采集 30 s 实体快照并收尾。
+
 ## 4. 隔离检查
 
 ```bash
@@ -60,8 +71,18 @@ git tag -a m0-scaffold -m "M0 工程基线通过"
 ## 6. 仿真启停（M1 起可用）
 
 ```bash
-# 启动（后台，日志写 logs/）
-bash scripts/start_bg.sh <logname> <ros2 launch ...>
+# M1 最小 bring-up（后台，日志写 logs/<logname>.log）
+bash scripts/start_bg.sh m1_demo \
+  ros2 launch exp6_bringup exp6_m1.launch.py gui:=false
+
+# 只调试一台狗
+bash scripts/start_bg.sh m1_one \
+  ros2 launch exp6_bringup exp6_m1.launch.py gui:=false robot_filter:=robot1
+
+# 控制器/实体检查
+ros2 control list_controllers -c /robot1/controller_manager
+ros2 service call /gazebo/get_entity_state \
+  gazebo_msgs/srv/GetEntityState "{name: go2_piper_1, reference_frame: world}"
 
 # 全停（先 TERM 后 KILL，含 pgid 兜底）
 bash scripts/stop_all.sh
@@ -88,11 +109,43 @@ evidence/m<N>_<name>/<YYYYmmdd-HHMM>/
 
 | 里程碑 | 命令/脚本 |
 |---|---|
-| M1 | `scripts/acceptance/m1_world.sh`、`tools/pick_furniture_poses.py` |
-| M2 | `scripts/acceptance/m2_nav.sh`、`tools/inject_furniture_points.py` |
+| M1 | ✅ `scripts/acceptance/m1_world.sh`、`tools/pick_furniture_poses.py`、`tools/gen_furniture_models.py`、`tools/entity_state_snapshot.py` |
+| M2 | `scripts/acceptance/m2_nav.sh`、`scripts/acceptance/m2_observability.sh`、`tools/inject_furniture_points.py`、`tools/replay_events.py`、`tools/diagnose_run.py` |
 | M3 | `scripts/acceptance/m3_perception.sh`、`tools/train_yolo_obb.py` |
-| M4 | `scripts/acceptance/m4_grasp.sh` |
+| M4 | `scripts/acceptance/m4_grasp.sh`、`tools/plan_grasp_stance.py` |
 | M5 | `scripts/acceptance/m5_mission.sh` |
 | M6 | `scripts/acceptance/m6_fleet.sh`、`scripts/start_fleet.sh` |
 | M7 | `scripts/acceptance/m7_mapping.sh` |
 | M8 | `scripts/acceptance/m8_final.sh` |
+| M9（可选） | `scripts/acceptance/m9_ramp.sh`、`scripts/acceptance/m9_stairs.sh` |
+
+## 9. 事件日志与回放
+
+事件写入 `logs/<run_id>/<robot_id>/<node>.jsonl`，字段契约见 `docs/09-observability.md`。
+
+```bash
+# 看某台狗的实时事件
+tail -f logs/<run_id>/robot1/exp6_mission.jsonl
+
+# 回放一次运行（只用于诊断，不作验收）
+python3 tools/replay_events.py \
+  --run logs/<run_id> \
+  --robot robot1 \
+  --out-json /tmp/events_summary.json
+
+# 按事件契约自动诊断（只用于定位，不作验收）
+python3 tools/diagnose_run.py \
+  --run logs/<run_id> \
+  --contracts config/event_contracts.yaml \
+  --out /tmp/diagnosis.json
+```
+
+> `logs/` 不入库；验收 PASS/FAIL 仍由 `summary.json` 的真值指标决定，不要用 `grep` 日志或 `diagnosis.json` 判定成功。
+> 有 `log.dropped` 时诊断必须是 `UNKNOWN`，不能当作正常。
+
+## 10. M6/M9 协同边界
+
+- **M6**：一狗一层，不跨层；只做同层任务队列、共享地图、桌/筐互斥、同层再分配。
+- **M9**：可选的跨层扩展；运行时按策略选狗只在 M9 做。
+- M6 的 `config/fleet.yaml` 必须保持 `assignment.allow_cross_floor: false`；M9 才允许改为 true。
+- 随机布局必须固定 `world_model.random_layout.seed`，并把 seed 写入 `evidence/`。

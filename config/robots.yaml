@@ -1,4 +1,4 @@
-# exp6 机器人注册表（M0 模板；坐标与实体名在 M1 实测后冻结）
+# exp6 机器人注册表（M1 实测冻结；spawn z = 楼面 + 0.34）
 schema_version: 1
 domain_id: 92
 gazebo_master_uri: "http://localhost:11360"
@@ -12,7 +12,7 @@ robots:
     bin_id: bin_red_f1
     model: exp6_go2_piper
     controller_manager: /robot1/controller_manager
-    spawn: null            # [x, y, z, yaw] 待 M1 实测
+    spawn: [0.0, -5.5, 0.4005, 3.605]   # F1 surface 0.0605 + 0.34
   - id: robot2
     entity: go2_piper_2
     namespace: /robot2
@@ -21,7 +21,7 @@ robots:
     bin_id: bin_green_f2
     model: exp6_go2_piper
     controller_manager: /robot2/controller_manager
-    spawn: null
+    spawn: [-0.5, -2.5, 1.9051, -0.785]   # F2 surface 1.5651 + 0.34
   - id: robot3
     entity: go2_piper_3
     namespace: /robot3
@@ -30,4 +30,4 @@ robots:
     bin_id: bin_blue_f3
     model: exp6_go2_piper
     controller_manager: /robot3/controller_manager
-    spawn: null
+    spawn: [7.0, -1.0, 3.4195, 4.441]   # F3 surface 3.0795 + 0.34

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # exp6 唯一环境入口：只加载 ROS Humble 与本仓库 install。
 # 禁止在此 source /home/spwl/week3/exp1..exp5 下的任何文件。
-set -u
+# 不启用 nounset：ROS 2 的 setup.bash 会读取未定义变量。
+set +u
 
 EXP6_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export EXP6_ROOT
@@ -33,6 +34,7 @@ export ROS_DOMAIN_ID="${EXP6_ROS_DOMAIN_ID:-92}"
 export ROS_LOCALHOST_ONLY=1
 export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 export GAZEBO_MASTER_URI="${EXP6_GAZEBO_MASTER_URI:-http://localhost:11360}"
+export GAZEBO_MODEL_PATH="$EXP6_MODELS${GAZEBO_MODEL_PATH:+:$GAZEBO_MODEL_PATH}"
 export RCUTILS_LOGGING_BUFFERED_STREAM=1
 
 echo "[exp6] root=$EXP6_ROOT domain=$ROS_DOMAIN_ID gazebo=$GAZEBO_MASTER_URI"

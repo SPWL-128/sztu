@@ -12,17 +12,22 @@ log "M0 repo smoke: $ROOT"
 
 # ---------- 1. 必需文件与目录 ----------
 for f in \
-  README.md AGENTS.md agent.md .gitignore .gitattributes \
+  README.md AGENTS.md .gitignore .gitattributes \
   docs/README.md docs/00-charter.md docs/01-architecture.md docs/02-interfaces.md \
   docs/03-roadmap.md docs/04-world-map.md docs/05-status.md docs/06-runbook.md \
-  docs/07-issues.md docs/08-verification.md \
+  docs/07-issues.md docs/08-verification.md docs/09-observability.md \
   docs/adr/0001-single-world-namespaces.md docs/adr/0002-map-strategy.md \
   docs/adr/0003-yolo-obb-6d-pose.md docs/adr/0004-attach-grasp.md \
   docs/adr/0005-vendoring-independence.md docs/adr/0006-fleet-coordination.md \
+  docs/adr/0007-grasp-stance-from-detection.md docs/adr/0008-platform-reuse-boundary.md \
+  docs/adr/0009-observability-events.md docs/adr/0010-m6-collaboration-m9-cross-floor.md \
+  docs/adr/0011-diagnosis-first-verification.md docs/adr/0012-m1-minimal-controller-bringup.md \
   config/robots.yaml config/world_layout.yaml config/fleet.yaml config/mission.yaml \
-  config/perception.yaml config/navigation.yaml config/localization.yaml \
+  config/perception.yaml config/navigation.yaml config/localization.yaml config/logging.yaml \
+  config/event_contracts.yaml config/bringup.yaml \
   scripts/env.sh scripts/start_bg.sh scripts/stop_all.sh scripts/check_isolation.sh \
   scripts/collect_env.sh scripts/acceptance/lib.sh scripts/acceptance/_template.sh \
+  scripts/acceptance/m1_world.sh \
   ros2_ws/README.md ros2_ws/vendor_manifest.yaml tools/README.md notes/README.md; do
   check_file "$f"
 done
@@ -35,7 +40,8 @@ done
 # ---------- 2. 可执行位 ----------
 for f in scripts/env.sh scripts/start_bg.sh scripts/stop_all.sh \
          scripts/check_isolation.sh scripts/collect_env.sh \
-         scripts/acceptance/m0_repo_smoke.sh scripts/acceptance/_template.sh; do
+         scripts/acceptance/m0_repo_smoke.sh scripts/acceptance/_template.sh \
+         scripts/acceptance/m1_world.sh; do
   if [ -x "$ROOT/$f" ]; then
     record "exec:$f" PASS
   else
@@ -47,7 +53,8 @@ done
 if python3 -c "import yaml" >/dev/null 2>&1; then
   for f in config/robots.yaml config/world_layout.yaml config/fleet.yaml \
            config/mission.yaml config/perception.yaml config/navigation.yaml \
-           config/localization.yaml ros2_ws/vendor_manifest.yaml; do
+           config/localization.yaml config/logging.yaml config/event_contracts.yaml \
+           config/bringup.yaml ros2_ws/vendor_manifest.yaml; do
     check_cmd "yaml:$f" python3 -c "import sys,yaml; yaml.safe_load(open(sys.argv[1], encoding='utf-8'))" "$ROOT/$f"
   done
 else
@@ -138,6 +145,130 @@ if errors:
 print("schema OK: floors=3 robots=3 ids=%d" % len(seen))
 PY
 
+check_cmd "schema:logging" python3 - "$ROOT" <<'PY'
+import sys
+from pathlib import Path
+import yaml
+
+root = Path(sys.argv[1])
+cfg = yaml.safe_load((root / "config/logging.yaml").read_text(encoding="utf-8"))
+errors = []
+
+if cfg.get("schema_version") != 2:
+    errors.append("schema_version must be 2")
+run = cfg.get("run") or {}
+if run.get("output_dir") != "logs":
+    errors.append("run.output_dir must be logs")
+if run.get("record_test_metadata") is not True:
+    errors.append("run.record_test_metadata must be true")
+if (cfg.get("format") or {}).get("file") != "jsonl":
+    errors.append("format.file must be jsonl")
+limits = cfg.get("limits") or {}
+if limits.get("log_ground_truth_in_control") is not False:
+    errors.append("limits.log_ground_truth_in_control must be false")
+if limits.get("max_event_bytes", 99999) > 8192:
+    errors.append("limits.max_event_bytes too large")
+if limits.get("critical_sync") is not True:
+    errors.append("limits.critical_sync must be true")
+if limits.get("ring_buffer_events", 0) < 100:
+    errors.append("limits.ring_buffer_events too small")
+
+required = {
+    "mission.state", "nav.goal_sent", "nav.result",
+    "perception.detections", "stance.planned",
+    "grasp.attach", "grasp.lift", "place.verified", "error",
+}
+always = set((cfg.get("events") or {}).get("always_on") or [])
+missing = sorted(required - always)
+if missing:
+    errors.append("events.always_on missing: " + ", ".join(missing))
+
+required_critical = {
+    "mission.state", "task.result", "grasp.attach",
+    "grasp.lift", "place.verified", "error",
+}
+critical = set((cfg.get("events") or {}).get("critical") or [])
+missing_critical = sorted(required_critical - critical)
+if missing_critical:
+    errors.append("events.critical missing: " + ", ".join(missing_critical))
+
+diag = cfg.get("diagnosis") or {}
+if diag.get("enabled") is not True:
+    errors.append("diagnosis.enabled must be true")
+if diag.get("contracts") != "config/event_contracts.yaml":
+    errors.append("diagnosis.contracts must be config/event_contracts.yaml")
+
+if errors:
+    for e in errors:
+        print("LOGGING SCHEMA ERROR:", e)
+    sys.exit(1)
+print("logging schema OK: %d always_on events" % len(always))
+PY
+
+check_cmd "schema:event_contracts" python3 - "$ROOT" <<'PY'
+import sys
+from pathlib import Path
+import yaml
+
+root = Path(sys.argv[1])
+cfg = yaml.safe_load((root / "config/event_contracts.yaml").read_text(encoding="utf-8"))
+errors = []
+
+if cfg.get("schema_version") != 1:
+    errors.append("schema_version must be 1")
+
+tasks = cfg.get("tasks") or {}
+for name in ["pick_place", "navigate", "grasp", "place"]:
+    task = tasks.get(name) or {}
+    if not task.get("required_sequence"):
+        errors.append(f"tasks.{name}.required_sequence missing")
+    if not task.get("invariants"):
+        errors.append(f"tasks.{name}.invariants missing")
+    if not task.get("timeouts_s"):
+        errors.append(f"tasks.{name}.timeouts_s missing")
+
+fleet = cfg.get("fleet") or {}
+invariants = fleet.get("invariants") or []
+if "no duplicate cube grab" not in invariants:
+    errors.append("fleet.invariants must include no duplicate cube grab")
+
+if errors:
+    for e in errors:
+        print("EVENT CONTRACT ERROR:", e)
+    sys.exit(1)
+print("event contracts OK: tasks=%d" % len(tasks))
+PY
+
+check_cmd "schema:fleet" python3 - "$ROOT" <<'PY'
+import sys
+from pathlib import Path
+import yaml
+
+root = Path(sys.argv[1])
+cfg = yaml.safe_load((root / "config/fleet.yaml").read_text(encoding="utf-8"))
+errors = []
+
+assignment = cfg.get("assignment") or {}
+if assignment.get("allow_cross_floor") is not False:
+    errors.append("assignment.allow_cross_floor must be false for M6")
+if assignment.get("color_is_preference") is not True:
+    errors.append("assignment.color_is_preference must be true")
+if not (cfg.get("resources") or {}).get("enable_mutex"):
+    errors.append("resources.enable_mutex must be true")
+
+layout = (cfg.get("world_model") or {}).get("random_layout") or {}
+if not isinstance(layout.get("seed"), int):
+    errors.append("world_model.random_layout.seed must be an int")
+if layout.get("record_seed_in_evidence") is not True:
+    errors.append("world_model.random_layout.record_seed_in_evidence must be true")
+
+if errors:
+    for e in errors:
+        print("FLEET SCHEMA ERROR:", e)
+    sys.exit(1)
+print("fleet schema OK: M6 allow_cross_floor=false")
+PY
+
 # ---------- 5. 隔离 ----------
 if bash "$ROOT/scripts/check_isolation.sh" >>"$LOG_DIR/commands.log" 2>&1; then
   record "isolation" PASS
@@ -168,6 +299,16 @@ if grep -q "禁止作弊" "$ROOT/AGENTS.md" && grep -q "physical_target_from_gaz
   record "agents:anti-cheat" PASS
 else
   record "agents:anti-cheat" FAIL
+fi
+if grep -q "可观测性与诊断先行" "$ROOT/AGENTS.md"; then
+  record "agents:observability" PASS
+else
+  record "agents:observability" FAIL
+fi
+if grep -q "不作为验收判据" "$ROOT/docs/09-observability.md"; then
+  record "docs:observability-boundary" PASS
+else
+  record "docs:observability-boundary" FAIL
 fi
 
 # ---------- 8. 收尾 ----------

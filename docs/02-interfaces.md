@@ -1,6 +1,7 @@
 # 接口契约（02-interfaces）
 
-> 版本：`v0.1-draft`（M0 冻结；后续变更必须同步更新本文件并记录 ADR）
+> 版本：`v0.4-draft`（M0 冻结 v0.1；2026-10-24 增加抓取站位、M6/M9 协同与诊断契约，见 ADR-0007/0010/0011；
+> 2026-10-25 M1 只增加 bring-up 内部接口与 `config/bringup.yaml`，技能层契约不变；后续变更必须同步更新本文件并记录 ADR）
 >
 > 原则：**上层只依赖本文件**。底层包（nav3d、open3d_loc、go2_piper）的内部话题不视为契约，需要时由技能包做适配。
 
@@ -16,11 +17,14 @@
 | QoS | 传感器流 `qos_profile_sensor_data`；地图/轨迹/占用栅格 `transient_local` + reliable；命令 reliable |
 | 频率 | 感知 2–5 Hz（按需）；机队状态 1 Hz；定位 0.2–0.4 Hz；nav3d 状态事件驱动 |
 | 错误码 | 大写下划线，稳定可检索，例如 `NAV_TIMEOUT`、`TARGET_NOT_FOUND`、`GRASP_ATTACH_FAILED` |
+| 颜色 | 仅作为 YOLO-OBB 类别标签与任务目标；不是 HSV/阈值识别 |
 
 ### 1.1 禁止的接口用法
 
 - 控制链路不得订阅 `/gazebo/get_entity_state` 或 `/<ns>/odom_ground_truth`；它们只允许出现在验收/监控节点。
 - 不得用固定坐标绕过 `/<ns>/perception/detections` 直接进入抓取。
+- 不得把 `<ns>/grasp/plan_stance` 的输入替换成桌面先验或真值；输入必须是已稳定的检测位姿。
+- 不得把抓取站位写死为桌面固定偏移；导航目标必须来自 `stance_pose`。
 - 不得把方块 `SetEntityState` 到筐内；释放只能通过 detach + 重力。
 
 ## 2. 全局话题
@@ -98,11 +102,13 @@ TF 链：`map → <ns>/camera_init → <ns>/body → <ns>/base → ...`
 
 | 名称 | 类型 | 说明 |
 |---|---|---|
+| `<ns>/grasp/plan_stance` | `exp6_interfaces/srv/PlanGraspStance` | 由方块 6D 位姿计算可导航抓取站位 `stance_pose` + 末端目标 `grasp_pose` |
+| `<ns>/grasp/stance` | `geometry_msgs/PoseStamped` | 最近一次计算的站位（transient_local，调试/复检用） |
 | `<ns>/grasp/attach` | `std_srvs/Trigger` | 建立运行时 fixed joint，返回成功/失败原因 |
 | `<ns>/grasp/detach` | `std_srvs/Trigger` | 解除吸附 |
 | `<ns>/grasp/execute` | `exp6_interfaces/action/GraspObject` | 到 6D 位姿 → 闭合 → 吸附 → 抬升 → 校验 |
 | `<ns>/grasp/place` | `exp6_interfaces/action/PlaceObject` | 到筐上方 → detach → 等待落稳 → 校验 |
-| `<ns>/grasp/state` | `std_msgs/String` | `IDLE/APPROACH/DESCEND/CLOSE/ATTACHED/PLACING/DONE/FAILED` |
+| `<ns>/grasp/state` | `std_msgs/String` | `IDLE/PLAN_STANCE/APPROACH/DESCEND/CLOSE/ATTACHED/PLACING/DONE/FAILED` |
 | `<ns>/arm/ee_target` | `geometry_msgs/PoseStamped` | 底层末端目标（技能包内部） |
 | `<ns>/gripper/target` | `std_msgs/Float64MultiArray` | 夹爪目标（技能包内部） |
 
@@ -121,6 +127,28 @@ TF 链：`map → <ns>/camera_init → <ns>/body → <ns>/base → ...`
 | `/fleet/query_objects` | `exp6_interfaces/srv/QueryObjects` | 按楼层/类型/颜色查询语义地图 |
 | `/fleet/claim_resource` | `exp6_interfaces/srv/ClaimResource` | 申请桌位/筐位互斥锁，带 TTL |
 | `/fleet/release_resource` | `exp6_interfaces/srv/ReleaseResource` | 释放互斥锁 |
+
+### 3.8 平台 bring-up 内部接口（M1，非技能契约）
+
+M1 的三狗站立依赖以下底层接口。它们**不是**技能层契约；`exp6_navigation` / `exp6_grasp` /
+`exp6_mission` 不得直接依赖，技能层仍使用 §3.3–3.6 的 action/服务。
+
+| 名称 | 类型 | 说明 |
+|---|---|---|
+| `/robotN/controller_manager/{load,configure,switch,list}_controllers` | `controller_manager_msgs/srv/*` | 每机独立 controller_manager |
+| `/robotN/joint_states` | `sensor_msgs/JointState` | joint_state_broadcaster |
+| `/robotN/arm_position_controller/commands` | `std_msgs/Float64MultiArray` | M1 临时 arm hold；M2 由 WBC 替换 |
+| `/robotN/policy_targets` | 平台内部 | PD 控制器 target（M2 WBC 使用） |
+| `/robotN/gripper/target` | 平台内部 | 夹爪目标（M4 使用） |
+| `/robotN/odom_ground_truth` | `nav_msgs/Odometry` | **仅验收/监控**，禁止控制 |
+| `/robotN/robot_description` | `std_msgs/String` (transient_local) | robot_state_publisher |
+| `/gazebo/get_entity_state` | `gazebo_msgs/srv/GetEntityState` | **仅验收/监控**，控制链路禁止 |
+
+- 每机 SDF 的插件 `<ros><namespace>` 为 `/robotN`；`gazebo_ros2_control` 的
+  `<parameters>` 指向每机 FQN 键的 controllers YAML。
+- `config/controllers.yaml` 的 `target_topic` / `gripper_target_topic` 使用相对名，
+  在 `/robotN` 下解析为 `/robotN/policy_targets`、`/robotN/gripper/target`。
+- M1 不启动 WBC/传感器；M2 启用时仍应保持上述命名空间，不得回退到全局话题。
 
 ## 4. 自定义消息/动作（`exp6_interfaces`）
 
@@ -271,7 +299,8 @@ string task_id
 string floor_id
 string table_id
 string bin_id
-string color
+string color                    # YOLO 类别：red | green | blue
+int32 priority                  # 数值越大越优先；机队可按距离/筐容量调整
 string status                   # PENDING | ASSIGNED | RUNNING | DONE | FAILED
 string assigned_robot
 int32 attempts
@@ -312,17 +341,43 @@ string robot_id
 ---
 bool released
 string message
+
+# PlanGraspStance.srv
+geometry_msgs/PoseStamped cube_pose   # map 系，来自已稳定的检测结果
+string color                          # 必须等于任务的 target_color
+geometry_msgs/PoseStamped robot_pose  # map 系，可来自 TF；用于选接近方向
+float32 preferred_standoff            # m；0 表示使用 config/mission.yaml 默认值
+bool allow_prior_fallback             # 仅检测成功后的朝向回退
+---
+bool success
+string error_code                     # OK | COLOR_MISMATCH | NO_LOCALIZATION |
+                                      # STANCE_UNREACHABLE | STANCE_BLOCKED
+geometry_msgs/PoseStamped stance_pose # map 系，可直接作为 NavigateTo.target
+geometry_msgs/PoseStamped grasp_pose  # map 系，机械臂末端目标
+float32 standoff_used                 # m
+float32 reach_margin                  # m，max_reach - 实际水平臂展
+bool used_prior_fallback              # true 表示 approach 方向用了桌面先验
 ```
+
+### 4.11 `PlanGraspStance` 语义
+
+- **输入约束**：`cube_pose` 必须来自最近一次 `<ns>/perception/detect_once` 或稳定后的 `DetectionArray`；`color` 必须与任务目标一致，否则返回 `COLOR_MISMATCH`。
+- **输出约束**：`stance_pose` 是狗底盘位姿（`map` 系，z 为规划层高度），`yaw` 使狗正面朝向方块；`grasp_pose` 是机械臂末端目标，z 由方块中心 + 抓取高度决定。
+- **可达性**：`standoff_used ≤ max_reach - reach_margin`，且站位通过规划地图的净空检查；失败返回 `STANCE_UNREACHABLE`/`STANCE_BLOCKED`，不得返回"最近的固定点"。
+- **复检**：狗到达 `stance_pose` 后，任务层必须重新检测一次；若方块位置相对规划输入偏移 > `revalidate_position_tolerance`，重新调用本服务，而不是继续抓取。
+- **先验回退**：只有 `used_prior_fallback=true` 才允许用桌面朝向决定接近方向；抓取位置始终来自检测，回退不得绕过"先检测再抓"。
 
 ## 5. 坐标与布局契约
 
 - 家具位姿唯一来源：`config/world_layout.yaml`；运行时由 `world_model` 加载并发布。
 - 禁止在 launch/代码里写死桌子/筐坐标；允许在 `config/` 中写。
-- 桌子观察点、抓取站位、筐前站位由布局参数 + 固定偏移规则计算：
+- 观察点与筐前站位由布局参数 + 固定偏移规则计算：
   - `observation_pose = table_pose + R(yaw) · (0, -observation_distance)`
-  - `grasp_stance = table_pose + R(yaw) · (0, -grasp_standoff)`
   - `bin_stance = bin_pose + R(yaw) · (0, -bin_standoff)`
   - 具体距离在 `config/mission.yaml`，M1/M4 实测后冻结。
+- **抓取站位不是布局固定偏移**：由 `<ns>/grasp/plan_stance` 根据检测到的方块 6D 位姿计算
+  （`stance_pose = C_xy - a · d`，参数在 `config/mission.yaml` 的 `grasp_point`）。
+  `world_layout.yaml` 的 `grasp_standoff` 只作名义值/接近方向先验，不是导航目标（ADR-0007）。
 - 所有家具 `yaw` 约定：面向桌/筐正面的机器人朝向为 `yaw + π`（具体在 M1 用图示确认）。
 
 ## 6. 参数文件
@@ -330,12 +385,15 @@ string message
 | 文件 | 内容 |
 |---|---|
 | `config/robots.yaml` | 3 台机的 ns、实体名、出生点、楼层、TF 前缀 |
-| `config/world_layout.yaml` | 楼层 z、桌子/筐/方块位姿与颜色、观察/抓取偏移 |
+| `config/bringup.yaml` | M1 最小 bring-up：控制器列表、arm hold、碰撞地板、站立/漂移阈值 |
+| `config/world_layout.yaml` | 楼层 z、桌子/筐/方块位姿与颜色、观察偏移、名义 grasp_standoff |
 | `config/fleet.yaml` | 分配策略、超时、重试、互斥 TTL、看板频率 |
-| `config/mission.yaml` | 状态机阈值、观察距离、抓取站位、放置高度、超时 |
+| `config/mission.yaml` | 状态机阈值、观察距离、抓取站位计算（`grasp_point`）、放置高度、超时 |
 | `config/perception.yaml` | 权重、置信度、颜色过滤、稳定帧数、深度范围 |
 | `config/navigation.yaml` | nav3d 分辨率、容差、速度、重规划开关 |
 | `config/localization.yaml` | open3d_loc 初始位姿、频率、目标点数、置信阈值 |
+| `config/logging.yaml` | 事件级别、采样、轮转、事件白名单、关键事件、ring buffer、真值日志限制 |
+| `config/event_contracts.yaml` | 任务期望事件序列、不变量、超时、机队约束 |
 
 ## 7. 变更流程
 
@@ -343,3 +401,54 @@ string message
 2. 更新本文件版本号与对应表格。
 3. 更新受影响包的接口与验收脚本。
 4. 至少跑一次 `scripts/acceptance/m0_repo_smoke.sh`。
+
+## 8. 可观测性事件（非 ROS 接口）
+
+事件日志**当前不是 ROS 话题**，而是进程写出的 JSONL 文件：
+
+```
+logs/<run_id>/<robot_id>/<node>.jsonl
+logs/<run_id>/fleet/<node>.jsonl
+```
+
+- 事件 schema v2：公共字段、因果链、期望序列、性能预算与禁止项见 `docs/09-observability.md`。
+- 运行后由 `tools/diagnose_run.py` 读取 `config/event_contracts.yaml`，写出 `diagnosis.json`；它也不是 ROS 接口。
+- 事件不是控制接口：节点不得订阅日志做控制，也不得把真值写入日志后当输入。
+- 事件不是验收接口：PASS/FAIL 仍由真值/entity state 决定；`events_summary.json` / `diagnosis.json` 只能解释失败原因。
+- 如果以后增加实时事件话题（例如 `/robotN/events`），必须先在本文登记类型、QoS 与频率，再实现。
+
+## 9. 多机协同契约（M6 / M9）
+
+### 9.1 任务板
+
+- 任务由检测/布局生成，不写死给某条狗；`FleetTask.color` 是 YOLO 类别标签。
+- **M6**：`floor_id` 是硬约束，任务只能由本层狗执行；`priority` 由协调器按距离/筐容量调整。
+- **M9**：允许跨层任务；颜色是偏好，不是硬绑定；前提是狗能到达（坡道/楼梯）。
+- 状态迁移：`PENDING → ASSIGNED → RUNNING → DONE/FAILED`；失败/超时回 `PENDING`，`attempts+1`。
+- M6 只做同层再分配；M9 允许跨层再分配。运行中选狗只在 M9 做。
+
+### 9.2 资源 ID 与锁
+
+| 资源 | ID 约定 | 使用阶段 |
+|---|---|---|
+| 桌子 | `table_<table_id>` | M6/M9 |
+| 筐 | `bin_<bin_id>` | M6/M9 |
+| 坡道 | `ramp_<lower>_<upper>` | M9.1 |
+| 楼梯 | `stair_<lower>_<upper>` | M9.2 |
+| 等待区 | `waiting_<floor>_<id>` | M9 |
+
+- `ClaimResource` 带 TTL；`ReleaseResource` 释放；排队由 coordinator 维护。
+- 同一资源同一时刻一个 holder；等待超时返回明确错误；死锁超时强制释放并记录事件。
+- M6 至少锁 table/bin；M9 增加 ramp/stair/waiting。
+
+### 9.3 运行时选狗（M9）
+
+- 触发：任务入队、狗空闲、任务失败、资源释放。
+- 评分：颜色匹配 + 距离/预计耗时 + 当前负载 + 筐容量 + 资源等待。
+- 结果写入 `/fleet/state` 与事件 `task.assigned/reassigned`。
+- M6 不做跨层选狗；只能同层再分配。
+
+### 9.4 随机布局
+
+- `config/world_layout.yaml` 或生成工具记录 `seed`、方块类别/位姿；每次运行把 seed 写入 `evidence/`。
+- 验收使用固定 seed 集；不得挑 seed；目标色与干扰色数量可追溯。

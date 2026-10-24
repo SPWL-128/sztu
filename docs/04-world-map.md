@@ -9,23 +9,30 @@
 | 源世界 | 实验五 `3D-Nav-ROS2/src/unitree_guide/unitree_ros/unitree_gazebo/worlds/Building.world` |
 | 世界名 | `tower` |
 | 几何 | 单体 mesh：`Building_fast.dae` + 碰撞 `Building_collision.stl` |
-| 楼层 | 4 层，楼板面约 z = 0.06 / 1.42 / 2.94 / 4.45 m |
+| 楼层 | 4 层；**可站立楼面** z = 0.0605 / 1.5651 / 3.0795 / 4.53 m（M1 实测） |
+| 天花板/楼板底面 | 约 z = 1.424 / 2.957 / 4.453 / 6.023 m |
 | 层高 | 约 1.5 m |
 | 平面范围 | 约 x ∈ [-7.76, 10.67]，y ∈ [-9.36, 8.58] |
 | 楼梯 | mesh 内几何；入口约 (-5.76, 5.49)（世界系） |
-| 规划层 | nav3d 使用楼板上方约 0.75 m 的层：0.75 / 2.25 / 3.75 / 5.25 |
+| 规划层 | nav3d 使用楼面上方约 0.75 m 的层：0.811 / 2.315 / 3.830 / 5.28 |
 
-**exp6 只使用前三层**（0.06 / 1.42 / 2.94），第四层不布置任务。理由：一狗一层，不需要爬楼；CHAMP/Go2 步态无法上楼梯（实验五已实测，不是规划或定位问题）。
+**重要更正（M1 实测）**：旧文档把 0.06 / 1.42 / 2.94 / 4.45 当作楼板面，实际这些是**天花板/楼板底面**。
+PCD 法线分析显示朝上的可站立面是 0.0605 / 1.5651 / 3.0795 / 4.53；两者相差约 0.14 m（楼板厚度）。
+所有家具、方块、出生点与规划层必须以**可站立面**为准。
+
+**exp6 只使用前三层**（0.0605 / 1.5651 / 3.0795），第四层不布置任务。理由：一狗一层，任务本身不需要跨层；默认 CHAMP/Go2 步态不能上楼梯。
+
+> 爬楼能力已在 `exp4.2`（A1 + RL 楼梯策略，`RL ACTIVE [stair, hybrid]`）验证过，但那是一套独立平台：A1 的 URDF/关节/质量参数、RL 策略与 Go2+Piper 不通用，且该世界楼层高度与 exp6 的 `Building.world` 不完全一致。exp6 只把它作为技术参考，不引入运行时，见 ADR-0008。
 
 > 注意：`Building/model.sdf` 的 link pose 有 `-0.1 m` 的 z 偏移，DAE 内的数值不能直接当世界 z。**最终以 M1 的 raycast/真值实测为准**，本文的楼层 z 是当前最可信的估算。
 
 ## 2. 楼层与颜色分配
 
-| 楼层 | id | 楼板 z（估） | 规划层 z | 大筐颜色 | 机器狗 |
+| 楼层 | id | 可站立楼面 z（实测） | 规划层 z | 大筐颜色 | 机器狗 |
 |---|---|---|---|---|---|
-| 一层 | F1 | 0.06 | 0.75 | 红 | robot1 |
-| 二层 | F2 | 1.42 | 2.25 | 绿 | robot2 |
-| 三层 | F3 | 2.94 | 3.75 | 蓝 | robot3 |
+| 一层 | F1 | 0.0605 | 0.8105 | 红 | robot1 |
+| 二层 | F2 | 1.5651 | 2.3151 | 绿 | robot2 |
+| 三层 | F3 | 3.0795 | 3.8295 | 蓝 | robot3 |
 
 - 每条狗只抓本层筐颜色的方块；其他颜色视为干扰项，不抓。
 - 大筐"零散位置"：每层至少 1 只，放在自由区靠墙处，不挡主通道。
@@ -36,12 +43,31 @@
 | 资产 | 规格 | 说明 |
 |---|---|---|
 | `exp6_table` | 桌面 0.90 × 0.60 m，桌面高 0.75 m，腿不占桌下中线 | 桌面 z 误差 < 5 mm；桌前沿留抓取空间 |
-| `exp6_bin` | 外径 0.48 × 0.48 m，高 0.42 m，开口 ≥ 0.40 m，壁厚 0.02 m | 类似大垃圾桶；静止、可碰撞、无盖 |
-| `exp6_cube` | 0.08 × 0.08 × 0.08 m，质量 0.10 kg | 红/绿/蓝三种材质；摩擦 μ=3.0，避免静置滑动 |
+| `exp6_bin_{red,green,blue}` | 外径 0.48 × 0.48 m，高 0.42 m，开口 0.44 m，壁厚 0.02 m | 类似大垃圾桶；静止、可碰撞、无盖 |
+| `exp6_cube_{red,green,blue}` | 0.08 × 0.08 × 0.08 m，质量 0.10 kg | 红/绿/蓝三种材质；摩擦 μ=3.0 |
+| `exp6_floor_collision` | 20 × 20 × 0.01 m，不可见静态碰撞板 | 顶面 = 视觉楼面；修正碰撞 STL 偏低 |
 | 方块初始高度 | 桌面 + 0.04 m | 不嵌入桌面 |
 
 - 8 cm 方块兼顾 YOLO 在 1.5–3 m 的检测与夹爪 10 cm 行程。
-- 筐高 0.42 m，臂展 0.54 m：抓取站位与筐前站位需 M4 实测标定，必要时把筐降到 0.35 m 或加低台。
+- 筐高 0.42 m，臂展 0.54 m：抓取站位由检测位姿计算，再用 M4 实测校准 `grasp_point` 参数；筐前站位需标定，必要时把筐降到 0.35 m 或加低台。
+
+### 3.1 可站立面 vs 碰撞面（M1 实测）
+
+M1 用动态探针实测了 `Building_collision.stl` 的真实碰撞楼面，发现它比视觉/PCD 楼面低 6–10 cm：
+
+| 楼层 | 视觉/PCD 可站立面 | 碰撞 STL 楼面 | 差值 |
+|---|---|---|---|
+| F1 | 0.0605 | 0.0000 | 6.05 cm |
+| F2 | 1.5651 | 1.4609 | 10.42 cm |
+| F3 | 3.0795 | 2.9830 | 9.65 cm |
+
+如果直接让狗在视觉楼面出生，它会站在不可见的低面上，腿/机身相对可见地面下沉。
+M1 因此新增 `exp6_floor_collision`：每层一张 20 × 20 m、厚 1 cm 的不可见静态碰撞板，
+顶面精确等于视觉楼面（0.0605 / 1.5651 / 3.0795）。桌子/筐/方块仍按视觉楼面放置。
+三狗站高因此一致（相对视觉楼面 0.2824 / 0.2851 / 0.2821 m）。
+
+> 碰撞板覆盖楼梯口；M9 坡道/楼梯扩展必须在地板上开孔或改用坡道世界。
+> 这是物理/视觉一致性修正，不是任务作弊；验收仍读 entity state。
 
 ## 4. 布局 YAML 契约
 
@@ -51,18 +77,18 @@
 schema_version: 1
 floors:
   - id: F1
-    surface_z: 0.06          # 实测后冻结
-    planning_z: 0.75
-    bin: {id: bin_red_f1, color: red, pose: [x, y, z, yaw]}
+    surface_z: 0.0605        # M1 实测：朝上法线楼面峰值
+    planning_z: 0.8105       # surface + 0.75
+    bin: {id: bin_red_f1, color: red, standoff: 0.40, pose: [x, y, z, yaw]}
     tables:
       - id: table_f1_a
-        pose: [x, y, z, yaw]
+        pose: [x, y, 0.0605, yaw]
         observation: {distance: 1.20, height_offset: 0.0}
-        grasp_standoff: 0.38
+        grasp_standoff: 0.38   # 名义值/接近方向先验；不是导航站位
         cubes:
-          - {id: cube_red_f1_a1, color: red, pose: [x, y, z, yaw]}
-          - {id: cube_green_f1_a1, color: green, pose: [x, y, z, yaw]}
-          - {id: cube_blue_f1_a1, color: blue, pose: [x, y, z, yaw]}
+          - {id: cube_red_f1_a1, color: red, pose: [x, y, 0.8505, yaw]}
+          - {id: cube_green_f1_a1, color: green, pose: [x, y, 0.8505, yaw]}
+          - {id: cube_blue_f1_a1, color: blue, pose: [x, y, 0.8505, yaw]}
 ```
 
 约束（由 `m1_world.sh` 校验）：
@@ -75,18 +101,44 @@ floors:
 
 ## 5. 观察点 / 抓取站位 / 筐前站位
 
-由 `world_layout.yaml` + `config/mission.yaml` 计算，不写死在代码：
+观察点与筐前站位由布局计算；**抓取站位由检测到的方块位姿计算**，不再用桌子的固定偏移（ADR-0007）：
 
 ```
-observation_pose = table_pose + R(yaw) · (0, -observation_distance)
-grasp_stance     = table_pose + R(yaw) · (0, -grasp_standoff)
-bin_stance       = bin_pose   + R(yaw) · (0, -bin_standoff)
+observation_pose = table_pose + R(table_yaw) · (0, -observation_distance)
+observation_yaw  = table_yaw + π/2          # 从站位朝向桌子
+bin_stance       = bin_pose   + R(bin_yaw) · (0, -(0.24 + bin_standoff))
+bin_stance_yaw   = bin_yaw + π/2            # 从站位朝向筐
 ```
 
+- **坐标约定（M1 冻结）**：桌子/筐局部 `+x` 为宽度方向，`+y` 指向家具背面（远离机器人）；机器人站在局部 `-y` 侧。
+  因此机器人朝向家具时 yaw = 家具 yaw + π/2，而不是旧文档写的 `yaw + π`。
 - `observation_distance` 初值 1.2 m：狗能看见桌面三色方块，且不被机械臂遮挡。
-- `grasp_standoff` 初值 0.38 m：实验四实测值，臂展约束 0.54 m。
-- `bin_standoff` 初值 0.40 m：到筐沿的距离；释放点高度 = 筐沿 + 0.05 m。
-- 所有 yaw 的符号与"面向家具"的约定在 M1 用图示 + 实测确认，写入本文。
+- `bin_standoff` 初值 0.40 m：**从筐外壁算起**的机器人中心距离；筐半深 0.24 m，
+  实际中心距 = 0.24 + 0.40 = 0.64 m；释放点高度 = 筐沿 + 0.05 m。
+- 观察点、筐前站位与出生点必须落在 PCD 自由区；`tools/pick_furniture_poses.py --validate-layout` 会检查。
+
+### 5.1 抓取站位（从方块 6D 位姿反算）
+
+输入：`<ns>/perception/detect_once` 返回的方块中心 `C`（`map` 系）与任务颜色；狗当前位姿 `R`。
+输出：狗底盘导航点 `stance_pose = (S_x, S_y, planning_z, ψ)`，以及机械臂末端目标 `grasp_pose`。
+
+```
+a = unit( (C_xy - R_xy) 或桌面朝向 )       # 接近方向；默认从狗指向方块
+d = clamp(standoff_nominal, d_min, d_max)  # 臂展与桌沿约束
+S = C_xy - a · d
+ψ = atan2(C_y - S_y, C_x - S_x)            # 狗正面朝向方块
+```
+
+约束与筛选（参数见 `config/mission.yaml` 的 `grasp_point`）：
+
+1. `d_max` 由 `max_reach - reach_margin` 决定；`d_min` 保证底盘不顶到桌沿。
+2. 站位必须在规划地图的自由栅格内，底盘足迹半径 `footprint_radius` 内无碰撞，离家具/墙 ≥ `stance_clearance`，且不在楼梯口禁行区。
+3. 以“狗→方块”方向为中心，在 ±`max_approach_yaw_delta` 内采样接近角；每个角度 × [d_min, d_max] 采样；按路径长度、净空、朝向变化打分，取最高分。
+4. 无可行解 → `STANCE_UNREACHABLE` / `STANCE_BLOCKED`，任务层不进入抓取；**不允许**退回桌面固定点。
+5. 到站后复检：若检测到的方块位置相对规划输入偏移 > `revalidate_position_tolerance`，重算站位；否则进入精细对准。
+6. `table.grasp_standoff` 只作为名义 standoff 与接近方向先验，不是导航目标；`used_prior_fallback` 必须上报并记录。
+
+> 为什么不用“桌子中心 + 固定偏移”：方块可能放在桌边，固定站位会导致臂展不足或机械臂撞桌；而且固定点等于先验目标，违背“识别到才抓”。
 
 ## 6. 地图生产流程
 
@@ -132,8 +184,10 @@ bin_stance       = bin_pose   + R(yaw) · (0, -bin_standoff)
 ## 8. 已知风险
 
 1. **规划器看不见新家具**：nav3d 只读 PCD；不注入就会被"穿桌"。
-2. **mesh 地面高度不准**：以 M1 实测为准，布局 YAML 的 z 必须实测后冻结。
-3. **物理步长**：Building 默认 1 ms/1000 Hz，三机同场过重；M2 起改为 2 ms/500 Hz 并记录实时因子。
+2. **mesh 地面高度不准**：M1 实测碰撞 STL 比视觉/PCD 低 6–10 cm；已加 `exp6_floor_collision`
+   对齐视觉楼面。若以后替换 world/mesh，必须重新测碰撞面并重跑 `m1_world.sh`。
+3. **物理步长**：Building 默认 1 ms/1000 Hz，三机同场过重；M1 已改为 2 ms/500 Hz，M2 起记录实时因子。
 4. **楼梯口**：桌/筐/路径必须避开 (-5.76, 5.49) 附近，否则狗会卡在楼梯口。
-5. **上层出生**：狗需要直接出生在本层楼板上（z = 楼板 + 站立高度），不能用 teleport 上楼；出生高度以 M1 实测为准。
+5. **上层出生**：狗需要直接出生在本层**可站立楼面**上（M1 冻结为 `surface_z + 0.34`），不能用 teleport 上楼；
+   `surface_z` 是朝上法线峰值（0.0605 / 1.5651 / 3.0795），不是天花板/楼板底面。
 6. **家具与定位**：注入点只进规划地图；定位用的 PCD 若也包含注入点，会引入不真实特征 → 建议定位与规划使用同一份"含家具"地图，但要在 M7 用自建地图复核。

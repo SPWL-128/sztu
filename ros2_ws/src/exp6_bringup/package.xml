@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>exp6_bringup</name>
+  <version>0.1.0</version>
+  <description>exp6 M1 bringup: furniture, three namespaced Go2+Piper robots, minimal controllers</description>
+  <maintainer email="exp6@example.com">exp6</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>gazebo_msgs</exec_depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>controller_manager_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>exp6_common</exec_depend>
+  <exec_depend>go2_piper_description</exec_depend>
+  <exec_depend>go2_piper_policy_controller</exec_depend>
+  <exec_depend>go2_piper_gazebo_plugins</exec_depend>
+  <exec_depend>go2_piper_wbc</exec_depend>
+  <exec_depend>livox_laser_simulation</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

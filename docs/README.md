@@ -13,6 +13,7 @@
 7. [`06-runbook.md`](./06-runbook.md) —— 常用命令
 8. [`07-issues.md`](./07-issues.md) —— 已知坑
 9. [`08-verification.md`](./08-verification.md) —— 验收规范与防作弊
+10. [`09-observability.md`](./09-observability.md) —— 事件 schema v2、事件契约、自动诊断、日志/验收边界
 
 ## 文档职责
 
@@ -27,6 +28,7 @@
 | `06-runbook.md` | 可复制命令 | 原理解释 |
 | `07-issues.md` | 现象、根因、规避、证据 | 未经验证的猜测 |
 | `08-verification.md` | 验收脚本契约、指标、反作弊 | 单次实验结果 |
+| `09-observability.md` | 事件 schema v2、事件契约、诊断层、性能预算、日志与验收边界 | 单次运行日志内容 |
 | `adr/` | 决策、备选、后果 | 操作步骤 |
 
 ## 维护规则

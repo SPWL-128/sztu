@@ -4,12 +4,12 @@ schema_version: 1
 navigation:
   position_tolerance: 0.20       # m
   yaw_tolerance: 0.20            # rad
-  observation_distance: 1.20     # m，桌前景观察点
-  bin_standoff: 0.40             # m，筐前站位
+  observation_distance: 1.20     # m，桌中心到观察点
+  bin_standoff: 0.40             # m，从筐外壁算起；中心距 = 0.24 + 0.40
   retry_count: 1
 
 grasp:
-  grasp_standoff: 0.38           # m，机械臂基座到方块水平距离
+  grasp_standoff: 0.38           # m，名义 standoff/接近方向先验；导航站位由检测位姿计算
   approach_height: 0.10          # m，预抓取高度
   lift_height: 0.08              # m，抬升验收高度
   pregrasp_align_tolerance: 0.015  # m，平面对准容差
@@ -29,6 +29,21 @@ selection:
   min_confidence: 0.40
   stable_frames: 3
   max_detection_attempts: 3
+
+# 抓取站位计算（ADR-0007）：输入是检测到的方块 6D 位姿，输出是狗的导航点
+grasp_point:
+  standoff_nominal: 0.38         # m，首选底盘到方块水平距离
+  standoff_min: 0.30             # m，再近会顶到桌沿
+  standoff_max: 0.48             # m，需 <= grasp.max_reach - reach_margin
+  reach_margin: 0.06             # m，从 grasp.max_reach 中预留
+  footprint_radius: 0.28         # m，站位处底盘足迹半径
+  stance_clearance: 0.20         # m，站位到家具/墙的最小净空
+  max_approach_yaw_delta: 1.047  # rad（60°），围绕"狗→方块"方向采样
+  approach_samples: 9
+  standoff_samples: 3
+  revalidate_position_tolerance: 0.02  # m，到站后复检；超过则重算站位
+  revalidate_yaw_tolerance: 0.10       # rad
+  allow_prior_fallback: true     # 仅当检测成功但 yaw 不可靠时影响接近方向
 
 safety:
   max_linear_speed: 0.30         # m/s

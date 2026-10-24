@@ -1,10 +1,10 @@
 # exp6 — 多机分拣搬运机器狗综合仿真
 
-实验六：在大世界里由三条 Go2+Piper 机器狗分区作业，完成「导航 → 视觉识别 → 抓取 → 搬运入筐」的完整闭环。当前处于**工程骨架阶段**，业务代码尚未落地。
+实验六：在大世界里由三条 Go2+Piper 机器狗分区作业，完成「导航 → 视觉识别 → 抓取 → 搬运入筐」的完整闭环。当前 **v0.1.0 / M1 世界与静态资产已通过**（2026-10-25），下一步 M2 单机 3D 导航。
 
 ## 目标（一句话）
 
-三条狗分别在一层、二层、三层作业；每层有一只与楼层颜色对应的大筐。狗导航到桌前，用 YOLO 识别本层所需颜色的方块并输出 6D 位姿，机械臂运动到位后**直接吸附**抓取，再导航到本层大筐上方释放。
+三条狗分别在一层、二层、三层作业，**主线一狗一层、不跨层**；每层有一只与楼层颜色对应的大筐。狗导航到桌前，用 YOLO 识别本层所需颜色的方块并输出 6D 位姿；**根据方块位姿反算一个可导航的抓取站位并返回给狗**，狗到达站位后机械臂**直接吸附**抓取，再导航到本层大筐上方释放。跨层与运行时按策略选狗是 **M9 可选扩展**（M9.1 坡道 / M9.2 楼梯）。
 
 ## 已确认的技术决策
 
@@ -14,7 +14,15 @@
 | 世界 | 沿用实验 5 的 `Building.world`，每层增加桌子、大筐、方块 |
 | 地图 | 早期把家具几何点注入现有 PCD；后期用自建地图替换（自动探索建图） |
 | 视觉 | YOLOv8n-OBB + 深度反投影 + 立方体拟合，输出 6D 位姿；方块放大到 8 cm |
-| 抓取 | Gazebo 运行时 fixed joint 直接吸附；禁止摩擦固定、禁止把方块 teleport 进筐 |
+| 抓取 | 由检测到的方块 6D 位姿计算抓取站位（`stance_pose`）；到站后再抓；Gazebo 运行时 fixed joint 直接吸附；禁止摩擦固定、禁止把方块 teleport 进筐 |
+| 复用边界 | exp4 只复用 Go2+Piper 平台资产；其基础任务效果不佳，视觉/抓取/任务链路在 exp6 重做（YOLO 6D → 计算站位 → 吸附） |
+| 爬楼参考 | `exp4.2` 的 A1+RL 已能上楼梯，但机型/策略与 Go2+Piper 不通用，仅作参考，不进入运行时（ADR-0008） |
+| 可观测性 | 每个技能包预先定义结构化 JSONL 事件（schema v2、`run_id/task_id` 关联）；日志只做诊断/回放，验收仍以真值为准（ADR-0009） |
+| 诊断优先 | 事件契约 + `diagnose_run` → `diagnosis.json`（第一异常点）；仿真测试优先，离线单测从简；诊断不作验收判据（ADR-0011） |
+| 多机协同 | M6 一狗一层：同层任务队列、共享语义地图、桌/筐互斥、同层再分配；运行时跨层选狗放 M9（ADR-0010） |
+| 跨层扩展 | M9 可选：M9.1 坡道（低风险）、M9.2 Go2 RL 楼梯（研究项，可能失败），不计入主线验收 |
+| M1 bring-up | 每机独立 SDF + FQN controllers YAML + `robot_state_publisher`；PD hold + 临时 arm hold，WBC 留 M2（ADR-0012） |
+| 碰撞楼面 | 视觉/PCD 楼面 0.0605/1.5651/3.0795 m；碰撞 STL 低 6–10 cm，M1 加不可见碰撞地板对齐 |
 | 依赖 | 全部 vendored 进 `ros2_ws/src`，exp6 必须能脱离 week3 其他目录独立构建与运行 |
 
 详细理由见 `docs/adr/`。
@@ -47,7 +55,11 @@ exp6/
 cd /home/spwl/week3/exp6
 source scripts/env.sh          # 只 source ROS Humble + 本仓库 install
 bash scripts/acceptance/m0_repo_smoke.sh
+bash scripts/acceptance/m1_world.sh          # M1：世界/家具/三狗站立
 ```
+
+M1 已通过证据：`evidence/m1_world/20261025-0149/summary.json`。
+三狗手动启动：`ros2 launch exp6_bringup exp6_m1.launch.py gui:=false`。
 
 ## 文档地图
 
@@ -63,3 +75,4 @@ bash scripts/acceptance/m0_repo_smoke.sh
 | `docs/06-runbook.md` | 常用命令 |
 | `docs/07-issues.md` | 已知问题与踩坑记录 |
 | `docs/08-verification.md` | 验收规范与防作弊检查 |
+| `docs/09-observability.md` | 事件日志 schema、事件清单、日志与验收的边界 |

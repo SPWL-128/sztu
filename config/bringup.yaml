@@ -1,0 +1,31 @@
+schema_version: 1
+
+m1:
+  profile: minimal
+  service_timeout_s: 180.0
+  controller_timeout_s: 60.0
+  entity_timeout_s: 10.0
+  settle_seconds: 2.0
+  controllers:
+    - joint_state_broadcaster
+    - go2_piper_pd_controller
+    - arm_position_controller
+  arm_hold:
+    # joint1..joint6 startup pose from go2_piper_description/config/startup_pose.json
+    positions: [0.0, 1.24, -0.764, 0.005, -0.391, -0.032]
+    rate_hz: 2.0
+    duration_s: 5.0
+  unpause_services:
+    - /unpause_physics
+    - /gazebo/unpause_physics
+  floor_collision:
+    enabled: true
+    model: exp6_floor_collision
+    center_xy: [1.455, -0.39]
+    top_offset_m: 0.0
+  expected_base_height_m: 0.281
+  standing_z_tolerance_m: 0.03
+  tilt_tolerance_deg: 5.0
+  drift_tolerance_m: 0.05
+  furniture_drift_tolerance_m: 0.01
+  cube_height_tolerance_m: 0.01

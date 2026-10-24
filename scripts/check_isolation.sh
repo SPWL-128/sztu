@@ -6,7 +6,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-PATTERN='/home/spwl/week3/exp[1-5]'
+PATTERN='/home/spwl/week3/(exp[1-5]|exp4\.2)'
 TARGETS=(scripts config worlds models ros2_ws)
 EXCLUDES=(
   --exclude='vendor_manifest.yaml'
@@ -29,4 +29,4 @@ if [ "$FAIL" -ne 0 ]; then
   exit 1
 fi
 
-echo "[isolation] PASS: no runtime references to exp1..exp5"
+echo "[isolation] PASS: no runtime references to exp1..exp5 / exp4.2"

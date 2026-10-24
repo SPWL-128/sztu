@@ -1,0 +1,1758 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-25T01:04:10+08:00",
+  "pcd": "/home/spwl/week3/exp6/maps/exp6_prior.pcd",
+  "resolution": 0.1,
+  "band": 0.3,
+  "obstacle_clearance": 0.35,
+  "stair_clearance": 1.0,
+  "stair_xy": [
+    -5.76,
+    5.49
+  ],
+  "floors": [
+    {
+      "table_clearance_required": 0.891,
+      "bin_clearance_required": 0.689,
+      "interior_cells": 27699,
+      "table_candidates": [
+        {
+          "x": -2.2,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            -1.0,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 12.603
+        },
+        {
+          "x": -2.0,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            -0.8,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 12.661
+        },
+        {
+          "x": -1.8,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            -0.6,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 12.722
+        },
+        {
+          "x": -1.6,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            -0.4,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 12.786
+        },
+        {
+          "x": -1.4,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            -0.2,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 12.852
+        },
+        {
+          "x": -1.2,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            0.0,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 12.921
+        },
+        {
+          "x": -1.0,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            0.2,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 12.993
+        },
+        {
+          "x": -0.8,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            0.4,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 13.068
+        },
+        {
+          "x": -0.6,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            0.6,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 13.145
+        },
+        {
+          "x": -0.4,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            0.8,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 13.225
+        },
+        {
+          "x": -0.2,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            1.0,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 13.307
+        },
+        {
+          "x": 0.0,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            1.2,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 13.392
+        },
+        {
+          "x": 0.2,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            1.4,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 13.479
+        },
+        {
+          "x": 0.4,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            1.6,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 13.569
+        },
+        {
+          "x": 0.6,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            1.8,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 13.661
+        },
+        {
+          "x": 0.8,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            2.0,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 13.755
+        },
+        {
+          "x": 1.0,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            2.2,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 13.852
+        },
+        {
+          "x": 1.2,
+          "y": -6.6,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            2.4,
+            -6.6,
+            3.1416
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 13.95
+        },
+        {
+          "x": 1.4,
+          "y": -6.6,
+          "yaw": 2.3562,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            2.249,
+            -5.751,
+            3.927
+          ],
+          "observation_clearance": 1.7,
+          "stair_distance": 14.051
+        },
+        {
+          "x": 1.6,
+          "y": -6.6,
+          "yaw": 2.3562,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            2.449,
+            -5.751,
+            3.927
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 14.154
+        }
+      ],
+      "bin_candidates": [
+        {
+          "x": -2.8,
+          "y": 6.4,
+          "yaw": 2.3562,
+          "score": 2.069,
+          "clearance": 0.721,
+          "stance": [
+            -2.347,
+            6.853,
+            3.927
+          ],
+          "stance_clearance": 1.4,
+          "stair_distance": 3.097
+        },
+        {
+          "x": 4.0,
+          "y": 6.4,
+          "yaw": 3.927,
+          "score": 2.069,
+          "clearance": 0.721,
+          "stance": [
+            3.547,
+            6.853,
+            5.4978
+          ],
+          "stance_clearance": 1.4,
+          "stair_distance": 9.802
+        },
+        {
+          "x": 3.4,
+          "y": -4.8,
+          "yaw": 3.927,
+          "score": 2.059,
+          "clearance": 0.781,
+          "stance": [
+            2.947,
+            -4.347,
+            5.4978
+          ],
+          "stance_clearance": 1.487,
+          "stair_distance": 13.776
+        },
+        {
+          "x": 3.8,
+          "y": 7.6,
+          "yaw": 5.4978,
+          "score": 2.059,
+          "clearance": 0.781,
+          "stance": [
+            3.347,
+            7.147,
+            7.0686
+          ],
+          "stance_clearance": 1.487,
+          "stair_distance": 9.79
+        },
+        {
+          "x": 3.2,
+          "y": -5.2,
+          "yaw": 3.927,
+          "score": 2.057,
+          "clearance": 0.728,
+          "stance": [
+            2.747,
+            -4.747,
+            5.4978
+          ],
+          "stance_clearance": 1.389,
+          "stair_distance": 13.948
+        },
+        {
+          "x": 3.2,
+          "y": -5.0,
+          "yaw": 3.927,
+          "score": 2.045,
+          "clearance": 0.806,
+          "stance": [
+            2.747,
+            -4.547,
+            5.4978
+          ],
+          "stance_clearance": 1.5,
+          "stair_distance": 13.796
+        },
+        {
+          "x": 6.4,
+          "y": -8.2,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            6.4,
+            -7.56,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 18.311
+        },
+        {
+          "x": 6.6,
+          "y": -8.2,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            6.6,
+            -7.56,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 18.444
+        },
+        {
+          "x": 6.8,
+          "y": -8.2,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            6.8,
+            -7.56,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 18.579
+        },
+        {
+          "x": 7.0,
+          "y": -8.2,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            7.0,
+            -7.56,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 18.715
+        },
+        {
+          "x": 7.2,
+          "y": -8.2,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            7.2,
+            -7.56,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 18.851
+        },
+        {
+          "x": 7.4,
+          "y": -8.2,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            7.4,
+            -7.56,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 18.99
+        },
+        {
+          "x": 7.6,
+          "y": -8.2,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            7.6,
+            -7.56,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.129
+        },
+        {
+          "x": 7.8,
+          "y": -8.2,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            7.8,
+            -7.56,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.269
+        },
+        {
+          "x": 8.0,
+          "y": -8.2,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            8.0,
+            -7.56,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.41
+        },
+        {
+          "x": 8.2,
+          "y": -8.2,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            8.2,
+            -7.56,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.552
+        },
+        {
+          "x": 8.4,
+          "y": -8.2,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            8.4,
+            -7.56,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.696
+        },
+        {
+          "x": 8.6,
+          "y": -8.2,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            8.6,
+            -7.56,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.84
+        },
+        {
+          "x": 8.8,
+          "y": -8.2,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            8.8,
+            -7.56,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.985
+        },
+        {
+          "x": 3.2,
+          "y": -6.8,
+          "yaw": 4.7124,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            2.56,
+            -6.8,
+            6.2832
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 15.209
+        }
+      ],
+      "id": "F1",
+      "nominal_z": 0.06,
+      "measured_z": 0.0605,
+      "z_peak_count": 148725,
+      "grid_shape": [
+        211,
+        211
+      ],
+      "grid_origin": [
+        -9.0,
+        -11.0
+      ]
+    },
+    {
+      "table_clearance_required": 0.891,
+      "bin_clearance_required": 0.689,
+      "interior_cells": 22375,
+      "table_candidates": [
+        {
+          "x": 1.4,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.503,
+          "observation": [
+            2.6,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 12.21
+        },
+        {
+          "x": 1.6,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.53,
+          "observation": [
+            2.8,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 12.328
+        },
+        {
+          "x": 1.8,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.513,
+          "observation": [
+            3.0,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 12.449
+        },
+        {
+          "x": 2.0,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            3.2,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 12.571
+        },
+        {
+          "x": 2.2,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            3.4,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 12.695
+        },
+        {
+          "x": 2.4,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.513,
+          "observation": [
+            3.6,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 12.822
+        },
+        {
+          "x": 2.6,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            3.8,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 12.95
+        },
+        {
+          "x": 2.8,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            4.0,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 13.08
+        },
+        {
+          "x": 3.0,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            4.2,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 13.212
+        },
+        {
+          "x": 3.2,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            4.4,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 13.345
+        },
+        {
+          "x": 3.4,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            4.6,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 13.48
+        },
+        {
+          "x": 3.6,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            4.8,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 13.617
+        },
+        {
+          "x": 3.8,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            5.0,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 13.755
+        },
+        {
+          "x": 4.0,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            5.2,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 13.895
+        },
+        {
+          "x": 4.2,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            5.4,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 14.036
+        },
+        {
+          "x": 4.4,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            5.6,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.5,
+          "stair_distance": 14.179
+        },
+        {
+          "x": 4.6,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            5.8,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.503,
+          "stair_distance": 14.323
+        },
+        {
+          "x": 4.8,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            6.0,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.53,
+          "stair_distance": 14.468
+        },
+        {
+          "x": 5.0,
+          "y": -4.4,
+          "yaw": 2.3562,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            5.849,
+            -3.551,
+            3.927
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 14.615
+        },
+        {
+          "x": 5.2,
+          "y": -4.4,
+          "yaw": 3.1416,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            5.2,
+            -3.2,
+            4.7124
+          ],
+          "observation_clearance": 2.2,
+          "stair_distance": 14.763
+        }
+      ],
+      "bin_candidates": [
+        {
+          "x": 0.8,
+          "y": -3.8,
+          "yaw": 0.7854,
+          "score": 2.08,
+          "clearance": 0.721,
+          "stance": [
+            1.253,
+            -4.253,
+            2.3562
+          ],
+          "stance_clearance": 1.421,
+          "stair_distance": 11.373
+        },
+        {
+          "x": 1.0,
+          "y": -3.6,
+          "yaw": 0.7854,
+          "score": 2.08,
+          "clearance": 0.721,
+          "stance": [
+            1.453,
+            -4.053,
+            2.3562
+          ],
+          "stance_clearance": 1.421,
+          "stair_distance": 11.328
+        },
+        {
+          "x": 1.2,
+          "y": 1.2,
+          "yaw": 0.7854,
+          "score": 2.08,
+          "clearance": 0.721,
+          "stance": [
+            1.653,
+            0.747,
+            2.3562
+          ],
+          "stance_clearance": 1.421,
+          "stair_distance": 8.176
+        },
+        {
+          "x": 1.2,
+          "y": 2.2,
+          "yaw": 2.3562,
+          "score": 2.08,
+          "clearance": 0.721,
+          "stance": [
+            1.653,
+            2.653,
+            3.927
+          ],
+          "stance_clearance": 1.421,
+          "stair_distance": 7.698
+        },
+        {
+          "x": 1.0,
+          "y": 2.4,
+          "yaw": 2.3562,
+          "score": 2.08,
+          "clearance": 0.721,
+          "stance": [
+            1.453,
+            2.853,
+            3.927
+          ],
+          "stance_clearance": 1.421,
+          "stair_distance": 7.433
+        },
+        {
+          "x": 4.0,
+          "y": 5.0,
+          "yaw": 5.4978,
+          "score": 2.08,
+          "clearance": 0.721,
+          "stance": [
+            3.547,
+            4.547,
+            7.0686
+          ],
+          "stance_clearance": 1.421,
+          "stair_distance": 9.772
+        },
+        {
+          "x": 3.8,
+          "y": 5.2,
+          "yaw": 5.4978,
+          "score": 2.08,
+          "clearance": 0.721,
+          "stance": [
+            3.347,
+            4.747,
+            7.0686
+          ],
+          "stance_clearance": 1.421,
+          "stair_distance": 9.564
+        },
+        {
+          "x": 5.4,
+          "y": -1.6,
+          "yaw": 0.7854,
+          "score": 2.057,
+          "clearance": 0.728,
+          "stance": [
+            5.853,
+            -2.053,
+            2.3562
+          ],
+          "stance_clearance": 1.389,
+          "stair_distance": 13.222
+        },
+        {
+          "x": -0.4,
+          "y": -0.6,
+          "yaw": 3.927,
+          "score": 2.057,
+          "clearance": 0.728,
+          "stance": [
+            -0.853,
+            -0.147,
+            5.4978
+          ],
+          "stance_clearance": 1.389,
+          "stair_distance": 8.113
+        },
+        {
+          "x": -0.2,
+          "y": -0.2,
+          "yaw": 3.927,
+          "score": 2.057,
+          "clearance": 0.728,
+          "stance": [
+            -0.653,
+            0.253,
+            5.4978
+          ],
+          "stance_clearance": 1.389,
+          "stair_distance": 7.955
+        },
+        {
+          "x": 8.6,
+          "y": -7.6,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            8.6,
+            -6.96,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.431
+        },
+        {
+          "x": 8.8,
+          "y": -7.6,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            8.8,
+            -6.96,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.579
+        },
+        {
+          "x": 9.0,
+          "y": -7.6,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            9.0,
+            -6.96,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.728
+        },
+        {
+          "x": -5.8,
+          "y": -7.2,
+          "yaw": 1.5708,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            -5.16,
+            -7.2,
+            3.1416
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 12.69
+        },
+        {
+          "x": 9.6,
+          "y": -7.0,
+          "yaw": 4.7124,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            8.96,
+            -7.0,
+            6.2832
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.797
+        },
+        {
+          "x": 9.6,
+          "y": -6.8,
+          "yaw": 4.7124,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            8.96,
+            -6.8,
+            6.2832
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.672
+        },
+        {
+          "x": -5.2,
+          "y": -6.6,
+          "yaw": 0.0,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            -5.2,
+            -7.24,
+            1.5708
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 12.103
+        },
+        {
+          "x": 9.6,
+          "y": -6.6,
+          "yaw": 4.7124,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            8.96,
+            -6.6,
+            6.2832
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.547
+        },
+        {
+          "x": 9.6,
+          "y": -6.4,
+          "yaw": 4.7124,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            8.96,
+            -6.4,
+            6.2832
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.424
+        },
+        {
+          "x": 9.6,
+          "y": -6.2,
+          "yaw": 4.7124,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            8.96,
+            -6.2,
+            6.2832
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.302
+        }
+      ],
+      "id": "F2",
+      "nominal_z": 1.42,
+      "measured_z": 1.5651,
+      "z_peak_count": 75964,
+      "grid_shape": [
+        211,
+        211
+      ],
+      "grid_origin": [
+        -9.0,
+        -11.0
+      ]
+    },
+    {
+      "table_clearance_required": 0.891,
+      "bin_clearance_required": 0.689,
+      "interior_cells": 24535,
+      "table_candidates": [
+        {
+          "x": 6.0,
+          "y": -4.6,
+          "yaw": 3.1416,
+          "score": 4.5,
+          "clearance": 1.526,
+          "observation": [
+            6.0,
+            -3.4,
+            4.7124
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 15.495
+        },
+        {
+          "x": 6.2,
+          "y": -4.6,
+          "yaw": 3.927,
+          "score": 4.5,
+          "clearance": 1.64,
+          "observation": [
+            5.351,
+            -3.751,
+            5.4978
+          ],
+          "observation_clearance": 2.11,
+          "stair_distance": 15.648
+        },
+        {
+          "x": 6.4,
+          "y": -4.6,
+          "yaw": 3.927,
+          "score": 4.5,
+          "clearance": 1.526,
+          "observation": [
+            5.551,
+            -3.751,
+            5.4978
+          ],
+          "observation_clearance": 2.022,
+          "stair_distance": 15.801
+        },
+        {
+          "x": -4.8,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            -3.6,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.53,
+          "stair_distance": 9.936
+        },
+        {
+          "x": -4.6,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            -3.4,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.581,
+          "stair_distance": 9.958
+        },
+        {
+          "x": -4.4,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            -3.2,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 9.983
+        },
+        {
+          "x": -4.2,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            -3.0,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 10.012
+        },
+        {
+          "x": -4.0,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.5,
+          "observation": [
+            -2.8,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 10.045
+        },
+        {
+          "x": -3.8,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.503,
+          "observation": [
+            -2.6,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 10.082
+        },
+        {
+          "x": -3.6,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.53,
+          "observation": [
+            -2.4,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 10.123
+        },
+        {
+          "x": -3.4,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.581,
+          "observation": [
+            -2.2,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 10.168
+        },
+        {
+          "x": -3.2,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            -2.0,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 10.216
+        },
+        {
+          "x": -3.0,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            -1.8,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 10.268
+        },
+        {
+          "x": -2.8,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            -1.6,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 10.323
+        },
+        {
+          "x": -2.6,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            -1.4,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 10.383
+        },
+        {
+          "x": -2.4,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            -1.2,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 10.445
+        },
+        {
+          "x": -2.2,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            -1.0,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 10.511
+        },
+        {
+          "x": -2.0,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            -0.8,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 10.581
+        },
+        {
+          "x": -1.8,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            -0.6,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 10.653
+        },
+        {
+          "x": -1.6,
+          "y": -4.4,
+          "yaw": 1.5708,
+          "score": 4.5,
+          "clearance": 1.6,
+          "observation": [
+            -0.4,
+            -4.4,
+            3.1416
+          ],
+          "observation_clearance": 1.6,
+          "stair_distance": 10.729
+        }
+      ],
+      "bin_candidates": [
+        {
+          "x": 7.0,
+          "y": -1.2,
+          "yaw": 3.927,
+          "score": 2.08,
+          "clearance": 0.721,
+          "stance": [
+            6.547,
+            -0.747,
+            5.4978
+          ],
+          "stance_clearance": 1.421,
+          "stair_distance": 14.407
+        },
+        {
+          "x": 7.2,
+          "y": -1.0,
+          "yaw": 3.927,
+          "score": 2.08,
+          "clearance": 0.721,
+          "stance": [
+            6.747,
+            -0.547,
+            5.4978
+          ],
+          "stance_clearance": 1.421,
+          "stair_distance": 14.494
+        },
+        {
+          "x": 5.6,
+          "y": 5.0,
+          "yaw": 0.7854,
+          "score": 2.08,
+          "clearance": 0.721,
+          "stance": [
+            6.053,
+            4.547,
+            2.3562
+          ],
+          "stance_clearance": 1.421,
+          "stair_distance": 11.371
+        },
+        {
+          "x": 6.8,
+          "y": 5.0,
+          "yaw": 5.4978,
+          "score": 2.08,
+          "clearance": 0.721,
+          "stance": [
+            6.347,
+            4.547,
+            7.0686
+          ],
+          "stance_clearance": 1.421,
+          "stair_distance": 12.57
+        },
+        {
+          "x": 8.2,
+          "y": -6.4,
+          "yaw": 0.7854,
+          "score": 2.069,
+          "clearance": 0.721,
+          "stance": [
+            8.653,
+            -6.853,
+            2.3562
+          ],
+          "stance_clearance": 1.4,
+          "stair_distance": 18.337
+        },
+        {
+          "x": 7.0,
+          "y": -4.0,
+          "yaw": 5.4978,
+          "score": 2.059,
+          "clearance": 0.781,
+          "stance": [
+            6.547,
+            -4.453,
+            7.0686
+          ],
+          "stance_clearance": 1.487,
+          "stair_distance": 15.902
+        },
+        {
+          "x": 9.2,
+          "y": 2.2,
+          "yaw": 5.4978,
+          "score": 2.059,
+          "clearance": 0.781,
+          "stance": [
+            8.747,
+            1.747,
+            7.0686
+          ],
+          "stance_clearance": 1.487,
+          "stair_distance": 15.317
+        },
+        {
+          "x": 5.4,
+          "y": -5.2,
+          "yaw": 2.3562,
+          "score": 2.057,
+          "clearance": 0.728,
+          "stance": [
+            5.853,
+            -4.747,
+            3.927
+          ],
+          "stance_clearance": 1.389,
+          "stair_distance": 15.454
+        },
+        {
+          "x": 7.0,
+          "y": -5.2,
+          "yaw": 3.927,
+          "score": 2.057,
+          "clearance": 0.728,
+          "stance": [
+            6.547,
+            -4.747,
+            5.4978
+          ],
+          "stance_clearance": 1.389,
+          "stair_distance": 16.646
+        },
+        {
+          "x": 5.6,
+          "y": -5.2,
+          "yaw": 2.3562,
+          "score": 2.045,
+          "clearance": 0.806,
+          "stance": [
+            6.053,
+            -4.747,
+            3.927
+          ],
+          "stance_clearance": 1.5,
+          "stair_distance": 15.599
+        },
+        {
+          "x": 6.8,
+          "y": -5.2,
+          "yaw": 3.927,
+          "score": 2.045,
+          "clearance": 0.806,
+          "stance": [
+            6.347,
+            -4.747,
+            5.4978
+          ],
+          "stance_clearance": 1.5,
+          "stair_distance": 16.493
+        },
+        {
+          "x": 9.0,
+          "y": 2.8,
+          "yaw": 5.4978,
+          "score": 2.043,
+          "clearance": 0.728,
+          "stance": [
+            8.547,
+            2.347,
+            7.0686
+          ],
+          "stance_clearance": 1.36,
+          "stair_distance": 15.003
+        },
+        {
+          "x": 6.2,
+          "y": -7.6,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            6.2,
+            -6.96,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 17.731
+        },
+        {
+          "x": 8.6,
+          "y": -7.6,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            8.6,
+            -6.96,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.431
+        },
+        {
+          "x": 8.8,
+          "y": -7.6,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            8.8,
+            -6.96,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.579
+        },
+        {
+          "x": 9.0,
+          "y": -7.6,
+          "yaw": 3.1416,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            9.0,
+            -6.96,
+            4.7124
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.728
+        },
+        {
+          "x": 5.6,
+          "y": -7.0,
+          "yaw": 1.5708,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            6.24,
+            -7.0,
+            3.1416
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 16.883
+        },
+        {
+          "x": 9.6,
+          "y": -7.0,
+          "yaw": 4.7124,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            8.96,
+            -7.0,
+            6.2832
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.797
+        },
+        {
+          "x": 9.6,
+          "y": -6.8,
+          "yaw": 4.7124,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            8.96,
+            -6.8,
+            6.2832
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.672
+        },
+        {
+          "x": 9.6,
+          "y": -6.6,
+          "yaw": 4.7124,
+          "score": 2.04,
+          "clearance": 0.7,
+          "stance": [
+            8.96,
+            -6.6,
+            6.2832
+          ],
+          "stance_clearance": 1.3,
+          "stair_distance": 19.547
+        }
+      ],
+      "id": "F3",
+      "nominal_z": 2.94,
+      "measured_z": 3.0795,
+      "z_peak_count": 71745,
+      "grid_shape": [
+        211,
+        211
+      ],
+      "grid_origin": [
+        -9.0,
+        -11.0
+      ]
+    }
+  ]
+}

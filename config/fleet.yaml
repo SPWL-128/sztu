@@ -1,26 +1,53 @@
-# 机队协调参数（M6 使用；M0 仅定契约）
+# 机队协调参数（M6 使用；M9 跨层扩展按 ADR-0010）
+# 规则：M6 一狗一层，不跨层；运行时跨层选狗只在 M9。
 schema_version: 1
 state_rate_hz: 1.0
 
 assignment:
-  strategy: floor_colour          # 一狗一层；后续可扩展 least_loaded
+  strategy: floor_colour_preference   # M6：同层队列 + 颜色偏好；M9：cross_floor_auction
   max_tasks_per_robot: 1
-  allow_cross_floor: false        # 狗不能上楼，明确禁止
+  allow_cross_floor: false            # M6 必须 false；M9.1/M9.2 才允许 true
   retry_after_failure: 1
   requeue_on_timeout: true
+  color_is_preference: true           # 颜色是偏好，不是硬绑定（M6 同层内生效）
+  weights:                            # M9 运行时选狗评分；M6 同层排序可复用
+    color_match: 0.40
+    distance: 0.30
+    load: 0.20
+    resource_wait: 0.10
+  fault_injection:                    # 仅验收场景，不是控制输入
+    enabled: true
+    pause_robot: robot2
+    at_task_index: 1
+    duration_s: 20
 
 timeouts:
   task_seconds: 300.0
   pick_seconds: 60.0
   navigation_seconds: 180.0
   observe_seconds: 30.0
+  reassign_after_seconds: 20.0
 
 resources:
   lock_ttl_seconds: 120.0
   lock_on: [table_grasp_stance, bin_stance]
   enable_mutex: true
+  queue: true
+  deadlock_timeout_seconds: 60.0
+  ids:
+    table: "table_<id>"
+    bin: "bin_<id>"
+    ramp: "ramp_<lower>_<upper>"
+    stair: "stair_<lower>_<upper>"
+    waiting: "waiting_<floor>_<id>"
 
 world_model:
   stale_after_seconds: 120.0
   publish_rate_hz: 1.0
   trust_perception_over_prior: true
+  shared_across_floors: false         # M6 false；M9 true
+  random_layout:
+    seed: 7
+    colors: [red, green, blue]
+    cubes_per_table: 3
+    record_seed_in_evidence: true
