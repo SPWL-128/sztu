@@ -1,0 +1,4 @@
+PASS	layout_validation	config/world_layout.yaml
+PASS	bringup_ready	run_id=20261025-014652-m1
+PASS	entity_snapshot	t0/t30 captured
+PASS	truth_judgment	entity state / controllers / namespaces

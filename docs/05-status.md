@@ -10,12 +10,12 @@
 - 交付：`Building.world`/mesh/先验 PCD 落地；桌/筐/三色方块/不可见碰撞地板模型；
   PCD 自由区分析 + 三层真实布局；三条 Go2+Piper 最小控制器栈 bring-up；
   `m1_world.sh` 真值验收。
-- 验收：`evidence/m1_world/20261025-0149/summary.json`（4/4 checks PASS）。
-- 关键指标：22/22 实体；3/3 站立；最大站高误差 3.77 mm；最大倾角 1.95°；
-  30 s 最大 XY 漂移 9.9 mm；家具/方块漂移 0；控制器 9/9 active；裸话题/缺失节点 0。
+- 验收：`evidence/m1_world/20261025-0159/summary.json`（4/4 checks PASS，commit `c6c7f18`）。
+- 关键指标：22/22 实体；3/3 站立；最大站高误差 3.79 mm；最大倾角 1.93°；
+  30 s 最大 XY 漂移 9.49 mm；家具/方块漂移 0；控制器 9/9 active；裸话题/缺失节点 0。
 - 下一个里程碑：**M2 单机 3D 导航**（平台包已在 M1 vendoring，M2 补 FAST-LIO/open3d_loc/nav3d/
   twist_mux、传感器插件、完整 WBC 与 `NavigateTo`）。
-- M0 基线仍有效：90/90，`evidence/m0_repo/20261024-1850/summary.json`；M1 会话末已重跑。
+- M0 基线仍有效：95/95，`evidence/m0_repo/20261025-0201/summary.json`；M1 会话末已重跑。
 
 ## 2. 环境快照
 
@@ -37,8 +37,8 @@
 
 | 里程碑 | 状态 | 证据 |
 |---|---|---|
-| M0 工程基线 | ✅ PASS | `evidence/m0_repo/20261025-0148/summary.json` |
-| M1 世界与静态资产 | ✅ PASS | `evidence/m1_world/20261025-0149/summary.json` |
+| M0 工程基线 | ✅ PASS | `evidence/m0_repo/20261025-0201/summary.json` |
+| M1 世界与静态资产 | ✅ PASS | `evidence/m1_world/20261025-0159/summary.json` |
 | M2 单机 3D 导航 | ⬜ 未开始 | — |
 | M3 视觉 6D | ⬜ 未开始 | — |
 | M4 抓取 | ⬜ 未开始 | — |

@@ -79,7 +79,7 @@
 - 22/22 实体存在；家具/方块静置 30 s 位移 < 1 cm；方块高度误差 < 1 cm。
 - 三狗站立 3/3；相对视觉楼面的站高误差 < 3 cm；roll/pitch < 5°；30 s XY 漂移 < 5 cm。
 - 控制器 9/9 active；无裸 `/cmd_vel`、`/odom`、`/scan`；三机 `/robotN/controller_manager` 存在。
-- **证据**：`evidence/m1_world/20261025-0149/summary.json`。
+- **证据**：`evidence/m1_world/20261025-0159/summary.json`。
 
 **验收脚本**：`scripts/acceptance/m1_world.sh` → `evidence/m1_world/`。
 

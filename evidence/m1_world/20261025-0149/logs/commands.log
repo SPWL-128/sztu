@@ -1,0 +1,24 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+layout validation: PASS (0 failed) -> /home/spwl/week3/exp6/evidence/m1_world/20261025-0149/raw/layout_validation.json
+wrote /home/spwl/week3/exp6/evidence/m1_world/20261025-0149/raw/entity_states.json (missing=0, bad_controllers=0)
+WARNING: Be aware that there are nodes in the graph that share an exact name, which can have unintended side effects.
+{
+  "entities_expected": 22,
+  "entities_present": 22,
+  "max_cube_height_error_m": 3.2e-05,
+  "max_furniture_drift_m": 0.0,
+  "robots_standing": "3/3",
+  "max_base_height_error_m": 0.003767,
+  "max_tilt_deg": 1.945,
+  "max_xy_drift_m": 0.009905,
+  "controllers_active": 9,
+  "controllers_expected": 9,
+  "forbidden_topics": [],
+  "other_topics": [],
+  "missing_nodes": [],
+  "run_id": "20261025-014903-m1",
+  "t0_sim_time": 18.9,
+  "t30_sim_time": 48.9,
+  "failures": []
+}

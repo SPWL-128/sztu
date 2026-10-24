@@ -1,0 +1,3 @@
+schema OK: floors=3 robots=3 ids=15
+[isolation] scanning: scripts config worlds models ros2_ws
+[isolation] PASS: no runtime references to exp1..exp5 / exp4.2
