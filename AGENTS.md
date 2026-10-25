@@ -36,6 +36,7 @@
 4. **接口优先**：先定消息/话题/服务契约，再写实现；每个能力先做**最小 demo**，验收通过后才集成。
 5. **一次只跑一套 Gazebo**（本机资源有限）；启动前先 `scripts/stop_all.sh`。
 6. **路径全 ASCII**，不建中文目录/符号链接；文档可以中文。
+   唯一例外：用户明确要求的根目录 `验收步骤.md`（仅此一个中文文件名；内容中文）。
 7. **文档与代码同步**：每次会话结束前更新 `docs/05-status.md`，并在 `notes/` 留一份会话记录。
 8. **不修改** `.commandcode/taste/` 下的任何文件。
 9. **不删除/覆盖**用户的未提交改动；发现陌生文件先调查再动。
@@ -126,6 +127,8 @@ TF 前缀：robot1/  robot2/  robot3/     （map 为全局共享帧，不加前�
   - **必须使用真值**（`/<ns>/odom_ground_truth` 或 Gazebo entity state）做判定
   - 不得依赖人工目测；截图只作报告素材，不作验收依据
 - 结论表述必须带证据路径，例如："M2 三层导航 9/9 成功（`evidence/m2_nav/.../summary.json`）"
+- 面向用户的 GUI 验收步骤维护在根目录 `验收步骤.md`；agent 自行运行自动验收并检查日志，
+  只向用户报告 PASS/FAIL、证据路径和必要的第一个异常，不粘贴测试日志。
 - 详见 `docs/08-verification.md`
 
 ---
@@ -192,3 +195,18 @@ chore(vendor): 导入 nav3d 规划器
 - [ ] 新包已按 `docs/09-observability.md` 登记事件契约；`diagnose_run.py` 能给出第一个异常点
 - [ ] 日志/诊断可回放，但未把 `diagnosis.json` 当验收证据
 - [ ] 若通过里程碑：打 tag，并在 `docs/03-roadmap.md` 勾选
+- [ ] 若涉及用户 GUI 验收：`验收步骤.md` 的观察项、命令与实际一致
+
+---
+
+## 11. 面向用户的验收展示
+
+- 自动验收、日志、`diagnose_run`、`evidence/` 由 agent 自查；用户只做 GUI 目检 +
+  少量终端检查。
+- 不向用户粘贴 `logs/`、`evidence/*/logs`、`sim.log` 的大段内容；失败时只给证据路径、
+  第一个异常点和下一步建议。
+- GUI 步骤、预期现象、可复制命令写入根目录 `验收步骤.md`；命令必须能在仓库根目录
+  直接执行。没有 GUI 环境时用 `gui:=false`，但人工目检不能替代自动验收。
+- 人工目检不替代自动验收：PASS/FAIL 仍以 `evidence/` 的真值/实体状态为准。
+- 验收前 `scripts/stop_all.sh`；一次只跑一套 Gazebo；验收期间不要暂停/关闭 GUI，
+  否则快照会因仿真时间不推进而超时（见 `docs/07-issues.md` G7）。

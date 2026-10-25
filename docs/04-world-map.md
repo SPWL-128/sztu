@@ -68,8 +68,9 @@ M1 因此新增 `exp6_floor_collision`：每层一张 18.4 × 17.9 m、厚 1 cm 
 三狗站高因此一致（相对覆盖层 0.2824 / 0.2851 / 0.2821 m）。
 
 > GUI 里如果还能看到覆盖层下方/上方的旧 Building 地板，以覆盖层为准。
-> 查看内部可用 Gazebo `View → Wireframe`，或右键 World 树里的 Building →
-> `View → Transparent`；不同 Gazebo 11 小版本的菜单名可能略有差异。
+> 查看内部可用 Gazebo `View → Wireframe`，或右键 World 树里的建筑模型
+> （world include 名 `Building`，模型自身拼写 `Buliding`）→ `Make model transparent`；
+> 不同 Gazebo 11 小版本的菜单名可能略有差异。
 
 > 碰撞板覆盖楼梯口；M9 坡道/楼梯扩展必须在地板上开孔或改用坡道世界。
 > 这是物理/视觉一致性修正，不是任务作弊；验收仍读 entity state。

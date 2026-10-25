@@ -59,6 +59,7 @@ bash scripts/acceptance/m1_world.sh          # M1：世界/家具/三狗站立
 ```
 
 M1 已通过证据：`evidence/m1_world/20261025-1344/summary.json`。
+GUI 验收（观察项 + 终端命令）：`验收步骤.md`。
 三狗手动启动：`ros2 launch exp6_bringup exp6_m1.launch.py gui:=false`。
 
 ## 文档地图
