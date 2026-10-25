@@ -47,6 +47,7 @@ def generate_launch_description() -> LaunchDescription:
             "layout": str(config_dir / "world_layout.yaml"),
             "robots": str(config_dir / "robots.yaml"),
             "bringup_config": str(config_dir / "bringup.yaml"),
+            "profile": LaunchConfiguration("profile"),
             "run_id": LaunchConfiguration("run_id"),
             "test_id": os.environ.get("EXP6_TEST_ID", ""),
             "case": os.environ.get("EXP6_CASE", "m1_world"),
@@ -59,6 +60,7 @@ def generate_launch_description() -> LaunchDescription:
 
     return LaunchDescription([
         DeclareLaunchArgument("gui", default_value="false"),
+        DeclareLaunchArgument("profile", default_value="m1"),
         DeclareLaunchArgument("run_id", default_value=os.environ.get("EXP6_RUN_ID", "")),
         DeclareLaunchArgument("seed", default_value="7"),
         DeclareLaunchArgument("robot_filter", default_value=""),

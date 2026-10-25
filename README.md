@@ -1,6 +1,6 @@
 # exp6 — 多机分拣搬运机器狗综合仿真
 
-实验六：在大世界里由三条 Go2+Piper 机器狗分区作业，完成「导航 → 视觉识别 → 抓取 → 搬运入筐」的完整闭环。当前 **v0.1.0 / M1 世界与静态资产已通过**（2026-10-25），下一步 M2 单机 3D 导航。
+实验六：在大世界里由三条 Go2+Piper 机器狗分区作业，完成「导航 → 视觉识别 → 抓取 → 搬运入筐」的完整闭环。当前 **M1 世界与静态资产已通过**（2026-10-25）；M2.1 的地图/定位主体已完成（新图 3/3、F2 定位 0.10 m），但 **M2 仍未通过**：剩余阻塞是物理步态。下一步 **M2.2 步态运控替换（CHAMP PoC → 集成 → 9/9）**（ADR-0014），M3 视觉不得提前集成。
 
 ## 目标（一句话）
 
@@ -12,7 +12,8 @@
 |---|---|
 | 多机 | 单 Gazebo 世界 + 每机独立命名空间/TF 前缀；实施按 1 机 → 2 机 → 3 机分步 |
 | 世界 | 沿用实验 5 的 `Building.world`，每层增加桌子、大筐、方块 |
-| 地图 | 早期把家具几何点注入现有 PCD；后期用自建地图替换（自动探索建图） |
+| 地图 | M2 实测旧先验 PCD 与 exp6 碰撞几何不一致；M2.1 已从 `Building_collision.stl` 做室内可见面 raycast 生成 exp6 自有地图，M7 再做自主探索建图（ADR-0013） |
+| 步态运控 | WBC policy/demo trot 不适配 Go2+Piper 质量；M2.2 用 vendored CHAMP（BSD-3，模型驱动）替换导航腿控，先做独立 PoC；导航收臂姿 `[-0.8,0.5,-0.4,-0.8,0.6,1.0]`，禁止 `base_stabilizer`（ADR-0014） |
 | 视觉 | YOLOv8n-OBB + 深度反投影 + 立方体拟合，输出 6D 位姿；方块放大到 8 cm |
 | 抓取 | 由检测到的方块 6D 位姿计算抓取站位（`stance_pose`）；到站后再抓；Gazebo 运行时 fixed joint 直接吸附；禁止摩擦固定、禁止把方块 teleport 进筐 |
 | 复用边界 | exp4 只复用 Go2+Piper 平台资产；其基础任务效果不佳，视觉/抓取/任务链路在 exp6 重做（YOLO 6D → 计算站位 → 吸附） |
@@ -59,6 +60,10 @@ bash scripts/acceptance/m1_world.sh          # M1：世界/家具/三狗站立
 ```
 
 M1 已通过证据：`evidence/m1_world/20261025-1344/summary.json`。
+注意：M2 为缩短 F2/F3 路径已把 robot2/robot3 出生点移到观察点房间；M2.1 已在新图上
+完成布局/目标校验，M1 旧证据仍需重跑或明确记录。
+**M2.2 PoC（CHAMP）**：先按 `docs/adr/0014-m2.2-champ-locomotion.md` 在独立简单世界
+验证站立/0.05/0.15 m/s/转向；PoC 落地后本 README 与 `验收步骤.md` 更新命令。
 GUI 验收（观察项 + 终端命令）：`验收步骤.md`。
 三狗手动启动：`ros2 launch exp6_bringup exp6_m1.launch.py gui:=false`。
 
@@ -70,7 +75,7 @@ GUI 验收（观察项 + 终端命令）：`验收步骤.md`。
 | `docs/00-charter.md` | 目标、范围、非目标、成功标准 |
 | `docs/01-architecture.md` | 系统架构、进程与数据流、命名空间 |
 | `docs/02-interfaces.md` | ROS 话题/服务/动作/消息契约 |
-| `docs/03-roadmap.md` | M0–M8 里程碑与验收门 |
+| `docs/03-roadmap.md` | M0–M9 里程碑与验收门（含 M2.1/M2.2） |
 | `docs/04-world-map.md` | 世界几何、家具布局、地图生产流程 |
 | `docs/05-status.md` | 当前进度与交接（每次会话更新） |
 | `docs/06-runbook.md` | 常用命令 |

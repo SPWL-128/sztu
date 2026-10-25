@@ -37,6 +37,7 @@
 │  go2_piper_*（底盘/机械臂/夹爪/吸附插件）                        │
 │  FAST-LIO（3D 里程计/点云）  open3d_loc（全局定位）              │
 │  nav3d_ros2_bridge（3D 全局规划 + 轨迹跟踪）                     │
+│  CHAMP quadruped_controller（M2.2，12 腿步态/IK/阻抗）           │
 └───────────────▲────────────────────────────────────────────────┘
                 │
 ┌───────────────┴────────────────────────────────────────────────┐
@@ -77,9 +78,28 @@ Gazebo Classic (pause=true)
 | 7 | exp6_grasp_planner | 由方块 6D 位姿计算可导航抓取站位 | `/<ns>/grasp/plan_stance`、`stance_pose` |
 | 8 | exp6_grasp | IK → 末端位姿 → 夹爪 → attach/detach | `/<ns>/grasp/*` |
 | 9 | exp6_mission | 单机任务状态机（含站位规划与到站复检） | `/<ns>/mission/state` |
-| 10 | twist_mux | 速度仲裁（导航/精细对准/急停） | 唯一 `/<ns>/cmd_vel` |
+| 10 | twist_mux | 速度仲裁（导航/精细对准/急停） | 唯一 `/<ns>/cmd_vel` → CHAMP 腿控（M2.2） |
 
 **为什么需要 twist_mux**：nav3d 和精细对准都会发速度，必须有一个唯一出口，避免两个发布者互相覆盖（实验三已验证该模式）。
+
+> **M2.2 运控层**：`twist_mux` 的唯一 `/<ns>/cmd_vel` 进入 vendored **CHAMP**
+> `quadruped_controller_node`（12 腿步态/IK/阻抗），不再进入 WBC policy/demo trot。
+> WBC 只保留手臂 hold/IK（或退役）。CHAMP 的 state estimation/odom/TF 禁用；
+> 全局定位仍由 FAST-LIO + open3d 提供。禁止 `base_stabilizer`/写 base 位姿（ADR-0014）。
+
+### 3.1 M2.1/M2.2 地图、定位与运控现状
+
+- M2.1 新地图已从 `Building_collision.stl` 的**室内可见面 raycast** 生成；
+  `map` 与 Gazebo 世界系一致，`localization_3d` 统一为 `map→base`（ADR-0013）。
+  F2 开发性结果：平均 XY 0.10 m、yaw 0.75°；F1/F3 与验收脚本待补。
+- nav3d 的 action/local grid 数据竞争已用快照+锁修复（待压测）；默认仍关闭 local grid，
+  文档不得宣称动态避障已实现。
+- **M2.2 运控替换（ADR-0014）**：WBC policy/demo trot 不适配 Go2+Piper 质量，
+  只保留“能站”不能作为导航；导航腿控改用 vendored CHAMP。CHAMP 只控 12 腿，
+  手臂保持收拢姿 `[-0.8,0.5,-0.4,-0.8,0.6,1.0]`，抓取前由 arm IK 展开。
+- CHAMP 的 `state_estimation`/`odom`/TF 禁用；不新增 `base_footprint` 依赖。
+  全局定位仍用 FAST-LIO + open3d；`odom_world` 只服务 WBC/机械臂，导航不订阅。
+- 禁止 `base_stabilizer`/任何写 base 位姿的运动学插件；M2.2 验收必须看到腿与地面的物理接触。
 
 ## 4. 机队层
 
@@ -118,6 +138,8 @@ world ── map ── robot1/camera_init ── robot1/odom ── robot1/body
 - `map` 与 `world` 为全局帧，**不加前缀**（多机共享同一地图坐标系）。
 - 机器人内部帧一律加 `<ns>/` 前缀，由 `robot_state_publisher` 的 `frame_prefix` 与插件命名空间共同保证。
 - 全局共享话题仅允许：`/clock`、`/fleet/*`、`/tf`（内容已带前缀帧）、`/tf_static`。
+- M2.2 的 CHAMP 只发布 12 腿关节轨迹，**不发布**自己的 `odom`/`base_footprint` TF；
+  现有 `map→camera_init→body→base` 链不变。
 
 ## 6. 单次任务数据流
 
@@ -171,7 +193,7 @@ fleet_coordinator
 
 ```
 Gazebo(世界+模型) → 控制器就绪 → FAST-LIO → open3d_loc(注入出生点) → 定位自检
-→ nav3d bridge → twist_mux → 感知/抓取/任务节点 → 机队协调器
+→ nav3d bridge → twist_mux → CHAMP 腿控 + arm hold → 感知/抓取/任务节点 → 机队协调器
 ```
 
 每层之间用日志就绪判断，不用固定 sleep；启动脚本与验收脚本共享同一套等待逻辑。
@@ -192,3 +214,5 @@ Gazebo(世界+模型) → 控制器就绪 → FAST-LIO → open3d_loc(注入出�
 - `0010` M6 协同边界与 M9 跨层扩展（运行时选狗只在 M9）
 - `0011` 诊断优先的可观测性与仿真优先验证策略
 - `0012` M1 最小控制器栈与碰撞楼面对齐
+- `0013` M2.1 导航地图与定位修复门
+- `0014` M2.2 步态运控替换（CHAMP）与导航恢复

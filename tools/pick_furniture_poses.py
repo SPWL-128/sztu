@@ -468,6 +468,140 @@ def validate_layout(args: argparse.Namespace) -> dict:
     }
 
 
+def _segment_hits_table(
+    start: tuple[float, float],
+    end: tuple[float, float],
+    table_pose: tuple[float, float, float, float],
+    pad: float = 0.10,
+) -> bool:
+    tx, ty, _tz, tyaw = table_pose
+    for t in np.linspace(0.0, 1.0, 200):
+        x = start[0] + (end[0] - start[0]) * t
+        y = start[1] + (end[1] - start[1]) * t
+        lx, ly = rotate(x - tx, y - ty, -tyaw)
+        if abs(lx) <= TABLE_HALF[0] + pad and abs(ly) <= TABLE_HALF[1] + pad:
+            return True
+    return False
+
+
+def validate_nav_targets(args: argparse.Namespace) -> dict:
+    layout = yaml.safe_load(Path(args.validate_layout).read_text(encoding="utf-8"))
+    robots = yaml.safe_load(Path(args.robots).read_text(encoding="utf-8"))
+    targets_doc = yaml.safe_load(
+        Path(args.validate_nav_targets).read_text(encoding="utf-8"))
+    points, normals = load_points(Path(args.pcd))
+    checks: list[dict] = []
+    targets_by_floor = targets_doc.get("floors") or {}
+    robot_by_floor = {
+        robot.get("floor"): robot for robot in robots.get("robots") or []
+    }
+
+    for floor in layout.get("floors") or []:
+        fid = floor.get("id")
+        surface = float(floor.get("surface_z", 0.0))
+        planning_z = float(floor.get("planning_z", surface + 0.75))
+        grid = build_grid(points, surface, args.band, args.resolution,
+                          normals=normals)
+        floor_targets = targets_by_floor.get(fid) or []
+        checks.append({
+            "name": f"{fid}:target_count",
+            "status": "PASS" if len(floor_targets) >= 3 else "FAIL",
+            "detail": f"count={len(floor_targets)} need>=3",
+        })
+        robot = robot_by_floor.get(fid) or {}
+        spawn = _pose(robot.get("spawn"), f"{fid}.spawn")
+        spawn_xy = (spawn[0], spawn[1])
+        table = (floor.get("tables") or [{}])[0]
+        table_pose = _pose(table.get("pose"), f"{fid}.table.pose")
+        obs_dist = float((table.get("observation") or {}).get(
+            "distance", args.observation_distance))
+        obs_xy = observation_pose(
+            (table_pose[0], table_pose[1]), table_pose[3], obs_dist)
+        bin_obj = floor.get("bin") or {}
+        bin_pose = _pose(bin_obj.get("pose"), f"{fid}.bin.pose")
+        bin_xy = bin_stance_pose(
+            (bin_pose[0], bin_pose[1]), bin_pose[3],
+            float(bin_obj.get("standoff", args.bin_standoff)))
+        required_clearance = max(
+            args.obstacle_clearance, DOG_FOOTPRINT + 0.20)
+        seen: set[str] = set()
+        detour_ok = False
+        for target in floor_targets:
+            tid = target.get("id")
+            kind = target.get("kind", "")
+            if not tid or tid in seen:
+                checks.append({
+                    "name": f"{fid}:{tid}:id", "status": "FAIL",
+                    "detail": "missing or duplicate id"})
+            seen.add(tid)
+            try:
+                tx, ty, tz, tyaw = _pose(target.get("pose"), f"{fid}.{tid}.pose")
+            except ValueError as exc:
+                checks.append({
+                    "name": f"{fid}:{tid}:pose", "status": "FAIL",
+                    "detail": str(exc)})
+                continue
+            checks.append({
+                "name": f"{fid}:{tid}:z",
+                "status": "PASS" if abs(tz - planning_z) <= 0.02 else "FAIL",
+                "detail": f"z={tz:.3f} planning_z={planning_z:.3f}",
+            })
+            dist, ok, component = grid.values(tx, ty)
+            checks.append({
+                "name": f"{fid}:{tid}:free",
+                "status": "PASS" if ok and dist >= required_clearance else "FAIL",
+                "detail": f"({tx:.2f},{ty:.2f}) dist={dist:.3f} "
+                          f"need>={required_clearance:.3f}",
+            })
+            if ok:
+                sdist, sok, scomponent = grid.values(*spawn_xy)
+                checks.append({
+                    "name": f"{fid}:{tid}:connectivity",
+                    "status": "PASS" if sok and scomponent == component else "FAIL",
+                    "detail": f"spawn_component={scomponent} target_component={component}",
+                })
+            if kind == "observe":
+                gap = _dist((tx, ty), (obs_xy[0], obs_xy[1]))
+                checks.append({
+                    "name": f"{fid}:{tid}:observe_pose",
+                    "status": "PASS" if gap <= 0.05 else "FAIL",
+                    "detail": f"gap={gap:.3f} expected=({obs_xy[0]:.2f},{obs_xy[1]:.2f})",
+                })
+            elif kind == "bin":
+                gap = _dist((tx, ty), (bin_xy[0], bin_xy[1]))
+                checks.append({
+                    "name": f"{fid}:{tid}:bin_pose",
+                    "status": "PASS" if gap <= 0.05 else "FAIL",
+                    "detail": f"gap={gap:.3f} expected=({bin_xy[0]:.2f},{bin_xy[1]:.2f})",
+                })
+            elif kind == "detour":
+                hit = _segment_hits_table(spawn_xy, (tx, ty), table_pose)
+                detour_ok = detour_ok or hit
+                checks.append({
+                    "name": f"{fid}:{tid}:detour",
+                    "status": "PASS" if hit else "FAIL",
+                    "detail": "spawn->target straight line intersects table",
+                })
+        checks.append({
+            "name": f"{fid}:detour_required",
+            "status": "PASS" if detour_ok else "FAIL",
+            "detail": "at least one detour target must cross the table",
+        })
+
+    failed = [check for check in checks if check["status"] != "PASS"]
+    return {
+        "schema_version": 1,
+        "pcd": str(args.pcd),
+        "layout": str(args.validate_layout),
+        "nav_targets": str(args.validate_nav_targets),
+        "generated_at": datetime.now(timezone.utc).astimezone().isoformat(
+            timespec="seconds"),
+        "result": "PASS" if not failed else "FAIL",
+        "checks": checks,
+        "failed_count": len(failed),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pcd", default=str(ROOT / "maps/exp6_prior.pcd"))
@@ -484,10 +618,17 @@ def main() -> int:
     parser.add_argument("--max-candidates", type=int, default=20)
     parser.add_argument("--out-json", default=str(ROOT / "maps/free_space_report.json"))
     parser.add_argument("--validate-layout")
+    parser.add_argument(
+        "--validate-nav-targets",
+        help="validate config/nav_targets.yaml; requires --validate-layout")
     parser.add_argument("--robots", default=str(ROOT / "config/robots.yaml"))
     args = parser.parse_args()
 
-    if args.validate_layout:
+    if args.validate_nav_targets:
+        if not args.validate_layout:
+            parser.error("--validate-nav-targets requires --validate-layout")
+        report = validate_nav_targets(args)
+    elif args.validate_layout:
         report = validate_layout(args)
     else:
         report = generate_report(args)
@@ -495,8 +636,10 @@ def main() -> int:
     out = Path(args.out_json)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    if args.validate_layout:
-        print(f"layout validation: {report['result']} ({report['failed_count']} failed) -> {out}")
+    if args.validate_nav_targets or args.validate_layout:
+        label = "nav targets" if args.validate_nav_targets else "layout"
+        print(f"{label} validation: {report['result']} "
+              f"({report['failed_count']} failed) -> {out}")
         for item in report["checks"]:
             if item["status"] != "PASS":
                 print(f"  FAIL {item['name']}: {item['detail']}")

@@ -141,6 +141,9 @@ class WbcNode(Node):
         self.declare_parameter("demo_turn_foot_retraction", 0.0)
         self.declare_parameter("demo_gait_linear_velocity_scale", 0.18)
         self.declare_parameter("demo_gait_angular_velocity_scale", 0.20)
+        self.declare_parameter("demo_front_foot_shift_x", 0.0)
+        self.declare_parameter("demo_rear_foot_shift_x", 0.0)
+        self.declare_parameter("demo_foot_y_shift", 0.0)
         self.declare_parameter("contact_trot_blend", 1.0)
         self.declare_parameter("contact_turn_blend", 1.0)
         self.declare_parameter("contact_stance_blend", 1.0)
@@ -161,6 +164,14 @@ class WbcNode(Node):
         self.declare_parameter("startup_target", DEFAULT_ANGLES.tolist())
         self.startup_target = np.asarray(
             self.get_parameter("startup_target").value, np.float32)
+        self.declare_parameter(
+            "navigation_arm_pose", self.startup_target[12:18].tolist())
+        navigation_arm_pose = np.asarray(
+            self.get_parameter("navigation_arm_pose").value, np.float32)
+        self.navigation_arm_pose = (
+            navigation_arm_pose.copy()
+            if navigation_arm_pose.size == 6
+            else self.startup_target[12:18].copy())
         policy_path = Path(self.get_parameter("policy_path").value or
                            str(Path(get_package_share_directory("go2_piper_wbc")) /
                                "policy" / "policy.pt"))
@@ -250,6 +261,14 @@ class WbcNode(Node):
             leg_foot_position(leg, DEFAULT_ANGLES[index:index + 3])
             for leg, index in zip(LEG_ORDER, (0, 3, 6, 9))
         ])
+        front_shift = float(self.get_parameter("demo_front_foot_shift_x").value)
+        rear_shift = float(self.get_parameter("demo_rear_foot_shift_x").value)
+        y_shift = float(self.get_parameter("demo_foot_y_shift").value)
+        for index, leg in enumerate(LEG_ORDER):
+            self.demo_nominal_feet[index, 0] += (
+                front_shift if leg in ("FR", "FL") else rear_shift)
+            self.demo_nominal_feet[index, 1] += (
+                -y_shift if leg in ("FR", "RR") else y_shift)
         self.demo_leg_target = DEFAULT_ANGLES[:12].copy()
         self.actor_leg_target = DEFAULT_ANGLES[:12].copy()
         self.final_leg_target = DEFAULT_ANGLES[:12].copy()
@@ -496,7 +515,11 @@ class WbcNode(Node):
                 2.0 * (qw * qz + qx * qy), 1.0 - 2.0 * (qy * qy + qz * qz)))
             if self._ref_yaw is None:
                 self._ref_yaw = current_yaw
-            yaw_err = self._ref_yaw - current_yaw
+            # Wrap to [-pi, pi]; otherwise crossing the +/-180 deg boundary
+            # makes the controller spin a full turn at startup.
+            yaw_err = math.atan2(
+                math.sin(self._ref_yaw - current_yaw),
+                math.cos(self._ref_yaw - current_yaw))
             alpha = float(self.get_parameter("yaw_compensation_alpha").value)
             self._wz_filtered = ((1.0 - alpha) * self._wz_filtered
                                  + alpha * self.odom_wz)
@@ -623,9 +646,9 @@ class WbcNode(Node):
             )
         elif bool(self.get_parameter("hold_idle_arm_startup_target").value):
             target = target.copy()
-            target[12:18] = self.startup_target[12:18]
+            target[12:18] = self.navigation_arm_pose
             self.action[12:18] = np.clip(
-                (self.startup_target[12:18] - DEFAULT_ANGLES[12:18])
+                (self.navigation_arm_pose - DEFAULT_ANGLES[12:18])
                 / float(self.get_parameter("action_scale").value),
                 -CONTRACT.action_clip,
                 CONTRACT.action_clip,

@@ -493,6 +493,7 @@ def _add_ros2_control(
     demo_plugins: bool = False,
     namespace: str = "/",
     target_model: str = "target_cube",
+    target_z: float = 0.305,
 ) -> None:
     control = ET.SubElement(root, "ros2_control", {"name": "Go2PiperSystem", "type": "system"})
     hardware = ET.SubElement(control, "hardware")
@@ -529,20 +530,27 @@ def _add_ros2_control(
     ET.SubElement(grasp, "sync_kinematic_base").text = (
         "true" if demo_plugins else "false")
     if not demo_plugins:
+        ns = _namespace(namespace)
         assist = ET.SubElement(gazebo, "plugin", {
             "name": "go2_piper_planar_force_assist",
             "filename": "libgo2_piper_base_force_assist.so",
         })
-        ET.SubElement(assist, "linear_gain").text = "300.0"
+        assist_ros = ET.SubElement(assist, "ros")
+        ET.SubElement(assist_ros, "namespace").text = ns
+        for topic in ("assist_mode", "force_assist_status",
+                      "locomotion_enabled"):
+            ET.SubElement(assist_ros, "remapping").text = (
+                f"/go2_piper/wbc/{topic}:={ns}/wbc/{topic}")
+        ET.SubElement(assist, "linear_gain").text = "60.0"
         ET.SubElement(assist, "yaw_gain").text = "50.0"
-        ET.SubElement(assist, "max_force").text = "100.0"
-        ET.SubElement(assist, "cruise_max_force").text = "100.0"
+        ET.SubElement(assist, "max_force").text = "40.0"
+        ET.SubElement(assist, "cruise_max_force").text = "40.0"
         ET.SubElement(assist, "max_yaw_torque").text = "12.0"
-        ET.SubElement(assist, "target_z").text = "0.305"
+        ET.SubElement(assist, "target_z").text = str(target_z)
         ET.SubElement(assist, "height_gain").text = "550.0"
         ET.SubElement(assist, "turn_unload_force").text = "30.0"
         ET.SubElement(assist, "command_topic").text = (
-            "/go2_piper/wbc/assist_cmd_vel")
+            f"{ns}/wbc/assist_cmd_vel")
         ET.SubElement(assist, "default_assist_mode").text = "2"
     if demo_plugins:
         # This plugin deliberately overwrites base state and is only valid for
@@ -702,6 +710,22 @@ def _add_ros2_sensors(root: ET.Element, namespace: str = "/",
     ET.SubElement(odom_plugin, "xyz_offset").text = "0 0 0"
     ET.SubElement(odom_plugin, "rpy_offset").text = "0 0 0"
 
+    # M2 platform-control odometry.  This is deliberately separate from
+    # odom_ground_truth: the WBC consumes odom_world, while acceptance tooling
+    # is the only consumer of odom_ground_truth.
+    odom_world_gazebo = ET.SubElement(root, "gazebo")
+    odom_world_plugin = ET.SubElement(
+        odom_world_gazebo, "plugin",
+        {"name": "odom_world", "filename": "libgazebo_ros_p3d.so"})
+    ros = ET.SubElement(odom_world_plugin, "ros")
+    ET.SubElement(ros, "namespace").text = namespace
+    ET.SubElement(ros, "remapping").text = "odom:=odom_world"
+    ET.SubElement(odom_world_plugin, "body_name").text = "base"
+    ET.SubElement(odom_world_plugin, "frame_name").text = "world"
+    ET.SubElement(odom_world_plugin, "update_rate").text = "100"
+    ET.SubElement(odom_world_plugin, "xyz_offset").text = "0 0 0"
+    ET.SubElement(odom_world_plugin, "rpy_offset").text = "0 0 0"
+
 
 def convert(
     input_path: Path,
@@ -712,6 +736,7 @@ def convert(
     namespace: str = "/",
     frame_prefix: str = "",
     target_model: str = "target_cube",
+    target_z: float = 0.305,
 ) -> None:
     tree = ET.parse(input_path)
     root = tree.getroot()
@@ -752,6 +777,7 @@ def convert(
         demo_plugins=demo_plugins,
         namespace=_namespace(namespace),
         target_model=target_model,
+        target_z=target_z,
     )
     _add_ros2_sensors(
         root,
@@ -784,6 +810,8 @@ def main() -> None:
                         help="prefix for sensor frame_id, e.g. robot1/")
     parser.add_argument("--target-model", default="target_cube",
                         help="grasp plugin target model name")
+    parser.add_argument("--target-z", type=float, default=0.305,
+                        help="force-assist target base height in world z")
     args = parser.parse_args()
     CONTROLLERS_PATH = args.controllers
     convert(
@@ -793,6 +821,7 @@ def main() -> None:
         namespace=args.namespace,
         frame_prefix=args.frame_prefix,
         target_model=args.target_model,
+        target_z=args.target_z,
     )
 
 

@@ -88,6 +88,10 @@
 | `grasp.lift` | `exp6_grasp` | 抬升完成 | 抬升高度、相对位移 |
 | `place.verified` | `exp6_grasp` / `exp6_mission` | 放置校验 | 是否在筐内、XY/z、判定来源 |
 | `localization.status` | 定位监控 | 置信度变化/失锁 | 误差估计、fitness、是否 ready |
+| `locomotion.ready` | M2.2 状态桥 | CHAMP/手臂就绪 | controller、arm_pose、IMU roll/pitch |
+| `locomotion.command` | M2.2 状态桥 | 收到非零直行/转向命令 | linear/angular、模式、持续时间 |
+| `locomotion.result` | M2.2 状态桥 | 命令结束/超时 | success、error_code、持续时间 |
+| `locomotion.fault` | M2.2 状态桥 | 跌倒/姿态越限/CHAMP 故障 | roll/pitch、原因、error_code |
 | `resource.request` / `resource.grant` / `resource.release` / `resource.timeout` | fleet / 技能包 | 资源锁 | resource_id、holder、TTL、等待时长 |
 | `traffic.token_grant` / `traffic.wait` | fleet | 坡道/楼梯通行 | resource_id、robot_id、方向、等待时长 |
 | `safety.estop` | 安全节点 | 急停/姿态越限 | 触发原因、roll/pitch、速度 |
@@ -251,15 +255,23 @@ first_anomaly: grasp.attach missing after grasp.ik success
 suggested_check: target_link/parent_link、方块位姿、attach 服务返回
 ```
 
-## 12. M1 落地状态（2026-10-25）
+## 12. M1/M2 落地状态（2026-10-25）
 
-- 已实现 `exp6_common` 最小 Python 写入器：schema v2 公共字段、`event_id/node_seq`、
+- 已实现 `exp6_common` Python 写入器：schema v2 公共字段、`event_id/node_seq`、
   `run_id/test_id/case/seed`、`critical`、`data`、单事件 ≤4 KB 截断；
-  写入 `logs/<run_id>/fleet/<node>.jsonl`。
+  写入 `logs/<run_id>/<robot_id>/<node>.jsonl`。
 - `m1_bringup` 输出 `run.start` / `run.end`（成功与失败都写），错误时额外写 `error`
   （`M1_BRINGUP_FAILED`）；`config/event_contracts.yaml` 已登记 `bringup` 契约。
-- M1 **未实现** async 队列/ring buffer/崩溃落盘、`replay_events.py`、`diagnose_run.py`；
-  这些在 M2 补齐。
+- M2 增加 `async_write`/队列/ring buffer/`close()`/`log.dropped`；关键事件可 flush。
+  已实现 `runtime_monitor` 的 `localization.status` 与 `exp6_navigation` 的
+  `nav.goal_sent` / `nav.result`；`log.dropped` 在正常导航中为 0（开发性验证）。
+- **未实现**：`tools/replay_events.py`、`tools/diagnose_run.py`、C++ 版写入器、
+  轮转/崩溃落盘的完整验收；M2.1/M2.2 必须补齐并跑成功 + 强制失败 gate。
+- **M2.2 新增（待实现）**：`locomotion.status` 状态桥事件（`locomotion.ready/command/result/fault`），
+  由 exp6 状态桥读取 CHAMP/IMU/`cmd_vel` 输出；`config/event_contracts.yaml` 增加
+  `locomotion` 契约。它只用于诊断，不作为行走 PASS/FAIL；行走仍用真值。
+- M2/M2.1/M2.2 的事件/诊断只用于定位，不作为导航/行走 PASS/FAIL 判据；
+  导航/行走结果仍由真值终点、实体状态与 `summary.json` 判定。
 - M1 的 `m1_bringup` 是短生命周期节点，事件 `sim_time` 可能为 0；事件仍可用于
   `run_id`/因果/结果定位，但不得作为 PASS/FAIL 依据。M1 验收只读 entity state 与
   controller_manager 状态（`evidence/m1_world/20261025-1344/summary.json`）。

@@ -1,6 +1,8 @@
 # 里程碑与验收路线（03-roadmap）
 
 > 规则：**未通过当前门，不开始下一个里程碑**。每个里程碑先定接口、再做最小 demo、最后集成。
+> 例外：**M2.1 是 M2 的地图/定位修复子门，M2.2 是运控修复子门**，允许在 M2 未通过时启动；
+> M2 仍以 9/9 为最终门，M2.1/M2.2 不能替代；M3 在 M2/M2.1/M2.2 通过前不得启动集成（ADR-0013/0014）。
 > 每个验收脚本必须输出真值对比与 `summary.json`，证据写入 `evidence/`。
 > 每个新包动工前先按 `docs/09-observability.md` 登记事件契约；日志/诊断用于定位，不作验收判据。
 > **日志与诊断优先**：先让“仿真测试 + 自动诊断”能定位问题，再补最小离线单测；不追求离线覆盖率（ADR-0011）。
@@ -11,8 +13,10 @@
 |---|---|---|---|
 | M0 | 工程基线 | git/docs/AGENTS/目录/配置/验收骨架/依赖清单 | ✅ |
 | M1 | 世界与静态资产 | 世界、桌/筐/方块模型、三层布局 YAML、三狗最小控制器栈 | ✅ |
-| M2 | 单机 3D 导航接口 | 单机全栈、地图注入、导航验收 | ⬜ |
-| M3 | 视觉 6D 位姿接口 | 三色 OBB 模型、6D 估计、静态验收 | ⬜ |
+| M2 | 单机 3D 导航接口 | 单机全栈、地图注入、导航验收 | 🟨 未通过，拆出 M2.1/M2.2 |
+| M2.1 | 导航地图与定位修复门 | 碰撞一致地图、稳定定位、9/9 重跑 | 🟨 进行中：地图/定位主体完成，导航被运控阻塞 |
+| M2.2 | 步态运控替换与导航恢复 | CHAMP PoC、腿控替换、站立/直行/转向、9/9 重跑 | ⬜ 未开始（先做 CHAMP PoC） |
+| M3 | 视觉 6D 位姿接口 | 三色 OBB 模型、6D 估计、静态验收 | ⬜ 未开始 |
 | M4 | 抓取接口 | 6D 位姿 → IK → 吸附 → 抬升 | ⬜ |
 | M5 | 单机任务闭环 | 导航→识别→抓取→入筐 | ⬜ |
 | M6 | 多机协同 | 命名空间化、机队协调、3 机同场 | ⬜ |
@@ -97,8 +101,9 @@ PCD 不含家具 → M2 用注入点解决；无控制器狗会塌 → M1 引入
 1. 平台包已在 M1 vendoring；M2 导入并编译 FAST-LIO、open3d_loc、nav3d bridge + core，
    启用 Livox/相机插件与完整 WBC。
 2. 复用 M1 的命名空间化 SDF/RSP/控制器；补 `twist_mux` 唯一 `/robot1/cmd_vel` 出口与完整 TF 链。
-3. 地图：PCD 已在 M1 复制为 `maps/exp6_prior.pcd`；M2 实现 `tools/inject_furniture_points.py`，
-   把桌/筐几何点写入 `maps/exp6_prior_with_furniture.pcd`。
+3. 地图：M2 早期用 `maps/exp6_prior.pcd` + `tools/inject_furniture_points.py` 注入家具；
+   **M2.1 起改为** `maps/exp6_nav_<floor>.pcd`（碰撞 STL 室内可见面 raycast + 家具注入），
+   旧先验图只作对照（ADR-0013）。
 4. `exp6_navigation` 技能包：`NavigateTo` action、起点守卫、到达判定、超时、取消。
 5. 定位自检：出生点注入、ICP 置信度、真值误差；不通过不得发导航目标。
 6. **可观测性优先**：扩展 M1 的 `exp6_common`（异步/关键事件/ring buffer）、实现 `tools/replay_events.py`、`tools/diagnose_run.py`；按 `config/event_contracts.yaml` 输出 `nav.goal_sent`、`nav.result`、`localization.status`、`error`。
@@ -118,11 +123,136 @@ PCD 不含家具 → M2 用注入点解决；无控制器狗会塌 → M1 引入
 
 **风险**：open3d 初值错误会静默收敛 → 必须比对真值；三实例 ICP 资源占用 → 先单机调参；诊断契约写错会误诊 → 用最小离线测试 + 失败用例校准；日志开销 → 事件率/实时因子监控。
 
+**当前实现状态（2026-10-25）**：全栈已落地但**未通过**。F1 短距离/绕桌可达；
+F2/F3 在旧先验 PCD 上定位偏移随位置变化，终点误差可达 0.7 m；nav3d 的 action + local grid
+有数据竞争；WBC/yaw 已修复。因此拆出 M2.1，M2 不在本轮判 PASS。详见
+`docs/adr/0013-m2.1-map-localization-repair.md`。
+
+**M2.2 运控门（2026-10-25 新增）**：M2.1 的地图/定位已把剩余问题收敛到“狗会站、不会走”；
+WBC policy/demo trot 不适配 Go2+Piper 质量，Unitree Gazebo 也不提供高层 walking。
+按 ADR-0014 新增 M2.2，用 vendored **CHAMP** 替换导航腿控，先做独立 PoC。
+M2 仍以 9/9 为最终门；M2.2 不能替代 M2。
+
+---
+
+## M2.1 导航地图与定位修复门
+
+**目标**：修复 M2 的地图/定位/导航根因，使 M2 原有 9/9 验收重新通过。M2.1 不是新能力，
+不引入视觉/抓取/任务闭环。
+
+**任务**
+
+1. **地图来源**：从 `models/Building/Building_collision.stl` 做室内可见面 raycast，生成
+   `maps/exp6_nav_<floor>.pcd`；每层可站立区布置虚拟激光原点，只保留第一次命中面，
+   再注入桌/筐碰撞体。旧 `maps/exp6_prior*.pcd` 只作对照，不再作为主图。
+2. **地图验收**：记录来源、覆盖率、与真实 Lidar 单帧的对齐误差；对比注入前后规划路径；
+   地图必须有每层元数据（来源、点数、z 带、生成时间、commit）。
+3. **定位**：冻结 `map→base`/`body→base`/`camera_init` 帧契约；对 open3d
+   `assume_odom_child_is_base` 做 A/B；静止/运动各层至少 10 个采样点；
+   XY < 0.15 m、yaw < 10°，不允许 >0.3 m 瞬时跳变；丢失必须报错。
+4. **导航**：修复 nav3d action + local grid 的线程竞争，或明确关闭 local grid 并记录为
+   静态地图模式；重跑 WBC 速度跟踪、到达判定、超时/取消。
+5. **布局与目标冻结**：F2/F3 出生点已在观察点房间；M2.1 开始时冻结布局。
+   新图上 `pick_furniture_poses --validate-layout --validate-nav-targets` 已 **0 失败**；
+   F3 目标用当前 `nav_targets.yaml`，M1 证据仍需重跑/记录。
+6. **重跑 M2**：`m2_nav.sh`（三层各 3 目标）、`m2_observability.sh`（成功 + 强制失败）、
+   `m2_map_injection.sh`；证据分别写入 `evidence/m2_1_nav/` 与 `evidence/m2_nav/`。
+7. 同步 `05-status`、`07-issues`、`02-interfaces`、`vendor_manifest.yaml`、`验收步骤.md`；
+   M2 通过后再进入 M3。
+
+**最小 demo**：F2 在观察点房间用新图完成 3 个短目标，定位误差 <0.15 m；再复制到 F1/F3。
+
+**验收指标**
+
+- 地图：每层有来源/覆盖率/对齐报告；家具注入前后路径对比通过。
+- 定位：每层 10 点，XY <0.15 m、yaw <10°；无 >0.3 m 跳变。
+- 导航：9/9；终点真值 XY <0.3 m；无碰撞（>0.15 m）；楼层 z 正确。
+- Observability：`diagnosis.json` 能定位首个异常；`log.dropped=0`；schema 通过。
+- **M2.1 不作为 M2 的替代**：M2 仍以原有 9/9 为最终门。
+
+**验收脚本**：`scripts/acceptance/m2_1_map.sh`、`m2_1_localization.sh`、`m2_nav.sh`、
+`m2_observability.sh`、`m2_map_injection.sh`。
+
+**风险**：raycast 地图可能过密/过疏 → 先小范围试；旧图/新图帧不一致 → 统一用 `map`；
+local grid 线程修复风险高 → 允许静态模式但必须明示；M1 布局证据失效 → 重跑布局/必要检查。
+
+**当前实现状态（2026-10-25）**：地图已生成 3/3（`maps/exp6_nav_F1/F2/F3.pcd` + `_shell` + merged），
+布局与导航目标在新图上 **0 失败**；F2 定位平均 XY **0.10 m** / 最大 **0.115 m**、yaw **0.75°**；
+nav3d action 线程快照+锁修复已编译；`NavigateTo` 已统一 `map` 帧。
+尚未完成：F1/F3 定位实测、`assume_odom_child_is_base` A/B、验收脚本、9/9（被 M2.2 运控阻塞）、
+observability 与证据整理。M2.1 不因 M2.2 自动通过。
+
+---
+
+## M2.2 步态运控替换与导航恢复
+
+**目标**：用 vendored、现成的模型驱动步态控制器 **CHAMP** 替换不适配 Go2+Piper 质量的
+WBC policy/demo trot，恢复“狗能靠腿真实行走”的能力；保留 Go2+Piper 平台与 M1/M2.1 资产。
+M2.2 不引入视觉/抓取/任务闭环。
+
+**背景（详见 ADR-0014）**
+
+- WBC 配置明确写着 imported policy 不是 Piper 质量的 repeatable zero-command stand；
+  policy 的臂范围/质量与当前 Piper 不一致。
+- Unitree `unitree_ros` 明确说明 Gazebo 不做 high-level walking；Go2+Piper 项目多用
+  SportClient 真机接口，不是 Gazebo 步态。
+- demo trot 能站（收臂后 roll -0.3°、pitch 1.7°），但走几步就翻；改站姿也会倒。
+- Piper 臂 4.19 kg / 整机 19.3 kg；收臂姿可把 CoM 从 +2.1 cm 后移到约 -0.7 cm，
+  但不足以单独解决前腿摆动支撑余量。
+
+**任务**
+
+1. **CHAMP PoC（先做，独立世界）**：在 `ros2_ws` 外/独立 PoC 工作区，导入 CHAMP（BSD-3）
+   与 ROS 2 Humble + Gazebo Classic 的 Go2 配置；合并当前 Go2+Piper URDF；手臂保持
+   导航收拢姿 `[-0.8,0.5,-0.4,-0.8,0.6,1.0]`。用 `/cmd_vel` 验证站立、0.05/0.15 m/s 直行、
+   0.2 rad/s 原地转向；真值判定。PoC 通过才允许改 exp6 主线。
+2. **腿控替换**：集成 CHAMP 的步态/腿控（12 腿关节）；禁用 CHAMP 的
+   state estimation/odom/TF，全局位姿继续用 FAST-LIO + open3d `map→base`；
+   停用 WBC policy/demo trot 作为导航腿控；`/cmd_vel` 从 twist_mux 进入 CHAMP。
+3. **手臂与就绪**：Piper 臂由独立 arm hold/IK 控制（导航收拢、抓取前展开）；
+   新增 `<ns>/locomotion/status`、`<ns>/locomotion/ready`；runtime monitor 改用
+   CHAMP 就绪 + IMU 姿态 + 定位，不再依赖 WBC policy。
+4. **回归**：F1/F2/F3 各自站立/直行/转向；F2 三个短目标；补跑 M2.1 地图/定位验收；
+   然后 `m2_nav.sh` 三层 9/9。真值终点 XY < 0.3 m；无碰撞（>0.15 m）；楼层 z 正确。
+5. **可观测性**：`locomotion.status` 事件（站立/行走/转向/故障）与契约；一次强制步态故障，
+   `diagnose_run` 能指出第一个异常；日志/诊断仍不作为验收判据。
+6. **文档/证据**：ADR-0014、`02-interfaces`、`07-issues`、`vendor_manifest`、`验收步骤.md`；
+   证据 `evidence/m2_2_locomotion/` 与 `evidence/m2_nav/`。
+
+**最小 demo**
+
+独立简单世界：站立 30 s；0.05 m/s 直行 10 s；0.15 m/s 直行 10 s；0.2 rad/s 转向 5 s；
+全部由真值判定。通过后再进 exp6 集成。
+
+**验收指标**
+
+- PoC：站立 roll/pitch < 5°、无 attitude guard；0.05 m/s 位移 ≥0.30 m、侧向 <0.15 m；
+  0.15 m/s 位移 ≥0.80 m；转向 yaw 变化 >0.5 rad；全程不翻。
+- 集成：F1/F2/F3 站立/直行/转向通过；定位 XY <0.15 m；F2 3 目标；
+  M2 9/9；终点真值 XY <0.3 m；无碰撞（>0.15 m）；楼层 z 正确。
+- 禁止 `base_stabilizer`/写 base 位姿；CHAMP 必须靠物理接触行走；真值不得进控制链。
+- Observability：`locomotion.status` 事件、`log.dropped=0`；强制故障诊断能定位；
+  诊断不作为 PASS/FAIL 判据。
+
+**验收脚本/证据**：`scripts/acceptance/m2_2_locomotion.sh` → `evidence/m2_2_locomotion/`；
+`m2_nav.sh` → `evidence/m2_nav/`；`m2_1_map.sh`/`m2_1_localization.sh` 补 M2.1 证据。
+
+**风险与止损**
+
+- CHAMP + 4.19 kg 臂仍可能不稳；PoC 是强制门，最多试 PoC 约定的参数组合，
+  不允许把“站立能稳”当成“行走通过”。
+- CHAMP 的 Humble/Classic 集成、腿关节名/URDF 合并、ros2_control 接口是主要工作量。
+- CHAMP 爬楼能力有限；M2/M3 只要求本层平地；楼梯仍属 M9.2 研究项。
+- 若 PoC 失败：先讨论 B2+Z1 + CHAMP（平台迁移，重置 M1–M4），或把 M2.2 缩为
+  “地图/定位/视觉/抓取”，导航明确记录为运控阻塞；**不得**用运动学底盘伪装通过。
+
 ---
 
 ## M3 视觉 6D 位姿接口
 
 **目标**：三色方块检测 + 6D 位姿估计，接口稳定，可被任务层调用。
+
+> **门**：M3 集成必须等 M2/M2.1/M2.2 通过（ADR-0013/0014）；离线数据集与模型准备可提前做。
 
 **任务**
 
@@ -260,7 +390,7 @@ PCD 不含家具 → M2 用注入点解决；无控制器狗会塌 → M1 引入
 
 1. 自动探索：每层由算法生成路点（frontier/覆盖），用 `NavigateTo` 逐点执行；记录覆盖率与耗时。
 2. 3D 建图：FAST-LIO 保存每层点云；按已知楼层 z 合并为 `maps/exp6_selfbuilt.pcd`；家具点由实际扫描自然包含。
-3. 切换地图：配置项从 `exp6_prior_with_furniture.pcd` 切到 `exp6_selfbuilt.pcd`，重跑 M2 验收。
+3. 切换地图：配置项从 `maps/exp6_nav_<floor>.pcd` 切到 `maps/exp6_selfbuilt.pcd`，重跑 M2 验收。
 4. 开局重定位：出生点带偏移（≥0.5 m / ≥30°），用 open3d_loc + 紧容差全局搜索恢复；记录恢复时间与误差。
 5. 地图元数据：点云来源、楼层、坐标系、生成时间、覆盖率。
 
@@ -358,11 +488,12 @@ PCD 不含家具 → M2 用注入点解决；无控制器狗会塌 → M1 引入
 
 ```
 M0 ── M1 ── M2 ── M3 ── M4 ── M5 ── M6 ── M7 ── M8
-              └─────────┘                         └── M9.1（可选）
-                                                        └── M9.2（研究项）
+              ├─ M2.1（地图/定位修复）                 └── M9.1（可选）
+              └─ M2.2（运控修复）                            └── M9.2（研究项）
 ```
 
-- M3 可与 M2 并行（离线数据集可先做），但 M4 依赖 M3 的位姿接口。
+- M2 只有在 M2.1/M2.2 都完成、且原 9/9 通过后才算通过；M2.1/M2.2 不能替代 M2。
+- M3 的离线数据集/模型准备可与 M2.2 并行，但**集成**必须等 M2/M2.1/M2.2 通过；M4 依赖 M3 的位姿接口。
 - M6 依赖 M5 单机闭环稳定；不允许用"三机各跑一个假任务"通过。
 - M7 依赖 M2 的地图切换能力与 M6 的命名空间化。
 - M9.1 依赖 M6 的机队/互斥能力与 M2/M7 的跨层地图；M9.2 在 M9.1 之后，按 Gate 推进。

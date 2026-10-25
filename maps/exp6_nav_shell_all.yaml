@@ -1,0 +1,26 @@
+schema_version: 1
+file: maps/exp6_nav_shell_all.pcd
+frame_id: map
+floors:
+  F1:
+    surface_z: 0.0605
+    z_band:
+    - 0.0105
+    - 1.5451
+    source: maps/exp6_nav_F1_shell.pcd
+  F2:
+    surface_z: 1.5651
+    z_band:
+    - 1.5151
+    - 3.0595
+    source: maps/exp6_nav_F2_shell.pcd
+  F3:
+    surface_z: 3.0795
+    z_band:
+    - 3.0295
+    - 4.48
+    source: maps/exp6_nav_F3_shell.pcd
+points: 588118
+generated_at: '2026-10-25T19:08:38+08:00'
+git_commit: 5d0cf83
+usage: merged shell map for layout/nav-target validation

@@ -1,0 +1,49 @@
+# FAST-LIO M2 runtime parameters.
+# Launch overrides frame_prefix and the lidar/IMU topics per robot.
+schema_version: 1
+
+/**:
+  ros__parameters:
+    use_sim_time: true
+    frame_prefix: ""
+
+    common:
+      lid_topic: /livox/lidar
+      imu_topic: /livox/imu
+      time_sync_en: false
+      time_offset_lidar_to_imu: 0.0
+
+    preprocess:
+      lidar_type: 4
+      scan_line: 4
+      scan_rate: 10
+      timestamp_unit: 0
+      blind: 0.5
+
+    mapping:
+      acc_cov: 0.1
+      gyr_cov: 0.1
+      b_acc_cov: 0.0001
+      b_gyr_cov: 0.0001
+      fov_degree: 360.0
+      det_range: 70.0
+      extrinsic_est_en: false
+      gravity_align_en: true
+      extrinsic_T: [-0.011, -0.02329, 0.04412]
+      extrinsic_R: [1.0, 0.0, 0.0,
+                    0.0, 1.0, 0.0,
+                    0.0, 0.0, 1.0]
+
+    publish:
+      path_en: false
+      effect_map_en: false
+      map_en: false
+      scan_publish_en: true
+      dense_publish_en: true
+      scan_bodyframe_pub_en: true
+
+    pcd_save:
+      pcd_save_en: false
+      interval: -1
+      filter_size_save: 0.1
+      ground_filter_z: -0.15

@@ -30,3 +30,48 @@ m1:
   drift_tolerance_m: 0.05
   furniture_drift_tolerance_m: 0.01
   cube_height_tolerance_m: 0.01
+
+m2:
+  profile: m2
+  service_timeout_s: 240.0
+  controller_timeout_s: 120.0
+  entity_timeout_s: 30.0
+  settle_seconds: 3.0
+  controllers:
+    - joint_state_broadcaster
+    - go2_piper_pd_controller
+    - arm_position_controller
+  arm_hold:
+    # Navigation pose: low, folded arm over the base. The M1 display/grasp pose
+    # is intentionally not used here; the arm deploys via wbc/ee_target before
+    # manipulation.
+    positions: [-0.8, 0.5, -0.4, -0.8, 0.6, 1.0]
+    rate_hz: 2.0
+    duration_s: 5.0
+  unpause_services:
+    - /unpause_physics
+    - /gazebo/unpause_physics
+  floor_collision:
+    enabled: true
+    model: exp6_floor_collision
+    center_xy: [1.455, -0.39]
+    top_offset_m: 0.0
+  sensors:
+    livox: true
+    livox_imu: true
+    base_imu: true
+    camera: true
+    nav_laser: false
+  expected_base_height_m: 0.281
+  sensor_ready_timeout_s: 60.0
+  localization_ready_timeout_s: 180.0
+  wbc_ready_timeout_s: 60.0
+  localization:
+    confidence_min: 0.5
+    stable_seconds: 5.0
+    position_tolerance_m: 0.15
+    yaw_tolerance_deg: 10.0
+  navigation:
+    goal_timeout_s: 180.0
+    arrival_position_tolerance_m: 0.20
+    arrival_yaw_tolerance_rad: 0.20

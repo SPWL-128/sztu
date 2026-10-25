@@ -1,5 +1,25 @@
 # 3D 导航参数（nav3d 适配层；M2 使用）
 schema_version: 1
+
+skill:
+  goal_timeout_s: 180.0
+  localization_timeout_s: 2.0
+  localization_confidence_min: 0.50
+  arrival_position_tolerance_m: 0.30
+  # nav3d's trajectory poses carry identity orientation, so M2 does not enforce
+  # fine yaw; M4/M5 add the final in-place alignment.
+  arrival_yaw_tolerance_rad: 3.15
+  floor_z_tolerance_m: 0.20
+  nav3d_action: nav3d/navigate_to_pose
+  state_topic: navigation/state
+
+localization_guard:
+  # Reject >0.3 m instantaneous jumps and report LOCALIZATION_LOST.
+  max_jump_m: 0.30
+  grace_s: 2.0
+  min_interval_s: 0.20
+  lost_grace_s: 2.0
+
 planner:
   mode: 3d
   traversability: ground
@@ -11,13 +31,19 @@ planner:
   use_octomap_map: false
 
 map:
-  pcd_path: maps/exp6_prior_with_furniture.pcd
+  # Per-floor default from config/map_build.yaml; the launch overrides this with
+  # maps/exp6_nav_<floor>.pcd.  This value is only a fallback.
+  pcd_path: maps/exp6_nav_F1.pcd
   frame_id: map
-  occupancy_grid_min_z: 0.2
+  occupancy_grid_min_z: 0.2      # 相对本层 surface_z；launch 负责相加
   occupancy_grid_max_z: 0.9
 
 local_grid:
-  enabled: true
+  # M2.1 acceptance uses the static collision-consistent map.  The nav3d bridge
+  # now keeps the local grid as an immutable snapshot, so the action worker
+  # thread no longer races with the pointcloud callback; a local-grid smoke test
+  # is run separately.  Dynamic obstacle avoidance is not a M2.1 gate.
+  enabled: false
   resolution: 0.2
   ray_clearing: true
   max_observation_age_sec: 5.0
@@ -27,12 +53,15 @@ controller:
   control_dt: 0.1
   max_speed: 0.30
   max_yaw_rate: 0.30
-  goal_tolerance: 0.20
+  goal_tolerance: 0.10
   motion_model: diff_drive
   command_frame: body
 
 safety:
-  enabled: true
-  local_replan_enabled: true
+  # M2 uses the static injected map.  The vendored safety monitor immediately
+  # replans on this map, so disable it until the trigger is diagnosed; the
+  # static map still prevents table/bin collisions.
+  enabled: false
+  local_replan_enabled: false
   emergency_stop_horizon: 0.35
   replan_cooldown_sec: 1.0

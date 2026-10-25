@@ -89,9 +89,25 @@ bash scripts/stop_all.sh
 
 # FastRTPS 异常时
 rm -f /dev/shm/fastrtps_* /dev/shm/sem.fastrtps_*
+ros2 daemon stop
 ```
 
 > 启动前必须清场；连续重启 Gazebo 容易冷启动失败，停完后等 6 s。
+> `gazebo_ros2_control` 偶发卡在 `connected to service!! robot_state_publisher`：
+> 清 shm + 重启 daemon + 等 10 s；M2/M2.1/M2.2 仍可能复现，需在 `m1_bringup` 加健康检查/重试。
+
+```bash
+# M2/M2.1 单机开发（不是验收）
+bash scripts/start_bg.sh m2_one \
+  ros2 launch exp6_bringup exp6_m2.launch.py gui:=false robot:=robot2
+# 看日志：odom anchor ready / M2_READY / ICP fitness
+tail -f logs/m2_one.log
+```
+
+> **M2.2（CHAMP）尚未落地**：导航腿控将改为 vendored CHAMP；在 PoC 通过前，
+> `exp6_m2.launch.py` 的行走/翻倒结果只作问题复现，不是 M2.2 验收。
+> PoC 命令与简单世界 launch 在实现后更新本节和 `验收步骤.md`；
+> 禁止用 `base_stabilizer`/写 base 位姿绕过。
 
 ### 6.1 GUI 查看建筑物内部
 
@@ -129,6 +145,8 @@ evidence/m<N>_<name>/<YYYYmmdd-HHMM>/
 |---|---|
 | M1 | ✅ `scripts/acceptance/m1_world.sh`、`tools/pick_furniture_poses.py`、`tools/gen_furniture_models.py`、`tools/entity_state_snapshot.py` |
 | M2 | `scripts/acceptance/m2_nav.sh`、`scripts/acceptance/m2_observability.sh`、`tools/inject_furniture_points.py`、`tools/replay_events.py`、`tools/diagnose_run.py` |
+| M2.1 | `scripts/acceptance/m2_1_map.sh`、`m2_1_localization.sh`、`m2_nav.sh`、`m2_observability.sh`、`m2_map_injection.sh`；地图源为碰撞 STL 的室内可见面 raycast（新图已生成，脚本待补） |
+| M2.2 | `scripts/acceptance/m2_2_locomotion.sh`（CHAMP PoC：站立/0.05/0.15 m/s/转向）；先独立简单世界，通过后集成 |
 | M3 | `scripts/acceptance/m3_perception.sh`、`tools/train_yolo_obb.py` |
 | M4 | `scripts/acceptance/m4_grasp.sh`、`tools/plan_grasp_stance.py` |
 | M5 | `scripts/acceptance/m5_mission.sh` |

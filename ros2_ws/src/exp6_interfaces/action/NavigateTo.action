@@ -1,0 +1,17 @@
+# Goal
+string task_id
+geometry_msgs/PoseStamped target
+float32 position_tolerance
+float32 yaw_tolerance
+bool require_stationary
+
+---
+# Result
+bool success
+string error_code
+geometry_msgs/Pose final_pose
+
+---
+# Feedback
+string state
+float32 distance_remaining

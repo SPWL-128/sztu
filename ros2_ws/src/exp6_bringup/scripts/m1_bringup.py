@@ -61,6 +61,7 @@ class M1Bringup(Node):
         self.declare_parameter("layout", str(config_dir / "world_layout.yaml"))
         self.declare_parameter("robots", str(config_dir / "robots.yaml"))
         self.declare_parameter("bringup_config", str(config_dir / "bringup.yaml"))
+        self.declare_parameter("profile", "m1")
         self.declare_parameter("run_id", os.environ.get("EXP6_RUN_ID", ""))
         self.declare_parameter("test_id", os.environ.get("EXP6_TEST_ID", ""))
         self.declare_parameter("case", os.environ.get("EXP6_CASE", "m1_world"))
@@ -291,12 +292,17 @@ class M1Bringup(Node):
         self.get_logger().info(
             f"{robot['id']}: robot_state_publisher pid={process.pid}")
 
-    def _spawn_robots(self, robots: list[dict], config: dict) -> None:
+    def _spawn_robots(self, robots: list[dict], config: dict, profile: str,
+                      layout: dict) -> None:
         description = Path(get_package_share_directory("go2_piper_description"))
         controllers_yaml = description / "config" / "controllers.yaml"
         generator = Path(__file__).with_name("gen_robot_sdf.py")
         model_dir = self.logs_dir / self.run_id / "models"
         model_dir.mkdir(parents=True, exist_ok=True)
+        surfaces = {
+            floor["id"]: float(floor["surface_z"])
+            for floor in layout.get("floors", [])
+        }
         for robot in robots:
             entity = robot["entity"]
             sdf = model_dir / f"{entity}.sdf"
@@ -307,12 +313,19 @@ class M1Bringup(Node):
                 "--frame-prefix", robot["frame_prefix"],
                 "--controllers", str(controllers_yaml),
                 "--out", str(sdf),
+                "--profile", profile,
+                "--target-z", str(
+                    surfaces.get(robot["floor"], 0.0) + 0.305),
             ], check=True)
             self.start_robot_state_publisher(robot, sdf.with_suffix(".urdf"))
             self.spawn(entity, sdf, robot["spawn"], namespace=robot["namespace"])
 
     def run(self) -> int:
-        config = yaml.safe_load(self.bringup_path.read_text(encoding="utf-8"))["m1"]
+        profile = str(self.get_parameter("profile").value)
+        bringup = yaml.safe_load(self.bringup_path.read_text(encoding="utf-8"))
+        if profile not in bringup:
+            raise RuntimeError(f"bringup config has no section: {profile}")
+        config = bringup[profile]
         layout = yaml.safe_load(self.layout_path.read_text(encoding="utf-8"))
         robots = yaml.safe_load(self.robots_path.read_text(encoding="utf-8"))["robots"]
         robot_filter = {
@@ -327,7 +340,7 @@ class M1Bringup(Node):
             "run.start", critical=True,
             data={"phase": "bringup", "layout": str(self.layout_path),
                   "robots": [robot["id"] for robot in robots],
-                  "profile": config.get("profile", "minimal")},
+                  "profile": profile},
         )
         try:
             self._pause()
@@ -335,7 +348,7 @@ class M1Bringup(Node):
             self._client(GetEntityState, "/gazebo/get_entity_state",
                          config["service_timeout_s"])
             self._spawn_layout(layout, config)
-            self._spawn_robots(robots, config)
+            self._spawn_robots(robots, config, profile, layout)
             for entity in self.entities:
                 result = self.entity_state(entity)
                 if not result.success:
@@ -385,6 +398,7 @@ def main(args=None) -> int:
     try:
         return node.run()
     finally:
+        node.logger.close()
         node.destroy_node()
         rclpy.shutdown()
 

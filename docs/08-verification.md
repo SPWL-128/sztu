@@ -83,7 +83,13 @@ evidence/m<N>_<name>/<YYYYmmdd-HHMM>/
 | M1 | 30 s XY 漂移 | < 5 cm | entity state t0/t30 |
 | M1 | 控制器 active | 9/9 | controller_manager ListControllers |
 | M1 | 命名空间 | 无裸 `/cmd_vel` `/odom` `/scan`；三机 controller_manager 存在 | `ros2 topic/node list` |
+| M2.1 | 地图与真实 Lidar 对齐 | 每层有来源/覆盖率/对齐报告；无跨层/墙外主面 | 新图 + 单帧点云最近邻统计 |
+| M2.1 | 定位 XY / yaw（静止+运动） | < 0.15 m / 10°，无 >0.3 m 瞬跳 | `/localization_3d` vs `/odom_ground_truth` |
 | M2 | 定位 XY / yaw | < 0.15 m / 10° | `/localization_3d` vs `/odom_ground_truth` |
+| M2.2 | 站立 30 s | roll/pitch < 5°，无 attitude guard，yaw 漂移 < 2° | 真值/IMU |
+| M2.2 | 直行 0.05 / 0.15 m/s | 位移 ≥ 0.30 / 0.80 m；侧向 < 0.15 m；roll/pitch < 10°；不翻 | 真值 |
+| M2.2 | 原地转向 0.2 rad/s | yaw 变化 > 0.5 rad；不翻 | 真值 |
+| M2.2 | 集成导航 | F2 3 目标；M2 9/9；XY < 0.3 m；无碰撞 > 0.15 m | 真值 |
 | M2 | 导航到达率 | 9/9（三层各 3） | 真值终点 vs 目标 |
 | M2 | 终点 XY 误差 | < 0.3 m | 真值 |
 | M3 | mAP50 | ≥ 0.90 | 验证集 |
@@ -135,6 +141,8 @@ evidence/m<N>_<name>/<YYYYmmdd-HHMM>/
 | M6 使用跨层任务 | 与一狗一层约束冲突 | M6 `allow_cross_floor=false`；跨层只在 M9 |
 | 挑选随机布局 seed | 结果不可信 | 固定种子集，seed 写入 evidence |
 | 用 `diagnosis.json` 作为 PASS 条件 | 诊断可能误报/漏报 | 只用真值与 entity state 判定 |
+| `base_stabilizer` / `SetWorldPose` 写 base 位姿 | 运动学假步态，导航结果不反映腿 | 禁止；M2.2 必须用 CHAMP + 物理接触 |
+| 用 WBC policy/demo trot 的站立/调参代替行走 | 能站不等于能走 | M2.2 真值站立/直行/转向 + 9/9 |
 
 ### 4.2 运行断言
 
@@ -150,6 +158,10 @@ evidence/m<N>_<name>/<YYYYmmdd-HHMM>/
 - M6：`allow_cross_floor` 必须为 false；任何跨层移动都算违规。
 - M9.1：跨层任务必须来自任务板，且狗确实通过坡道到达；禁止 teleport/把狗放到目标层。
 - M9.2：Gate 1 未通过不得继续 Gate 2；失败要写负结果，不得用日志宣称成功。
+- M2.2：`/cmd_vel` 必须进入 CHAMP 腿控；不得有 `base_stabilizer`/写 base 位姿的插件；
+  `locomotion/ready` 为 true 才允许发导航目标；`locomotion/status=FAULT` 时导航中止并报
+  `LOCO_FAULT`/`LOCO_FALL`。站立/直行/转向全部用真值判定，`locomotion/*` 与事件只作诊断。
+- M2.2 PoC 失败时不得改判为 PASS；要么讨论 B2+Z1 + CHAMP，要么把导航记录为运控阻塞。
 
 ## 5. 独立运行验收（M8）
 
@@ -181,8 +193,15 @@ evidence/m<N>_<name>/<YYYYmmdd-HHMM>/
 | `tools/pick_furniture_poses.py` | ✅ 可用（生成/校验） |
 | `tools/gen_furniture_models.py` | ✅ 可用 |
 | `tools/entity_state_snapshot.py` | ✅ 可用（仅验收/监控） |
+| `scripts/acceptance/m2_1_map.sh` | ⬜ M2.1（新图来源/对齐/覆盖率） |
+| `scripts/acceptance/m2_1_localization.sh` | ⬜ M2.1（三层静止+运动） |
+| `scripts/acceptance/m2_2_locomotion.sh` | ⬜ M2.2（CHAMP 站立/直行/转向 PoC） |
+| `scripts/acceptance/m2_nav.sh` | ⬜ M2（9/9） |
+| `scripts/acceptance/m2_map_injection.sh` | ⬜ M2/M2.1 |
 | `scripts/check_no_cheats.sh` | ⬜ M2 |
 | `scripts/acceptance/m2_observability.sh` | ⬜ M2 |
+| `tools/build_collision_nav_map.py` | ✅ M2.1（碰撞 STL raycast） |
+| `tools/analyze_arm_com.py` | ✅ M2.2（URDF CoM/三足支撑分析） |
 | `tools/replay_events.py` | ⬜ M2 |
 | `tools/diagnose_run.py` | ⬜ M2 |
 | M2–M9 验收脚本 | ⬜ 随里程碑交付 |

@@ -28,8 +28,14 @@ cleanup
 rm -f "$SIM_LOG" "$SIM_PGID"
 
 # 1) 静态布局校验（PCD 自由区/桌面/观察点/出生点）
+# M2.1 起优先使用 exp6 自有 shell 地图；不存在时退回旧先验图。
+VALIDATION_PCD="${EXP6_VALIDATION_PCD:-$ROOT/maps/exp6_nav_shell_all.pcd}"
+if [ ! -f "$VALIDATION_PCD" ]; then
+  VALIDATION_PCD="$ROOT/maps/exp6_prior.pcd"
+fi
 if python3 "$ROOT/tools/pick_furniture_poses.py" \
   --validate-layout "$ROOT/config/world_layout.yaml" \
+  --pcd "$VALIDATION_PCD" \
   --out-json "$RAW_DIR/layout_validation.json" >>"$LOG_DIR/commands.log" 2>&1; then
   record "layout_validation" PASS "config/world_layout.yaml"
 else

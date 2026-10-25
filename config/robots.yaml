@@ -21,7 +21,7 @@ robots:
     bin_id: bin_green_f2
     model: exp6_go2_piper
     controller_manager: /robot2/controller_manager
-    spawn: [-0.5, -2.5, 1.9051, -0.785]   # F2 surface 1.5651 + 0.34
+    spawn: [2.6, -4.4, 1.9051, 3.1416]   # F2 observation room; surface 1.5651 + 0.34
   - id: robot3
     entity: go2_piper_3
     namespace: /robot3
@@ -30,4 +30,4 @@ robots:
     bin_id: bin_blue_f3
     model: exp6_go2_piper
     controller_manager: /robot3/controller_manager
-    spawn: [7.0, -1.0, 3.4195, 4.441]   # F3 surface 3.0795 + 0.34
+    spawn: [6.0, -3.4, 3.4195, -1.5708]   # F3 observation room; surface 3.0795 + 0.34

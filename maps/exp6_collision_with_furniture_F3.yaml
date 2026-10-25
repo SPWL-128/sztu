@@ -1,0 +1,39 @@
+schema_version: 1
+file: maps/exp6_collision_with_furniture_F3.pcd
+source_pcd: maps/exp6_collision.pcd
+frame_id: map
+units: m
+original_points: 560383
+injected_points: 6504
+total_points: 566887
+injected_objects:
+- id: table_f3_a
+  type: table
+  model: models/exp6_table/model.sdf
+  pose:
+  - 6.0
+  - -4.6
+  - 3.0795
+  - 3.1416
+  map_offset_xy:
+  - 0.0
+  - 0.0
+- id: bin_blue_f3
+  type: bin
+  model: models/exp6_bin_blue/model.sdf
+  pose:
+  - 8.2
+  - -6.4
+  - 3.0795
+  - 0.7854
+  map_offset_xy:
+  - 0.0
+  - 0.0
+fill_step_m: 0.02
+floor_crop: F3
+alignment_xy:
+- 0.0
+- 0.0
+generated_at: '2026-10-25T17:32:27+08:00'
+git_commit: 5d0cf83
+usage: M2 nav3d planning and open3d_loc localization map

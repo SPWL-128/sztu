@@ -1,0 +1,20 @@
+# Per-robot velocity arbitration. Topics are relative so the node namespace
+# resolves them to /robotN/*; the mux output is the only /robotN/cmd_vel.
+schema_version: 1
+
+twist_mux:
+  ros__parameters:
+    use_sim_time: true
+    topics:
+      estop:
+        topic: cmd_vel_estop
+        timeout: 0.5
+        priority: 100
+      fine:
+        topic: cmd_vel_fine
+        timeout: 0.5
+        priority: 50
+      nav3d:
+        topic: cmd_vel_nav3d
+        timeout: 0.5
+        priority: 10

@@ -5,17 +5,34 @@
 
 ## 1. 当前里程碑
 
-**M1 世界与静态资产 — ✅ 通过（2026-10-25）**
+**M2 单机 3D 导航 — 🟨 未通过；M2.1 地图/定位主体完成，M2.2 运控修复门待做。**
 
-- 交付：`Building.world`/mesh/先验 PCD 落地；桌/筐/三色方块/可见+碰撞地板覆盖层模型；
-  PCD 自由区分析 + 三层真实布局；三条 Go2+Piper 最小控制器栈 bring-up；
-  `m1_world.sh` 真值验收。
-- 验收：`evidence/m1_world/20261025-1344/summary.json`（4/4 checks PASS，commit `ba13571`）。
-- 关键指标：22/22 实体；3/3 站立；最大站高误差 3.75 mm；最大倾角 1.97°；
-  30 s 最大 XY 漂移 11.68 mm；家具/方块漂移 0；控制器 9/9 active；裸话题/缺失节点 0。
-- 下一个里程碑：**M2 单机 3D 导航**（平台包已在 M1 vendoring，M2 补 FAST-LIO/open3d_loc/nav3d/
-  twist_mux、传感器插件、完整 WBC 与 `NavigateTo`）。
-- M0 基线仍有效：95/95，`evidence/m0_repo/20261025-1345/summary.json`；M1 会话末已重跑。
+本轮已完成 M2 的实现性工作，但**没有通过 M2 验收，不产出 PASS 证据**：
+
+- 已落地：FAST-LIO、open3d_loc、nav3d core/bridge、twist_mux、完整 WBC、
+  `exp6_interfaces/NavigateTo`、`exp6_navigation`（导航/健康监控）、单机 M2 launch、
+  事件日志异步化。
+- **M2.1 当前结果（开发性，待 evidence）**：
+  - 3/3 新地图从 `Building_collision.stl` 生成（`maps/exp6_nav_F1/F2/F3.pcd`）；
+  - 新图上布局/导航目标校验 **0 失败**；F2 地图与真实激光帧对齐 NN 中位 7.1 cm；
+  - F2 定位平均 XY **0.10 m** / 最大 **0.115 m**、yaw **0.75°**（IMU 初始朝向 + open3d yaw 约束）；
+  - nav3d action 线程快照+锁修复已编译；`NavigateTo` 已统一 `map` 帧。
+- **M2.2 新增（2026-10-25，ADR-0014）**：剩余阻塞是物理步态，不是地图/定位。
+  WBC policy/demo trot 不适配 Go2+Piper 质量；收臂后能站（roll -0.3°、pitch 1.7°），
+  但一给速度就翻；Unitree Gazebo 不提供高层 walking。决定用 vendored **CHAMP** 替换导航腿控，
+  先做独立 PoC，通过后再集成。
+- 结论：M2 仍以原有 9/9 为最终通过条件；M2.1/M2.2 都不能替代 M2。
+  M3 在 M2/M2.1/M2.2 通过前不得启动集成。
+
+**M1 世界与静态资产 — ✅ 通过（2026-10-25），但布局证据需更新。**
+
+- 原验收：`evidence/m1_world/20261025-1344/summary.json`（4/4 checks PASS，commit `ba13571`）。
+- 注意：为缩短 F2/F3 导航路径，`config/robots.yaml` 的 robot2/robot3 出生点已改到
+  各自桌子的观察点房间；M1 的旧三维布局证据不再对应当前出生点。M2.1 已在新图上完成
+  布局/目标校验（0 失败），但仍需重跑必要的 M1 检查并重新生成证据或明确记录变更。
+
+**M0 工程基线**：仍有效，`evidence/m0_repo/20261025-1345/summary.json`（95/95）。
+**M3 视觉**：**未开始，禁止启动集成**；离线数据/模型准备可与 M2.2 并行，但不能进入导航验收。
 
 ## 2. 环境快照
 
@@ -24,12 +41,11 @@
 | OS | Ubuntu 22.04.5 LTS，kernel 6.8.0-138 | 2026-10-25 |
 | ROS | Humble | 2026-10-25 |
 | Gazebo | 11.10.2 Classic | 2026-10-25 |
-| CPU 核数 / 内存 | 16 核 / 15.5 GB（采集时 available 7.6 GB） | 2026-10-25 |
+| CPU / 内存 | 16 核 / 15.5 GB（采集时 available 7.6 GB） | 2026-10-25 |
 | GPU | RTX 4060 Laptop 8 GB，驱动 580.178.04 | 2026-10-25 |
 | Python | 3.10.12；open3d 0.14.1；numpy 1.26.4；PyYAML 5.4.1；scipy 1.8.0；torch 2.2.2+cpu；ultralytics 8.3.0 | 2026-10-25 |
 | ROS_DOMAIN_ID | 92（exp6 独占） | 已约定 |
 | GAZEBO_MASTER_URI | http://localhost:11360（exp6 独占） | 已约定 |
-| 工作空间 | `ros2_ws/` | — |
 
 环境原始快照：`evidence/env/20261025-0056/env.txt`。
 
@@ -38,77 +54,125 @@
 | 里程碑 | 状态 | 证据 |
 |---|---|---|
 | M0 工程基线 | ✅ PASS | `evidence/m0_repo/20261025-1345/summary.json` |
-| M1 世界与静态资产 | ✅ PASS | `evidence/m1_world/20261025-1344/summary.json` |
-| M2 单机 3D 导航 | ⬜ 未开始 | — |
-| M3 视觉 6D | ⬜ 未开始 | — |
+| M1 世界与静态资产 | ✅ PASS（布局证据待更新） | `evidence/m1_world/20261025-1344/summary.json` |
+| M2 单机 3D 导航 | 🟨 未通过 | 无；开发性结果不写入 `evidence/` |
+| M2.1 导航地图与定位修复 | 🟨 进行中：地图/定位主体完成，导航被运控阻塞 | 目标路径 `evidence/m2_1_nav/` |
+| M2.2 步态运控替换与导航恢复 | ⬜ 未开始（先做 CHAMP PoC） | 目标路径 `evidence/m2_2_locomotion/` |
+| M3 视觉 6D | ⬜ 未开始（M2/M2.1/M2.2 通过前不得集成） | — |
 | M4 抓取 | ⬜ 未开始 | — |
 | M5 单机闭环 | ⬜ 未开始 | — |
 | M6 多机协同 | ⬜ 未开始 | — |
 | M7 自建地图 | ⬜ 未开始 | — |
 | M8 收尾 | ⬜ 未开始 | — |
 
-## 4. 已冻结的决策
+## 4. 已冻结/新增的决策
 
 1. 单 Gazebo + 每机命名空间 + 分步上机（1→2→3）。
-2. 早期使用"先验 PCD + 注入家具点"，后期切换自建地图。
-3. 视觉基线 YOLOv8n-OBB + 深度 + 立方体拟合，8 cm 方块；YOLO11n-OBB 仅作 A/B。
+2. 早期使用“先验 PCD + 注入家具点”，后期切换自建地图；**M2.1 起旧先验 PCD 只作对照**，
+   主图改为 exp6 碰撞一致地图（ADR-0013）。
+3. 视觉基线 YOLOv8n-OBB + 深度 + 立方体拟合；M3 集成必须等 M2/M2.1/M2.2 通过。
 4. 抓取使用运行时 fixed joint 直接吸附；禁止摩擦与 teleport。
 5. 三层颜色：F1 红、F2 绿、F3 蓝；一狗一层。
 6. 依赖全部 vendored，exp6 独立构建运行。
-7. 抓取站位由检测到的方块 6D 位姿计算（`/grasp/plan_stance`），不再用桌面固定偏移（ADR-0007）。
-8. 复用边界：exp4 只复用平台资产，基础任务重做；exp4.2 的 A1+RL 只作爬楼参考，不进入运行时（ADR-0008）。
-9. 可观测性：预先定义结构化 JSONL 事件；日志只做诊断/回放，不作验收判据（ADR-0009、`docs/09-observability.md`）。
-10. 协同边界：M6 一狗一层，做协调并行 + 同层再分配；运行时跨层选狗、坡道/楼梯扩展放 M9（ADR-0010）。
-11. 诊断优先：事件 schema v2 + 事件契约 + `diagnose_run` + `diagnosis.json`；仿真测试优先，离线单测从简；诊断不作验收判据（ADR-0011）。
-12. M1 最小控制器栈：PD 控制器保持腿部 contract 姿态 + 临时 `arm_hold`；WBC/机械臂控制留 M2（ADR-0012）。
-13. 碰撞楼面对齐：视觉/PCD 可站立面 0.0605 / 1.5651 / 3.0795 m；碰撞 STL 低 6–10 cm，
-    M1 增加可见+碰撞地板覆盖层，顶面与布局楼面一致，并遮住原视觉楼面偏差。
-14. 每机独立 SDF + FQN 键 controllers YAML + 每机 `robot_state_publisher`；
-    启动顺序为暂停 spawn → load/configure → 解除暂停 → activate → arm hold。
-15. M1 生成 SDF 时移除 grasp/base force assist/传感器插件；M2/M4 再启用并按命名空间参数化。
-16. M1 事件只落地 `exp6_common` schema v2 写入与 `run.start/run.end/error`；replay/diagnose 留 M2。
+7. 抓取站位由检测到的方块 6D 位姿计算（ADR-0007）。
+8. 复用边界：exp4 只复用平台资产，基础任务重做；exp4.2 的 A1+RL 只作爬楼参考（ADR-0008）。
+9. 可观测性：JSONL 事件只做诊断/回放，不作验收判据（ADR-0009、ADR-0011）。
+10. 协同边界：M6 一狗一层，做协调并行 + 同层再分配；跨层/楼梯放 M9（ADR-0010）。
+11. 诊断优先：事件 schema v2 + 契约 + `diagnose_run`；仿真测试优先，离线单测从简（ADR-0011）。
+12. M1 最小控制器栈（ADR-0012）。
+13. **M2.1 导航地图/定位修复门**：M2 未通过时允许启动；M2.1 不是新能力，
+    M2 仍以 9/9 为最终门；地图必须 exp6 自有且与碰撞几何一致（ADR-0013）。
+14. **WBC 底盘状态**：`/<ns>/odom_world` 使用 Gazebo p3d（平台状态，仅 WBC/机械臂）；
+    `odom_ground_truth` 只用于验收；M2.1 需验证 `body→base` 与 open3d 帧契约。
+15. **WBC/手臂姿态（历史 + M2.2 更新）**：M1/M2 曾要求 `startup_target` 使用 M1 展示臂姿、
+    不能全零；M2.2 起导航改用收拢臂姿 `[-0.8, 0.5, -0.4, -0.8, 0.6, 1.0]`，
+    M1 展示/抓取臂姿只用于 M1/M4；WBC policy 退出导航腿控。
+16. **nav3d local grid**：action + local grid 段错误已用快照+锁修复（待压测）；
+    M2.1/M2.2 默认仍关闭 local grid，文档不得宣称动态避障已实现；压测通过后再启用。
+17. **M2.2 运控替换**：导航腿控改用 vendored **CHAMP**（BSD-3，模型驱动），保留 Go2+Piper
+    平台与 M1/M2.1 资产；先做独立 PoC，通过后再集成（ADR-0014）。
+18. **导航收臂姿**：`[-0.8, 0.5, -0.4, -0.8, 0.6, 1.0]`；导航时保持低重心收拢，
+    M4/M5 抓取前由 arm IK 展开；展示/抓取臂姿不得用于导航。
+19. **禁止运动学底盘**：不得使用 `base_stabilizer` 或任何按 `/cmd_vel` 积分并
+    `SetWorldPose` 的插件；CHAMP 必须靠物理接触行走；真值不得进控制链。
+20. **CHAMP 集成边界**：只控 12 腿；禁用其 state estimation/odom/TF；全局定位继续用
+    FAST-LIO + open3d `map→base`；新增 `locomotion/status`/`ready` 就绪契约。
+21. **M2.2 门**：PoC（站立/0.05/0.15 m/s/转向）通过后，才允许改 exp6 主线；
+    M2 仍以 9/9 为最终门；M3 集成必须等 M2/M2.1/M2.2 通过。
 
 详见 `docs/adr/`。
 
-## 5. 阻塞与风险
+## 5. 当前代码/工作区状态
+
+- 分支：`feat/m2-nav`（相对 `main` 有大量未提交改动）。
+- 尚未 commit、未打 tag；`git status` 不干净。
+- 已新增/修改的主要文件：
+  - `ros2_ws/src/FAST_LIO_ROS2`（frame_prefix 参数化）
+  - `ros2_ws/src/open3d_loc`（配置参数化）
+  - `ros2_ws/src/nav3d`（core/tools/bridge；bridge 增加 `action_name`；
+    `core`/`tools` 加 `COLCON_IGNORE` 防止 colcon 当独立包）
+  - `ros2_ws/src/exp6_interfaces`（`NavigateTo.action`，含 `task_id`）
+  - `ros2_ws/src/exp6_navigation`（导航服务端、runtime monitor、body_to_base）
+  - `exp6_bringup`（M2 profile、传感器、odom_world、force assist、M2 launch）
+  - `go2_piper_description`（odom_world p3d、force assist 参数化）
+  - `config/fastlio.yaml`、`open3d_loc.yaml`、`twist_mux.yaml`、`wbc.yaml`、
+    `nav_targets.yaml`、`map_alignment.yaml`；`config/map_offsets.yaml` 已从运行时移除
+  - **M2.1 新增/修改**：
+    - `config/map_build.yaml`、`maps/exp6_nav_F1/F2/F3.pcd` + `_shell` + merged 元数据
+    - `tools/build_collision_nav_map.py`（碰撞 STL 室内可见面 raycast）
+    - `tools/analyze_arm_com.py`（URDF 静态 CoM/三足支撑分析）
+    - `open3d_loc`：`assume_odom_child_is_base=false`、IMU yaw 约束、
+      `tracking_correspondence_multiplier`、跟踪/初始化 ICP 参数拆分
+    - `nav3d_ros2_bridge`：local grid/map 快照 + 状态锁 + `planning_mutex`
+    - `exp6_navigation/navigate_server.py`：TF `map→base`、`map` 帧、跳变保护、`nav.requested`
+    - `wbc_node.py`：yaw 误差 ±π 归一化（修 360° 自旋）；`navigation_arm_pose`
+    - `config/locomotion.yaml`、`docs/adr/0014-m2.2-champ-locomotion.md`
+  - **WBC 默认状态（仅站立，不是导航）**：`config/wbc.yaml` 已恢复到“收臂 + demo trot
+    + 原始站姿 + 60/40 N 平面辅助”的稳定站立配置（roll -0.3°、pitch 1.7°）；
+    行走仍会翻，M2.2 将用 CHAMP 替换导航腿控。不要把这套配置当 M2/M2.2 行走通过。
+  - `docs/adr/0013-m2.1-map-localization-repair.md`
+- 新会话开始先 `git status`、`git diff --stat`，不要把开发性日志当证据。
+
+## 6. 阻塞与风险
 
 | 项 | 状态 | 说明 |
 |---|---|---|
-| 硬件基线 | 已采集 | 16 核 / 15.5 GB / RTX 4060 8 GB；`evidence/env/20261025-0056/env.txt` |
-| 家具坐标 | 已冻结 | M1 PCD 自由区 + 布局校验 PASS；`config/world_layout.yaml` |
-| 3 机资源 | M1 已验证，M6 仍高风险 | M1 最小栈（无传感器/WBC）RTF≈1.0；M6 全栈需降载 |
-| 多机命名空间改造 | M1 已验证平台层 | 三机 `/robotN` + 独立 controller_manager/RSP；M6 再做协同全面验证 |
-| 视觉/碰撞楼面不一致 | 已修复 | 可见+碰撞地板覆盖层对齐布局楼面；M9 楼梯口需开孔 |
-| 事件 `sim_time` | 已知限制 | 短生命周期 `m1_bringup` 事件 sim_time=0；M2 常驻节点校准 |
-| WBC/传感器 | 已延后 | M1 明确不启动；M2 启用完整 WBC 与 Livox/相机插件 |
-| exp4 基础任务质量 | 已决策 | 检测/抓取/任务链路不复用，按 ADR-0003/0007 重做 |
-| exp4.2 与 exp6 的差异 | 已隔离 | A1+RL 的机型/世界高度/策略与 Go2+Piper 不同，仅作参考，不进入运行时 |
-| 事件日志开销/膨胀 | 设计约束 | 事件驱动、低采样、异步写、按 64 MB 轮转；M6 对比开启/关闭实时因子 |
-| 一狗一层时分配空间有限 | 已明确边界 | M6 只做同层队列/再分配；运行时跨层选狗放 M9；不把 M6 宣传成物理协作 |
-| M9 跨层风险 | 可选扩展 | M9.1 坡道优先；M9.2 楼梯按 Gate，可能失败；不进入主线验收 |
-| 诊断误报/漏报 | 设计约束 | 契约写错或事件缺失会误诊；用失败用例校准 + `log.dropped` → UNKNOWN |
-| 仿真反馈慢 | 验证策略 | 仿真+诊断优先，但保留日志 schema/契约/纯函数最小离线测试；不追求覆盖率 |
+| 旧先验 PCD 与 exp6 碰撞几何不一致 | **已解决（开发性）** | M2.1 新图 3/3；F2 对齐 NN 中位 7.1 cm；布局/目标校验 0 失败；待 evidence |
+| open3d 运动 ICP | 已改善 | IMU 初始 yaw + yaw 约束 + 跟踪参数收紧后 F2 平均 0.10 m；A/B 与 F1/F3 仍待测 |
+| nav3d action + local grid | 已修复（待压测） | 快照+锁+`planning_mutex` 已编译；local grid 默认仍关闭，M2.2 后压测 |
+| nav3d 终点 yaw | 已知限制 | 轨迹姿态为单位四元数，M2 放宽 yaw；精细对齐留 M4/M5 |
+| **物理步态（WBC policy/demo trot）** | **阻塞 M2/M2.1** | policy 不适配 Piper 质量；demo trot 能站不能走；M2.2 用 CHAMP PoC 解决 |
+| WBC 站立 | 站立已修复 | 收臂姿 + demo trot 站立 roll -0.3°、pitch 1.7°；但行走翻倒，不能算通过 |
+| WBC yaw 补偿 ±π 未归一化 | 已修复 | 启动时曾整圈自旋；改为 `atan2(sin,cos)`；M2.2 若退役 WBC 需保留记录 |
+| twist_mux estop | 已修复 | `timeout: 0.0` 被当作 None，长期屏蔽所有输入；改 0.5 s |
+| gazebo_ros2_control 偶发卡死 | 已知 | 卡在向 RSP 取 URDF；清 `/dev/shm/fastrtps_*`、重启 ROS daemon、延长超时 |
+| F2/F3 布局变更 | 已校验 | 新图上布局/目标 0 失败；M1 旧证据仍需重跑/记录 |
+| 事件日志 | 部分完成 | M2 异步/close/ring buffer 已改；replay/diagnose 仍待 M2.1 |
+| M3 提前集成 | 禁止 | M2/M2.1/M2.2 通过前不启动视觉/抓取/任务闭环 |
 
-## 6. 下一步（按顺序）
+## 7. 下一步（M2.2，按顺序）
 
-1. **M2 单机 3D 导航**：导入 FAST-LIO、open3d_loc、nav3d、twist_mux；启用 Livox/相机插件与完整 WBC；
-   每机 `robot_state_publisher` + TF 已就绪；实现 `exp6_navigation` 的 `NavigateTo`、定位自检、超时/取消。
-2. M2 先过 observability gate：实现 `tools/replay_events.py`、`tools/diagnose_run.py`；
-   用一次成功 + 一次强制失败验证第一个异常点；仍不以事件/诊断判 PASS。
-3. M2 导航验收：三层各 3 个目标、真值终点误差 <0.3 m；定位 XY <0.15 m / yaw <10°。
-4. M3 视觉 6D、M4 抓取站位与吸附、M5 单机闭环按路线图推进；M4 前先做
-   `exp6_grasp_planner` 纯几何内核与 `tools/plan_grasp_stance.py`。
-5. M6 按 ADR-0010 做同层任务队列、共享地图、桌/筐互斥、故障注入再分配；
-   M9 可选扩展先 M9.1 坡道，M9.2 楼梯按 Gate。
-6. M2 复查 M1 遗留：事件 `sim_time`、base assist 的 `target_z`/话题命名空间、
-   grasp 服务与 `target_model`、`arm_hold` 替换、碰撞地板楼梯口开孔。
+1. **CHAMP PoC（先做，独立简单世界）**：
+   - 导入 CHAMP（BSD-3）+ ROS 2 Humble/Gazebo Classic 的 Go2 配置；
+   - 合并 Go2+Piper URDF，手臂保持收臂姿 `[-0.8,0.5,-0.4,-0.8,0.6,1.0]`；
+   - 站立 30 s、0.05/0.15 m/s 直行 10 s、0.2 rad/s 转向 5 s；
+   - 真值判定；通过后才允许改 exp6 主线。PoC 失败先停，不把 demo trot 调参当结论。
+2. **集成 CHAMP**：只控 12 腿；禁用 CHAMP state estimation/odom/TF；手臂由 arm hold/IK；
+   `/cmd_vel` 从 twist_mux 进 CHAMP；新增 `locomotion/status`/`ready`；更新 runtime monitor。
+3. **补 M2.1 剩余**：F1/F3 定位、`assume_odom_child_is_base` A/B、验收脚本、
+   `m2_1_map.sh`/`m2_1_localization.sh`/`m2_map_injection.sh`。
+4. **重跑导航**：F2 3 目标 → F1/F3 → `m2_nav.sh` 三层 9/9；
+   `m2_observability.sh` 成功 + 强制失败；证据写入 `evidence/m2_2_locomotion/`、`evidence/m2_nav/`。
+5. **文档/提交**：同步 `02-interfaces`、`07-issues`、roadmap、vendor manifest、
+   `验收步骤.md`；M2 通过后才更新 M2 为 ✅ 并进入 M3。
 
-## 7. 本次会话记录
+## 8. 本次会话记录
 
-- `notes/2026-10-23-scaffold.md` —— 脚手架决策、目录、验收命令、遗留问题。
-- `notes/2026-10-24-agents-and-grasp-point.md` —— 删除 `agent.md`、抓取站位计算契约、exp4.2 爬楼参考的边界。
-- `notes/2026-10-24-observability.md` —— 结构化事件日志规则、边界与落地文件。
-- `notes/2026-10-24-collaboration-and-m9.md` —— M6 协同边界、M9 跨层扩展、运行时选狗范围。
-- `notes/2026-10-24-diagnosis-first.md` —— 诊断优先、事件契约、schema v2、仿真优先验证策略。
-- `notes/2026-10-25-m1-world.md` —— M1 世界/模型/布局、最小控制器栈、碰撞楼面对齐与验收结果。
-- `验收步骤.md` —— 面向用户的 M1 GUI 目检清单与终端检查命令（不含测试日志）。
+- `notes/2026-10-23-scaffold.md`
+- `notes/2026-10-24-agents-and-grasp-point.md`
+- `notes/2026-10-24-observability.md`
+- `notes/2026-10-24-collaboration-and-m9.md`
+- `notes/2026-10-24-diagnosis-first.md`
+- `notes/2026-10-25-m1-world.md`
+- `notes/2026-10-25-m2-nav-blockers.md`（本轮 M2 实现、失败根因、M2.1 交接）
+- `notes/2026-10-25-m2.2-champ-decision.md`（M2.2 决策、CHAMP 调研、收臂姿/CoM 分析）

@@ -52,12 +52,25 @@ tasks:
 
   navigate:
     required_sequence:
+      - nav.requested
       - nav.goal_sent
       - nav.result
     invariants:
+      - "nav.goal_sent after nav.requested"
       - "nav.result is terminal"
     timeouts_s:
       nav.result: 180
+
+  locomotion:
+    required_sequence:
+      - locomotion.ready
+      - locomotion.command
+      - locomotion.result
+    invariants:
+      - "locomotion.command after locomotion.ready"
+      - "locomotion.result is terminal"
+    timeouts_s:
+      locomotion.result: 120
 
   grasp:
     required_sequence:

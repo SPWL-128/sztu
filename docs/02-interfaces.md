@@ -1,7 +1,10 @@
 # 接口契约（02-interfaces）
 
-> 版本：`v0.4-draft`（M0 冻结 v0.1；2026-10-24 增加抓取站位、M6/M9 协同与诊断契约，见 ADR-0007/0010/0011；
-> 2026-10-25 M1 只增加 bring-up 内部接口与 `config/bringup.yaml`，技能层契约不变；后续变更必须同步更新本文件并记录 ADR）
+> 版本：`v0.6-draft`（M0 冻结 v0.1；2026-10-24 增加抓取站位、M6/M9 协同与诊断契约，见 ADR-0007/0010/0011；
+> 2026-10-25 M1 只增加 bring-up 内部接口与 `config/bringup.yaml`；
+> 2026-10-25 M2 增加 `NavigateTo.task_id`、`odom_world` 与地图帧说明；
+> 2026-10-25 M2.1 冻结 `NavigateTo.target` 为 `map`、`localization_3d` 为 `map→base`（ADR-0013）；
+> 2026-10-25 M2.2 增加 CHAMP 步态运控的 `locomotion/status|ready` 契约（ADR-0014）
 >
 > 原则：**上层只依赖本文件**。底层包（nav3d、open3d_loc、go2_piper）的内部话题不视为契约，需要时由技能包做适配。
 
@@ -26,6 +29,8 @@
 - 不得把 `<ns>/grasp/plan_stance` 的输入替换成桌面先验或真值；输入必须是已稳定的检测位姿。
 - 不得把抓取站位写死为桌面固定偏移；导航目标必须来自 `stance_pose`。
 - 不得把方块 `SetEntityState` 到筐内；释放只能通过 detach + 重力。
+- 不得用 `base_stabilizer`/`SetWorldPose` 写 base 位姿；M2.2 的腿控必须靠 CHAMP + 物理接触。
+- 不得把 `odom_ground_truth`/`get_entity_state` 作为 CHAMP 或导航控制输入。
 
 ## 2. 全局话题
 
@@ -44,12 +49,14 @@
 | 话题 | 类型 | 说明 |
 |---|---|---|
 | `<ns>/joint_states` | `sensor_msgs/JointState` | 关节状态 |
-| `<ns>/odom_world` | `nav_msgs/Odometry` | Gazebo 世界系底盘里程（WBC/机械臂使用） |
+| `<ns>/odom_world` | `nav_msgs/Odometry` | Gazebo 世界系底盘里程（WBC/机械臂使用；M2 由 p3d 提供，非导航全局定位） |
 | `<ns>/odom_ground_truth` | `nav_msgs/Odometry` | **仅验收/监控**，禁止控制 |
-| `<ns>/cmd_vel` | `geometry_msgs/Twist` | twist_mux 唯一输出，进入 WBC |
+| `<ns>/cmd_vel` | `geometry_msgs/Twist` | twist_mux 唯一输出；**M2.2 起进入 CHAMP 腿控**（不再进入 WBC policy） |
 | `<ns>/cmd_vel_nav3d` | `geometry_msgs/Twist` | nav3d 轨迹跟踪输出 |
 | `<ns>/cmd_vel_fine` | `geometry_msgs/Twist` | 精细对准输出 |
 | `<ns>/cmd_vel_estop` | `geometry_msgs/Twist` | 安全/急停，最高优先级 |
+| `<ns>/locomotion/status` | `std_msgs/String` | M2.2 CHAMP 状态：`BOOTING/STANDING/WALKING/TURNING/FAULT`（状态桥输出） |
+| `<ns>/locomotion/ready` | `std_msgs/Bool` | M2.2 步态就绪；runtime monitor 使用，不依赖 WBC policy |
 | `<ns>/imu/data` | `sensor_msgs/Imu` | IMU |
 | `<ns>/livox/lidar` | `sensor_msgs/PointCloud2` | MID-360 点云 |
 | `<ns>/livox/imu` | `sensor_msgs/Imu` | MID-360 IMU |
@@ -62,12 +69,16 @@
 | 话题 | 类型 | 说明 |
 |---|---|---|
 | `<ns>/Odometry` | `nav_msgs/Odometry` | FAST-LIO 里程计（`camera_init→body`） |
-| `<ns>/cloud_registered` | `sensor_msgs/PointCloud2` | 配准后的点云（map 系） |
-| `<ns>/localization_3d` | `geometry_msgs/PoseStamped` | 全局定位位姿（`map` 系） |
+| `<ns>/cloud_registered` | `sensor_msgs/PointCloud2` | 配准后的点云（header 为 `<ns>/camera_init`，不是 `map`） |
+| `<ns>/localization_3d` | `geometry_msgs/PoseStamped` | 全局定位位姿，**冻结为 `map→base`**（M2.1/ADR-0013） |
 | `<ns>/localization_3d_confidence` | `std_msgs/Float32` | 定位置信度 |
-| `<ns>/initialpose` | `geometry_msgs/PoseWithCovarianceStamped` | 重定位注入 |
+| `<ns>/initialpose` | `geometry_msgs/PoseWithCovarianceStamped` | 重定位注入（M2.1 用 base IMU 落地 yaw 初始化） |
 
 TF 链：`map → <ns>/camera_init → <ns>/body → <ns>/base → ...`
+
+> M2.1 起 `localization_3d` 必须等于 TF `map→<ns>/base`；`assume_odom_child_is_base`
+> 的 A/B、IMU yaw 约束与跳变保护见 ADR-0013/0014。`/Odometry` 仍是 `camera_init→body`，
+> 不得当全局位姿。
 
 ### 3.3 3D 导航（nav3d 适配层）
 
@@ -89,6 +100,12 @@ TF 链：`map → <ns>/camera_init → <ns>/body → <ns>/base → ...`
 |---|---|---|
 | `<ns>/navigation/navigate` | `exp6_interfaces/action/NavigateTo` | 导航到某点并判定到达 |
 | `<ns>/navigation/state` | `std_msgs/String` | `IDLE/NAVIGATING/ARRIVED/FAILED` |
+
+> **M2.1 冻结**：`NavigateTo.target.header.frame_id` 必须为 `map`（空字符串按 `map` 处理）；
+> 目标、布局、抓取站位统一 `map`。`config/map_offsets.yaml` 已从运行时移除，
+> “world + map_offset”只作为历史记录，不得再使用。
+> nav3d action 服务端使用相对名 `nav3d/navigate_to_pose`（`action_name` 参数）；
+> local grid 默认关闭，不能宣称动态避障已实现（M2.2 后压测再决定）。
 
 ### 3.4 感知
 
@@ -137,7 +154,7 @@ M1 的三狗站立依赖以下底层接口。它们**不是**技能层契约；`
 |---|---|---|
 | `/robotN/controller_manager/{load,configure,switch,list}_controllers` | `controller_manager_msgs/srv/*` | 每机独立 controller_manager |
 | `/robotN/joint_states` | `sensor_msgs/JointState` | joint_state_broadcaster |
-| `/robotN/arm_position_controller/commands` | `std_msgs/Float64MultiArray` | M1 临时 arm hold；M2 由 WBC 替换 |
+| `/robotN/arm_position_controller/commands` | `std_msgs/Float64MultiArray` | M1 临时 arm hold；M2.2 由 arm hold/IK 使用（导航收拢、抓取前展开） |
 | `/robotN/policy_targets` | 平台内部 | PD 控制器 target（M2 WBC 使用） |
 | `/robotN/gripper/target` | 平台内部 | 夹爪目标（M4 使用） |
 | `/robotN/odom_ground_truth` | `nav_msgs/Odometry` | **仅验收/监控**，禁止控制 |
@@ -149,6 +166,8 @@ M1 的三狗站立依赖以下底层接口。它们**不是**技能层契约；`
 - `config/controllers.yaml` 的 `target_topic` / `gripper_target_topic` 使用相对名，
   在 `/robotN` 下解析为 `/robotN/policy_targets`、`/robotN/gripper/target`。
 - M1 不启动 WBC/传感器；M2 启用时仍应保持上述命名空间，不得回退到全局话题。
+- M2.2 起 CHAMP 只接收 `/robotN/cmd_vel` 并发布 12 腿关节轨迹；
+  WBC policy/demo trot 不再作为导航腿控；手臂由独立 arm hold/IK 控制。
 
 ## 4. 自定义消息/动作（`exp6_interfaces`）
 
@@ -178,10 +197,11 @@ string entity_hint               # 仅调试/验收可填；控制链路禁止�
 
 ```
 # goal
-geometry_msgs/PoseStamped target
+geometry_msgs/PoseStamped target    # frame_id 必须为 map（空串按 map）
 float32 position_tolerance       # m
 float32 yaw_tolerance            # rad
 bool require_stationary
+string task_id                   # 事件关联；为空时技能生成
 ---
 # result
 bool success
@@ -390,8 +410,11 @@ bool used_prior_fallback              # true 表示 approach 方向用了桌面�
 | `config/fleet.yaml` | 分配策略、超时、重试、互斥 TTL、看板频率 |
 | `config/mission.yaml` | 状态机阈值、观察距离、抓取站位计算（`grasp_point`）、放置高度、超时 |
 | `config/perception.yaml` | 权重、置信度、颜色过滤、稳定帧数、深度范围 |
-| `config/navigation.yaml` | nav3d 分辨率、容差、速度、重规划开关 |
-| `config/localization.yaml` | open3d_loc 初始位姿、频率、目标点数、置信阈值 |
+| `config/navigation.yaml` | nav3d 分辨率、容差、速度、重规划开关；主图路径 |
+| `config/localization.yaml` | open3d_loc 初始位姿、频率、目标点数、置信阈值、IMU yaw 约束 |
+| `config/map_build.yaml` | M2.1 碰撞 STL raycast 楼层 z 带、raycast 参数、家具注入 |
+| `config/locomotion.yaml` | M2.2 CHAMP 步态参数、CoM X、导航收臂姿、站立/直行/转向阈值 |
+| `config/wbc.yaml` | 历史 WBC/手臂 hold/IK；M2.2 起不参与导航腿控 |
 | `config/logging.yaml` | 事件级别、采样、轮转、事件白名单、关键事件、ring buffer、真值日志限制 |
 | `config/event_contracts.yaml` | 任务期望事件序列、不变量、超时、机队约束 |
 
@@ -452,3 +475,20 @@ logs/<run_id>/fleet/<node>.jsonl
 
 - `config/world_layout.yaml` 或生成工具记录 `seed`、方块类别/位姿；每次运行把 seed 写入 `evidence/`。
 - 验收使用固定 seed 集；不得挑 seed；目标色与干扰色数量可追溯。
+
+## 10. M2.2 步态运控契约（CHAMP）
+
+| 项 | 约定 |
+|---|---|
+| 控制器 | vendored CHAMP `quadruped_controller_node`；只控 12 条腿 |
+| 输入 | `<ns>/cmd_vel`（twist_mux 唯一出口）；速度上限见 `config/locomotion.yaml` |
+| 输出 | 12 腿关节轨迹到 `joint_group_effort_controller/joint_trajectory`（平台内部） |
+| 状态 | `<ns>/locomotion/status`：`BOOTING/STANDING/WALKING/TURNING/FAULT` |
+| 就绪 | `<ns>/locomotion/ready`：`true` 表示已站定且可接受 `/cmd_vel` |
+| 里程计/TF | CHAMP `state_estimation`/`odom`/TF **禁用**；全局位姿来自 FAST-LIO + open3d |
+| 手臂 | 导航保持 `navigation_arm_pose`；M4/M5 抓取前由 arm IK 展开 |
+| 失败码 | `LOCO_NOT_READY`、`LOCO_FAULT`、`LOCO_FALL`（技能层可中止导航） |
+| 验收 | 只用真值/实体状态判定；`locomotion/*` 和事件日志不作 PASS/FAIL 判据 |
+
+> `locomotion/status` 是状态桥的稳定文本契约，不替代事件日志；事件 `locomotion.status`
+> 的字段见 `docs/09-observability.md`。CHAMP 不得写 base 位姿或发布自己的 odom TF。

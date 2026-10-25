@@ -61,16 +61,20 @@ packages:
     source: exp4_root/FAST_LIO_ROS2
     target: ros2_ws/src/FAST_LIO_ROS2
     purpose: 3D 里程计与配准点云
-    status: planned
+    status: copied
     modifications:
-      - 配置复制到 config/localization.yaml 对应参数；话题加命名空间
+      - src/laserMapping.cpp 增加 frame_prefix 参数，输出 camera_init/body 帧加 robotN/ 前缀
+      - 配置移到 config/fastlio.yaml；publish.dense_publish_en=true（否则简单楼层 cloud_registered <300 点）
+      - 关闭 pcd_save/path/map 调试输出；话题在 launch 中按命名空间 remap
   - name: open3d_loc
     source: exp4_root/open3d_loc
     target: ros2_ws/src/open3d_loc
     purpose: PCD 全局定位（ICP）
-    status: planned
+    status: copied
     modifications:
-      - map/odom/base frame 与话题参数化
+      - 未改算法；map/odom/base frame、话题、initial_pose 由 config/open3d_loc.yaml + launch 参数化
+      - 当前 assume_odom_child_is_base 的 A/B 未冻结；M2.1 必须确认 localization_3d 为 map->base（ADR-0013）
+      - M2 workaround：localization_interval=1.0、submap_update_distance=1000（禁用更新）、publish_debug_clouds=false
   - name: livox_laser_simulation
     source: exp4_root/livox_laser_simulation
     target: ros2_ws/src/livox_laser_simulation
@@ -96,11 +100,12 @@ packages:
       - M1 启动顺序与控制器链在 exp6_bringup 中实现（ADR-0012）
   - name: go2_piper_navigation_config
     source: exp4_root/go2_piper_navigation_config
-    target: ros2_ws/src/exp6_navigation_config
+    target: config/twist_mux.yaml（仅配置，不建独立包）
     purpose: twist_mux 配置模式；Nav2 仅作备用
-    status: planned
+    status: copied
     modifications:
       - 去掉 2D Nav2 依赖，保留 twist_mux 模式
+      - estop timeout 0.0 -> 0.5 s；否则高优先级空输入会长期屏蔽 nav3d
   - name: go2_piper_mission
     source: exp4_root/go2_piper_mission
     target: tools/reference/exp4_mission
@@ -113,9 +118,12 @@ packages:
     status: not_imported
   - name: unitree-go2-ros2
     source: exp4_root/unitree-go2-ros2
-    target: ros2_ws/src/unitree-go2-ros2
-    purpose: CHAMP 参考；仅在确认 WBC 依赖时导入
+    target: —
+    purpose: CHAMP 旧参考（exp4 内副本）；M2.2 改用外部 CHAMP Humble/Classic 源
     status: not_imported
+    modifications:
+      - 不复制旧副本；见 external_sources 的 champ / go2_champ_humble
+      - M2.2 先做独立 PoC，通过后才导入 exp6
   - name: go2_2d_nav / velodyne_simulator
     source: exp4_root
     target: —
@@ -127,23 +135,27 @@ packages:
     source: exp5_root/3D-Nav-Dynamic-EGO/core
     target: ros2_ws/src/nav3d/core
     purpose: 3D A*/JPS、体素地图、轨迹
-    status: planned
+    status: copied
     modifications:
       - 不改算法；桥接层做命名空间适配
+      - 加 COLCON_IGNORE，避免 colcon 把 core 当独立包；由 nav3d_ros2_bridge add_subdirectory 构建
   - name: nav3d_tools
     source: exp5_root/3D-Nav-Dynamic-EGO/tools
     target: ros2_ws/src/nav3d/tools
     purpose: PCD 加载/工具
-    status: planned
-    modifications: []
+    status: copied
+    modifications:
+      - 加 COLCON_IGNORE，同上
   - name: nav3d_ros2_bridge
     source: exp5_root/3D-Nav-Dynamic-EGO/ros2_bridge/nav3d_ros2_bridge
     target: ros2_ws/src/nav3d/ros2_bridge/nav3d_ros2_bridge
     purpose: 3D 规划 ROS2 接口
-    status: planned
+    status: copied
     modifications:
       - 话题/节点/TF 参数化（每机一实例）
+      - 增加 action_name 参数，服务端使用相对名 nav3d/navigate_to_pose（避免全局 action 冲突）
       - 保持 /nav3d/{start,goal,status,trajectory,current_pose,local_pointcloud} 语义
+      - 已知问题：action 线程 + local grid 数据竞争段错误；M2 关闭 local grid，M2.1 修复
   - name: Building_world
     source: exp5_root/reference/3D-Nav-ROS2/src/unitree_guide/unitree_ros/unitree_gazebo/worlds/Building.world
     target: worlds/exp6_building.world
@@ -196,19 +208,73 @@ self_developed:
   - name: exp6_common
     target: ros2_ws/src/exp6_common
     status: created
-    purpose: schema v2 JSONL 事件写入（M1 最小实现）
+    purpose: schema v2 JSONL 事件写入
+    modifications:
+      - M2 增加 async_write/ring buffer/close/log.dropped；M1 默认同步写入兼容
   - name: exp6_bringup
     target: ros2_ws/src/exp6_bringup
     status: created
-    purpose: M1 世界/家具/三狗 spawn、每机 SDF、控制器、arm hold、unpause
+    purpose: 世界/家具/三狗 spawn、每机 SDF、控制器、arm hold、unpause
+    modifications:
+      - M2 profile：保留 Livox/相机/IMU 传感器，新增 odom_world p3d，force assist 参数化
+      - exp6_m2.launch.py 组合 FAST-LIO/open3d/nav3d/twist_mux/WBC/导航
   - name: exp6_interfaces
     target: ros2_ws/src/exp6_interfaces
-    status: not_started
-    purpose: M2 技能层消息/动作/服务
-  - name: exp6_navigation / exp6_perception / exp6_grasp / exp6_grasp_planner / exp6_mission / exp6_fleet
+    status: created
+    purpose: 技能层消息/动作/服务
+    modifications:
+      - M2：action/NavigateTo.action（含 task_id）；其余按 M3–M6 增加
+  - name: exp6_navigation
+    target: ros2_ws/src/exp6_navigation
+    status: created
+    purpose: M2 NavigateTo 服务端、runtime monitor、body_to_base
+    modifications:
+      - 导航技能当前为 world + map_offset 临时实现；M2.1 冻结帧/目标表达
+      - local grid 关闭；M2.1 修复或明确静态模式
+  - name: exp6_perception / exp6_grasp / exp6_grasp_planner / exp6_mission / exp6_fleet
     target: ros2_ws/src/
     status: not_started
-    purpose: 按 M2–M6 逐步实现
+    purpose: M3–M6 逐步实现（M2/M2.1/M2.2 通过前不启动集成）
+
+# ---------- 外部源（M2.2 CHAMP；PoC 前登记为 planned） ----------
+external_sources:
+  - name: champ
+    url: https://github.com/chvmp/champ
+    license: BSD-3-Clause
+    target: ros2_ws/src/champ (planned)
+    purpose: M2.2 模型驱动四足步态控制器；只控 12 腿，手臂独立
+    status: planned
+    modifications:
+      - 使用 ROS 2 Humble 端口；禁用 state_estimation/odom/TF，继续用 FAST-LIO + open3d
+      - 步态参数走 config/locomotion.yaml；CoM X translation 补偿 Piper 臂
+      - 禁止 base_stabilizer/写 base 位姿；必须靠物理接触行走
+  - name: go2_champ_humble
+    url: https://github.com/arjun-sadananda/go2_nav2_ros2
+    license: BSD-3-Clause (repo) / CHAMP BSD-3; Go2 description 来自 Unitree
+    target: ros2_ws/src/go2_champ_config (planned)
+    purpose: ROS 2 Humble + Gazebo Classic 的 Go2 CHAMP 配置参考
+    status: planned
+    modifications:
+      - 只取 CHAMP 配置/URDF 适配；不导入 Nav2/warehouse 世界
+      - 不启用其 state_estimation 的“速度乘 2”补丁；全局定位用 exp6 定位链
+      - 与 Go2+Piper URDF 合并前先做独立 PoC
+  - name: unitree_go2_champ_humble_alt
+    url: https://github.com/anujjain-dev/unitree-go2-ros2
+    license: 待核验（仓库未见明确 LICENSE；仅作参考，不直接复制）
+    target: —
+    purpose: Humble Go2 CHAMP 配置对照
+    status: not_imported
+    modifications:
+      - 仅用于对照 gait/joint 配置；正式导入以 BSD-3 源为准
+  - name: unitree_ros_go2_description
+    url: https://github.com/unitreerobotics/unitree_ros
+    license: BSD-3-Clause (Unitree)
+    target: ros2_ws/src/go2_piper_description（已有，复用/对照）
+    purpose: Go2 官方 URDF/mesh 参考
+    status: copied
+    modifications:
+      - exp6 已有 Go2+Piper description；CHAMP 适配以现有 URDF 为准
+      - Unitree 官方 Gazebo 只支持低层关节控制，不提供高层 walking
 
 system_dependencies:
   - ros-humble-gazebo-ros

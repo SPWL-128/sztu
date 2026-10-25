@@ -5,12 +5,13 @@
 
 ## 1. `pick_furniture_poses.py`（M1）
 
-从先验 PCD 中分析每层自由栅格，输出候选家具点位。
+从 PCD 中分析每层自由栅格，输出候选家具点位。M2.1 起主图用
+`maps/exp6_nav_shell_all.pcd`（不含家具，便于布局校验）；旧 `exp6_prior.pcd` 只作对照。
 
 ```bash
 python3 tools/pick_furniture_poses.py \
-  --pcd maps/exp6_prior.pcd \
-  --floor-z 0.06 1.57 3.08 \
+  --pcd maps/exp6_nav_shell_all.pcd \
+  --floor-z 0.0605 1.5651 3.0795 \
   --band 0.30 \
   --obstacle-clearance 0.35 \
   --stair-clearance 1.00 \
@@ -20,13 +21,19 @@ python3 tools/pick_furniture_poses.py \
 输出：每层可站立面峰值、自由栅格、距离场、候选点（x, y, yaw, score）；不直接改 `world_layout.yaml`。
 注意 PCD 里同时存在朝上可站立面和朝下天花板面，工具只取朝上法线峰值。
 
-校验冻结布局：
+校验冻结布局与导航目标：
 
 ```bash
 python3 tools/pick_furniture_poses.py \
   --validate-layout config/world_layout.yaml \
+  --validate-nav-targets config/nav_targets.yaml \
+  --robots config/robots.yaml \
+  --pcd maps/exp6_nav_shell_all.pcd \
   --out-json evidence/m1_world/layout_validation.json
 ```
+
+> M2/M2.1 的 `--pcd` 应指向当次主图；如果地图源改变，必须重新校验自由区/连通性，
+> 不能沿用旧 `free_space_report.json`。M2.1 还要检查 `planned_pose` 是否仍在新图自由区。
 
 ## 1.1 `gen_furniture_models.py`（M1）
 
@@ -51,18 +58,59 @@ python3 tools/entity_state_snapshot.py \
 
 ## 2. `inject_furniture_points.py`（M2）
 
-把 `config/world_layout.yaml` 中桌/筐的盒体表面采样点写入规划地图。
+把 `config/world_layout.yaml` 中桌/筐的碰撞 box 填充/采样点写入规划地图。
+解析 `models/exp6_table|exp6_bin_*/model.sdf` 的 collision boxes；可只处理一层。
 
 ```bash
 python3 tools/inject_furniture_points.py \
-  --pcd-in maps/exp6_prior.pcd \
+  --pcd maps/exp6_nav_F2_shell.pcd \
   --layout config/world_layout.yaml \
-  --spacing 0.02 \
-  --out-pcd maps/exp6_prior_with_furniture.pcd \
-  --out-yaml maps/exp6_prior_with_furniture.yaml
+  --model-dir models \
+  --fill-step 0.02 \
+  --floor F2 \
+  --out maps/exp6_nav_F2.pcd \
+  --metadata maps/exp6_nav_F2.yaml
 ```
 
-输出：新 PCD + 元数据（源地图、点数、注入对象、参数、时间）。要求注入前后点数差可解释。
+输出：新 PCD + 元数据（源地图、floor crop、alignment、点数、注入对象、时间）。
+M2.1 主图与 Gazebo 世界同帧，`--alignment` 应传零偏移；旧先验图路径只作对照。
+
+> **M2.1 已实现**：`tools/build_collision_nav_map.py` 从 `Building_collision.stl`
+> 做室内可见面 raycast，生成 `maps/exp6_nav_<floor>_shell.pcd`，再调用本工具注入家具。
+> 旧 `exp6_prior.pcd` 与 exp6 碰撞几何不一致，固定 map offset 不成立（ADR-0013）。
+
+## 2.1 `build_collision_nav_map.py`（M2.1）
+
+从碰撞 STL 生成每层导航地图：室内原点网格 → 可见面 raycast（VTK `vtkOBBTree`）→
+解析地板覆盖层 → 家具注入 → 元数据/覆盖率。
+
+```bash
+python3 tools/build_collision_nav_map.py \
+  --config config/map_build.yaml \
+  --floor all \
+  --out-dir maps \
+  --force
+```
+
+- 输出 `maps/exp6_nav_<floor>_shell.pcd`、`maps/exp6_nav_<floor>.pcd`、
+  `maps/exp6_nav_shell_all.pcd` 与对应 `.yaml`。
+- 地图坐标 = STL + Building link pose；`map` 与 Gazebo 世界一致。
+- 依赖 VTK（系统已有）；Open3D Ubuntu 0.14.1 不含 `RaycastingScene`。
+
+## 2.2 `analyze_arm_com.py`（M2.2）
+
+解析 URDF 质量/运动学，计算整机 CoM、四足支撑与各摆动腿的三足支撑余量；
+用于选导航收臂姿和评估 CHAMP 的 CoM X 补偿。
+
+```bash
+python3 tools/analyze_arm_com.py \
+  --urdf ros2_ws/src/go2_piper_description/urdf/go2_piper_ros2_gz.urdf \
+  --front-shift-x 0.05 --rear-shift-x 0.05 --foot-y-shift 0.01 \
+  --out-dir evidence/m2_2_locomotion/com_analysis
+```
+
+- 输出 `com_analysis.json`（当前臂姿、候选臂姿、CoM/TCP/支撑余量）和 CSV。
+- 只做离线几何分析，不参与运行时控制；`--no-search` 只评估当前配置。
 
 ## 3. `gen_yolo_dataset.py`（M3）
 
@@ -127,7 +175,7 @@ python3 tools/eval_pose_estimator.py \
 python3 tools/plan_grasp_stance.py \
   --layout config/world_layout.yaml \
   --mission config/mission.yaml \
-  --map maps/exp6_prior_with_furniture.pcd \
+  --map maps/exp6_nav_F1.pcd \
   --cases datasets/grasp_cases.yaml \
   --out-csv evidence/m4_grasp/stance_eval.csv
 ```

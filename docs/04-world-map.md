@@ -148,7 +148,10 @@ S = C_xy - a · d
 
 ## 6. 地图生产流程
 
-### 6.1 阶段一：先验地图 + 家具点注入（M2 使用）
+### 6.1 阶段一：先验地图 + 家具点注入（M2 早期，历史）
+
+> **M2.1 起不再作为主图**：主图改为 6.4/6.5 的 `maps/exp6_nav_<floor>.pcd`。
+> 本节只记录 M2 早期联调路径，旧图仅作对照。
 
 1. 复制 `building2_9.pcd`（2,000,000 点，约 48 MB，`map` 系）到 `maps/exp6_prior.pcd`。
 2. `tools/inject_furniture_points.py` 读取 `config/world_layout.yaml`，按桌/筐的 box 几何采样表面点
@@ -172,13 +175,51 @@ S = C_xy - a · d
 - 每机 `camera_init` 是 FAST-LIO 的局部系，由 open3d_loc 发布 `map → <ns>/camera_init`。
 - **禁止**把 FAST-LIO 的 `/Odometry` 直接当全局位姿使用；它只在 `camera_init` 系内有效。
 
+### 6.4 M2.1 更新：旧先验图不再作为主图（2026-10-25）
+
+M2 实测确认 6.1 的先验图路径**不能支撑 M2 验收**：
+
+- `maps/exp6_prior.pcd` 与 exp6 Gazebo 碰撞/视觉几何不是简单刚体偏差；
+  `localization_3d` vs 真值的偏移随位置变化（F2 约从 `(-0.19,-0.28)` 变到 `(-0.09,+0.17)`，
+  移动 0.7 m），固定 `map_offset` 无效。
+- 直接用 `Building_collision.stl` 均匀采样生成 `maps/exp6_collision*.pcd` 仍不够：
+  会包含墙外表面，且需确认 `link_pose`/模型位姿；只作对照，不直接作为主图。
+- M2.1 主图改为：从 `Building_collision.stl` 做**室内可见面 raycast** 生成
+  `maps/exp6_nav_<floor>.pcd`，只保留第一次命中面；再按本文件 6.1 注入桌/筐。
+- 旧图/新图的定位/导航指标必须分开记录；M7 仍负责自建地图，不能用 M2.1 代替。
+
+### 6.5 已生成的 M2.1 地图（2026-10-25）
+
+工具：`tools/build_collision_nav_map.py`（VTK `vtkOBBTree` raycast 后端；
+Open3D 的 Ubuntu 0.14.1 构建不含 `RaycastingScene`）。
+
+| 文件 | 内容 |
+|---|---|
+| `maps/exp6_nav_F1/F2/F3_shell.pcd` | 碰撞 STL 室内可见面 + 解析地板覆盖层；不含家具 |
+| `maps/exp6_nav_F1/F2/F3.pcd` | shell + 桌/筐碰撞点（`inject_furniture_points.py`，2 cm） |
+| `maps/exp6_nav_shell_all.pcd` | 三层 shell 合并，用于 `pick_furniture_poses --validate-layout` |
+| `maps/exp6_nav_*_shell.yaml` / `*.yaml` | 来源、mesh sha256、z 带、raycast 参数、点数、覆盖率、注入对象 |
+
+- 生成坐标：STL 顶点 + Building link pose `(-2e-6,-1e-6,-0.1)`；`map` 与 Gazebo 世界系一致。
+- 楼层 z 带：F1 `[0.0105,1.5451]`、F2 `[1.5151,3.0595]`、F3 `[3.0295,4.48]`；
+  包含本层地板/天花板，排除相邻层。
+- 地板覆盖层按 `surface_z` 解析采样（0.05 m），用室内原点 mask 裁剪，避免墙外漏点。
+- 家具注入使用 `config/world_layout.yaml` 与模型 collision boxes；注入前地图
+  （`_shell`）只用于布局/目标校验，注入后地图用于定位/规划。
+- 布局与导航目标在新图上 **0 失败**；F2 与真实激光帧对齐 NN 中位 7.1 cm、p90 10.9 cm。
+- 旧 `maps/exp6_prior*.pcd`、`maps/exp6_collision*.pcd` 只作对照，不再作为 M2/M2.1 主图。
+
+**布局冻结**：为缩短 F2/F3 导航路径，`config/robots.yaml` 的 robot2/robot3 出生点已移到
+各自桌子的观察点房间（F2 `(2.6,-4.4,1.9051,3.1416)`，F3 `(6.0,-3.4,3.4195,-1.5708)`）。
+M2.1 开始后冻结该布局；M1 旧证据需重跑或明确记录失效。
+
 ## 7. 自由区选点工具（M1 交付）
 
 `tools/pick_furniture_poses.py`：
 
 ```
---pcd maps/exp6_prior.pcd
---floor-z 0.06 1.42 2.94
+--pcd maps/exp6_nav_shell_all.pcd
+--floor-z 0.0605 1.5651 3.0795
 --band 0.3
 --obstacle-clearance 0.35
 --stair-clearance 1.0

@@ -9,7 +9,7 @@
 - 现象：启动日志出现 `RTPS_TRANSPORT_SHM ... open_and_lock_file failed`；严重时 Nav2/生命周期节点心跳超时、目标被拒。
 - 根因：反复强杀进程后 `/dev/shm/fastrtps_*` 残留。
 - 规避：停掉 ROS 进程后 `rm -f /dev/shm/fastrtps_* /dev/shm/sem.fastrtps_*`，再启动。
-- 状态：前序实验已确认；exp6 待复验（M2）。
+- 状态：M2 复验确认：反复重启/强杀后需清理；清理后仍偶发 controller_manager 卡死（见 A9）。
 
 ### A2. Gazebo 冷启动慢，连续重启会失败
 - 现象：`Safe controller startup completed` 长时间不出现；`/spawn_entity` 服务不可用；控制器加载失败。
@@ -49,6 +49,15 @@
   但 `switch/activate` 需要 update。
 - 修复：暂停时只做 load+configure；解除暂停后立即 activate，再发布 arm hold。
 - 状态：M1 已修复；见 ADR-0012。
+
+### A9. `gazebo_ros2_control` 偶发卡在读取 RSP URDF
+- 现象：日志停在 `connected to service!! robot_state_publisher`，随后没有
+  `Received urdf from param server, parsing...`；`/robotN/controller_manager/load_controller`
+  一直不可用，M1/M2 bring-up 超时。
+- 根因：尚未完全定位；与反复重启、FastRTPS 共享内存残留、大 URDF 参数服务响应有关。
+- 规避：`stop_all.sh` 后 `rm -f /dev/shm/fastrtps_*`、`ros2 daemon stop`、等待约 10 s；
+  M2 将 `entity_timeout_s`/`controller_timeout_s` 提高到 30/120 s；仍可能复现。
+- 状态：M2 遇到多次；M2.1 应在 `m1_bringup` 加启动重试/健康检查，不能只靠加大超时。
 
 ## B. 定位与地图
 
@@ -90,6 +99,49 @@
 - 规避：验收工具使用 `Buliding`；修改 mesh/模型时注意不要破坏该名称。
 - 状态：M1 记录；不影响任务。
 
+### B7. 旧先验 PCD 与 exp6 碰撞几何不一致（M2 阻塞）
+- 现象：open3d 在出生点能收敛，但 `localization_3d` vs 真值偏移随位置变化：
+  F2 出生点约 `(-0.19,-0.28)`，移动 0.7 m 后约 `(-0.09,+0.17)`；固定 `map_offset`
+  和 FAST-LIO 递推都只能局部正确，终点真值误差可达 0.7 m。
+- 根因：`maps/exp6_prior.pcd` 来自 exp5 的建图/视觉几何，与 exp6 Gazebo
+  碰撞/视觉几何不是简单刚体偏差；先验图的墙/楼面与真实碰撞面存在区域差异。
+- 规避/修复：M2.1 从 `Building_collision.stl` 做室内可见面 raycast 生成 exp6 自有地图；
+  旧图只作对照；不要再用固定 `map_offset` 掩盖。见 ADR-0013。
+- 状态：M2.1 已生成 3/3 新图，布局/目标校验 0 失败；F2 对齐 NN 中位 7.1 cm；完整 evidence 待补。
+
+### B8. open3d `assume_odom_child_is_base` 与 `body/base` 帧未冻结
+- 现象：`localization_3d` 的 z 比真值 base 高约 0.08–0.19 m，XY 有偏移；
+  改 `assume_odom_child_is_base:false` 后在某些地图上 ICP 直接发散。
+- 根因：FAST-LIO `/Odometry` 的 child 是 `body`（IMU/激光帧），不是 `base`；
+  open3d 是否查 `body→base` 静态 TF 取决于该参数；旧图/新图表现不同。
+- 规避/修复：M2.1 设 `assume_odom_child_is_base=false`，用 base IMU 落地 yaw 初始化，
+  并在 open3d 内加 IMU yaw 约束；输出统一为 `map→base`。
+- 状态：F2 开发性结果平均 XY 0.10 m / yaw 0.75°；A/B 与 F1/F3 仍待补。
+
+### B9. open3d submap 更新会清空 target / ICP 丢失
+- 现象：移动后 `ICP tracking: target=0`，置信度归零；关闭更新后消失。
+- 根因：`submap_update_distance` 触发子图重建，当前实现/参数下 target 为空，
+  与 `localization_interval` 耦合；未完全定位。
+- 规避：M2 设 `submap_update_distance: 1000.0`（禁用更新），用每层裁剪地图；
+  M2.1 仍保留该禁用；M2.2 集成后若需要长距离/跨层再评估。
+- 状态：M2.1 保留 workaround；不是最终修复。
+
+### B10. FAST-LIO `cloud_registered` 在简单楼层只有几十点
+- 现象：F2 的 `cloud_registered` 只有 75 点左右，open3d 报
+  `Not enough points for registration: source=... target=...`；`cloud_registered_body` 有 6k+。
+- 根因：FAST-LIO `publish.dense_publish_en=false` 时世界系发布的是
+  `feats_down_body`（`filter_size_surf` 降采样），简单/封闭楼层可低到 <300 点。
+- 规避：`config/fastlio.yaml` 设 `publish.dense_publish_en: true`；`cloud_registered`
+  发布 `feats_undistort`。已改。
+- 状态：M2 已修复；M2.1 保留并写进地图/定位验收。
+
+### B11. 每层地图裁剪必须包含天花板
+- 现象：只裁剪到楼面附近时，ICP fitness 从 1.0 掉到 0.6，运动后丢失。
+- 根因：Lidar 看到天花板；地图若排除天花板，源点无对应目标，fitness 下降。
+- 规避：每层 z 带包含本层地板到下一层楼板底（当前用
+  `surface_z - 0.05` 到 `next_surface_z - 0.02`）；不要只裁到家具高度。
+- 状态：M2 已修；M2.1 地图生成必须遵守。
+
 ## C. 导航与运动
 
 ### C1. 默认 CHAMP/Go2 步态无法爬楼
@@ -102,9 +154,10 @@
 
 ### C2. 四足步态在"边走边转/持续转向"时失稳
 - 现象：翻车、姿态保护触发、目标中止。
-- 根因：继承步态横向稳定性不足；机械臂不是主因。
-- 规避：限速（≤0.32 m/s、≤0.30 rad/s）、禁止长距离连续转弯、分段转向、姿态保护停车。
-- 状态：前序已确认；exp6 在 `config/mission.yaml`/`navigation.yaml` 设上限。
+- 根因：继承步态的横向稳定性/支撑余量不足；收臂后机械臂仍有影响，M2.2 用 CHAMP 重验。
+- 规避：限速（≤0.32 m/s、≤0.30 rad/s）、禁止长距离连续转弯、分段转向、姿态保护停车；
+  M2.2 进一步改用 CHAMP 并先做站立/直行/转向 PoC，不把旧步态调参当结论。
+- 状态：前序已确认；exp6 在 `config/mission.yaml`/`navigation.yaml` 设上限；M2.2 重验。
 
 ### C3. 多个速度发布者互相覆盖
 - 现象：导航指令被精细对准/急停覆盖，或反之。
@@ -123,6 +176,88 @@
 - 根因：单通道资源没有令牌/等待区/超时释放；任务时长差异放大争用。
 - 规避：M9 用 `ClaimResource` 对 `ramp_*`/`stair_*` 加 lease；两端设等待区；载货优先；死锁超时强制释放并记录事件。
 - 状态：M9 设计约束；M9.1/M9.2 验收。
+
+### C6. WBC 手臂 startup pose 全零会导致起身/站立失稳
+- 现象：WBC 启动后狗塌陷、pitch/roll 触发 attitude guard，最终侧翻或 z 降到 1.6 m 左右。
+- 根因：WBC contract 的 `DEFAULT_ANGLES` 机械臂 6 关节为 0；WBC `startup_target`
+  默认全零，与 M1 的 `startup_pose.json` 不一致，机械臂摆动改变重心。
+- 修复：M2 曾用 M1 手臂姿态 + force assist 修复；M2.2 起导航改用低重心收臂姿
+  `[-0.8,0.5,-0.4,-0.8,0.6,1.0]`，并准备用 CHAMP 替换 WBC 导航腿控。
+  修复后 F2 静止 10 s 位置/偏航漂移为 0，但行走仍翻——站立修复不等于导航通过。
+- 状态：站立已修复；行走由 M2.2 处理。
+
+### C7. WBC 无 yaw compensation 时原地持续偏航
+- 现象：零 `cmd_vel` 下狗仍缓慢旋转；F2 约 130°/30 s，导航方向错。
+- 根因：接触步态/力 assist 的偏航偏置；关闭 yaw compensation 后无闭环。
+- 修复：`yaw_compensation_enabled=true`，gain 0.8，max 0.4；并修 yaw 误差 ±π 归一化（C13）。
+- 状态：已修复；M2.2 若退役 WBC policy，需在 CHAMP 转向验收中重新确认偏航保持。
+
+### C8. `twist_mux` 的 `timeout: 0.0` 会长期屏蔽所有输入
+- 现象：nav3d 已发布 `/cmd_vel_nav3d`，但 `/cmd_vel` 一直是零；诊断显示
+  `topics.estop timeout = None`、`current priority=0`。
+- 根因：`timeout: 0.0` 被 twist_mux 解释为“永不过期”；没有 estop 消息时，
+  高优先级 estop handler 仍被视为占用，低优先级输入被屏蔽。
+- 修复：`config/twist_mux.yaml` 的 estop timeout 改 0.5 s；验证 mux 能转发 nav3d。
+- 状态：M2 已修复；M2.1 保留。
+
+### C9. nav3d action + local grid 线程竞争导致段错误
+- 现象：通过 action 发目标后，`Nav3DBridgeNode::onLocalPointCloud` 在
+  `LocalGrid::setCell` 段错误（exit -11）；topic goal 路径不崩。
+- 根因：action 处理里 `std::thread` 与 `onLocalPointCloud` 并发访问 local grid 容器；
+  已确认缺少互斥/快照保护。
+- 规避：M2 关闭 `local_grid.enabled`，仅用静态地图；文档不得写“动态避障已实现”。
+- 修复方向：M2.1 已实现 local grid/map 快照 + 状态锁 + `planning_mutex`，
+  保留 action 线程；默认仍关闭 local grid，压测通过后再启用。
+- 状态：修复已编译；压测与 local grid 启用待 M2.2/之后。
+
+### C10. nav3d 终点 yaw 不跟踪
+- 现象：位置到达 <0.2 m，终点 yaw 与目标差可达约 170°；`NavigateTo` 报
+  `NAV_PARTIAL_GOAL`。
+- 根因：nav3d 规划轨迹的 Pose 姿态固定为单位四元数，控制器只跟踪位置/速度，
+  不跟踪末端 yaw。
+- 规避：M2 把 yaw 容差放宽到 3.15 rad，只判 XY；精细朝向留 M4/M5。
+- 状态：M2 已知限制；M2.1 不在 nav3d 内强修，但必须记录。
+
+### C11. F2/F3 出生点调整使 M1 布局证据失效
+- 现象：为缩短导航路径，`config/robots.yaml` 的 robot2/robot3 出生点改到桌子观察点房间。
+- 影响：M1 `evidence/m1_world/20261025-1344` 的实体/漂移结果不对应当前出生点；
+  M2.1 的重定位/导航结果也不能直接沿用。
+- 处理：M2.1 开始时冻结布局，重跑 `pick_furniture_poses --validate-layout`，
+  必要时重跑 `m1_world.sh` 并更新证据/`验收步骤.md`。
+- 状态：新图布局/导航目标校验 0 失败；M1 证据仍需重跑或明确记录失效。
+
+### C12. WBC policy/demo trot 不适配 Go2+Piper 质量（M2.2 根因）
+
+- 现象：收臂后 WBC policy 站立仍 roll 27° 并倒；demo trot 能站（roll -0.3°、pitch 1.7°），
+  但 0.05 m/s 走几步就翻；前后脚大范围改站姿会在站立阶段倒。
+- 根因：导入的 policy 不是为当前 Piper 质量/关节范围训练的；`go2_piper_wbc` 配置注释明确写
+  “not a repeatable zero-command stand with Piper's different mass”。Unitree 官方 Gazebo
+  只做低层关节控制，不提供高层 walking；Go2+Piper 项目多用 SportClient 真机接口。
+  demo trot 的简化 IK、脚轨迹与 force assist 也不是为当前整机质量调的。
+  机械臂 4.19 kg / 整机 19.3 kg；原展示臂姿 CoM 前移 2.1 cm，前腿摆动三足余量 -4.15 cm。
+- 修复方向：M2.2 用 vendored **CHAMP** 替换导航腿控；导航收臂姿
+  `[-0.8,0.5,-0.4,-0.8,0.6,1.0]`；先做独立 PoC。禁止 `base_stabilizer`/写 base 位姿。
+- 状态：**阻塞 M2/M2.1**；ADR-0014、`config/locomotion.yaml`；不再把 demo trot 调参当结论。
+
+### C13. WBC yaw 补偿未做 ±π 归一化导致启动整圈自旋
+
+- 现象：启动后真值 yaw 从 178° 递减到 -178°，机器人原地转约一整圈；FAST-LIO 里程计
+  随之大幅变化，定位/导航全部失效。
+- 根因：`yaw_err = ref_yaw - current_yaw` 未做 `atan2(sin,cos)` 归一化；跨 ±180° 时误差
+  变成约 360°。
+- 修复：`wbc_node.py` 改为 `yaw_err = atan2(sin(err), cos(err))`；重建后整圈自旋消失，
+  机器人约 12–16 s 收敛到出生朝向附近。
+- 状态：已修复；M2.2 若退役 WBC policy 仍需保留该记录（手臂/底盘若复用 WBC 时同样适用）。
+
+### C14. 展示臂姿把 CoM 前移，前腿摆动支撑余量不足
+
+- 现象：原展示臂姿 `[0,1.24,-0.764,0.005,-0.391,-0.032]` 下整机 CoM 前移约 2.1 cm；
+  三足支撑分析中前腿摆动余量 -4.15 cm，机器人容易前倾；WBC policy/demo trot 都受影响。
+- 分析/修复：新增 `tools/analyze_arm_com.py`，解析 URDF 质量/运动学，计算整机 CoM、
+  四足支撑与各摆动腿余量；选出低重心收拢臂姿 `[-0.8,0.5,-0.4,-0.8,0.6,1.0]`，
+  CoM 后移到约 -0.7 cm、高度 4.9 cm，站立稳定。
+- 状态：导航收臂姿已用于 M2.2；M4/M5 抓取前由 arm IK 展开，不把展示/抓取臂姿用于导航。
+  收臂只能改善、不能单独解决步态，最终仍需 CHAMP。
 
 ## D. 视觉
 

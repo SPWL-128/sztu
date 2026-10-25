@@ -1,0 +1,68 @@
+schema_version: 1
+floor_id: F1
+file: maps/exp6_nav_F1_shell.pcd
+frame_id: map
+units: m
+source_mesh: models/Building/Building_collision.stl
+mesh_sha256: b4f995b773657044a97a697121939e6ffd48b7138e9a53d463214dfa69f6166d
+mesh_include_pose:
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+mesh_link_pose:
+- -2.0e-06
+- -1.0e-06
+- -0.1
+- 0.0
+- 0.0
+- 0.0
+z_band:
+- 0.0105
+- 1.5451
+surface_z: 0.0605
+overlay:
+  center_xy:
+  - 1.455
+  - -0.39
+  size_xy:
+  - 18.4
+  - 17.9
+  top_z: 0.0605
+  thickness_m: 0.01
+raycast:
+  backend: vtk
+  origin_spacing_m: 0.5
+  origin_height_m: 0.3
+  azimuth_count: 24
+  elevations_deg:
+  - -45.0
+  - -20.0
+  - 0.0
+  - 20.0
+  - 45.0
+  - 65.0
+  min_range_m: 0.1
+  max_range_m: 25.0
+  origins: 1055
+  rays: 152975
+  hits_in_band: 102184
+  hits_out_of_band: 43252
+  origins_with_wall_hit: 1055
+  wall_hit_coverage: 1.0
+  shell_voxel_m: 0.03
+points:
+  wall_ceiling: 75230
+  floor: 119780
+  shell_total: 195010
+coverage:
+  interior_origin_cells: 1055
+  wall_hit_coverage: 1.0
+  floor_cells_expected: 119780
+  floor_cells_covered: 119780
+  floor_coverage: 1.0
+generated_at: '2026-10-25T19:06:28+08:00'
+git_commit: 5d0cf83
+usage: M2.1 layout/nav-target validation map (shell only)

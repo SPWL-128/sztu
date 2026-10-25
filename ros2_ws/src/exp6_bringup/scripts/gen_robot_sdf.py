@@ -34,6 +34,8 @@ def main() -> int:
     parser.add_argument("--controllers", required=True)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--target-model", default="target_cube")
+    parser.add_argument("--target-z", type=float, default=0.305)
+    parser.add_argument("--profile", choices=["m1", "m2"], default="m1")
     args = parser.parse_args()
 
     description = Path(get_package_share_directory("go2_piper_description"))
@@ -79,6 +81,7 @@ def main() -> int:
         "--namespace", args.namespace,
         "--frame-prefix", args.frame_prefix,
         "--target-model", args.target_model,
+        "--target-z", str(args.target_z),
     ])
     run([
         sys.executable, str(scripts / "generate_sdf.py"),
@@ -99,6 +102,9 @@ def main() -> int:
     static.text = "false"
 
     keep_plugins = {"gazebo_ros2_control", "ground_truth_odom"}
+    if args.profile == "m2":
+        keep_plugins.update({
+            "odom_world", "go2_piper_planar_force_assist"})
     for model_element in root.findall("model"):
         for plugin in list(model_element.findall("plugin")):
             if plugin.get("name") not in keep_plugins:
@@ -107,9 +113,10 @@ def main() -> int:
         for plugin in list(gazebo.findall("plugin")):
             if plugin.get("name") not in keep_plugins:
                 gazebo.remove(plugin)
-    for parent in list(root.iter()):
-        for sensor in list(parent.findall("sensor")):
-            parent.remove(sensor)
+    if args.profile == "m1":
+        for parent in list(root.iter()):
+            for sensor in list(parent.findall("sensor")):
+                parent.remove(sensor)
 
     ET.indent(root, space="  ")
     args.out.write_text(
