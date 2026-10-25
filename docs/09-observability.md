@@ -262,6 +262,6 @@ suggested_check: target_link/parent_link、方块位姿、attach 服务返回
   这些在 M2 补齐。
 - M1 的 `m1_bringup` 是短生命周期节点，事件 `sim_time` 可能为 0；事件仍可用于
   `run_id`/因果/结果定位，但不得作为 PASS/FAIL 依据。M1 验收只读 entity state 与
-  controller_manager 状态（`evidence/m1_world/20261025-0159/summary.json`）。
-- M1 事件文件：`evidence/m1_world/20261025-0159/raw/exp6_bringup.jsonl`；
+  controller_manager 状态（`evidence/m1_world/20261025-1344/summary.json`）。
+- M1 事件文件：`evidence/m1_world/20261025-1344/raw/exp6_bringup.jsonl`；
   它是诊断附属产物，不是验收证据。

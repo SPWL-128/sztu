@@ -275,3 +275,13 @@
 - 根因：仿真资源重、冷启动 60–90 s；三机同场更慢。
 - 规避：定向小场景（单机/单模块）优先；用 `diagnose_run` 直接定位；只对纯逻辑保留最小离线测试；不要每个小改动都跑完整三机。
 - 状态：验证策略（ADR-0011）；M2 起执行。
+
+### G7. M1 验收期间暂停/双开 Gazebo 导致仿真时间不推进
+- 现象：`m1_world.sh` 已 `bringup_ready`，但 `entity_snapshot` 报
+  `sim time did not advance 30.0s within 180.0s`，`summary.json` FAIL。
+- 根因：验收快照按 `/clock` 的仿真时间等 30 s；验收期间在 GUI 里暂停、
+  Ctrl-C，或同时存在另一套 Gazebo 时，验收自己的 gzserver 没有持续更新。
+- 规避：验收前 `scripts/stop_all.sh`；只跑一套 Gazebo；验收期间不要暂停/关闭 GUI；
+  失败后停干净等 6 s 再跑。该失败不是实体缺失。
+- 证据：`evidence/m1_world/20261025-1332/`（FAIL，仿真时间超时）；
+  修复后在 `20261025-1344/` PASS。
