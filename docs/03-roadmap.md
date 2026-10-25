@@ -62,7 +62,7 @@
 - [x] 复制世界与 mesh 到 `worlds/`、`models/`，记录来源到 `vendor_manifest.yaml`；物理改 2 ms / 500 Hz。
 - [x] `tools/pick_furniture_poses.py`：PCD 朝上法线楼面检测 + 自由区候选 + 布局校验。
 - [x] 新建模型：`exp6_table`、`exp6_bin_{red,green,blue}`、`exp6_cube_{red,green,blue}`；
-      新增不可见 `exp6_floor_collision` 修正视觉/碰撞楼面差。
+      新增可见+碰撞 `exp6_floor_collision` 修正视觉/碰撞楼面差。
 - [x] `config/world_layout.yaml`：三层各 1 桌、每桌 3 色方块、每层 1 只本层颜色大筐；
       `config/robots.yaml` 填三层出生点。
 - [x] `tools/gen_furniture_models.py` 统一生成家具/方块模型。
@@ -83,7 +83,7 @@
 
 **验收脚本**：`scripts/acceptance/m1_world.sh` → `evidence/m1_world/`。
 
-**风险（已处理）**：碰撞 STL 楼面比视觉/PCD 低 6–10 cm → 每层加不可见碰撞地板；
+**风险（已处理）**：碰撞 STL 楼面比视觉/PCD 低 6–10 cm → 每层加可见+碰撞地板覆盖层；
 PCD 不含家具 → M2 用注入点解决；无控制器狗会塌 → M1 引入最小控制器栈（ADR-0012）。
 
 ---

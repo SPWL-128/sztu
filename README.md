@@ -22,7 +22,7 @@
 | 多机协同 | M6 一狗一层：同层任务队列、共享语义地图、桌/筐互斥、同层再分配；运行时跨层选狗放 M9（ADR-0010） |
 | 跨层扩展 | M9 可选：M9.1 坡道（低风险）、M9.2 Go2 RL 楼梯（研究项，可能失败），不计入主线验收 |
 | M1 bring-up | 每机独立 SDF + FQN controllers YAML + `robot_state_publisher`；PD hold + 临时 arm hold，WBC 留 M2（ADR-0012） |
-| 碰撞楼面 | 视觉/PCD 楼面 0.0605/1.5651/3.0795 m；碰撞 STL 低 6–10 cm，M1 加不可见碰撞地板对齐 |
+| 碰撞楼面 | 视觉/PCD 楼面 0.0605/1.5651/3.0795 m；碰撞 STL 低 6–10 cm，M1 加可见+碰撞地板覆盖层对齐 |
 | 依赖 | 全部 vendored 进 `ros2_ws/src`，exp6 必须能脱离 week3 其他目录独立构建与运行 |
 
 详细理由见 `docs/adr/`。

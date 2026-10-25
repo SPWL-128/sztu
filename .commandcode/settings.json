@@ -14,7 +14,8 @@
       "Shell(ss:*)",
       "Shell(ip:*)",
       "Shell(d=~/.local/share/io.github.clash-verge-rev.clash-verge-rev/logs; ls -t $d 2>/dev/null | head -5; f=$(ls -t $d/*.log 2>/dev/null | head -1); echo \"=== 日志: $f ===\"; grep -iE 'commandcode|198\\.18\\.0\\.16' \"$f\" 2>/dev/null | tail -25 || echo \"(无相关记录)\")",
-      "Shell(d=~/.local/share/io.github.clash-verge-rev.clash-verge-rev/logs; for f in \"$d\"/2026-10-23_08-23-18.log \"$d\"/service/*.log; do [ -f \"$f\" ] || continue; echo \"=== $f ($(wc -l < \"$f\") lines) ===\"; grep -iE 'commandcode|198\\.18\\.0\\.16' \"$f\" | tail -12; done)"
+      "Shell(d=~/.local/share/io.github.clash-verge-rev.clash-verge-rev/logs; for f in \"$d\"/2026-10-23_08-23-18.log \"$d\"/service/*.log; do [ -f \"$f\" ] || continue; echo \"=== $f ($(wc -l < \"$f\") lines) ===\"; grep -iE 'commandcode|198\\.18\\.0\\.16' \"$f\" | tail -12; done)",
+      "Shell(python3 -c \"import importlib.util; print('trimesh', bool(importlib.util.find_spec('trimesh'))); print('collada', bool(importlib.util.find_spec('collada'))); print('pyassimp', bool(importlib.util.find_spec('pyassimp')))\")"
     ],
     "deny": [],
     "defaultMode": "default"

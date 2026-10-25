@@ -19,6 +19,7 @@ m1:
     - /unpause_physics
     - /gazebo/unpause_physics
   floor_collision:
+    # 可见+碰撞地板覆盖层：顶面 = 布局 surface_z，遮盖 Building 原有偏低/偏高的视觉楼面
     enabled: true
     model: exp6_floor_collision
     center_xy: [1.455, -0.39]

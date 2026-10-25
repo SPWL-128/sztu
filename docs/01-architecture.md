@@ -51,7 +51,7 @@ M1 只验证“世界 + 家具/方块 + 三狗站立”，不启动 FAST-LIO、o
 
 ```
 Gazebo Classic (pause=true)
-  → 每层不可见碰撞地板 + 桌/筐/方块（layout YAML）
+  → 每层可见+碰撞地板覆盖层 + 桌/筐/方块（layout YAML）
   → robot1..3 独立 SDF（/robotN、robotN/ 帧前缀）
   → 每机 robot_state_publisher（URDF + frame_prefix）
   → 每机 controller_manager：joint_state_broadcaster + PD hold + arm_position_controller

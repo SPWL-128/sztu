@@ -93,6 +93,21 @@ rm -f /dev/shm/fastrtps_* /dev/shm/sem.fastrtps_*
 
 > 启动前必须清场；连续重启 Gazebo 容易冷启动失败，停完后等 6 s。
 
+### 6.1 GUI 查看建筑物内部
+
+```bash
+# 带 GUI 启动；等每台 controller active、m1_bringup 打印 M1_READY
+ros2 launch exp6_bringup exp6_m1.launch.py gui:=true
+```
+
+- Gazebo Classic 的 `View` 菜单切 **Wireframe** 可以透视墙体；右键 World 树里的
+  `Building` → `View` → `Transparent` 可把建筑变半透明（不同 11.x 小版本菜单名可能不同）。
+- `View → Collisions` 可显示碰撞体；M1 的地板覆盖层 `floor_collision_f1/2/3` 既是
+  可见地板也是碰撞体，顶面等于布局 `surface_z`。
+- 想看内部又不想调透明度：在 World 树选中 `Building` 后用 GUI 的 Delete 临时删除
+  （只影响当前运行，不改 world 文件；重 launch 即恢复），地板覆盖层和家具/狗仍在。
+- M1 的可见地板覆盖层会盖住楼梯口；这是当前主线的有意取舍，M9 跨层扩展需开孔/坡道。
+
 ## 7. 验收输出约定
 
 ```

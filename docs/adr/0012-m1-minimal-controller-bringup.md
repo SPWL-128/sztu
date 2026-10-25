@@ -35,8 +35,8 @@ M1 要求三条 Go2+Piper 在各自楼层出生并真实站立。实际核对 ex
    满足 `gazebo_ros2_control` 对 `robot_state_publisher` 的等待。
 4. **启动顺序固定**：Gazebo 暂停 → spawn 碰撞地板/家具/三狗 →
    load + configure 控制器 → 解除暂停 → activate 控制器 → 发布 arm hold。
-5. **碰撞楼面对齐**：新增不可见静态模型 `exp6_floor_collision`，
-   顶面精确等于视觉楼面（0.0605 / 1.5651 / 3.0795 m），每层一张 20×20 m 碰撞板。
+5. **碰撞/视觉楼面对齐**：新增可见+碰撞静态模型 `exp6_floor_collision`，
+   顶面精确等于布局楼面（0.0605 / 1.5651 / 3.0795 m），每层一张 18.4×17.9 m 可见+碰撞板。
    这是修正物理/视觉不一致，不是任务作弊；桌子/筐/方块仍按布局位姿放置。
 6. **事件写入最小化**：`exp6_common` 只实现 schema v2 JSONL 写入；
    `m1_bringup` 输出 `run.start` / `run.end` / `error`；replay/diagnose 留到 M2。

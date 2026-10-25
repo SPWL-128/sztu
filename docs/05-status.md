@@ -7,7 +7,7 @@
 
 **M1 世界与静态资产 — ✅ 通过（2026-10-25）**
 
-- 交付：`Building.world`/mesh/先验 PCD 落地；桌/筐/三色方块/不可见碰撞地板模型；
+- 交付：`Building.world`/mesh/先验 PCD 落地；桌/筐/三色方块/可见+碰撞地板覆盖层模型；
   PCD 自由区分析 + 三层真实布局；三条 Go2+Piper 最小控制器栈 bring-up；
   `m1_world.sh` 真值验收。
 - 验收：`evidence/m1_world/20261025-0159/summary.json`（4/4 checks PASS，commit `c6c7f18`）。
@@ -62,7 +62,7 @@
 11. 诊断优先：事件 schema v2 + 事件契约 + `diagnose_run` + `diagnosis.json`；仿真测试优先，离线单测从简；诊断不作验收判据（ADR-0011）。
 12. M1 最小控制器栈：PD 控制器保持腿部 contract 姿态 + 临时 `arm_hold`；WBC/机械臂控制留 M2（ADR-0012）。
 13. 碰撞楼面对齐：视觉/PCD 可站立面 0.0605 / 1.5651 / 3.0795 m；碰撞 STL 低 6–10 cm，
-    M1 增加不可见静态碰撞地板，顶面与视觉楼面一致。
+    M1 增加可见+碰撞地板覆盖层，顶面与布局楼面一致，并遮住原视觉楼面偏差。
 14. 每机独立 SDF + FQN 键 controllers YAML + 每机 `robot_state_publisher`；
     启动顺序为暂停 spawn → load/configure → 解除暂停 → activate → arm hold。
 15. M1 生成 SDF 时移除 grasp/base force assist/传感器插件；M2/M4 再启用并按命名空间参数化。
@@ -78,7 +78,7 @@
 | 家具坐标 | 已冻结 | M1 PCD 自由区 + 布局校验 PASS；`config/world_layout.yaml` |
 | 3 机资源 | M1 已验证，M6 仍高风险 | M1 最小栈（无传感器/WBC）RTF≈1.0；M6 全栈需降载 |
 | 多机命名空间改造 | M1 已验证平台层 | 三机 `/robotN` + 独立 controller_manager/RSP；M6 再做协同全面验证 |
-| 视觉/碰撞楼面不一致 | 已修复 | 不可见碰撞地板对齐视觉楼面；M9 楼梯口需开孔 |
+| 视觉/碰撞楼面不一致 | 已修复 | 可见+碰撞地板覆盖层对齐布局楼面；M9 楼梯口需开孔 |
 | 事件 `sim_time` | 已知限制 | 短生命周期 `m1_bringup` 事件 sim_time=0；M2 常驻节点校准 |
 | WBC/传感器 | 已延后 | M1 明确不启动；M2 启用完整 WBC 与 Livox/相机插件 |
 | exp4 基础任务质量 | 已决策 | 检测/抓取/任务链路不复用，按 ADR-0003/0007 重做 |

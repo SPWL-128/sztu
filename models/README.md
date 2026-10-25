@@ -10,7 +10,7 @@
 | `exp6_table/` | 桌子（桌面 0.90 × 0.60 m，高 0.75 m，static） |
 | `exp6_bin_{red,green,blue}/` | 大筐（外径 0.48 m，高 0.42 m，开口 0.44 m，static） |
 | `exp6_cube_{red,green,blue}/` | 8 cm 方块，0.10 kg，μ=3.0，dynamic |
-| `exp6_floor_collision/` | 不可见静态碰撞板，顶面 = 视觉楼面 |
+| `exp6_floor_collision/` | 可见 + 碰撞地板覆盖层（18.4 × 17.9 m），顶面 = 布局楼面 |
 
 规则：
 

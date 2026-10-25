@@ -1,0 +1,38 @@
+{
+  "milestone": "m1_world",
+  "case": "m1_world",
+  "result": "FAIL",
+  "metrics": {
+    "checks_passed": 2,
+    "checks_failed": 2
+  },
+  "checks": [
+    {
+      "status": "PASS",
+      "name": "layout_validation",
+      "detail": "config/world_layout.yaml"
+    },
+    {
+      "status": "PASS",
+      "name": "bringup_ready",
+      "detail": "run_id=20261025-133204-m1"
+    },
+    {
+      "status": "FAIL",
+      "name": "entity_snapshot",
+      "detail": "missing entity/controller or timeout"
+    },
+    {
+      "status": "FAIL",
+      "name": "truth_judgment",
+      "detail": "see raw/metrics.json and logs/commands.log"
+    }
+  ],
+  "artifacts": [
+    "raw/checks.tsv",
+    "logs/commands.log"
+  ],
+  "timestamp": "2026-10-25T13:35:37+08:00",
+  "git_commit": "cfe531a",
+  "root": "/home/spwl/week3/exp6"
+}

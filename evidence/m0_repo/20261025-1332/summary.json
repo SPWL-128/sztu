@@ -1,0 +1,493 @@
+{
+  "milestone": "m0_repo",
+  "case": "repo_scaffold",
+  "result": "PASS",
+  "metrics": {
+    "checks_passed": 95,
+    "checks_failed": 0
+  },
+  "checks": [
+    {
+      "status": "PASS",
+      "name": "file:README.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:AGENTS.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:.gitignore",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:.gitattributes",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/README.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/00-charter.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/01-architecture.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/02-interfaces.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/03-roadmap.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/04-world-map.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/05-status.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/06-runbook.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/07-issues.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/08-verification.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/09-observability.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/adr/0001-single-world-namespaces.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/adr/0002-map-strategy.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/adr/0003-yolo-obb-6d-pose.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/adr/0004-attach-grasp.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/adr/0005-vendoring-independence.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/adr/0006-fleet-coordination.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/adr/0007-grasp-stance-from-detection.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/adr/0008-platform-reuse-boundary.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/adr/0009-observability-events.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/adr/0010-m6-collaboration-m9-cross-floor.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/adr/0011-diagnosis-first-verification.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:docs/adr/0012-m1-minimal-controller-bringup.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:config/robots.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:config/world_layout.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:config/fleet.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:config/mission.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:config/perception.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:config/navigation.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:config/localization.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:config/logging.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:config/event_contracts.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:config/bringup.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:scripts/env.sh",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:scripts/start_bg.sh",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:scripts/stop_all.sh",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:scripts/check_isolation.sh",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:scripts/collect_env.sh",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:scripts/acceptance/lib.sh",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:scripts/acceptance/_template.sh",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:scripts/acceptance/m1_world.sh",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:ros2_ws/README.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:ros2_ws/vendor_manifest.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:tools/README.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "file:notes/README.md",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "dir:docs",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "dir:docs/adr",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "dir:config",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "dir:worlds",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "dir:models",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "dir:maps",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "dir:weights",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "dir:ros2_ws",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "dir:ros2_ws/src",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "dir:scripts",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "dir:scripts/acceptance",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "dir:tools",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "dir:notes",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "dir:datasets",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "dir:evidence",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "dir:logs",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "exec:scripts/env.sh",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "exec:scripts/start_bg.sh",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "exec:scripts/stop_all.sh",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "exec:scripts/check_isolation.sh",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "exec:scripts/collect_env.sh",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "exec:scripts/acceptance/m0_repo_smoke.sh",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "exec:scripts/acceptance/_template.sh",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "exec:scripts/acceptance/m1_world.sh",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "yaml:config/robots.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "yaml:config/world_layout.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "yaml:config/fleet.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "yaml:config/mission.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "yaml:config/perception.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "yaml:config/navigation.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "yaml:config/localization.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "yaml:config/logging.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "yaml:config/event_contracts.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "yaml:config/bringup.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "yaml:ros2_ws/vendor_manifest.yaml",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "schema:config",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "schema:logging",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "schema:event_contracts",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "schema:fleet",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "isolation",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "git:repo",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "git:branch",
+      "detail": "main"
+    },
+    {
+      "status": "PASS",
+      "name": "gitignore:build-artifacts",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "agents:anti-cheat",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "agents:observability",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "docs:observability-boundary",
+      "detail": ""
+    }
+  ],
+  "artifacts": [
+    "raw/checks.tsv",
+    "logs/commands.log"
+  ],
+  "timestamp": "2026-10-25T13:32:03+08:00",
+  "git_commit": "cfe531a",
+  "root": "/home/spwl/week3/exp6"
+}
