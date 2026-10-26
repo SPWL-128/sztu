@@ -13,6 +13,7 @@ There is no world<->map offset layer.
 
 from __future__ import annotations
 
+import json
 import math
 import os
 import threading
@@ -27,7 +28,7 @@ from rclpy.callback_groups import ReentrantCallbackGroup
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.node import Node
 from rclpy.time import Time
-from std_msgs.msg import Float32, String
+from std_msgs.msg import Bool, Float32, String
 from tf2_ros import Buffer, TransformListener
 
 from exp6_common import EventLogger, make_run_id
@@ -57,6 +58,15 @@ class NavigateServer(Node):
         super().__init__("navigate_server")
         self.declare_parameter("localization_topic", "localization_3d")
         self.declare_parameter("confidence_topic", "localization_3d_confidence")
+        self.declare_parameter("localization_status_topic", "localization/status")
+        self.declare_parameter("locomotion_ready_topic", "locomotion/ready")
+        self.declare_parameter("locomotion_status_topic", "locomotion/status")
+        self.declare_parameter("status_timeout_s", 1.0)
+        self.declare_parameter("locomotion_timeout_s", 5.0)
+        self.declare_parameter("locomotion_lost_grace_s", 2.0)
+        self.declare_parameter("allow_degraded_tracking", True)
+        self.declare_parameter("max_localization_resumes", 2)
+        self.declare_parameter("require_locomotion_ready", True)
         self.declare_parameter("nav3d_action", "nav3d/navigate_to_pose")
         self.declare_parameter("nav3d_start_topic", "nav3d/start")
         self.declare_parameter("nav3d_current_pose_topic", "nav3d/current_pose")
@@ -91,6 +101,18 @@ class NavigateServer(Node):
             self.get_parameter("localization_confidence_min").value)
         self.lost_grace = float(
             self.get_parameter("localization_lost_grace_s").value)
+        self.status_timeout = float(
+            self.get_parameter("status_timeout_s").value)
+        self.locomotion_timeout = float(
+            self.get_parameter("locomotion_timeout_s").value)
+        self.locomotion_lost_grace = float(
+            self.get_parameter("locomotion_lost_grace_s").value)
+        self.allow_degraded_tracking = bool(
+            self.get_parameter("allow_degraded_tracking").value)
+        self.max_localization_resumes = int(
+            self.get_parameter("max_localization_resumes").value)
+        self.require_locomotion_ready = bool(
+            self.get_parameter("require_locomotion_ready").value)
         self.default_position_tolerance = float(
             self.get_parameter("position_tolerance").value)
         self.default_yaw_tolerance = float(
@@ -115,12 +137,13 @@ class NavigateServer(Node):
         self.logger = EventLogger(
             run_id=str(self.get_parameter("run_id").value) or make_run_id(),
             robot_id=robot_id,
-            node="exp6_navigation",
+            node="navigate_server",
             clock=self.get_clock(),
             logs_dir=str(self.get_parameter("logs_dir").value),
             test_id=str(self.get_parameter("test_id").value),
             case=str(self.get_parameter("case").value),
             seed=int(self.get_parameter("seed").value),
+            async_write=True,
         )
 
         self.cb_group = ReentrantCallbackGroup()
@@ -128,6 +151,12 @@ class NavigateServer(Node):
         self.pose_time: float | None = None
         self.confidence: float | None = None
         self.confidence_time: float | None = None
+        self.localization_state: str | None = None
+        self.localization_state_time: float | None = None
+        self.locomotion_ready: bool | None = None
+        self.locomotion_ready_time: float | None = None
+        self.locomotion_state = ""
+        self.locomotion_state_time: float | None = None
         self.last_guard_pose: tuple[float, float] | None = None
         self.last_guard_time: float | None = None
         self.jump_lost_until = 0.0
@@ -147,6 +176,15 @@ class NavigateServer(Node):
         self.create_subscription(
             Float32, str(self.get_parameter("confidence_topic").value),
             self._confidence_cb, 20, callback_group=self.cb_group)
+        self.create_subscription(
+            String, str(self.get_parameter("localization_status_topic").value),
+            self._localization_status_cb, 20, callback_group=self.cb_group)
+        self.create_subscription(
+            Bool, str(self.get_parameter("locomotion_ready_topic").value),
+            self._locomotion_ready_cb, 20, callback_group=self.cb_group)
+        self.create_subscription(
+            String, str(self.get_parameter("locomotion_status_topic").value),
+            self._locomotion_status_cb, 20, callback_group=self.cb_group)
 
         self.nav_client = ActionClient(
             self, NavigateToPose,
@@ -167,6 +205,7 @@ class NavigateServer(Node):
         self._nav_status = None
         self._nav_goal_handle = None
         self._nav_rejected = False
+        self._nav_generation = 0
 
         self.create_timer(
             1.0 / float(self.get_parameter("publish_rate_hz").value),
@@ -212,18 +251,80 @@ class NavigateServer(Node):
         self.confidence = float(msg.data)
         self.confidence_time = self._now()
 
-    def _localization_ready(self) -> bool:
+    def _localization_status_cb(self, msg: String) -> None:
+        state = msg.data.strip().upper()
+        if state:
+            self.localization_state = state
+        self.localization_state_time = self._now()
+
+    def _locomotion_ready_cb(self, msg: Bool) -> None:
+        self.locomotion_ready = bool(msg.data)
+        self.locomotion_ready_time = self._now()
+
+    def _locomotion_status_cb(self, msg: String) -> None:
+        try:
+            status = json.loads(msg.data)
+        except json.JSONDecodeError:
+            return
+        state = str(status.get("state", "")).upper()
+        if state:
+            self.locomotion_state = state
+        self.locomotion_state_time = self._now()
+        if "ready" in status:
+            self.locomotion_ready = bool(status.get("ready"))
+            self.locomotion_ready_time = self._now()
+
+    def _localization_health(self, for_new_goal: bool) -> tuple[bool, str]:
         now = self._now()
         if now < self.jump_lost_until:
-            return False
+            return False, "jump_guard"
+        if (self.localization_state is None or self.localization_state_time is None
+                or now - self.localization_state_time > self.status_timeout):
+            return False, "localization_status_stale"
+        state = self.localization_state
+        if for_new_goal:
+            if state != "OK":
+                return False, f"localization_status={state}"
+        else:
+            allowed = {"OK"}
+            if self.allow_degraded_tracking:
+                allowed.add("DEGRADED")
+            if state not in allowed:
+                return False, f"localization_status={state}"
         if (self.current_pose is None or self.pose_time is None
                 or now - self.pose_time > self.localization_timeout):
-            return False
+            return False, "localization_pose_stale"
         if (self.confidence is None or self.confidence_time is None
-                or now - self.confidence_time > self.localization_timeout
-                or self.confidence < self.confidence_min):
-            return False
-        return self._current_pose_msg() is not None
+                or now - self.confidence_time > self.localization_timeout):
+            return False, "confidence_stale"
+        if self.confidence < self.confidence_min:
+            return False, (
+                f"confidence={self.confidence:.3f}<{self.confidence_min:.2f}")
+        if self._current_pose_msg() is None:
+            return False, "tf_map_to_base_missing"
+        return True, "ok"
+
+    def _localization_ready(self, for_new_goal: bool = False) -> bool:
+        return self._localization_health(for_new_goal)[0]
+
+    def _locomotion_health(self) -> tuple[bool, str]:
+        if not self.require_locomotion_ready:
+            return True, "disabled"
+        now = self._now()
+        if (self.locomotion_ready is None or self.locomotion_ready_time is None
+                or now - self.locomotion_ready_time > self.locomotion_timeout):
+            return False, "locomotion_ready_stale"
+        if self.locomotion_state == "FAULT":
+            return False, "LOCO_FAULT"
+        if not self.locomotion_ready:
+            return False, "LOCO_NOT_READY"
+        return True, "ok"
+
+    def _event_error(self, error_code: str, detail: str,
+                     task_id: str = "") -> None:
+        self.logger.event(
+            "error", level="WARN", critical=True, task_id=task_id,
+            error_code=error_code, data={"detail": detail})
 
     def _set_state(self, state: str) -> None:
         self.state_pub.publish(String(data=state))
@@ -275,22 +376,31 @@ class NavigateServer(Node):
         self._cancel_requested.set()
         return CancelResponse.ACCEPT
 
-    def _nav_goal_response(self, future) -> None:
+    def _nav_goal_response(self, future, generation: int) -> None:
         try:
             goal_handle = future.result()
         except Exception as exc:
+            if generation != self._nav_generation:
+                return
             self.get_logger().error(f"nav3d send_goal failed: {exc}")
             self._nav_rejected = True
             self._nav_result_event.set()
+            return
+        if generation != self._nav_generation:
+            if goal_handle.accepted:
+                goal_handle.cancel_goal_async()
             return
         if not goal_handle.accepted:
             self._nav_rejected = True
             self._nav_result_event.set()
             return
         self._nav_goal_handle = goal_handle
-        goal_handle.get_result_async().add_done_callback(self._nav_result_cb)
+        goal_handle.get_result_async().add_done_callback(
+            lambda result_future: self._nav_result_cb(result_future, generation))
 
-    def _nav_result_cb(self, future) -> None:
+    def _nav_result_cb(self, future, generation: int) -> None:
+        if generation != self._nav_generation:
+            return
         try:
             response = future.result()
         except Exception as exc:
@@ -304,8 +414,25 @@ class NavigateServer(Node):
 
     def _cancel_nav3d(self) -> None:
         handle = self._nav_goal_handle
+        self._nav_goal_handle = None
+        self._nav_generation += 1
         if handle is not None:
             handle.cancel_goal_async()
+
+    def _send_nav3d_goal(self, target: PoseStamped) -> None:
+        self._nav_generation += 1
+        generation = self._nav_generation
+        self._nav_result_event.clear()
+        self._nav_result = None
+        self._nav_status = None
+        self._nav_goal_handle = None
+        self._nav_rejected = False
+        nav_goal = NavigateToPose.Goal()
+        nav_goal.pose = target
+        nav_goal.pose.header.stamp = self.get_clock().now().to_msg()
+        nav_goal.pose.header.frame_id = self.goal_frame
+        self.nav_client.send_goal_async(nav_goal).add_done_callback(
+            lambda future: self._nav_goal_response(future, generation))
 
     def _finish(self, goal_handle, success: bool, error_code: str,
                 final_pose: PoseStamped, started: float, detail: str = "") -> None:
@@ -339,6 +466,21 @@ class NavigateServer(Node):
         return result
 
     def _execute(self, goal_handle):
+        try:
+            return self._execute_impl(goal_handle)
+        except Exception as exc:  # noqa: BLE001 - abort and release the server
+            self.get_logger().error(f"navigate execution failed: {exc}")
+            self._cancel_nav3d()
+            self._event_error("NAV_INTERNAL_ERROR", str(exc),
+                              goal_handle.request.task_id)
+            return self._finish(
+                goal_handle, False, "NAV_INTERNAL_ERROR",
+                self._pose_or_empty(), self._now(), detail=str(exc))
+        finally:
+            self._busy = False
+            self._nav_goal_handle = None
+
+    def _execute_impl(self, goal_handle):
         request = goal_handle.request
         target = request.target
         frame = target.header.frame_id or self.goal_frame
@@ -375,19 +517,36 @@ class NavigateServer(Node):
             })
 
         if frame != self.goal_frame:
+            detail = f"frame={frame} expected={self.goal_frame}"
             self.get_logger().warning(
                 f"rejecting goal in frame '{frame}'; expected '{self.goal_frame}'")
+            self._event_error("NAV_INVALID_GOAL", detail, request.task_id)
             return self._finish(
                 goal_handle, False, "NAV_INVALID_GOAL",
-                self._pose_or_empty(), started,
-                detail=f"frame={frame} expected={self.goal_frame}")
+                self._pose_or_empty(), started, detail=detail)
 
-        if not self._localization_ready():
-            self.get_logger().warning("rejecting goal: localization not ready")
+        localization_ok, localization_reason = self._localization_health(
+            for_new_goal=True)
+        if not localization_ok:
+            self.get_logger().warning(
+                f"rejecting goal: localization not ready ({localization_reason})")
+            self._event_error(
+                "LOCALIZATION_NOT_READY", localization_reason, request.task_id)
             return self._finish(
                 goal_handle, False, "LOCALIZATION_NOT_READY",
-                self._pose_or_empty(), started,
-                detail="no fresh localization/confidence or localization jump")
+                self._pose_or_empty(), started, detail=localization_reason)
+
+        locomotion_ok, locomotion_reason = self._locomotion_health()
+        if not locomotion_ok:
+            error_code = (
+                "LOCO_FAULT" if locomotion_reason == "LOCO_FAULT"
+                else "LOCO_NOT_READY")
+            self.get_logger().warning(
+                f"rejecting goal: locomotion not ready ({locomotion_reason})")
+            self._event_error(error_code, locomotion_reason, request.task_id)
+            return self._finish(
+                goal_handle, False, error_code,
+                self._pose_or_empty(), started, detail=locomotion_reason)
 
         start_pose = self._nav3d_pose_msg()
         if start_pose is not None:
@@ -412,15 +571,13 @@ class NavigateServer(Node):
                 goal_handle, False, "NAV3D_UNAVAILABLE",
                 self._pose_or_empty(), started)
 
-        nav_goal = NavigateToPose.Goal()
-        nav_goal.pose = target
-        nav_goal.pose.header.stamp = self.get_clock().now().to_msg()
-        nav_goal.pose.header.frame_id = self.goal_frame
-        self.nav_client.send_goal_async(nav_goal).add_done_callback(
-            self._nav_goal_response)
+        self._send_nav3d_goal(target)
 
         deadline = started + self.goal_timeout
         lost_since = None
+        lost_active = False
+        resumes = 0
+        locomotion_lost_since = None
         while rclpy.ok():
             if self._cancel_requested.is_set():
                 self._cancel_nav3d()
@@ -433,15 +590,68 @@ class NavigateServer(Node):
                 return self._finish(
                     goal_handle, False, "NAV_TIMEOUT",
                     self._pose_or_empty(), started)
-            if not self._localization_ready():
-                lost_since = lost_since or now
-                if now - lost_since > self.lost_grace:
+
+            localization_ok, localization_reason = self._localization_health(
+                for_new_goal=False)
+            if not localization_ok:
+                if not lost_active:
+                    lost_active = True
+                    lost_since = now
                     self._cancel_nav3d()
+                    self.logger.event(
+                        "localization.status", level="WARN", critical=True,
+                        task_id=request.task_id,
+                        data={"state": "lost_for_navigation",
+                              "reason": localization_reason})
+                    self.get_logger().warning(
+                        f"localization lost ({localization_reason}); "
+                        f"stopping for up to {self.lost_grace:.1f}s")
+                elif now - (lost_since or now) > self.lost_grace:
+                    self._event_error(
+                        "LOCALIZATION_LOST", localization_reason,
+                        request.task_id)
                     return self._finish(
                         goal_handle, False, "LOCALIZATION_LOST",
-                        self._pose_or_empty(), started)
+                        self._pose_or_empty(), started,
+                        detail=localization_reason)
+            elif lost_active:
+                lost_active = False
+                if resumes < self.max_localization_resumes:
+                    resumes += 1
+                    self.logger.event(
+                        "nav.resume", level="INFO", critical=False,
+                        task_id=request.task_id,
+                        data={"attempt": resumes,
+                              "reason": "localization_recovered"})
+                    self.get_logger().info(
+                        f"localization recovered; resuming goal "
+                        f"({resumes}/{self.max_localization_resumes})")
+                    self._send_nav3d_goal(target)
+                else:
+                    self._event_error(
+                        "LOCALIZATION_LOST", "resume limit reached",
+                        request.task_id)
+                    return self._finish(
+                        goal_handle, False, "LOCALIZATION_LOST",
+                        self._pose_or_empty(), started,
+                        detail="localization recovery resume limit reached")
+
+            locomotion_ok, locomotion_reason = self._locomotion_health()
+            if not locomotion_ok:
+                locomotion_lost_since = locomotion_lost_since or now
+                if now - locomotion_lost_since > self.locomotion_lost_grace:
+                    self._cancel_nav3d()
+                    error_code = (
+                        "LOCO_FAULT" if locomotion_reason == "LOCO_FAULT"
+                        else "LOCO_NOT_READY")
+                    self._event_error(
+                        error_code, locomotion_reason, request.task_id)
+                    return self._finish(
+                        goal_handle, False, error_code,
+                        self._pose_or_empty(), started,
+                        detail=locomotion_reason)
             else:
-                lost_since = None
+                locomotion_lost_since = None
 
             if self._nav_result_event.wait(0.1):
                 break

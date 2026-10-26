@@ -4,7 +4,20 @@ schema_version: 1
 skill:
   goal_timeout_s: 180.0
   localization_timeout_s: 2.0
-  localization_confidence_min: 0.50
+  # Aligned with open3d tracking_fitness_threshold (0.40).  The old 0.50 gate
+  # rejected valid 0.44-0.49 tracking frames and caused LOCALIZATION_NOT_READY
+  # during the F2 detour.  This is an operational readiness gate; PASS/FAIL is
+  # still decided by ground truth.
+  localization_confidence_min: 0.40
+  localization_status_topic: localization/status
+  localization_status_timeout_s: 1.0
+  locomotion_ready_topic: locomotion/ready
+  locomotion_status_topic: locomotion/status
+  locomotion_timeout_s: 5.0
+  locomotion_lost_grace_s: 2.0
+  require_locomotion_ready: true
+  allow_degraded_tracking: true
+  max_localization_resumes: 2
   arrival_position_tolerance_m: 0.30
   # nav3d's trajectory poses carry identity orientation, so M2 does not enforce
   # fine yaw; M4/M5 add the final in-place alignment.
@@ -18,7 +31,10 @@ localization_guard:
   max_jump_m: 0.30
   grace_s: 2.0
   min_interval_s: 0.20
-  lost_grace_s: 2.0
+  # LOST first stops nav3d, then waits this long for open3d recovery before the
+  # goal is aborted.  The skill may resume the same goal up to
+  # skill.max_localization_resumes times.
+  lost_grace_s: 5.0
 
 planner:
   mode: 3d
@@ -27,6 +43,9 @@ planner:
   search_algorithm: astar
   ground_snap_radius_cells: 12
   ground_robot_radius: 0.25
+  # Acceptance uses footprint-edge clearance: min distance from the truth
+  # trajectory to map obstacle points minus this radius must be > 0.15 m.
+  dog_footprint_radius: 0.28
   inflation_radius: 0.0
   use_octomap_map: false
 

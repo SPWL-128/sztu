@@ -40,6 +40,10 @@ events:
     - grasp.lift
     - place.verified
     - localization.status
+    - locomotion.status
+    - locomotion.ready
+    - locomotion.command
+    - locomotion.result
     - resource.request
     - resource.grant
     - resource.release
@@ -61,9 +65,11 @@ events:
     - grasp.lift
     - place.verified
     - safety.estop
+    - locomotion.result
     - error
   debug_only:
     - nav.progress
+    - nav.resume
     - nav.trajectory
     - grasp.joint_targets
     - perception.roi_stats

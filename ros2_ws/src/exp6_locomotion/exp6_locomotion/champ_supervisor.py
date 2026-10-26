@@ -45,14 +45,18 @@ class ChampSupervisor(Node):
         self.declare_parameter("locomotion_status_topic", "locomotion/status")
         self.declare_parameter("enabled_topic", "wbc/locomotion_enabled")
         self.declare_parameter("command_topic", "cmd_vel_champ")
+        self.declare_parameter(
+            "joint_controller_topic", "champ/joint_trajectory")
         self.declare_parameter("command_threshold", 0.01)
         self.declare_parameter("command_idle_s", 0.5)
         self.declare_parameter("champ_executable", "quadruped_controller_node")
         self.declare_parameter("loop_rate", 100.0)
+        self.declare_parameter("champ_start_delay_s", 0.0)
 
         self.robot_id = str(self.get_parameter("robot_id").value)
         self.urdf = ""
         self.cm_ready = False
+        self.cm_ready_since = None
         self.ready = False
         self.state = "BOOTING"
         self.state_reason = ""
@@ -177,6 +181,13 @@ class ChampSupervisor(Node):
                 ListControllers.Request())
             self.list_future.add_done_callback(self._controllers_cb)
             return
+        delay = float(self.get_parameter("champ_start_delay_s").value)
+        if self.cm_ready and self.cm_ready_since is None:
+            self.cm_ready_since = self.get_clock().now()
+        if (self.cm_ready and self.cm_ready_since is not None and delay > 0.0
+                and (self.get_clock().now() - self.cm_ready_since).nanoseconds
+                / 1e9 < delay):
+            return
         if self.proc is None:
             self._start_champ()
 
@@ -242,7 +253,8 @@ class ChampSupervisor(Node):
                     "publish_joint_control": True,
                     "publish_joint_states": False,
                     "publish_foot_contacts": False,
-                    "joint_controller_topic": "champ/joint_trajectory",
+                    "joint_controller_topic": str(
+                        self.get_parameter("joint_controller_topic").value),
                     "loop_rate": float(self.get_parameter("loop_rate").value),
                     "urdf": self.urdf,
                     "gait": gait,

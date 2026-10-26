@@ -62,6 +62,27 @@ def _scale_arm_mass(urdf_path: Path, scale: float) -> None:
         ET.tostring(root, encoding="unicode") + "\n", encoding="utf-8")
 
 
+LEG_JOINTS = [
+    "FR_hip_joint", "FR_thigh_joint", "FR_calf_joint",
+    "FL_hip_joint", "FL_thigh_joint", "FL_calf_joint",
+    "RR_hip_joint", "RR_thigh_joint", "RR_calf_joint",
+    "RL_hip_joint", "RL_thigh_joint", "RL_calf_joint",
+]
+
+
+def _set_leg_command_interface(urdf_path: Path, interface: str) -> None:
+    tree = ET.parse(urdf_path)
+    root = tree.getroot()
+    for joint in root.findall("./ros2_control/joint"):
+        if joint.get("name") not in LEG_JOINTS:
+            continue
+        for command in joint.findall("command_interface"):
+            command.set("name", interface)
+    ET.indent(tree, space="  ")
+    urdf_path.write_text(
+        ET.tostring(root, encoding="unicode") + "\n", encoding="utf-8")
+
+
 def _apply_poc_foot_contacts(urdf_path: Path) -> None:
     """Use the CHAMP PoC foot contact tuning on the M2.2 model."""
     tree = ET.parse(urdf_path)
@@ -92,6 +113,8 @@ def main() -> int:
     parser.add_argument("--target-model", default="target_cube")
     parser.add_argument("--target-z", type=float, default=0.305)
     parser.add_argument("--profile", choices=["m1", "m2", "m2_2"], default="m1")
+    parser.add_argument(
+        "--leg-interface", choices=["effort", "position"], default="effort")
     args = parser.parse_args()
 
     arm_mass_scale = 1.0
@@ -124,7 +147,7 @@ def main() -> int:
     # the short node name would not match.  Rewrite the vendored template with
     # fully qualified keys for this robot.
     template = yaml.safe_load(Path(args.controllers).read_text(encoding="utf-8"))
-    if args.profile == "m2_2":
+    if args.profile == "m2_2" and "go2_piper_pd_controller" in template:
         template["go2_piper_pd_controller"]["ros__parameters"][
             "contract_path"] = str(contract)
     ns = "/" + args.namespace.strip("/")
@@ -133,13 +156,12 @@ def main() -> int:
         f"{ns}/controller_manager": {
             "ros__parameters": template["controller_manager"]["ros__parameters"],
         },
-        f"{ns}/go2_piper_pd_controller": {
-            "ros__parameters": template["go2_piper_pd_controller"]["ros__parameters"],
-        },
-        f"{ns}/arm_position_controller": {
-            "ros__parameters": template["arm_position_controller"]["ros__parameters"],
-        },
     }
+    for name, params in template.items():
+        if name == "controller_manager":
+            continue
+        per_robot[f"{ns}/{name}"] = {
+            "ros__parameters": params["ros__parameters"]}
     controllers_yaml.write_text(
         yaml.safe_dump(per_robot, sort_keys=False), encoding="utf-8")
 
@@ -159,6 +181,8 @@ def main() -> int:
         if abs(arm_mass_scale - 1.0) > 1e-9:
             _scale_arm_mass(tmp_urdf, arm_mass_scale)
         _apply_poc_foot_contacts(tmp_urdf)
+    if args.leg_interface == "position":
+        _set_leg_command_interface(tmp_urdf, "position")
     run([
         sys.executable, str(scripts / "generate_sdf.py"),
         "--input", str(tmp_urdf),

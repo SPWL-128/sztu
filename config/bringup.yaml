@@ -88,8 +88,9 @@ m2_2:
   settle_seconds: 3.0
   controllers:
     - joint_state_broadcaster
-    - go2_piper_pd_controller
+    - leg_joint_trajectory_controller
     - arm_position_controller
+    - gripper_effort_controller
   arm_hold:
     # Navigation pose: low, folded arm over the base.
     positions: [-0.8, 0.5, -0.4, -0.8, 0.6, 1.0]

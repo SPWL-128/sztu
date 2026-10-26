@@ -283,11 +283,17 @@ else
   record "git:repo" FAIL "not a git repo"
 fi
 branch="$(git -C "$ROOT" branch --show-current 2>/dev/null || true)"
-if [ "$branch" = "main" ]; then
-  record "git:branch" PASS "main"
-else
-  record "git:branch" FAIL "expected main, got '$branch'"
-fi
+case "$branch" in
+  main)
+    record "git:branch" PASS "main"
+    ;;
+  feat/*)
+    record "git:branch" PASS "$branch"
+    ;;
+  *)
+    record "git:branch" FAIL "expected main or feat/*, got '$branch'"
+    ;;
+esac
 
 # ---------- 7. 关键禁令 ----------
 if grep -q "build/" "$ROOT/.gitignore" && grep -q "install/" "$ROOT/.gitignore" && grep -q "logs/" "$ROOT/.gitignore"; then

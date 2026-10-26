@@ -31,6 +31,7 @@ class HeadingHold(Node):
         self.declare_parameter("kd", 0.10)
         self.declare_parameter("max_angular", 0.05)
         self.declare_parameter("use_heading_ref", True)
+        self.declare_parameter("invert_linear", False)
         self.declare_parameter("command_timeout_s", 0.5)
         self.declare_parameter("rate_hz", 50.0)
 
@@ -42,6 +43,8 @@ class HeadingHold(Node):
         self.max_angular = float(self.get_parameter("max_angular").value)
         self.use_heading_ref = bool(
             self.get_parameter("use_heading_ref").value)
+        self.invert_linear = bool(
+            self.get_parameter("invert_linear").value)
         self.command_timeout = float(
             self.get_parameter("command_timeout_s").value)
         rate = float(self.get_parameter("rate_hz").value)
@@ -91,6 +94,11 @@ class HeadingHold(Node):
 
         cmd = self.command
         out.linear = cmd.linear
+        if self.invert_linear:
+            # The exp6 Go2 base x axis is opposite the nav3d body-x convention
+            # (verified by direct CHAMP cmd_vel tests); keep angular in ROS.
+            out.linear.x = -out.linear.x
+            out.linear.y = -out.linear.y
         turning = abs(cmd.angular.z) > 0.02
         moving = abs(cmd.linear.x) + abs(cmd.linear.y) > 0.005
         if not moving and not turning:

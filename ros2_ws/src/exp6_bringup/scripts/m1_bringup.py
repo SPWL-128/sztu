@@ -89,6 +89,7 @@ class M1Bringup(Node):
         )
         self._service_clients: dict[str, object] = {}
         self.arm_publishers: dict[str, object] = {}
+        self.gripper_publishers: dict[str, object] = {}
         self.rsp_processes: list[subprocess.Popen] = []
         self.entities: list[str] = []
         self.active_controllers: list[str] = []
@@ -136,23 +137,56 @@ class M1Bringup(Node):
         return self._call(client, request, timeout=10.0)
 
     def _pause(self) -> str:
-        for name in ("/pause_physics", "/gazebo/pause_physics"):
-            client = self.create_client(Empty, name)
-            if client.wait_for_service(timeout_sec=1.0):
-                self._call(client, Empty.Request(), timeout=5.0)
+        last_error = None
+        for _attempt in range(3):
+            for name in ("/pause_physics", "/gazebo/pause_physics"):
+                client = self.create_client(Empty, name)
+                if not client.wait_for_service(timeout_sec=2.0):
+                    continue
+                try:
+                    self._call(client, Empty.Request(), timeout=10.0)
+                except (TimeoutError, RuntimeError) as exc:
+                    last_error = exc
+                    self.get_logger().warn(f"pause via {name} failed: {exc}")
+                    continue
                 self.get_logger().info(f"paused via {name}")
                 return name
-        self.get_logger().warn("no pause_physics service; continuing")
+            time.sleep(1.0)
+        self.get_logger().warn(
+            "pause_physics unavailable or timed out "
+            f"({last_error}); continuing because gzserver starts paused")
         return ""
 
     def _unpause(self, services: list[str]) -> str:
-        for name in services:
-            client = self.create_client(Empty, name)
-            if client.wait_for_service(timeout_sec=1.0):
-                self._call(client, Empty.Request(), timeout=5.0)
+        last_error = None
+        for _attempt in range(3):
+            for name in services:
+                client = self.create_client(Empty, name)
+                if not client.wait_for_service(timeout_sec=2.0):
+                    continue
+                try:
+                    self._call(client, Empty.Request(), timeout=10.0)
+                except (TimeoutError, RuntimeError) as exc:
+                    last_error = exc
+                    self.get_logger().warn(f"unpause via {name} failed: {exc}")
+                    continue
                 self.get_logger().info(f"unpaused via {name}")
                 return name
-        raise RuntimeError(f"no unpause service among {services}")
+            time.sleep(1.0)
+        raise RuntimeError(f"no unpause service among {services}: {last_error}")
+
+    def wait_clock_advance(self, min_delta_s: float = 0.5,
+                           timeout_s: float = 10.0) -> None:
+        start = self.get_clock().now().nanoseconds
+        deadline = time.monotonic() + timeout_s
+        while time.monotonic() < deadline:
+            rclpy.spin_once(self, timeout_sec=0.1)
+            current = self.get_clock().now().nanoseconds
+            if current - start >= int(min_delta_s * 1.0e9):
+                return
+        raise RuntimeError(
+            f"sim clock did not advance {min_delta_s:.1f}s within {timeout_s:.0f}s "
+            "after unpause (check /clock and Gazebo pause state)")
 
     def prepare_controllers(self, robot: dict, controllers: list[str],
                             timeout: float) -> None:
@@ -239,6 +273,20 @@ class M1Bringup(Node):
         self.arm_publishers[robot["id"]] = publisher
         self.get_logger().info(f"{robot['id']}: arm hold published to {topic}")
 
+    def hold_gripper(self, robot: dict, positions: list[float],
+                     duration_s: float) -> None:
+        topic = f"/{robot['id']}/gripper_effort_controller/commands"
+        publisher = self.create_publisher(Float64MultiArray, topic, 10)
+        message = Float64MultiArray()
+        message.data = [float(value) for value in positions]
+        deadline = time.monotonic() + duration_s
+        while time.monotonic() < deadline:
+            publisher.publish(message)
+            time.sleep(0.1)
+        self.gripper_publishers[robot["id"]] = publisher
+        self.get_logger().info(
+            f"{robot['id']}: gripper hold published to {topic}")
+
     def _spawn_layout(self, layout: dict, config: dict) -> None:
         floor_collision = config.get("floor_collision") or {}
         if floor_collision.get("enabled", False):
@@ -295,7 +343,14 @@ class M1Bringup(Node):
     def _spawn_robots(self, robots: list[dict], config: dict, profile: str,
                       layout: dict) -> None:
         description = Path(get_package_share_directory("go2_piper_description"))
-        controllers_yaml = description / "config" / "controllers.yaml"
+        if profile == "m2_2":
+            controllers_yaml = (
+                description / "config" / "controllers_m2_2_jtc.yaml")
+            # PoC PASS uses JTC with effort command + PID, not position JTC.
+            leg_interface = "effort"
+        else:
+            controllers_yaml = description / "config" / "controllers.yaml"
+            leg_interface = "effort"
         generator = Path(__file__).with_name("gen_robot_sdf.py")
         model_dir = self.logs_dir / self.run_id / "models"
         model_dir.mkdir(parents=True, exist_ok=True)
@@ -314,6 +369,7 @@ class M1Bringup(Node):
                 "--controllers", str(controllers_yaml),
                 "--out", str(sdf),
                 "--profile", profile,
+                "--leg-interface", leg_interface,
                 "--target-z", str(
                     surfaces.get(robot["floor"], 0.0) + 0.305),
             ], check=True)
@@ -356,16 +412,31 @@ class M1Bringup(Node):
             for robot in robots:
                 self.prepare_controllers(
                     robot, list(config["controllers"]), config["controller_timeout_s"])
+            # Match the PoC: stage the folded arm (and gripper hold) before
+            # activation/unpause.  With the 4.18 kg Piper arm, waiting until
+            # after activation lets the arm swing from the startup pose and
+            # tips the robot before CHAMP/JTC can stabilise it.
+            hold = config["arm_hold"]
+            for robot in robots:
+                self.hold_arm(robot, hold["positions"], hold["rate_hz"], 0.5)
+            if profile == "m2_2":
+                for robot in robots:
+                    self.hold_gripper(robot, [0.0, 0.0], 0.5)
             # The controller_manager only advances inside the Gazebo update
             # loop, so activate after unpausing.  Load/configure stays paused.
             unpause = self._unpause(list(config["unpause_services"]))
             for robot in robots:
                 self.activate_controllers(
                     robot, list(config["controllers"]), config["controller_timeout_s"])
-            hold = config["arm_hold"]
             for robot in robots:
                 self.hold_arm(robot, hold["positions"], hold["rate_hz"],
                               hold["duration_s"])
+            if profile == "m2_2":
+                for robot in robots:
+                    self.hold_gripper(robot, [0.0, 0.0], 1.0)
+            # Health gate after the arm is folded; do not insert it before the
+            # first arm command or the robot can drift during bring-up.
+            self.wait_clock_advance()
             time.sleep(float(config.get("settle_seconds", 0.0)))
             self.logger.event(
                 "run.end", critical=True,

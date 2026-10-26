@@ -58,6 +58,7 @@ heading_hold:
   # PoC 测试仍向 /cmd_vel 发指令，本节点输出 /cmd_vel_champ 给 CHAMP。
   enabled: true
   use_heading_ref: true
+  invert_linear: false
   kp: 0.3
   kd: 0.10
   max_angular: 0.05

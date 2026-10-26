@@ -54,7 +54,7 @@ open3d_global_localization:
     # M2.3 first candidate: restore the default correspondence radius together
     # with a local submap; tune with the bounded F2 sweep if the XY bias stays
     # above the M2.1 gate.
-    tracking_correspondence_multiplier: 2.0
+    tracking_correspondence_multiplier: 1.0
     # M2.3 A/B (full arm): true gave ~0.23 m target bias; false gave 0.085 m
     # at f2_open_north. Keep false; re-run M2.1 A/B on all floors.
     use_imu_yaw: false
@@ -65,7 +65,8 @@ open3d_global_localization:
     crop_extent: [60.0, 60.0, 40.0]
     # M2.3: local submap refresh restored.  The node keeps the previous cache
     # when a new crop is too sparse (B9 fallback) instead of failing tracking.
-    submap_update_distance: 3.5
+    # M2.2 baseline; local submap can false-lock on the F2 table/wall.
+    submap_update_distance: 1000.0
     maximum_source_points: 80000
     maximum_target_points: 400000
     minimum_source_points: 300

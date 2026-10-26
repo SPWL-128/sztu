@@ -59,12 +59,13 @@ class InitialPoseBootstrap(Node):
         self.logger = EventLogger(
             run_id=str(self.get_parameter("run_id").value) or make_run_id(),
             robot_id=robot_id,
-            node="exp6_navigation",
+            node="initial_pose_bootstrap",
             clock=self.get_clock(),
             logs_dir=str(self.get_parameter("logs_dir").value),
             test_id=str(self.get_parameter("test_id").value),
             case=str(self.get_parameter("case").value),
             seed=int(self.get_parameter("seed").value),
+            async_write=True,
         )
 
         self.publisher = self.create_publisher(

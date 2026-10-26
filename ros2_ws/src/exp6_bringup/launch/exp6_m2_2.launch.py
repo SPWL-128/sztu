@@ -18,7 +18,8 @@ import yaml
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import (
-    DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction)
+    DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction,
+    TimerAction)
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
@@ -48,6 +49,8 @@ def _launch_setup(context, *_args, **_kwargs):
     run_id = LaunchConfiguration("run_id").perform(context)
     if not run_id:
         run_id = datetime.now().strftime("%Y%m%d-%H%M%S") + "-m2"
+    stack_start_delay = float(
+        LaunchConfiguration("stack_start_delay_s").perform(context))
 
     prefix = robot["frame_prefix"]
     namespace = robot["namespace"]
@@ -266,42 +269,43 @@ def _launch_setup(context, *_args, **_kwargs):
         }.items(),
     )
 
+    bootstrap_node = (
+        Node(
+            package="exp6_navigation", executable="initial_pose_bootstrap",
+            name="initial_pose_bootstrap", namespace=namespace,
+            output="screen", parameters=[bootstrap])
+        if bool(loc_bootstrap["enabled"]) else None)
+    fastlio_node = Node(
+        package="fast_lio", executable="fastlio_mapping",
+        name="fastlio_mapping", namespace=namespace, output="screen",
+        parameters=[fastlio],
+        remappings=[
+            ("/Odometry", "Odometry"),
+            ("/cloud_registered", "cloud_registered"),
+            ("/cloud_registered_body", "cloud_registered_body"),
+            ("/Laser_map", "Laser_map"),
+            ("/path", "path"),
+            ("/cloud_effected", "cloud_effected"),
+        ])
+    open3d_node = Node(
+        package="open3d_loc", executable="global_localization_node",
+        name="open3d_global_localization", namespace=namespace,
+        output="screen", parameters=[open3d],
+        remappings=[
+            ("/localization_3d", "localization_3d"),
+            ("/localization_3d_confidence", "localization_3d_confidence"),
+            ("/localization_3d_delay_ms", "localization_3d_delay_ms"),
+            ("/baselink2map", "localization/baselink2map"),
+            ("/odom2map", "localization/odom2map"),
+            ("/map_3d", "localization/map_3d"),
+            ("/submap", "localization/submap"),
+            ("/scan2map", "localization/scan2map"),
+        ])
     nodes = [
         Node(
             package="exp6_navigation", executable="body_to_base",
             name="body_to_base", namespace=namespace,
             output="screen", parameters=[body_to_base]),
-        *([Node(
-            package="exp6_navigation", executable="initial_pose_bootstrap",
-            name="initial_pose_bootstrap", namespace=namespace,
-            output="screen", parameters=[bootstrap])]
-          if bool(loc_bootstrap["enabled"]) else []),
-        Node(
-            package="fast_lio", executable="fastlio_mapping",
-            name="fastlio_mapping", namespace=namespace, output="screen",
-            parameters=[fastlio],
-            remappings=[
-                ("/Odometry", "Odometry"),
-                ("/cloud_registered", "cloud_registered"),
-                ("/cloud_registered_body", "cloud_registered_body"),
-                ("/Laser_map", "Laser_map"),
-                ("/path", "path"),
-                ("/cloud_effected", "cloud_effected"),
-            ]),
-        Node(
-            package="open3d_loc", executable="global_localization_node",
-            name="open3d_global_localization", namespace=namespace,
-            output="screen", parameters=[open3d],
-            remappings=[
-                ("/localization_3d", "localization_3d"),
-                ("/localization_3d_confidence", "localization_3d_confidence"),
-                ("/localization_3d_delay_ms", "localization_3d_delay_ms"),
-                ("/baselink2map", "localization/baselink2map"),
-                ("/odom2map", "localization/odom2map"),
-                ("/map_3d", "localization/map_3d"),
-                ("/submap", "localization/submap"),
-                ("/scan2map", "localization/scan2map"),
-            ]),
         Node(
             package="nav3d_ros2_bridge", executable="nav3d_bridge_node",
             name="nav3d_bridge_node", namespace=namespace, output="screen",
@@ -340,19 +344,12 @@ def _launch_setup(context, *_args, **_kwargs):
                 "enable_topic": "wbc/locomotion_enabled",
                 "use_heading_ref": bool(
                     locomotion_cfg["heading_hold"].get("use_heading_ref", True)),
+                "invert_linear": bool(
+                    locomotion_cfg["heading_hold"].get("invert_linear", False)),
                 "kp": float(locomotion_cfg["heading_hold"].get("kp", 0.3)),
                 "kd": float(locomotion_cfg["heading_hold"].get("kd", 0.10)),
                 "max_angular": float(
                     locomotion_cfg["heading_hold"].get("max_angular", 0.05)),
-            }]),
-        Node(
-            package="exp6_locomotion", executable="champ_policy_bridge",
-            name="champ_policy_bridge", namespace=namespace, output="screen",
-            parameters=[{
-                "trajectory_topic": "champ/joint_trajectory",
-                "target_topic": "policy_targets",
-                "contract_path": str(
-                    wbc_share / "config" / "policy_contract_champ.yaml"),
             }]),
         Node(
             package="exp6_locomotion", executable="champ_supervisor",
@@ -375,6 +372,11 @@ def _launch_setup(context, *_args, **_kwargs):
                 "locomotion_status_topic": "locomotion/status",
                 "enabled_topic": "wbc/locomotion_enabled",
                 "command_topic": "cmd_vel_champ",
+                "joint_controller_topic":
+                    "leg_joint_trajectory_controller/joint_trajectory",
+                # Let the JTC settle in the startup pose before switching to
+                # CHAMP, matching the verified PoC ordering.
+                "champ_start_delay_s": 4.0,
             }]),
         Node(
             package="exp6_navigation", executable="navigate_server",
@@ -385,7 +387,18 @@ def _launch_setup(context, *_args, **_kwargs):
             name="runtime_monitor", namespace=namespace, output="screen",
             parameters=[monitor]),
     ]
-    return [m1_launch, *nodes]
+    sensor_nodes = [fastlio_node, open3d_node]
+    if bootstrap_node is not None:
+        sensor_nodes.append(bootstrap_node)
+    # FAST-LIO must not initialize while the robot is still dropping/raising
+    # its arm: the IMU init would integrate that transient and the odometry
+    # diverges.  Start the sensor/localization stack after the bring-up settle;
+    # M2_READY remains the real readiness gate.
+    return [
+        m1_launch,
+        *nodes,
+        TimerAction(period=stack_start_delay, actions=sensor_nodes),
+    ]
 
 
 def generate_launch_description() -> LaunchDescription:
@@ -399,5 +412,6 @@ def generate_launch_description() -> LaunchDescription:
         DeclareLaunchArgument("map_pcd", default_value=""),
         DeclareLaunchArgument(
             "assume_odom_child_is_base", default_value="config"),
+        DeclareLaunchArgument("stack_start_delay_s", default_value="25.0"),
         OpaqueFunction(function=_launch_setup),
     ])
