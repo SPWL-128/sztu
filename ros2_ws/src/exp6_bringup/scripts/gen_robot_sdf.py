@@ -9,6 +9,7 @@ so this script removes the other plugins and sensors after generation.
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -26,6 +27,61 @@ def run(command: list[str]) -> None:
         raise SystemExit(result.returncode)
 
 
+ARM_LINKS = {
+    "piper_l_base", "end_effector",
+    *{f"Link{i}" for i in range(1, 9)},
+}
+
+
+def _scale_arm_mass(urdf_path: Path, scale: float) -> None:
+    """Scale only the Piper arm mass/inertia for the M2.2 demo model.
+
+    Geometry, collision, joint limits and IK are untouched.  This is a
+    simulation-only load simplification so CHAMP can be evaluated near the
+    bare-Go2 mass; it is not a claim about the real Piper payload.
+    """
+    if scale <= 0.0:
+        raise ValueError("arm mass scale must be positive")
+    tree = ET.parse(urdf_path)
+    root = tree.getroot()
+    for link in root.findall("link"):
+        if link.get("name") not in ARM_LINKS:
+            continue
+        inertial = link.find("inertial")
+        if inertial is None:
+            continue
+        mass = inertial.find("mass")
+        if mass is not None:
+            mass.set("value", str(float(mass.get("value", "0")) * scale))
+        inertia = inertial.find("inertia")
+        if inertia is not None:
+            for key in ("ixx", "ixy", "ixz", "iyy", "iyz", "izz"):
+                inertia.set(key, str(float(inertia.get(key, "0")) * scale))
+    ET.indent(tree, space="  ")
+    urdf_path.write_text(
+        ET.tostring(root, encoding="unicode") + "\n", encoding="utf-8")
+
+
+def _apply_poc_foot_contacts(urdf_path: Path) -> None:
+    """Use the CHAMP PoC foot contact tuning on the M2.2 model."""
+    tree = ET.parse(urdf_path)
+    root = tree.getroot()
+    for leg in ("FL", "FR", "RL", "RR"):
+        for gazebo in root.findall("gazebo"):
+            if gazebo.get("reference") != f"{leg}_foot":
+                continue
+            for child in list(gazebo):
+                gazebo.remove(child)
+            for tag, value in (
+                    ("mu1", "1.2"), ("mu2", "1.2"), ("kp", "1e7"),
+                    ("kd", "100"), ("minDepth", "0.01")):
+                element = ET.SubElement(gazebo, tag)
+                element.text = value
+    ET.indent(tree, space="  ")
+    urdf_path.write_text(
+        ET.tostring(root, encoding="unicode") + "\n", encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--entity", required=True)
@@ -35,15 +91,28 @@ def main() -> int:
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--target-model", default="target_cube")
     parser.add_argument("--target-z", type=float, default=0.305)
-    parser.add_argument("--profile", choices=["m1", "m2"], default="m1")
+    parser.add_argument("--profile", choices=["m1", "m2", "m2_2"], default="m1")
     args = parser.parse_args()
+
+    arm_mass_scale = 1.0
+    locomotion_path = (
+        Path(os.environ.get("EXP6_ROOT", Path.cwd()))
+        / "config" / "locomotion.yaml")
+    if locomotion_path.is_file():
+        locomotion_cfg = yaml.safe_load(
+            locomotion_path.read_text(encoding="utf-8"))
+        arm_mass_scale = float(
+            locomotion_cfg.get("arm", {}).get("mass_scale", 1.0))
 
     description = Path(get_package_share_directory("go2_piper_description"))
     wbc = Path(get_package_share_directory("go2_piper_wbc"))
     scripts = description / "scripts"
     input_urdf = description / "legacy" / "urdf" / "go2_piper.urdf"
     startup_pose = description / "config" / "startup_pose.json"
-    contract = wbc / "config" / "policy_contract.yaml"
+    if args.profile == "m2_2":
+        contract = wbc / "config" / "policy_contract_champ.yaml"
+    else:
+        contract = wbc / "config" / "policy_contract.yaml"
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     # Keep the URDF next to the SDF: robot_state_publisher needs it for the
@@ -55,6 +124,9 @@ def main() -> int:
     # the short node name would not match.  Rewrite the vendored template with
     # fully qualified keys for this robot.
     template = yaml.safe_load(Path(args.controllers).read_text(encoding="utf-8"))
+    if args.profile == "m2_2":
+        template["go2_piper_pd_controller"]["ros__parameters"][
+            "contract_path"] = str(contract)
     ns = "/" + args.namespace.strip("/")
     controllers_yaml = args.out.with_suffix(".controllers.yaml")
     per_robot = {
@@ -83,6 +155,10 @@ def main() -> int:
         "--target-model", args.target_model,
         "--target-z", str(args.target_z),
     ])
+    if args.profile == "m2_2":
+        if abs(arm_mass_scale - 1.0) > 1e-9:
+            _scale_arm_mass(tmp_urdf, arm_mass_scale)
+        _apply_poc_foot_contacts(tmp_urdf)
     run([
         sys.executable, str(scripts / "generate_sdf.py"),
         "--input", str(tmp_urdf),
@@ -105,6 +181,8 @@ def main() -> int:
     if args.profile == "m2":
         keep_plugins.update({
             "odom_world", "go2_piper_planar_force_assist"})
+    elif args.profile == "m2_2":
+        keep_plugins.add("odom_world")
     for model_element in root.findall("model"):
         for plugin in list(model_element.findall("plugin")):
             if plugin.get("name") not in keep_plugins:

@@ -1,0 +1,17 @@
+stand: fwd=-0.000 m lat=+0.001 m roll=0.5 pitch=0.1 yaw=+0.1 fall=False
+walk050: fwd=+0.367 m lat=-0.076 m roll=2.7 pitch=2.5 yaw=-4.3 fall=False
+walk010: fwd=+0.818 m lat=+0.064 m roll=8.0 pitch=11.6 yaw=+23.0 fall=False
+turn: fwd=-0.083 m lat=-0.029 m roll=4.2 pitch=3.5 yaw=+62.2 fall=False
+  PASS stand_attitude
+  PASS stand_xy_drift
+  PASS stand_yaw_drift
+  PASS walk050_displacement
+  PASS walk050_lateral
+  PASS walk050_attitude
+  PASS walk010_displacement
+  PASS walk010_lateral
+  PASS walk010_attitude
+  PASS turn_yaw
+  PASS turn_attitude
+  PASS no_fall
+RESULT: PASS

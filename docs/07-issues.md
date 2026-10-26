@@ -420,3 +420,67 @@
   失败后停干净等 6 s 再跑。该失败不是实体缺失。
 - 证据：`evidence/m1_world/20261025-1332/`（FAIL，仿真时间超时）；
   修复后在 `20261025-1344/` PASS。
+
+### G8 上一轮 `robot_state_publisher` 残留导致 URDF 接口错配
+- 现象：CHAMP PoC 启动后 `gazebo_ros2_control` 报腿关节 `Command: position`，
+  而当前 URDF 是 effort；`switch_controller` 报 “Not existing ... effort”。
+- 根因：上一次 position 接口试验的 `robot_state_publisher` 没被杀掉，插件连到了旧 RSP，
+  读到旧 URDF；`stop_all.sh` 只匹配 exp6 路径，RSP 命令行不含仓库路径。
+- 规避：验收脚本用 `setsid` 启动并记录 PGID，结束时杀整个进程组；启动前检查是否有
+  残留 RSP，有则先清理。当前 `m2_2_locomotion.sh` 会拒绝在残留 RSP 存在时开跑。
+
+### G9 Gazebo `/clock` 是 best-effort，rclpy `use_sim_time` 可能收不到
+- 现象：驱动的仿真时间一直为 0，阶段循环卡死；日志出现 `/clock` QoS incompatible。
+- 根因：Gazebo 的 `/clock` 发布端为 best-effort；默认订阅/TimeSource QoS 不匹配。
+- 规避：显式用 best-effort QoS 订阅 `/clock` 计时（PoC driver 已改）；
+  `/poc/ready` 由 supervisor 周期发布，避免晚启动驱动错过一次性消息。
+
+### G10 `ros2 param set` 传整数给 double 会拖垮 gzserver
+- 现象：批量调 JTC 增益时用 `p=250`（整数），控制器参数类型异常，gzserver 崩溃。
+- 规避：用 `rcl_interfaces/srv/SetParameters` 一次性发送 double（Python 脚本）；
+  或确保 CLI 值为浮点。PoC 调参脚本已按 double 处理。
+
+### G11 CHAMP 开环步态的高速/偏航限制
+- 现象：0.05 m/s 稳定；0.10 m/s 演示包线可过；0.15 m/s 实际 0.625–0.895 m、
+  姿态 12–15°、侧向 0.20–0.53 m，不可重复；0.12 也波动。
+- 根因：CHAMP 腿控不反馈 base 状态，步长/占空比/足端滑移与 4.18 kg 臂惯量耦合；
+  state estimation/FAST-LIO 不参与腿控，打开 CHAMP odom 也不会改变物理速度。
+- 规避/现状：IMU 航向保持 + 宽站姿 0.03 + μ=1.2 + 自适应 stance + command scale 1.5；
+  演示限速 0.10 m/s。正式 0.15 门未通过，不得写成通过。
+- 长距离补充：0.10 m/s 连续 60 s 前进 4.749 m、横向 -0.748 m、yaw -13.1°、
+  姿态 9.0°/7.7°、不翻。开环横向会累积；长距离导航必须由 nav3d/定位做横向闭环。
+- 证据：`evidence/m2_2_locomotion/20261026-1250/`。
+
+### G12 轻臂试验没有一致收益
+- 现象：`arm.mass_scale=0.36/0.20` 时 0.05 可通过，但 0.15 的速度/横向/姿态没有一致改善；
+  参考 JTC 增益下甚至倒退走。
+- 结论：臂质量不是唯一瓶颈；最终演示配置保留 1.0（真实 4.18 kg）。若要继续走轻臂路线，
+  需与当前宽站姿/高增益/航向保持一起重新扫参，不能只改质量。
+
+### G13 行走中 open3d 定位丢失/误锁（M2.2/M2.3）
+- 现象：满臂 0.10 m/s 下，F2 短目标 `f2_open_north` 真值 0.34 m（初始）；
+  `use_imu_yaw:false` 后 short bias 0.085 m，detour bias 0.159 m，east bias 0.224 m。
+  F2 点级真值：north 0.164 m、detour 0.108 m、east 0.239 m（均 <0.30）。
+- 连续 F2 3/3 失败：east 之后 north 报 `LOCALIZATION_NOT_READY`；
+  绕桌段 open3d fitness 0.44–0.49，阈值 0.50 拒帧丢锁，0.40 会误锁（曾跳到 131 m）。
+  机器人始终直立，不是 CHAMP 翻车。
+- 根因：M2.1 原证据只覆盖静止 0.10 m；行走/遮挡时 open3d 跟踪 fitness 下降，
+  `use_imu_yaw:true` 的目标区偏置更大；阈值/guard 需要在“拒帧丢锁”和“误锁”之间取舍。
+- 已做（已编译，待验证）：`open3d_loc` 加 `max_tracking_correction_m` prior 一致性门
+  （当前 0.20）、`max_hold_s` holdover（2.0 s）、`localization/status`
+  （OK/DEGRADED/LOST）；配置 `use_imu_yaw:false`、tracking threshold 0.40。
+- 下一步 M2.3：恢复/局部重定位、状态接入 navigate_server/monitor；M2.1 每层 10 点
+  <0.15 m、无 >0.3 m 跳变；再跑 F2 3/3、F1/F3、9/9。不得用真值当控制。
+
+### G14 M2.2 启动 M1 `/pause_physics` 超时（2026-10-26）
+- 现象：M2.2 launch 报 `M1_FAILED ... service call timed out: /pause_physics`，
+  世界停在 paused；机器人/控制器未就绪，随后 goal 报 `LOCALIZATION_NOT_READY`。
+- 这是启动基础设施问题，不是定位算法结论；需清 `ros2 launch`/RSP/`/dev/shm` 后重启。
+- 复现时先 `scripts/stop_all.sh`，并确认无残留 `/usr/bin/python3 ... ros2 launch` 与 RSP。
+
+### G15 轻臂 0.10 PoC `odom_ground_truth` 全零（2026-10-26）
+- 现象：`arm.mass_scale=0.10`（整机 15.77 kg、臂 0.411 kg）PoC 首跑 stand 时
+  `/odom_ground_truth` 全零（z=0），driver 判假 fall；不是机器人翻车。
+- 判断：模型/该次仿真链路异常，尚不能得出“轻臂更好/更差”的结论；已回退满臂 1.0，
+  轻臂留到 M2.3 定位修好后由用户决定。
+- 不得把该次全零当作 M2.2/M2.3 失败或轻臂有效的证据。

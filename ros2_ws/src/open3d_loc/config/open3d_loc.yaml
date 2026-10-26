@@ -1,6 +1,7 @@
 open3d_global_localization:
   ros__parameters:
     # Fast-LIO ROS 2 defaults used by this workspace.
+    use_sim_time: true
     map_frame: map
     odom_frame: camera_init
     base_frame: base_link
@@ -23,7 +24,20 @@ open3d_global_localization:
     icp_iterations: 30
     # 0: point-to-point, 1: point-to-plane, 2: generalized ICP.
     icp_method: 1
+    initialization_icp_method: 0
+    tracking_icp_method: 0
+    initialization_voxel_size: 0.10
+    max_initial_correction_m: 0.0
+    max_tracking_correction_m: 0.0
+    max_hold_s: 2.0
+    status_publish_hz: 2.0
+    odom_timeout_s: 1.0
+    recovery_enabled: true
+    recovery_after_s: 2.0
+    max_recovery_correction_m: 1.0
+    recovery_successes: 2
     evaluation_distance_multiplier: 4.0
+    tracking_correspondence_multiplier: 2.0
 
     # Local map dimensions in metres: x, y, z.
     crop_extent: [60.0, 60.0, 40.0]
@@ -41,4 +55,5 @@ open3d_global_localization:
     initial_pose: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 
     assume_odom_child_is_base: true
+    planar_mode: false
     publish_debug_clouds: true

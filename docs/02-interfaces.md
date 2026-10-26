@@ -51,18 +51,39 @@
 | `<ns>/joint_states` | `sensor_msgs/JointState` | 关节状态 |
 | `<ns>/odom_world` | `nav_msgs/Odometry` | Gazebo 世界系底盘里程（WBC/机械臂使用；M2 由 p3d 提供，非导航全局定位） |
 | `<ns>/odom_ground_truth` | `nav_msgs/Odometry` | **仅验收/监控**，禁止控制 |
-| `<ns>/cmd_vel` | `geometry_msgs/Twist` | twist_mux 唯一输出；**M2.2 起进入 CHAMP 腿控**（不再进入 WBC policy） |
+| `<ns>/cmd_vel` | `geometry_msgs/Twist` | twist_mux 唯一输出；**M2.2 起经 heading_hold → `<ns>/cmd_vel_champ` 进入 CHAMP**（不再进入 WBC policy） |
+| `<ns>/cmd_vel_champ` | `geometry_msgs/Twist` | heading_hold 输出；CHAMP 的 `cmd_vel/smooth` 重映射到这里；**技能层不要直接发** |
 | `<ns>/cmd_vel_nav3d` | `geometry_msgs/Twist` | nav3d 轨迹跟踪输出 |
 | `<ns>/cmd_vel_fine` | `geometry_msgs/Twist` | 精细对准输出 |
 | `<ns>/cmd_vel_estop` | `geometry_msgs/Twist` | 安全/急停，最高优先级 |
-| `<ns>/locomotion/status` | `std_msgs/String` | M2.2 CHAMP 状态：`BOOTING/STANDING/WALKING/TURNING/FAULT`（状态桥输出） |
+| `<ns>/locomotion/status` | `std_msgs/String` | M2.2 CHAMP 状态 JSON：`ready/state/controller`；champ_supervisor 发布 |
 | `<ns>/locomotion/ready` | `std_msgs/Bool` | M2.2 步态就绪；runtime monitor 使用，不依赖 WBC policy |
+| `<ns>/localization/status` | `std_msgs/String` | M2.3 open3d 状态：`OK/DEGRADED/LOST`；用于导航/监控区分“短时 holdover”和“真丢失” |
+| `<ns>/wbc/status` | `std_msgs/String` | **兼容旧名**；M2.2 由 champ_supervisor 发布同样的 JSON，runtime monitor 仍订阅 |
+| `<ns>/robot_description` | `std_msgs/String` | transient_local；champ_supervisor 读取后启动 CHAMP |
+| `<ns>/champ/joint_trajectory` | `trajectory_msgs/JointTrajectory` | CHAMP 腿控输出；仅 exp6_locomotion 桥使用 |
+| `<ns>/policy_targets` | `std_msgs/Float64MultiArray` | champ_policy_bridge → go2_piper_pd_controller；12 腿、contract 顺序 FR/FL/RR/RL |
 | `<ns>/imu/data` | `sensor_msgs/Imu` | IMU |
 | `<ns>/livox/lidar` | `sensor_msgs/PointCloud2` | MID-360 点云 |
 | `<ns>/livox/imu` | `sensor_msgs/Imu` | MID-360 IMU |
 | `<ns>/camera/image_raw` | `sensor_msgs/Image` | RGB |
 | `<ns>/camera/depth/image_raw` | `sensor_msgs/Image` | 深度（16UC1，mm） |
 | `<ns>/camera/camera_info` | `sensor_msgs/CameraInfo` | 内参 |
+
+M2.2 CHAMP 适配链（内部实现，技能层不直接依赖）：
+
+```
+twist_mux → <ns>/cmd_vel → heading_hold → <ns>/cmd_vel_champ → CHAMP
+CHAMP → <ns>/champ/joint_trajectory → champ_policy_bridge
+      → <ns>/policy_targets → go2_piper_pd_controller（12 腿 effort）
+```
+
+- `heading_hold` 只用 IMU（`<ns>/imu/data`）和 `wbc/locomotion_enabled`，不用真值。
+- `champ_supervisor` 等待 `<ns>/robot_description` 和 3 个控制器 active 后启动 CHAMP；
+  发布 `<ns>/locomotion/status|ready`，并兼容 `<ns>/wbc/status` 给 runtime monitor。
+- CHAMP 的 state estimation/odom/TF 保持禁用；全局定位仍是 FAST-LIO + open3d 的
+  `map→base`。`<ns>/cmd_vel_champ`、`champ/joint_trajectory`、`policy_targets`
+  是 exp6_locomotion/PD 内部接口，不作为上层契约。
 
 ### 3.2 3D 里程计与定位
 
@@ -79,6 +100,12 @@ TF 链：`map → <ns>/camera_init → <ns>/body → <ns>/base → ...`
 > M2.1 起 `localization_3d` 必须等于 TF `map→<ns>/base`；`assume_odom_child_is_base`
 > 的 A/B、IMU yaw 约束与跳变保护见 ADR-0013/0014。`/Odometry` 仍是 `camera_init→body`，
 > 不得当全局位姿。
+>
+> M2.3 open3d 增加 `max_tracking_correction_m`（prior 一致性门，当前 0.20）、
+> `max_hold_s`（短时 holdover，当前 2.0 s）和 `<ns>/localization/status`：
+> `OK` 正常、`DEGRADED` 短时 ICP 拒帧但仍在 holdover、`LOST` 超过 holdover 或跳变。
+> 导航/监控必须区分 DEGRADED 与 LOST；不得把真值/`odom_ground_truth` 当控制输入。
+> 当前器人为 `use_imu_yaw:false`、`tracking_fitness_threshold:0.40`。
 
 ### 3.3 3D 导航（nav3d 适配层）
 

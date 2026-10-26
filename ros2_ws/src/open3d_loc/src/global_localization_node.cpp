@@ -12,6 +12,7 @@
 #include <sensor_msgs/msg/imu.hpp>
 #include <sensor_msgs/msg/point_cloud2.hpp>
 #include <std_msgs/msg/float32.hpp>
+#include <std_msgs/msg/string.hpp>
 #include <tf2/exceptions.h>
 #include <tf2_ros/buffer.h>
 #include <tf2_ros/transform_broadcaster.h>
@@ -165,6 +166,8 @@ public:
       create_publisher<std_msgs::msg::Float32>("/localization_3d_confidence", 20);
     delay_publisher_ =
       create_publisher<std_msgs::msg::Float32>("/localization_3d_delay_ms", 20);
+    localization_status_publisher_ =
+      create_publisher<std_msgs::msg::String>("localization/status", 20);
 
     LoadMap();
 
@@ -183,6 +186,10 @@ public:
         imu_topic_, rclcpp::SensorDataQoS(),
         std::bind(&GlobalLocalizationNode::ImuCallback, this, std::placeholders::_1));
     }
+
+    status_timer_ = create_wall_timer(
+      std::chrono::duration<double>(1.0 / status_publish_hz_),
+      [this]() {PublishStatus();});
 
     worker_ = std::thread(&GlobalLocalizationNode::LocalizationLoop, this);
     RCLCPP_INFO(
@@ -247,6 +254,21 @@ private:
       1.0e-3, declare_parameter<double>("initialization_voxel_size", voxel_size_fine_));
     max_initial_correction_m_ = std::max(
       0.0, declare_parameter<double>("max_initial_correction_m", 0.0));
+    max_tracking_correction_m_ = std::max(
+      0.0, declare_parameter<double>("max_tracking_correction_m", 0.0));
+    max_hold_s_ = std::max(
+      0.0, declare_parameter<double>("max_hold_s", 2.0));
+    status_publish_hz_ = std::max(
+      0.5, declare_parameter<double>("status_publish_hz", 2.0));
+    odom_timeout_s_ = std::max(
+      0.0, declare_parameter<double>("odom_timeout_s", 1.0));
+    recovery_enabled_ = declare_parameter<bool>("recovery_enabled", true);
+    recovery_after_s_ = std::max(
+      0.0, declare_parameter<double>("recovery_after_s", 2.0));
+    max_recovery_correction_m_ = std::max(
+      0.0, declare_parameter<double>("max_recovery_correction_m", 1.0));
+    recovery_successes_required_ = static_cast<int>(std::max<std::int64_t>(
+        1, declare_parameter<std::int64_t>("recovery_successes", 2)));
     submap_update_distance_ = std::max(
       0.0, declare_parameter<double>("submap_update_distance", 3.5));
     evaluation_distance_multiplier_ = std::max(
@@ -353,15 +375,18 @@ private:
       std::lock_guard<std::mutex> lock(state_mutex_);
       odom_from_base_ = odom_from_base;
       have_odometry_ = true;
+      last_odom_wall_ = std::chrono::steady_clock::now();
       if (initial_pose_available_ && initial_guess_pending_) {
         map_from_odom_ = desired_map_from_base_ * odom_from_base_.inverse();
         initial_guess_pending_ = false;
         initialized_ = false;
+        recovering_ = false;
         consecutive_initial_successes_ = 0;
+        recovery_successes_ = 0;
       }
       map_from_odom = map_from_odom_;
       initialized = initialized_;
-      fitness = localization_fitness_;
+      fitness = last_accepted_fitness_;
     }
 
     PublishPoses(message->header.stamp, map_from_odom, odom_from_base, initialized, fitness);
@@ -468,8 +493,12 @@ private:
       initial_pose_available_ = true;
       initial_guess_pending_ = true;
       initialized_ = false;
+      recovering_ = false;
       localization_fitness_ = 0.0;
+      last_accepted_fitness_ = 0.0;
       consecutive_initial_successes_ = 0;
+      recovery_successes_ = 0;
+      tracking_rejections_ = 0;
     }
     RCLCPP_INFO(get_logger(), "Received a new initial pose; restarting ICP initialization");
     wakeup_.notify_all();
@@ -521,11 +550,100 @@ private:
     }
   }
 
+  void MaybeEnterRecovery()
+  {
+    if (!recovery_enabled_) {
+      return;
+    }
+    bool start_recovery = false;
+    {
+      std::lock_guard<std::mutex> lock(state_mutex_);
+      if (!initialized_ || recovering_ || initial_guess_pending_) {
+        return;
+      }
+      const rclcpp::Time last_accepted = last_accepted_icp_stamp_;
+      if (last_accepted.nanoseconds() == 0) {
+        return;
+      }
+      const double trigger_s = std::max(recovery_after_s_, max_hold_s_);
+      if ((now() - last_accepted).seconds() <= trigger_s) {
+        return;
+      }
+      recovering_ = true;
+      initialized_ = false;
+      consecutive_initial_successes_ = 0;
+      recovery_successes_ = 0;
+      start_recovery = true;
+    }
+    if (start_recovery) {
+      RCLCPP_WARN(
+        get_logger(),
+        "localization held past %.1fs; starting multi-scale recovery",
+        std::max(recovery_after_s_, max_hold_s_));
+    }
+  }
+
+  void PublishStatus()
+  {
+    MaybeEnterRecovery();
+    std::string status;
+    double odom_age = 0.0;
+    rclcpp::Time last_accepted{};
+    int rejections = 0;
+    bool initialized = false;
+    bool recovering = false;
+    bool have_odometry = false;
+    {
+      std::lock_guard<std::mutex> lock(state_mutex_);
+      initialized = initialized_;
+      recovering = recovering_;
+      have_odometry = have_odometry_;
+      last_accepted = last_accepted_icp_stamp_;
+      rejections = tracking_rejections_;
+      if (have_odometry_) {
+        odom_age = std::chrono::duration<double>(
+          std::chrono::steady_clock::now() - last_odom_wall_).count();
+      }
+    }
+    if (!have_odometry) {
+      status = "INITIALIZING";
+    } else if (recovering) {
+      status = "LOST";
+    } else if (!initialized) {
+      status = "INITIALIZING";
+    } else if (last_accepted.nanoseconds() == 0) {
+      status = "DEGRADED";
+    } else {
+      const double age = (now() - last_accepted).seconds();
+      if (age > max_hold_s_ || odom_age > max_hold_s_) {
+        status = "LOST";
+      } else if (rejections > 0 || odom_age > odom_timeout_s_) {
+        status = "DEGRADED";
+      } else {
+        status = "OK";
+      }
+    }
+    if (status != last_status_) {
+      if (status == "OK") {
+        RCLCPP_INFO(get_logger(), "localization status: OK");
+      } else {
+        RCLCPP_WARN(
+          get_logger(), "localization status: %s (odom_age=%.2fs)",
+          status.c_str(), odom_age);
+      }
+      last_status_ = status;
+    }
+    std_msgs::msg::String message;
+    message.data = status;
+    localization_status_publisher_->publish(message);
+  }
+
   bool SnapshotInputs(
     std::shared_ptr<PointCloud> & scan,
     Eigen::Matrix4d & odom_from_base,
     Eigen::Matrix4d & map_from_odom,
-    bool & initialized)
+    bool & initialized,
+    bool & recovering)
   {
     {
       std::lock_guard<std::mutex> lock(state_mutex_);
@@ -535,6 +653,7 @@ private:
       odom_from_base = odom_from_base_;
       map_from_odom = map_from_odom_;
       initialized = initialized_;
+      recovering = recovering_;
     }
 
     std::deque<std::shared_ptr<PointCloud>> scans;
@@ -594,7 +713,10 @@ private:
       Eigen::Matrix4d odom_from_base;
       Eigen::Matrix4d map_from_odom;
       bool initialized = false;
-      if (!SnapshotInputs(scan, odom_from_base, map_from_odom, initialized)) {
+      bool recovering = false;
+      if (!SnapshotInputs(
+          scan, odom_from_base, map_from_odom, initialized, recovering))
+      {
         continue;
       }
       next_registration = current_time +
@@ -606,15 +728,41 @@ private:
       source = LimitPointCount(source, maximum_source_points_);
 
       const Eigen::Matrix4d map_from_base = map_from_odom * odom_from_base;
-      const Eigen::Vector3d current_submap_center = map_from_base.block<3, 1>(0, 3);
-      if (!cached_submap_ ||
-        (current_submap_center - cached_submap_center_).norm() > submap_update_distance_)
-      {
-        cached_submap_ = CropMap(map_from_base);
-        cached_submap_center_ = current_submap_center;
+      std::shared_ptr<PointCloud> target;
+      if (recovering) {
+        // A local crop around a wrong prior can hide the geometry that would
+        // correct it.  Recovery therefore searches against the full floor map.
+        target = LimitPointCount(
+          std::make_shared<PointCloud>(*map_fine_), maximum_target_points_);
+      } else {
+        const Eigen::Vector3d current_submap_center = map_from_base.block<3, 1>(0, 3);
+        if (!cached_submap_ ||
+          (current_submap_center - cached_submap_center_).norm() > submap_update_distance_)
+        {
+          auto candidate_submap = CropMap(map_from_base);
+          const bool candidate_valid = candidate_submap &&
+            candidate_submap->points_.size() >= minimum_target_points_;
+          if (candidate_valid) {
+            cached_submap_ = candidate_submap;
+            cached_submap_center_ = current_submap_center;
+          } else if (!cached_submap_) {
+            cached_submap_ = LimitPointCount(
+              std::make_shared<PointCloud>(*map_fine_), maximum_target_points_);
+            cached_submap_center_ = current_submap_center;
+            RCLCPP_WARN(
+              get_logger(),
+              "submap crop too sparse (%zu points); using the full map",
+              candidate_submap ? candidate_submap->points_.size() : 0U);
+          } else {
+            RCLCPP_WARN_THROTTLE(
+              get_logger(), *get_clock(), 5000,
+              "submap crop too sparse (%zu points); keeping the previous submap",
+              candidate_submap ? candidate_submap->points_.size() : 0U);
+          }
+        }
+        target = LimitPointCount(
+          std::make_shared<PointCloud>(*cached_submap_), maximum_target_points_);
       }
-      auto target = std::make_shared<PointCloud>(*cached_submap_);
-      target = LimitPointCount(target, maximum_target_points_);
       if (source->points_.size() < minimum_source_points_ ||
         target->points_.size() < minimum_target_points_)
       {
@@ -645,7 +793,7 @@ private:
       // IMU yaw.  In floor-dominated indoor maps the coarse ICP can slide that
       // otherwise-good guess by >0.2 m; keep the sensor-based guess and let
       // fine tracking refine it after initialization.
-      if (!initialized && max_initial_correction_m_ > 0.0) {
+      if (!initialized && !recovering && max_initial_correction_m_ > 0.0) {
         Eigen::Matrix4d desired_map_from_base = Eigen::Matrix4d::Identity();
         bool have_initial_pose = false;
         {
@@ -692,24 +840,87 @@ private:
         *source, *target, voxel_size_fine_ * evaluation_distance_multiplier_, candidate);
       const double threshold = initialized ?
         tracking_fitness_threshold_ : initialization_fitness_threshold_;
-      const bool accepted = evaluation.fitness_ >= threshold;
+      bool prior_rejected = false;
+      if (initialized && max_tracking_correction_m_ > 0.0) {
+        const Eigen::Matrix4d prior_map_from_base = map_from_odom * odom_from_base;
+        const Eigen::Matrix4d candidate_map_from_base = candidate * odom_from_base;
+        const Eigen::Vector3d delta =
+          candidate_map_from_base.block<3, 1>(0, 3) -
+          prior_map_from_base.block<3, 1>(0, 3);
+        const double correction = std::hypot(delta.x(), delta.y());
+        if (correction > max_tracking_correction_m_) {
+          prior_rejected = true;
+          RCLCPP_WARN(
+            get_logger(),
+            "tracking correction %.3f m exceeds %.3f m; rejecting ICP candidate",
+            correction, max_tracking_correction_m_);
+        }
+      }
+      if (!initialized && recovering && max_recovery_correction_m_ > 0.0) {
+        const Eigen::Matrix4d prior_map_from_base = map_from_odom * odom_from_base;
+        const Eigen::Matrix4d candidate_map_from_base = candidate * odom_from_base;
+        const Eigen::Vector3d delta =
+          candidate_map_from_base.block<3, 1>(0, 3) -
+          prior_map_from_base.block<3, 1>(0, 3);
+        const double correction = std::hypot(delta.x(), delta.y());
+        if (correction > max_recovery_correction_m_) {
+          prior_rejected = true;
+          RCLCPP_WARN_THROTTLE(
+            get_logger(), *get_clock(), 5000,
+            "recovery correction %.3f m exceeds %.3f m; rejecting ICP candidate",
+            correction, max_recovery_correction_m_);
+        }
+      }
+      const bool accepted = evaluation.fitness_ >= threshold && !prior_rejected;
 
+      bool recovered = false;
       {
         std::lock_guard<std::mutex> lock(state_mutex_);
         localization_fitness_ = evaluation.fitness_;
-        if (!initialized_) {
+        if (recovering_) {
+          if (accepted) {
+            map_from_odom_ = candidate;
+            last_accepted_icp_stamp_ = now();
+            last_accepted_fitness_ = evaluation.fitness_;
+            ++recovery_successes_;
+            tracking_rejections_ = 0;
+            if (recovery_successes_ >= recovery_successes_required_) {
+              recovering_ = false;
+              initialized_ = true;
+              consecutive_initial_successes_ = 0;
+              recovered = true;
+            }
+          } else {
+            ++tracking_rejections_;
+          }
+        } else if (!initialized_) {
           if (accepted) {
             map_from_odom_ = candidate;
             ++consecutive_initial_successes_;
+            last_accepted_icp_stamp_ = now();
+            last_accepted_fitness_ = evaluation.fitness_;
+            tracking_rejections_ = 0;
           } else {
             consecutive_initial_successes_ = 0;
+            ++tracking_rejections_;
           }
           if (consecutive_initial_successes_ >= required_initial_successes_) {
             initialized_ = true;
           }
         } else if (accepted) {
           map_from_odom_ = candidate;
+          last_accepted_icp_stamp_ = now();
+          last_accepted_fitness_ = evaluation.fitness_;
+          tracking_rejections_ = 0;
+        } else {
+          ++tracking_rejections_;
         }
+      }
+      if (recovered) {
+        RCLCPP_INFO(
+          get_logger(),
+          "localization recovery accepted after %d consecutive ICP passes",
+          recovery_successes_required_);
       }
 
       if (publish_debug_clouds_) {
@@ -724,10 +935,12 @@ private:
 
       const auto elapsed = std::chrono::duration<double, std::milli>(
         std::chrono::steady_clock::now() - start).count();
+      const char * stage = initialized ? "tracking" :
+        (recovering ? "recovery" : "initialization");
       RCLCPP_INFO(
         get_logger(),
         "ICP %s: fitness=%.3f rmse=%.3f source=%zu target=%zu cost=%.1f ms%s",
-        initialized ? "tracking" : "initialization", evaluation.fitness_,
+        stage, evaluation.fitness_,
         evaluation.inlier_rmse_, source->points_.size(), target->points_.size(),
         elapsed, accepted ? " accepted" : " rejected");
     }
@@ -749,6 +962,14 @@ private:
   int tracking_icp_method_{1};
   double initialization_voxel_size_{0.10};
   double max_initial_correction_m_{0.0};
+  double max_tracking_correction_m_{0.0};
+  double max_hold_s_{2.0};
+  double status_publish_hz_{2.0};
+  double odom_timeout_s_{1.0};
+  bool recovery_enabled_{true};
+  double recovery_after_s_{2.0};
+  double max_recovery_correction_m_{1.0};
+  int recovery_successes_required_{2};
   double localization_interval_{2.5};
   double voxel_size_coarse_{0.15};
   double voxel_size_fine_{0.10};
@@ -787,8 +1008,16 @@ private:
   bool initial_pose_available_{false};
   bool initial_guess_pending_{false};
   bool initialized_{false};
+  bool recovering_{false};
   int consecutive_initial_successes_{0};
+  int recovery_successes_{0};
   double localization_fitness_{0.0};
+  double last_accepted_fitness_{0.0};
+  rclcpp::Time last_accepted_icp_stamp_{};
+  int tracking_rejections_{0};
+  std::chrono::steady_clock::time_point last_odom_wall_{
+    std::chrono::steady_clock::now()};
+  std::string last_status_;
 
   std::shared_ptr<PointCloud> cached_submap_;
   Eigen::Vector3d cached_submap_center_{Eigen::Vector3d::Zero()};
@@ -799,6 +1028,7 @@ private:
   std::condition_variable wakeup_;
   std::atomic<bool> stop_requested_{false};
   std::thread worker_;
+  rclcpp::TimerBase::SharedPtr status_timer_;
 
   tf2_ros::Buffer tf_buffer_;
   tf2_ros::TransformListener tf_listener_;
@@ -816,6 +1046,7 @@ private:
   rclcpp::Publisher<geometry_msgs::msg::PoseStamped>::SharedPtr localization_publisher_;
   rclcpp::Publisher<std_msgs::msg::Float32>::SharedPtr confidence_publisher_;
   rclcpp::Publisher<std_msgs::msg::Float32>::SharedPtr delay_publisher_;
+  rclcpp::Publisher<std_msgs::msg::String>::SharedPtr localization_status_publisher_;
 };
 }  // namespace open3d_loc
 

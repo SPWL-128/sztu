@@ -1,11 +1,11 @@
 # 当前状态与交接（05-status）
 
 > 每次会话结束前必须更新本文件。新会话先读这里，再读 `03-roadmap.md`。
-> 最后更新：2026-10-25
+> 最后更新：2026-10-26
 
 ## 1. 当前里程碑
 
-**M2 单机 3D 导航 — 🟨 未通过；M2.1 地图/定位主体完成，M2.2 运控修复门待做。**
+**M2 单机 3D 导航 — 🟨 未通过；M2.2 PoC 演示包线通过（0.05/0.10）；M2.3 定位/导航鲁棒性待做；正式 0.15 未启用。**
 
 本轮已完成 M2 的实现性工作，但**没有通过 M2 验收，不产出 PASS 证据**：
 
@@ -21,8 +21,27 @@
   WBC policy/demo trot 不适配 Go2+Piper 质量；收臂后能站（roll -0.3°、pitch 1.7°），
   但一给速度就翻；Unitree Gazebo 不提供高层 walking。决定用 vendored **CHAMP** 替换导航腿控，
   先做独立 PoC，通过后再集成。
-- 结论：M2 仍以原有 9/9 为最终通过条件；M2.1/M2.2 都不能替代 M2。
-  M3 在 M2/M2.1/M2.2 通过前不得启动集成。
+- **M2.2 PoC 结果（2026-10-26）**：独立 PoC `poc/champ_ws` + `m2_2_locomotion.sh` 已落地；
+  演示包线 **PASS**（`evidence/m2_2_locomotion/20261026-1250/`）：stand 30 s；
+  0.05 m/s 0.367 m/侧向 0.076 m；0.10 m/s 0.818 m/0.064 m；0.2 rad/s 转向 62.2°；
+  全程不翻。配置为 4.18 kg 臂、trot + 自适应 stance、`command_linear_scale=1.5`、
+  `stance_width_offset=0.03`、IMU 航向保持；禁用 CHAMP state estimation/odom/TF。
+- **正式 0.15 m/s 门未通过**：0.15 多次实测 0.625–0.895 m、姿态 12–15°、侧向 0.20–0.53 m，
+  不可重复；0.12 也波动（0.692–0.907 m）。M2.2 仍为 🟨；集成需按 0.10 m/s 上限，
+  或继续攻 0.15 后再集成。
+- **M2.2 exp6 集成（2026-10-26）**：CHAMP 已进入 `ros2_ws`，新增 `exp6_locomotion`
+  （supervisor/heading hold/JointTrajectory→PD 桥）和 `exp6_m2_2.launch.py`。
+  满臂 `use_imu_yaw:false` + tracking threshold 0.40 下，F2 点级真值：
+  `f2_open_north` 0.164 m、`f2_open_east` 0.239 m、`f2_detour_table_a` 0.108 m（均 <0.30）；
+  M2.1 静态偏差 0.085/0.224/0.159 m（east/detour 未达 <0.15）。连续 F2 3/3 仍因
+  open3d 在桌/墙旁丢锁/误锁失败，机器人始终直立；阻塞是定位，不是步态。
+- **M2.3（2026-10-26 交接）**：只做“M2.1 行走定位鲁棒性 + F2/F1/F3 9/9”。已在
+  `open3d_loc` 加 `max_tracking_correction_m` prior 门、`max_hold_s` 和
+  `localization/status`（OK/DEGRADED/LOST），已编译但未完成 F2 连续验证；
+  最后一次启动被 M1 `/pause_physics` 超时阻断（`M1_FAILED`），需清场重启。
+  轻臂 0.10 PoC 首跑 `odom_ground_truth` 全零（非翻车），已回退满臂，留到定位修好后再评估。
+- 结论：M2 仍以原有 9/9 为最终通过条件；M2.1/M2.2/M2.3 都不能替代 M2。
+  M3 在 M2/M2.1/M2.2/M2.3 通过前不得启动集成。
 
 **M1 世界与静态资产 — ✅ 通过（2026-10-25），但布局证据需更新。**
 
@@ -32,7 +51,7 @@
   布局/目标校验（0 失败），但仍需重跑必要的 M1 检查并重新生成证据或明确记录变更。
 
 **M0 工程基线**：仍有效，`evidence/m0_repo/20261025-1345/summary.json`（95/95）。
-**M3 视觉**：**未开始，禁止启动集成**；离线数据/模型准备可与 M2.2 并行，但不能进入导航验收。
+**M3 视觉**：**未开始，禁止启动集成**；离线数据/模型准备可与 M2.2/M2.3 并行，但不能进入导航验收。
 
 ## 2. 环境快照
 
@@ -56,9 +75,10 @@
 | M0 工程基线 | ✅ PASS | `evidence/m0_repo/20261025-1345/summary.json` |
 | M1 世界与静态资产 | ✅ PASS（布局证据待更新） | `evidence/m1_world/20261025-1344/summary.json` |
 | M2 单机 3D 导航 | 🟨 未通过 | 无；开发性结果不写入 `evidence/` |
-| M2.1 导航地图与定位修复 | 🟨 进行中：地图/定位主体完成，导航被运控阻塞 | 目标路径 `evidence/m2_1_nav/` |
-| M2.2 步态运控替换与导航恢复 | ⬜ 未开始（先做 CHAMP PoC） | 目标路径 `evidence/m2_2_locomotion/` |
-| M3 视觉 6D | ⬜ 未开始（M2/M2.1/M2.2 通过前不得集成） | — |
+| M2.1 导航地图与定位修复 | 🟨 地图/定位主体完成；motion/遮挡定位待 M2.3 | 目标路径 `evidence/m2_1_nav/` |
+| M2.2 步态运控替换与导航恢复 | 🟨 PoC 0.05/0.10 PASS；集成 F2 点级真值 0.164/0.239/0.108 m，连续 3/3 失锁；0.15 未启用 | `evidence/m2_2_locomotion/20261026-1250/summary.json` |
+| M2.3 定位/导航鲁棒性 | 🟨 待做：open3d prior/holdover + M2.1 10 点 + F2/F1/F3 9/9 | 目标路径 `evidence/m2_1_nav/`、`evidence/m2_nav/` |
+| M3 视觉 6D | ⬜ 未开始（M2/M2.1/M2.2/M2.3 通过前不得集成） | — |
 | M4 抓取 | ⬜ 未开始 | — |
 | M5 单机闭环 | ⬜ 未开始 | — |
 | M6 多机协同 | ⬜ 未开始 | — |
@@ -150,21 +170,19 @@
 | 事件日志 | 部分完成 | M2 异步/close/ring buffer 已改；replay/diagnose 仍待 M2.1 |
 | M3 提前集成 | 禁止 | M2/M2.1/M2.2 通过前不启动视觉/抓取/任务闭环 |
 
-## 7. 下一步（M2.2，按顺序）
+## 7. 下一步（M2.3，按顺序）
 
-1. **CHAMP PoC（先做，独立简单世界）**：
-   - 导入 CHAMP（BSD-3）+ ROS 2 Humble/Gazebo Classic 的 Go2 配置；
-   - 合并 Go2+Piper URDF，手臂保持收臂姿 `[-0.8,0.5,-0.4,-0.8,0.6,1.0]`；
-   - 站立 30 s、0.05/0.15 m/s 直行 10 s、0.2 rad/s 转向 5 s；
-   - 真值判定；通过后才允许改 exp6 主线。PoC 失败先停，不把 demo trot 调参当结论。
-2. **集成 CHAMP**：只控 12 腿；禁用 CHAMP state estimation/odom/TF；手臂由 arm hold/IK；
-   `/cmd_vel` 从 twist_mux 进 CHAMP；新增 `locomotion/status`/`ready`；更新 runtime monitor。
-3. **补 M2.1 剩余**：F1/F3 定位、`assume_odom_child_is_base` A/B、验收脚本、
-   `m2_1_map.sh`/`m2_1_localization.sh`/`m2_map_injection.sh`。
-4. **重跑导航**：F2 3 目标 → F1/F3 → `m2_nav.sh` 三层 9/9；
-   `m2_observability.sh` 成功 + 强制失败；证据写入 `evidence/m2_2_locomotion/`、`evidence/m2_nav/`。
-5. **文档/提交**：同步 `02-interfaces`、`07-issues`、roadmap、vendor manifest、
-   `验收步骤.md`；M2 通过后才更新 M2 为 ✅ 并进入 M3。
+1. **清场/复现**：`scripts/stop_all.sh`，清理残留 `ros2 launch`/RSP；恢复满臂 1.0 基线
+   （轻臂 A/B 留到定位修好后）。当前 `use_imu_yaw:false`、tracking threshold 0.40。
+2. **open3d 鲁棒性**：已加 `max_tracking_correction_m` prior 门、`max_hold_s` holdover、
+   `localization/status`；完成 F2 连续验证、恢复/局部重定位，接入 navigate_server/monitor。
+   M1 最后一次 `/pause_physics` 超时需先解决/重启。
+3. **M2.1**：F1/F2/F3 各 ≥10 点静止/运动，XY <0.15、yaw <10°、无 >0.3 m 跳变；
+   `assume_odom_child_is_base` A/B；`m2_1_localization.sh` + evidence。
+4. **导航**：F2 3/3（east→north→detour）→ F1/F3 各 3/3 → `m2_nav.sh` 9/9；
+   真值终点 <0.30、无碰撞穿透 >0.15、楼层 z 正确。F2 点级真值已为 0.164/0.239/0.108 m。
+5. **可观测性**：`locomotion/status|ready`、log.dropped=0、`diagnose_run` 强制故障。
+6. **文档/提交**：M2.1/M2.2/M2 证据；只有 9/9 全过才把 M2 标 ✅，M3 才能开新会话。
 
 ## 8. 本次会话记录
 
@@ -176,3 +194,5 @@
 - `notes/2026-10-25-m1-world.md`
 - `notes/2026-10-25-m2-nav-blockers.md`（本轮 M2 实现、失败根因、M2.1 交接）
 - `notes/2026-10-25-m2.2-champ-decision.md`（M2.2 决策、CHAMP 调研、收臂姿/CoM 分析）
+- `notes/2026-10-26-m2.2-champ-poc.md`（CHAMP PoC、演示包线 0.05/0.10、0.15 限制）
+- `notes/2026-10-26-m2.3-localization-handoff.md`（open3d 行走定位 A/B、M2.3 交接）

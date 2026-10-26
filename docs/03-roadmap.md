@@ -15,7 +15,7 @@
 | M1 | 世界与静态资产 | 世界、桌/筐/方块模型、三层布局 YAML、三狗最小控制器栈 | ✅ |
 | M2 | 单机 3D 导航接口 | 单机全栈、地图注入、导航验收 | 🟨 未通过，拆出 M2.1/M2.2 |
 | M2.1 | 导航地图与定位修复门 | 碰撞一致地图、稳定定位、9/9 重跑 | 🟨 进行中：地图/定位主体完成，导航被运控阻塞 |
-| M2.2 | 步态运控替换与导航恢复 | CHAMP PoC、腿控替换、站立/直行/转向、9/9 重跑 | ⬜ 未开始（先做 CHAMP PoC） |
+| M2.2 | 步态运控替换与导航恢复 | CHAMP PoC、腿控替换、站立/直行/转向、9/9 重跑 | 🟨 PoC 演示包线通过（0.05/0.10）；正式 0.15 未通过 |
 | M3 | 视觉 6D 位姿接口 | 三色 OBB 模型、6D 估计、静态验收 | ⬜ 未开始 |
 | M4 | 抓取接口 | 6D 位姿 → IK → 吸附 → 抬升 | ⬜ |
 | M5 | 单机任务闭环 | 导航→识别→抓取→入筐 | ⬜ |
@@ -237,6 +237,22 @@ M2.2 不引入视觉/抓取/任务闭环。
 **验收脚本/证据**：`scripts/acceptance/m2_2_locomotion.sh` → `evidence/m2_2_locomotion/`；
 `m2_nav.sh` → `evidence/m2_nav/`；`m2_1_map.sh`/`m2_1_localization.sh` 补 M2.1 证据。
 
+**进展（2026-10-26，PoC 演示包线）**
+
+- 独立 PoC 已落地：`poc/champ_ws`（CHAMP `champ/champ_base/champ_msgs`）+ Go2+Piper 模型 +
+  平地世界 + `m2_2_locomotion.sh`；证据 `evidence/m2_2_locomotion/20261026-1250/`。
+- 演示验收 PASS：stand 30 s；0.05 m/s 0.367 m/侧向 0.076 m；0.10 m/s 0.818 m/0.064 m；
+  0.2 rad/s 转向 62.2°；全程不翻。
+- **正式 0.15 m/s 门未通过**：0.15 实测 0.625–0.895 m、姿态 12–15°、侧向 0.20–0.53 m，
+  不可重复；0.12 也波动（0.692–0.907 m）。因此 M2.2 不能标记通过，集成需按 0.10 m/s
+  上限或继续攻 0.15。
+- 配置：臂 4.18 kg；trot + 自适应 stance；`command_linear_scale=1.5`；
+  `stance_width_offset=0.03`；IMU 航向保持；禁用 CHAMP state estimation/odom/TF。
+- exp6 集成（2026-10-26）：CHAMP 进入 `ros2_ws` + `exp6_locomotion` + `m2_2` profile；
+  F2 短目标 `f2_open_north` 导航 success，真值误差 0.34 m；绕桌目标约 1.7 m 后
+  `LOCALIZATION_LOST` 取消，机器人仍直立。当前阻塞是行走中的 open3d 定位，
+  不是步态；M2.2/M2 仍未通过。
+
 **风险与止损**
 
 - CHAMP + 4.19 kg 臂仍可能不稳；PoC 是强制门，最多试 PoC 约定的参数组合，
@@ -247,6 +263,43 @@ M2.2 不引入视觉/抓取/任务闭环。
   “地图/定位/视觉/抓取”，导航明确记录为运控阻塞；**不得**用运动学底盘伪装通过。
 
 ---
+
+## M2.3 定位/导航鲁棒性（2026-10-26 新增交接）
+
+> 用户决定：0.15 m/s 暂不推进；CHAMP 0.10 m/s 作为稳定步态。M2.3 只解决
+> **M2.1 行走/遮挡定位 + M2 导航 9/9**，完成后 M2 才闭合，M3 才允许启动。
+> 轻臂 A/B 本轮不做，留到定位修好后再由用户决定；当前基线为满臂 4.18 kg。
+
+**目标**：在满臂、CHAMP 0.10 m/s 基线上，修复 open3d 在桌/墙/遮挡下的丢锁/误锁，
+完成 M2.1 每层 10 点定位门、F2 3/3、F1/F3 3/3 和 M2 9/9，产出 M2.1/M2.2/M2 证据。
+
+**当前证据（开发性，未 PASS）**：
+- M2.2 PoC：`evidence/m2_2_locomotion/20261026-1250/`（0.05/0.10/stand/turn PASS；0.15 未启用）。
+- 满臂 M2.2 集成：F2 点级真值 `f2_open_north` 0.164 m、`f2_detour_table_a` 0.108 m、
+  `f2_open_east` 0.239 m；均 <0.30，但连续 3/3 因定位丢锁失败。
+- M2.1 静态偏差（`use_imu_yaw:false`）：short 0.085 m、detour 0.159 m、east 0.224 m；
+  east/detour 未达 <0.15。
+- open3d 在桌/墙旁 fitness 0.44–0.49；阈值 0.50 拒帧丢锁，0.40 会误锁（曾跳 131 m）。
+- 已在 `open3d_loc` 增加 `max_tracking_correction_m` prior 门、`max_hold_s` 状态和
+  `localization/status`（OK/DEGRADED/LOST），已编译；F2 连续验证未完成。
+- 轻臂 0.10 PoC 首跑 `odom_ground_truth` 全零（非翻车），已回退满臂；轻臂原因待查。
+
+**M2.3 任务**：
+1. open3d 鲁棒性：prior 一致性门（已加，待调 0.15–0.20）、≤2 s holdover、恢复/局部
+   重定位、`localization/status` 接入 navigate_server/monitor；禁止远端误锁。
+2. M2.1：每层 ≥10 个静止/运动点，XY <0.15、yaw <10°，不允许 >0.3 m 瞬时跳变；
+   完成 `assume_odom_child_is_base` A/B；证据 `evidence/m2_1_nav/`。
+3. M2.2/M2：F2 3/3（east→north→detour）、F1/F3 3/3；真值终点 <0.30、无碰撞穿透
+   >0.15、楼层 z 正确；`scripts/acceptance/m2_nav.sh` 9/9，证据 `evidence/m2_nav/`。
+4. 可观测性：`locomotion/status|ready` 事件、log.dropped=0、`diagnose_run` 强制故障；
+   证据 `evidence/m2_observability/`。
+5. 文档/证据：M2.1/M2.2/M2 状态、ADR、接口、`验收步骤.md`、notes。
+
+**启动注意**：
+- 2026-10-26 最后一次 M2.2 启动出现 M1 `/pause_physics` 服务超时（`M1_FAILED`），
+  世界停在 paused；需先 `scripts/stop_all.sh` + 清理残留 RSP/launch 后重启。
+- 不得用真值作为控制输入；不得用 `base_stabilizer`/写 base 位姿；不得放宽 M2.1/M2 门。
+- 0.15 m/s 与轻臂都不属于 M2.3 当前范围；不要用未验证的轻臂结论替代满臂基线。
 
 ## M3 视觉 6D 位姿接口
 

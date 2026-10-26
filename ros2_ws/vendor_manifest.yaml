@@ -75,6 +75,14 @@ packages:
       - 未改算法；map/odom/base frame、话题、initial_pose 由 config/open3d_loc.yaml + launch 参数化
       - 当前 assume_odom_child_is_base 的 A/B 未冻结；M2.1 必须确认 localization_3d 为 map->base（ADR-0013）
       - M2 workaround：localization_interval=1.0、submap_update_distance=1000（禁用更新）、publish_debug_clouds=false
+      - M2.3（2026-10-26）加：max_tracking_correction_m prior 一致性门、max_hold_s holdover、
+        localization/status（INITIALIZING/OK/DEGRADED/LOST）、status 定时器、
+        odom 断流检测、LOST 多尺度恢复（recovery_*）、子图更新 fallback（B9）、
+        confidence 改为最后一次被接受的 ICP fitness
+      - 运行参数：use_imu_yaw=false、tracking threshold 0.40、max_tracking_correction_m=0.20、
+        max_hold_s=2.0、submap_update_distance=3.5、tracking_correspondence_multiplier=2.0
+      - 恢复阶段用全图 target + max_recovery_correction_m=1.0，连续 2 次接受才回到 tracking
+      - 当前未完成 F2 连续 3/3 验证；M1 /pause_physics 超时需清场重启（G14）
   - name: livox_laser_simulation
     source: exp4_root/livox_laser_simulation
     target: ros2_ws/src/livox_laser_simulation
@@ -236,28 +244,32 @@ self_developed:
     status: not_started
     purpose: M3–M6 逐步实现（M2/M2.1/M2.2 通过前不启动集成）
 
-# ---------- 外部源（M2.2 CHAMP；PoC 前登记为 planned） ----------
+# ---------- 外部源（M2.2 CHAMP；PoC 已导入，集成待定） ----------
 external_sources:
   - name: champ
     url: https://github.com/chvmp/champ
     license: BSD-3-Clause
-    target: ros2_ws/src/champ (planned)
+    target: ros2_ws/src/champ (集成) + poc/champ_ws/src/champ (PoC)
     purpose: M2.2 模型驱动四足步态控制器；只控 12 腿，手臂独立
-    status: planned
+    status: copied_integrated
     modifications:
-      - 使用 ROS 2 Humble 端口；禁用 state_estimation/odom/TF，继续用 FAST-LIO + open3d
-      - 步态参数走 config/locomotion.yaml；CoM X translation 补偿 Piper 臂
+      - 只保留 champ/champ_base/champ_msgs；libchamp 子模块以普通目录 vendored（无 git 元数据）
+      - 补丁：gait.phase_offsets、gait.swing_duration、adaptive stance、stance_width_offset、
+        command_linear_scale（PoC 演示包线）
+      - 禁用 state_estimation/odom/TF，继续用 FAST-LIO + open3d；步态参数走 config/locomotion.yaml
+      - Go2+Piper 模型由 poc 包生成；足端 μ=1.2；JTC effort 高增益
       - 禁止 base_stabilizer/写 base 位姿；必须靠物理接触行走
+      - 结果：演示包线 0.05/0.10 m/s PASS；正式 0.15 未通过（见 ADR-0014）
   - name: go2_champ_humble
     url: https://github.com/arjun-sadananda/go2_nav2_ros2
     license: BSD-3-Clause (repo) / CHAMP BSD-3; Go2 description 来自 Unitree
-    target: ros2_ws/src/go2_champ_config (planned)
+    target: — (仅参考)
     purpose: ROS 2 Humble + Gazebo Classic 的 Go2 CHAMP 配置参考
-    status: planned
+    status: referenced
     modifications:
-      - 只取 CHAMP 配置/URDF 适配；不导入 Nav2/warehouse 世界
+      - 只参考 gait/joint/ros2_control 配置；未复制代码；不导入 Nav2/warehouse 世界
       - 不启用其 state_estimation 的“速度乘 2”补丁；全局定位用 exp6 定位链
-      - 与 Go2+Piper URDF 合并前先做独立 PoC
+      - 与 Go2+Piper URDF 合并由 PoC 自己完成
   - name: unitree_go2_champ_humble_alt
     url: https://github.com/anujjain-dev/unitree-go2-ros2
     license: 待核验（仓库未见明确 LICENSE；仅作参考，不直接复制）
