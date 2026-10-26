@@ -484,3 +484,38 @@
 - 判断：模型/该次仿真链路异常，尚不能得出“轻臂更好/更差”的结论；已回退满臂 1.0，
   轻臂留到 M2.3 定位修好后由用户决定。
 - 不得把该次全零当作 M2.2/M2.3 失败或轻臂有效的证据。
+
+### G16 FAST-LIO 在 bring-up 瞬态初始化导致 `/Odometry` 公里级发散（2026-10-27）
+
+- 现象：JTC 站姿正常，但 `/robot2/Odometry` 位姿达到 `(-9413,15665,-38871)`；
+  open3d `ICP initialization fitness=0`、巨大 correction，随后 `LOCALIZATION_LOST`。
+- 根因：FAST-LIO 在机器人落地/收臂/CHAMP 启动的瞬态收到 IMU/雷达并初始化；
+  启动加速度被积分，odom 立刻污染。
+- 修复：`exp6_m2_2.launch.py` 的 `stack_start_delay_s=25`，只延迟
+  FAST-LIO/open3d/initial_pose_bootstrap 到 bring-up/M1_READY 稳定后；不要用固定 sleep
+  替代 `M2_READY`，但冷启动传感器初始化必须等稳定。
+- 验证：延迟后 odom 正常（约 -0.16,-0.10,0.01），open3d 初始化 fitness 0.85+；
+  机器人直立、M2_READY。状态：已修复。
+
+### G17 PD 与 PoC JTC 的启动/站姿差异（2026-10-27）
+
+- 现象：旧 PD 30/0.6 能站但导航方向/姿态不稳；position JTC 模板在 exp6 直接侧翻；
+  CHAMP 契约高增益 PD 也会在落地/收臂瞬态弹起并侧翻。
+- 根因：PoC 通过的是 **JTC effort + PID**（p=250/150、i=2、d=4/3），不是 position JTC，
+  也不是 30/0.6 的简化 PD；启动瞬态还需要预置 arm/gripper hold + CHAMP 延迟。
+- 修复：m2_2 改用 `controllers_m2_2_jtc.yaml` 的 JTC effort；CHAMP 直接发
+  `leg_joint_trajectory_controller/joint_trajectory`；`champ_start_delay_s=4`；
+  unpause 前预置折叠臂/gripper hold。状态：站姿已修复（roll/pitch≈0），F2 east/north 成功。
+- 不要回退 PD/position JTC；M1/M2 legacy 的 PD 只作历史。
+
+### G18 nav3d 目标吸附/占用栅格导致 detour 真值超 0.30（2026-10-27）
+
+- 现象：requested `f2_detour_table_a=0.5,-4.4`，nav3d `planned_goal=0.75,-4.25`，
+  `partial=true`；机器人到达 planned 后真值到 requested 差 **0.367 m**（>0.30）。
+- 根因：0.5 m 占用栅格 + goal snap；目标 0.5 在栅格边界/被桌边单元影响，吸附到 0.75。
+- 试过：`planner.resolution=0.2` 反而 planned `0.9,-4.3,2.5`、`NAV_TIMEOUT`；
+  已回退 0.5。全图 `submap=1000/corr=1.0` 在 detour 会 `LOCALIZATION_LOST`；
+  局部子图 `3.5/2.0` 可走（loc mean 0.117/max 0.161），但 snap 仍在。
+- 待决策：A) 把 `f2_detour_table_a` 改到可达 free cell `0.75,-4.25` 并同步
+  `nav_targets/free_space_report/文档`；B) 修 nav3d goal snap/ground snap；不得放宽
+  M2 真值 0.30/净空 0.15 门。状态：未解决；交接见 `handoff/m2_3_20261027/`。

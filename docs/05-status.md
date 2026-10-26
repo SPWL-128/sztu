@@ -1,9 +1,36 @@
 # 当前状态与交接（05-status）
 
 > 每次会话结束前必须更新本文件。新会话先读这里，再读 `03-roadmap.md`。
-> 最后更新：2026-10-26
+> 最后更新：2026-10-27（JTC 回灌主线；下方 2026-10-26 的 PD/F2 点级描述为历史）
+
+## 0. 2026-10-27 最新交接（以此为准）
+
+- **基础 commit**：`a53c040 feat(m2.2): 接入 PoC JTC 腿控并修复启动时序`。
+- **JTC 已回灌主线**：m2_2 使用 PoC 验证的 **JTC effort + PID**
+  （`controllers_m2_2_jtc.yaml`，p=250/150、i=2、d=4/3），CHAMP 直接发
+  `leg_joint_trajectory_controller/joint_trajectory`；旧 PD/`champ_policy_bridge`
+  不再是 m2_2 导航腿控。机器人站姿 roll/pitch≈0，`M2_READY` 正常。
+- **启动时序**：FAST-LIO 必须在 bring-up 稳定后启动（launch
+  `stack_start_delay_s=25`），否则 `/Odometry` 发散到公里级；CHAMP 延迟 4 s；
+  unpause 前预置折叠臂/gripper hold。旧 `/pause_physics` 超时先清场重启。
+- **F2 开发性结果**（不是正式 evidence）：
+  - JTC + 全图：east/north action 成功；detour 仅 `NAV_PARTIAL_GOAL`。
+  - JTC + 局部子图 `submap=3.5/corr=2.0`：detour action 成功；
+    loc mean 0.117 m / max 0.161 m；真值到 requested 0.5 仍差 0.367 m。
+  - 全图 detour `LOCALIZATION_LOST`；`planner.resolution=0.2` detour `NAV_TIMEOUT`，
+    已回退 0.5。
+- **当前阻塞**：
+  1. nav3d 把 requested `0.5,-4.4` 吸附到 planned `0.75,-4.25`；真值到 0.5 为 0.367；
+     目标/规划器需决策（不要放宽 gate）。
+  2. M2.1 detour loc max 0.161 略超 0.15；`assume`/ICP 方法/submap A/B 未完成。
+  3. F1/F3、9/9、验收 driver/脚本、diagnose/evidence/observability 未完成。
+- **详细交接**：`handoff/m2_3_20261027/README.md`、`F2_RESULTS.md`、
+  `NEW_SESSION_PROMPT.md`；专项记录 `notes/2026-10-27-m2.3-jtc-integration.md`。
+- **M2 仍未通过，M3 禁止**；旧 PD 结果只作历史对照，不要回退。
 
 ## 1. 当前里程碑
+
+> 下方 2026-10-26 的“PD 集成/F2 点级真值”段落已被 §0 取代，仅作历史。
 
 **M2 单机 3D 导航 — 🟨 未通过；M2.2 PoC 演示包线通过（0.05/0.10）；M2.3 定位/导航鲁棒性待做；正式 0.15 未启用。**
 
@@ -74,10 +101,10 @@
 |---|---|---|
 | M0 工程基线 | ✅ PASS | `evidence/m0_repo/20261025-1345/summary.json` |
 | M1 世界与静态资产 | ✅ PASS（布局证据待更新） | `evidence/m1_world/20261025-1344/summary.json` |
-| M2 单机 3D 导航 | 🟨 未通过 | 无；开发性结果不写入 `evidence/` |
-| M2.1 导航地图与定位修复 | 🟨 地图/定位主体完成；motion/遮挡定位待 M2.3 | 目标路径 `evidence/m2_1_nav/` |
-| M2.2 步态运控替换与导航恢复 | 🟨 PoC 0.05/0.10 PASS；集成 F2 点级真值 0.164/0.239/0.108 m，连续 3/3 失锁；0.15 未启用 | `evidence/m2_2_locomotion/20261026-1250/summary.json` |
-| M2.3 定位/导航鲁棒性 | 🟨 待做：open3d prior/holdover + M2.1 10 点 + F2/F1/F3 9/9 | 目标路径 `evidence/m2_1_nav/`、`evidence/m2_nav/` |
+| M2 单机 3D 导航 | 🟨 未通过；JTC 主线已站住，F2 east/north 成功，detour 待修 | 无正式 evidence；开发性日志见 `handoff/m2_3_20261027/` |
+| M2.1 导航地图与定位修复 | 🟨 地图/定位主体完成；detour 局部子图 max 0.161，A/B 待做 | 目标路径 `evidence/m2_1_nav/` |
+| M2.2 步态运控替换与导航恢复 | 🟨 PoC 0.05/0.10 PASS；JTC effort 已回灌主线并站住；F2 east/north 成功；detour/F1/F3/9/9 待完成；0.15 未启用 | `evidence/m2_2_locomotion/20261026-1250/summary.json` |
+| M2.3 定位/导航鲁棒性 | 🟨 JTC + 局部子图 detour 可走；定位 max 0.161；nav3d snap 待修 | 目标路径 `evidence/m2_1_nav/`、`evidence/m2_nav/` |
 | M3 视觉 6D | ⬜ 未开始（M2/M2.1/M2.2/M2.3 通过前不得集成） | — |
 | M4 抓取 | ⬜ 未开始 | — |
 | M5 单机闭环 | ⬜ 未开始 | — |
@@ -124,8 +151,13 @@
 
 ## 5. 当前代码/工作区状态
 
-- 分支：`feat/m2-nav`（相对 `main` 有大量未提交改动）。
-- 尚未 commit、未打 tag；`git status` 不干净。
+- 分支：`feat/m2-nav`；JTC 主线 commit `a53c040`，本交接/文档会形成一个后续 commit。
+- 未打 tag；交接提交后 `git status` 应只剩 `evidence/`、`poc/champ_ws/generated/` 等明确忽略项。
+- **2026-10-27 新增/修改**：`controllers_m2_2_jtc.yaml`、`gen_robot_sdf.py`、
+  `m1_bringup.py`（JTC/预 hold）、`exp6_m2_2.launch.py`（延迟/CHAMP/JTC）、
+  `champ_supervisor`（locomotion 事件/延迟/joint topic）、
+  `open3d_loc`（recovery/status/submap 3.5）、`navigate_server/runtime_monitor`（状态接入）、
+  `tools/loc_compare.py`、`handoff/m2_3_20261027/`、本文件/README/验收步骤/07/08/09。
 - 已新增/修改的主要文件：
   - `ros2_ws/src/FAST_LIO_ROS2`（frame_prefix 参数化）
   - `ros2_ws/src/open3d_loc`（配置参数化）
@@ -171,6 +203,10 @@
 | M3 提前集成 | 禁止 | M2/M2.1/M2.2 通过前不启动视觉/抓取/任务闭环 |
 
 ## 7. 下一步（M2.3，按顺序）
+
+> 以下为 2026-10-26 历史步骤；JTC 已回灌后，当前以 §0 和
+> `handoff/m2_3_20261027/README.md` 为准。重点顺序：detour 目标/规划器决策 →
+> M2.1 A/B（detour max<0.15）→ F1/F3 → 9/9 → observability/evidence。
 
 1. **清场/复现**：`scripts/stop_all.sh`，清理残留 `ros2 launch`/RSP；恢复满臂 1.0 基线
    （轻臂 A/B 留到定位修好后）。当前 `use_imu_yaw:false`、tracking threshold 0.40。

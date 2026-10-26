@@ -277,3 +277,17 @@ suggested_check: target_link/parent_link、方块位姿、attach 服务返回
   controller_manager 状态（`evidence/m1_world/20261025-1344/summary.json`）。
 - M1 事件文件：`evidence/m1_world/20261025-1344/raw/exp6_bringup.jsonl`；
   它是诊断附属产物，不是验收证据。
+
+## 13. 2026-10-27 JTC/可观测性状态
+
+- `champ_supervisor` 已发 `locomotion.status`（基础 `BOOTING/STARTING/READY/FAULT`，
+  ready 后派生 `STANDING/WALKING/TURNING`）与 `locomotion.ready`、`locomotion.command`、
+  `locomotion.result`；`locomotion.result` 在停止/故障时写。事件字段仍按 schema v2，
+  行走 PASS/FAIL 仍只由真值判定。
+- `navigate_server`/`initial_pose_bootstrap`/`runtime_monitor` 的 node 名已分开，
+  避免同一 robot 的 `event_id` 冲突；`async_write=True`，正常导航 `log.dropped=0`
+  （开发性）。`localization.status`、`nav.requested/goal_sent/result`、`error` 已接入。
+- `locomotion/status|ready` 由 JTC m2_2 发布；旧 PD/`champ_policy_bridge` 不再用于 m2_2。
+- **仍未实现**：`tools/replay_events.py`、`tools/diagnose_run.py` 和
+  `m2_observability.sh`；成功 + 强制失败 gate 未跑。不能把事件/诊断当 M2 PASS 判据。
+- 交接/复现：`handoff/m2_3_20261027/README.md`；M2 未通过。

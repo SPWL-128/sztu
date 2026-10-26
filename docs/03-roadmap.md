@@ -14,8 +14,9 @@
 | M0 | 工程基线 | git/docs/AGENTS/目录/配置/验收骨架/依赖清单 | ✅ |
 | M1 | 世界与静态资产 | 世界、桌/筐/方块模型、三层布局 YAML、三狗最小控制器栈 | ✅ |
 | M2 | 单机 3D 导航接口 | 单机全栈、地图注入、导航验收 | 🟨 未通过，拆出 M2.1/M2.2 |
-| M2.1 | 导航地图与定位修复门 | 碰撞一致地图、稳定定位、9/9 重跑 | 🟨 进行中：地图/定位主体完成，导航被运控阻塞 |
-| M2.2 | 步态运控替换与导航恢复 | CHAMP PoC、腿控替换、站立/直行/转向、9/9 重跑 | 🟨 PoC 演示包线通过（0.05/0.10）；正式 0.15 未通过 |
+| M2.1 | 导航地图与定位修复门 | 碰撞一致地图、稳定定位、9/9 重跑 | 🟨 地图主体完成；detour 局部子图 max 0.161，A/B 待做 |
+| M2.2 | 步态运控替换与导航恢复 | CHAMP PoC、腿控替换、站立/直行/转向、9/9 重跑 | 🟨 PoC 0.05/0.10 PASS；JTC effort 已回灌主线并站住；F2 east/north 成功；detour/F1/F3/9/9 待完成；0.15 未启用 |
+| M2.3 | 定位/导航鲁棒性 | open3d 行走/遮挡、M2.1 10 点、M2 9/9 | 🟨 JTC + 局部子图 detour 可走；定位 max 0.161；nav3d snap 待修 |
 | M3 | 视觉 6D 位姿接口 | 三色 OBB 模型、6D 估计、静态验收 | ⬜ 未开始 |
 | M4 | 抓取接口 | 6D 位姿 → IK → 吸附 → 抬升 | ⬜ |
 | M5 | 单机任务闭环 | 导航→识别→抓取→入筐 | ⬜ |
@@ -300,6 +301,21 @@ M2.2 不引入视觉/抓取/任务闭环。
   世界停在 paused；需先 `scripts/stop_all.sh` + 清理残留 RSP/launch 后重启。
 - 不得用真值作为控制输入；不得用 `base_stabilizer`/写 base 位姿；不得放宽 M2.1/M2 门。
 - 0.15 m/s 与轻臂都不属于 M2.3 当前范围；不要用未验证的轻臂结论替代满臂基线。
+
+**2026-10-27 进展（JTC 回灌主线，commit `a53c040`）**
+
+- M2.2 主线已从旧 PD 切到 PoC 验证的 **JTC effort + PID**；CHAMP 直接发
+  `leg_joint_trajectory_controller/joint_trajectory`，`champ_policy_bridge` 从 m2_2 移除。
+- 启动时序修复：FAST-LIO/open3d 延迟 25 s 等 bring-up 稳定；CHAMP 延迟 4 s；
+  unpause 前预置折叠臂/gripper hold。机器人站姿 roll/pitch≈0，`M2_READY` 正常。
+- F2 开发性结果：JTC 全图 east/north action 成功；detour 仅 partial（真值 0.303 m）。
+  JTC + 局部子图 `submap=3.5/corr=2.0` detour action 成功，loc mean 0.117/max 0.161；
+  但 nav3d 把 requested `0.5,-4.4` 吸附到 planned `0.75,-4.25`，真值到 0.5 差 0.367 m。
+  全图 detour 会 `LOCALIZATION_LOST`；`planner.resolution=0.2` 会 `NAV_TIMEOUT`，已回退 0.5。
+- 当前阻塞：detour 目标/规划器需决策（目标改 0.75 或修 nav3d goal snap，不得放宽 gate）；
+  M2.1 detour loc max 0.161 略超 0.15；F1/F3、9/9、验收脚本/evidence/observability 未完成。
+- 交接：`handoff/m2_3_20261027/README.md`、`F2_RESULTS.md`、`NEW_SESSION_PROMPT.md`。
+  M2 未通过，M3 禁止。
 
 ## M3 视觉 6D 位姿接口
 

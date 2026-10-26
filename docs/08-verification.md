@@ -195,13 +195,26 @@ evidence/m<N>_<name>/<YYYYmmdd-HHMM>/
 | `tools/entity_state_snapshot.py` | ✅ 可用（仅验收/监控） |
 | `scripts/acceptance/m2_1_map.sh` | ⬜ M2.1（新图来源/对齐/覆盖率） |
 | `scripts/acceptance/m2_1_localization.sh` | ⬜ M2.1（三层静止+运动） |
-| `scripts/acceptance/m2_2_locomotion.sh` | ⬜ M2.2（CHAMP 站立/直行/转向 PoC） |
+| `scripts/acceptance/m2_2_locomotion.sh` | ✅ 可用（PoC 0.05/0.10 PASS；0.15 未启用） |
 | `scripts/acceptance/m2_nav.sh` | ⬜ M2（9/9） |
 | `scripts/acceptance/m2_map_injection.sh` | ⬜ M2/M2.1 |
 | `scripts/check_no_cheats.sh` | ⬜ M2 |
 | `scripts/acceptance/m2_observability.sh` | ⬜ M2 |
 | `tools/build_collision_nav_map.py` | ✅ M2.1（碰撞 STL raycast） |
 | `tools/analyze_arm_com.py` | ✅ M2.2（URDF CoM/三足支撑分析） |
+| `tools/loc_compare.py` | ✅ M2.3（`localization_3d` vs `/odom_world`，仅验收） |
 | `tools/replay_events.py` | ⬜ M2 |
 | `tools/diagnose_run.py` | ⬜ M2 |
 | M2–M9 验收脚本 | ⬜ 随里程碑交付 |
+
+**2026-10-27 当前状态**：
+
+- m2_2 已改用 PoC 的 **JTC effort + PID**（`controllers_m2_2_jtc.yaml`），
+  CHAMP 直发 `leg_joint_trajectory_controller/joint_trajectory`；机器人站姿 roll/pitch≈0，
+  `M2_READY` 正常。旧 PD 只保留 M1/M2 legacy。
+- F2 开发性：east/north action 成功；detour 在局部子图 `3.5/2.0` 下 action 成功，
+  loc mean 0.117/max 0.161；但 nav3d 把 requested `0.5` 吸附到 `0.75`，真值到 0.5 差
+  0.367 m（>0.30）。全图 detour 会 LOST；`planner.resolution=0.2` 会超时（已回退 0.5）。
+- 因此 **M2/M2.1 仍未 PASS**：F1/F3、9/9、10 点采样、A/B、observability、evidence
+  都还没做；detour 目标/规划器需先决策（不得放宽 gate）。
+- 复现/交接：`handoff/m2_3_20261027/README.md`、`F2_RESULTS.md`。
