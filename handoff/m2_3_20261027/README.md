@@ -175,6 +175,4 @@ python3 tools/loc_compare.py --seconds 12
 - 旧 blocker 记录：`notes/2026-10-26-m2.3-nav-blocker.md`（其“M2.2 阻塞”已由 JTC 解决，
   仅作历史）
 
-## 7. 新会话提示词
 
-见 `NEW_SESSION_PROMPT.md`；可直接复制给新会话。

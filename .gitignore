@@ -27,3 +27,6 @@ datasets/**/labels/
 # ---------- 临时文件 ----------
 *.tmp
 *.swp
+
+# ---------- PoC 生成物（可由 launch 重新生成） ----------
+poc/champ_ws/generated/
