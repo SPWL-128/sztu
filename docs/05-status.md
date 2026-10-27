@@ -61,8 +61,9 @@ M2 未通过，M3 禁止集成。**
 
 ## 4. 当前仓库/环境
 
-- 分支 `feat/m2-nav`；M2.3 代码/配置/地图/验收工具已提交为 `8654ac2`
-  （M2 未通过；旧平台历史）。文档整理/平台选型是本轮后续提交。
+- 分支 `feat/m2-nav`；M2.3 代码/配置/地图/验收工具 `8654ac2`；文档整理+平台选型
+  `33d62e9`（当前）。M2 未通过；旧平台历史；新平台尚未开始。
+- M0 冒烟 103/103：`evidence/m0_repo/20261027-1904/summary.json`；工作区 clean。
 - 文档：`docs/` 统一；根目录只 `README.md`/`AGENTS.md`/`验收步骤.md`
   （验收步骤是用户 GUI 入口，平台重置期间为占位）。
 - 证据：`evidence/m1_world/20261025-1344/`、`evidence/m2_2_locomotion/20261026-1250/`、
@@ -88,3 +89,4 @@ M2 未通过，M3 禁止集成。**
 - 会话记录：`docs/notes/`
 - 资产说明：`docs/assets/`；工具：`docs/tools.md`；工作区：`docs/ros2_ws.md`
 - 本次会话记录：`docs/notes/2026-10-27-platform-reset-and-docs.md`
+  （文档治理 + 平台调研；决定记录 ADR-0018 Proposed）
