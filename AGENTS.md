@@ -7,10 +7,17 @@
 
 ## 0. 一句话项目定义
 
-单 Gazebo 大世界中三条 Go2+Piper 机器狗分区作业：3D 建图/定位/导航 → YOLO-OBB 6D 位姿 → **由方块位姿反算狗的可导航抓取站位** → 到达站位后机械臂直接吸附抓取 → 搬运到本层同色大筐。技术栈：多机协同、3D 建图与 3D 导航、YOLO 视觉、抓取点计算、机械臂抓取、任务编排。
+单 Gazebo 大世界中三条 **A1 + ViperX-300 + D435i** 机器狗分区作业：3D 建图/定位/导航 → YOLO-OBB 6D 位姿 → **由方块位姿反算狗的可导航抓取站位** → 到达站位后机械臂直接吸附抓取 → 搬运到本层同色大筐。技术栈：多机协同、3D 建图与 3D 导航、YOLO 视觉、抓取点计算、机械臂抓取、任务编排。
 
+> **平台重置（2026-10-27）**：旧 **Go2+Piper 已退役**（走得很吃力/模型手工缝合）；
+> 选定 **Unitree A1 + Interbotix ViperX-300 6-DoF + Intel RealSense D435i**（仿真，
+> 不买真机；~15.5 kg/机、~46.5 kg/三机）。A1 是 CHAMP 官方底座，也是 exp4.2
+> A1+RL 爬楼梯参考的同一底座；平地 CHAMP，楼梯 A1+RL 只作参考（M9.2 可选）。
+> 旧平台结果归档 `docs/archive/`；详见 `docs/platform/00-open-source-options.md`、
+> ADR-0018（Accepted）。
+>
 > **运控路线（2026-10-25 起）**：导航腿控使用 vendored **CHAMP**（开源模型驱动步态），
-> 不自行研发步态；Go2+Piper 的 WBC policy/demo trot 不作为导航腿控。先做 M2.2 PoC，
+> 不自行研发步态；旧 Go2+Piper 的 WBC policy/demo trot 不作为导航腿控。先做 M2.2 PoC，
 > 禁止用 `base_stabilizer`/写 base 位姿伪装行走（ADR-0014）。
 
 ---
@@ -98,8 +105,8 @@
 | M0 | 工程基线 | 独立构建/目录/文档/验收骨架可用，仓库干净 |
 | M1 | 世界与静态资产 | 3 层家具布局确定，实体无穿模，布局 YAML 校验通过 |
 | M2 | 单机 3D 导航接口 | 每层 ≥3 个目标到达，真值误差 < 0.3 m，有 CSV |
-| M2.1 | 导航地图与定位修复门 | exp6 碰撞一致地图；定位 XY <0.15 m / yaw <10°；重跑 M2 9/9 |
-| M2.2 | 步态运控替换与导航恢复 | CHAMP PoC：站立/0.05/0.15 m/s/转向；三层 9/9；禁止运动学底盘 |
+| M2.1 | 导航地图与定位修复门 | exp6 碰撞一致地图；定位门按 ADR-0017（旧平台务实门）；重跑 M2 9/9 |
+| M2.2 | 步态运控替换与导航恢复 | CHAMP PoC：站立/0.05/0.10 m/s/转向（0.15 未启用，ADR-0016）；三层 9/9；禁止运动学底盘 |
 | M3 | 视觉 6D 接口 | 三色检测 mAP50 ≥ 0.90；静态位姿误差 ≤ 1 cm / 5° |
 | M4 | 抓取接口 | 给定 6D 位姿，10/10 吸附并抬升 ≥ 8 cm |
 | M5 | 单机任务闭环 | 导航→识别→抓取→入筐，成功率 ≥ 90% |
@@ -112,6 +119,9 @@
 但 M2 仍以 9/9 为最终门，M2.1/M2.2 不能替代；M3 在 M2/M2.1/M2.2 通过前不得启动集成
 （ADR-0013/0014）。
 
+**平台重置（2026-10-27）**：M1/M2 的旧 Go2+Piper 结果作废（归档），新平台
+**A1+ViperX-300+D435i** 的 M1/M2 必须重做；旧平台的 9/9/M2.1 证据不能作为新平台证据。
+
 ---
 
 ## 5. 命名与目录规范
@@ -123,7 +133,8 @@
 TF 前缀：robot1/  robot2/  robot3/     （map 为全局共享帧，不加前缀）
 ```
 
-- 机器人实体名：`go2_piper_1/2/3`
+- 机器人实体名：旧平台 `go2_piper_1/2/3`（归档）；新平台 M1 落地后固化为
+  `a1_vx300_1/2/3`（暂定）
 - 禁止出现无命名空间的 `/cmd_vel`、`/odom`、`/scan`、`/tf`（`/clock` 与 `/fleet/*` 除外）
 - 帧命名：`<ns>/base`、`<ns>/odom`、`<ns>/camera_optical_frame` 等；全局帧：`map`、`world`
 
@@ -211,8 +222,10 @@ chore(vendor): 导入 nav3d 规划器
 - open3d-loc 初始位姿必须等于出生点，否则会静默收敛到错误位姿
 - nav3d 的规划地图是预建 PCD，新增家具不注入就"看不见"
 - 抓取站位必须由检测位姿计算；写死桌面偏移会让桌边方块不可达（ADR-0007）
-- 爬楼不是 exp6 能力：`exp4.2` 的 A1+RL 不可直接迁移到 Go2+Piper（ADR-0008）
-- Go2+Piper 步态：WBC policy/demo trot 不适配 Piper 质量 → M2.2 CHAMP PoC（ADR-0014）；
+- 爬楼不是 exp6 主线能力：`exp4.2` 的 A1+RL 只作参考（ADR-0008/0018）；
+  新 A1 可在 M9.2 研究，但不得把 exp4.2 结果当 exp6 证据
+- 旧 Go2+Piper 步态：WBC policy/demo trot 不适配 Piper 质量 → M2.2 CHAMP PoC（ADR-0014）；
+  新平台 A1+ViperX 继续 CHAMP；A1+RL 只作楼梯参考（ADR-0008/0018）；
   不要再用 demo trot 调参当导航结论，也不要用运动学底盘绕过
 
 ---
@@ -227,7 +240,7 @@ chore(vendor): 导入 nav3d 规划器
 - [ ] 新包已按 `docs/09-observability.md` 登记事件契约；`diagnose_run.py` 能给出第一个异常点
 - [ ] 日志/诊断可回放，但未把 `diagnosis.json` 当验收证据
 - [ ] 若通过里程碑：打 tag，并在 `docs/03-roadmap.md` 勾选
-- [ ] M2.2：CHAMP PoC/集成证据、vendor manifest、`locomotion.status` 事件契约已更新
+- [ ] M2.2：新平台 CHAMP PoC/集成证据、vendor manifest、`locomotion.status` 事件契约已更新
 - [ ] 每次推进版本/里程碑后：用本版本内容覆盖更新 `验收步骤.md`，不累积旧版本
 - [ ] 已检查过期文档并归档到 `docs/archive/`，在 `docs/archive/README.md` 登记；
       `docs/README.md` 的索引与新目录结构一致

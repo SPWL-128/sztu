@@ -5,11 +5,12 @@
 > **2026-10-27 平台重置（当前）**：用户判断当前 **Go2+Piper** 组合“走得很吃力”，
 > 怀疑模型为强行缝合；决定不再把该平台作为最终方案。**CHAMP 步态保留**（0.10 m/s
 > 演示包线已验证），需要重新选 **开源四足底座 + 6-DoF 机械臂 + RGB-D 相机**，
-> 详见 `docs/platform/00-open-source-options.md`。调研结论：官方一体模型
-> **Aliengo+Z1+D435i**（~26 kg/机，模型最干净）；三机性能优先
-> **Go1/A1+ALOHA 6-DoF+D435i**（~15–16 kg/机）；最少改动 **Go2+ALOHA+D435i**。
-> 旧 Go2+Piper 的 M2.3 交接/结果已归档到 `docs/archive/handoff/`；
-> M2 未在新平台通过，M3 禁止集成。
+> 详见 `docs/platform/00-open-source-options.md`。**已选定（2026-10-27）**：
+> **Unitree A1 + Interbotix ViperX-300 6-DoF + Intel RealSense D435i**（仿真；
+> ~15.5 kg/机、~46.5 kg/三机）；A1 是 CHAMP 官方底座，也是 exp4.2 A1+RL 爬楼梯
+> 参考的同一底座；平地 CHAMP，楼梯 A1+RL 只作参考。备选 **A1+Piper**
+> （~16.2/48.6）。旧 Go2+Piper 的 M2.3 交接/结果已归档到
+> `docs/archive/handoff/`；M2 未在新平台通过，M3 禁止集成。
 
 > **旧平台 M2.3 结果（历史，已归档）**：0.1 m 栅格 + F2 桌子南移 + 楼面支撑后，
 > F2 三目标导航严格通过（真值终点 0.158/0.206/0.163 m、足迹净空

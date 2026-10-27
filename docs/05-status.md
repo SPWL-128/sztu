@@ -17,18 +17,17 @@ M2 未通过，M3 禁止集成。**
 - 新平台要求：有官方 URDF/mesh、CHAMP 配置、Gazebo Classic + ROS 2 Humble；6-DoF 臂
   质量尽量 ≤3 kg、臂展 ≥0.5 m；RGB-D 相机 0.3–3 m、可做 6D 方块位姿。
 - 详细选项/推荐见 `docs/platform/00-open-source-options.md`；决策记录
-  `docs/adr/0018-platform-reset.md`（拟议）。
-- **调研结论（待拍板）**：
-  - **Aliengo + Z1 + D435i**：官方 12+6 一体模型、CHAMP Aliengo 官方；~26 kg/机、
-    ~78 kg/3 机；模型最干净，三机偏重。
-  - **Go1/A1 + Interbotix ALOHA 6-DoF + D435i**：CHAMP 官方底座；~15–16 kg/机、
-    ~45–48 kg/3 机；三机最稳；标准 WidowX/ViperX 6-DoF 已停产，ALOHA 单臂供货/
-    质量需先确认。
-  - **Go2 + ALOHA + D435i**：最少改动，~18–19 kg/机；Go2 不在 CHAMP 官方列表，
-    改善有限。
-  - 否决：Go2+Z1（Z1 4.5 kg 与 Piper 同级）、B2+Z1（三机 ~193 kg）、ANYmal/Spot
-    （重/专有）、OpenManipulator-P（5.76 kg）、OpenManipulator-X（4-DoF）。
-  - 相机统一 D435i（0.3–3 m、RGB、Gazebo Classic depth camera）。
+  `docs/adr/0018-platform-reset.md`（**Accepted**）。
+- **选定（2026-10-27）**：**Unitree A1 + Interbotix ViperX-300 6-DoF +
+  Intel RealSense D435i**（仿真；不买真机）。
+  - A1 12 kg，CHAMP 官方预配置；也是 exp4.2 A1+RL 爬楼梯参考的同一底座
+    （只作参考，不进入 exp6 运行时）；平地 CHAMP。
+  - ViperX-300 6-DoF/750 mm/750 g/ROS 2 + Gazebo Classic；标准硬件停产，但
+    **仿真用开源 URDF/ROS 2 包**，不需要采购。
+  - 单机约 **15.5 kg**、三机约 **46.5 kg**（当前 Go2+Piper 19.2/57.6）。
+  - 备选 **A1+Piper**（复用现有 4.18 kg 臂，~16.2/48.6）；Aliengo+Z1（26/78）
+    不选；Go2+Z1、B2+Z1、ANYmal/Spot、OpenManipulator 否决。
+  - 相机 D435i（0.3–3 m、RGB、Gazebo Classic depth camera）。
 
 ## 2. 旧平台 M2.3 结果（历史，已归档）
 
@@ -49,15 +48,16 @@ M2 未通过，M3 禁止集成。**
 
 ## 3. 新平台的下一步（顺序）
 
-1. 在 `docs/platform/00-open-source-options.md` 选定底座/臂/相机组合；写 ADR-0018
-   （Proposed → Accepted）。
-2. vendoring：官方 URDF/mesh/包复制进 `ros2_ws/src`，登记 `vendor_manifest.yaml`；
-   不 source 其他实验。
-3. 新 M1：单机 SDF/URDF 合并（xacro include，不手缝 mesh）、质量/CoM、相机、M1 世界/
-   布局校验；重跑 `m1_world.sh`。
+1. 选型已完成：**A1 + ViperX-300 + D435i**；ADR-0018 **Accepted**。
+2. vendoring：A1 description、ViperX-300 description/ROS 2/Gazebo（或 A1+Piper 的
+   Piper）、D435i 模型/`gazebo_ros` depth 复制进 `ros2_ws/src`，登记
+   `vendor_manifest.yaml`；不 source 其他实验。
+3. 新 M1：A1+ViperX+D435i URDF/质量/CoM/相机/世界；xacro include，不手缝 mesh；
+   重跑 `m1_world.sh`。
 4. 新 M2.2：CHAMP PoC（新臂质量/CoM；stand/0.05/0.10/turn；0.15 未启用）。
 5. 新 M2：0.1 m 栅格/楼面支撑、F1/F2/F3 3/3、9/9；M2.1 按务实门；observability。
-6. 新 M3：RGB-D 6D 方块位姿；之后 M4/M5。
+6. 新 M3：D435i RGB-D 6D 方块位姿；M4 吸附抓取；M5 闭环；M9.2 楼梯可选
+   （A1+RL 参考，不保证 CHAMP 能爬）。
 
 ## 4. 当前仓库/环境
 
@@ -89,4 +89,4 @@ M2 未通过，M3 禁止集成。**
 - 会话记录：`docs/notes/`
 - 资产说明：`docs/assets/`；工具：`docs/tools.md`；工作区：`docs/ros2_ws.md`
 - 本次会话记录：`docs/notes/2026-10-27-platform-reset-and-docs.md`
-  （文档治理 + 平台调研；决定记录 ADR-0018 Proposed）
+  （文档治理 + 平台调研；ADR-0018 Accepted：A1+ViperX-300+D435i）

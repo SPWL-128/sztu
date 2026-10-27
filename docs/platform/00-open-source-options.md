@@ -71,68 +71,48 @@ Open Quadruped、Stochlite、Mini Pupper、Stanford Pupper。
 
 | 组合 | 单机质量（估） | 三机（估） | CHAMP 官方底座 | 模型来源 | 结论 |
 |---|---|---|---|---|---|
-| **Go1/A1 + ALOHA 6-DoF + D435i** | 12 + 2.5–3.5 + 0.07 ≈ **15–16 kg** | **45–48 kg** | ✅ | 官方 Go1/A1 URDF + 官方 Interbotix xacro；不是手缝 mesh | **3 机性能最好；推荐（需确认 ALOHA 单臂）** |
-| **Aliengo + Z1 + D435i** | 21.5 + 4.3–4.5 + 0.07 ≈ **26 kg** | **78 kg** | ✅ | **官方 `aliengoZ1_description` 12+6 一体** | **模型最干净；3 机偏重；备选/首选看优先级** |
+| **A1 + ViperX-300 + D435i（选定）** | 12 + 3.5 + 0.07 ≈ **15.5 kg** | **46.5 kg** | ✅ | 官方 A1 URDF + 官方 Interbotix xacro；不是手缝 mesh | **选定**；ViperX 标准硬件停产但仿真 URDF/ROS 2 可用 |
+| **A1 + Piper + D435i（备选）** | 12 + 4.18 + 0.07 ≈ **16.2 kg** | **48.6 kg** | ✅ | 官方 A1 + 现有 Piper | ViperX 集成失败时复用当前臂 |
+| **Aliengo + Z1 + D435i（备选）** | 21.5 + 4.3–4.5 + 0.07 ≈ **26 kg** | **78 kg** | ✅ | **官方 `aliengoZ1_description` 12+6 一体** | 模型最干净；3 机偏重，不选 |
+| Go1/A1 + ALOHA 6-DoF + D435i | 12 + 2.5–3.5 + 0.07 ≈ **15–16 kg** | **45–48 kg** | ✅ | 官方 Go1/A1 URDF + 官方 Interbotix xacro | 备选；ALOHA 单臂供货/质量需确认 |
 | Go2 + ALOHA 6-DoF + D435i | 15 + 2.5–3.5 + 0.07 ≈ **18–19 kg** | **54–57 kg** | ❌（社区/当前） | 官方 Go2 URDF + Interbotix xacro | 改动最小；仍比当前略轻；CHAMP 非官方 |
 | Go2 + Z1 + D435i | 15 + 4.5 + 0.07 ≈ **19.6 kg** | **59 kg** | ❌ | 官方 Go2 + Z1，手缝 mount | 与当前 Piper 质量同级；**没有解决“走得很吃力”**；否决 |
 | B2 + Z1 + D435i | 60 + 4.5 ≈ **64.5 kg** | **193 kg** | ❌ | 官方 B2 + Z1，需合并 | 三机不现实；否决 |
 | 当前 Go2 + Piper | 15 + 4.18 ≈ **19.2 kg** | **57.6 kg** | ❌（社区） | 手工合并 | 退役 |
 
-## 7. 结论与推荐
+## 7. 选定方案（2026-10-27）
 
-### 7.1 如果优先“模型不缝合 / 官方一体”（最稳）
+**选定：Unitree A1 + Interbotix ViperX-300 6-DoF + Intel RealSense D435i（仿真）**
 
-**Unitree Aliengo + Z1 + RealSense D435i**
+- 用户明确**不买真机，只做仿真技术验证**；硬件停产/价格不是 blocker，只看开源
+  URDF/ROS 2/Gazebo 模型是否可用。
+- **A1**：12 kg；CHAMP 官方 `chvmp/robots` Gazebo 预配置；官方
+  `unitree_ros/a1_description`；也是 exp4.2 **A1+RL 爬楼梯**参考的同一底座
+  （只作参考，不进入 exp6 运行时）。
+- **ViperX-300**：6-DoF、750 mm、750 g 工作负载、ROS 2 Humble + Gazebo Classic、
+  BSD-3、官方 URDF/惯性；标准硬件已停产，但**仿真使用其开源 URDF/ROS 2 包**，
+  不需要采购。
+- **D435i**：0.3–3 m、RGB、~72 g；Gazebo Classic 用 `gazebo_ros` depth camera；
+  6D 链路为 RGB-D → YOLO-OBB → 深度 ROI → 立方体拟合/PnP。
+- 质量估算：12 + 3.5（ViperX 待 URDF 核实）+ 0.07 ≈ **15.5 kg/机**，
+  三机 ≈ **46.5 kg**；当前 Go2+Piper 是 19.2/57.6。
+- **备选**：**A1 + Piper**（复用现有 4.18 kg 臂；约 16.2 kg/机、48.6 kg/三机），
+  若 ViperX-300 的 URDF/ROS 2/Gazebo 集成出问题；A1 负载 5 kg，仍可。
+- **楼梯**：**CHAMP 平地；A1+RL（exp4.2）只作楼梯参考**；M9.2 可选，
+  不把 exp4.2 结果当 exp6 证据。A1 是当前项目里唯一有爬楼梯参考的底座。
+- **不选**：Aliengo+Z1（官方一体但 26/78 kg，太重）、Go2+Z1（Z1 4.5 kg 与 Piper
+  同级）、B2+Z1（三机 ~193 kg）、ANYmal/Spot（重/专有）、OpenManipulator-P
+  （5.76 kg）、OpenManipulator-X（4-DoF）、当前 Go2+Piper（退役）。
 
-- `unitree_ros/robots/aliengoZ1_description` 是官方 **12+6 一体** Xacro，带
-  `aliengoZ1_gazebo.launch`；CHAMP 官方支持 Aliengo；不是手缝模型。
-- Z1：4.3/4.5 kg、740 mm、2/3 kg 负载；Aliengo：21.5 kg、13 kg 负载；
-  单机约 26 kg，臂质量占比约 17%（低于当前 Go2+Piper 的 22%）。
-- 代价：三机约 78 kg（当前 58 kg），Gazebo 实时因子/16 核 15 GB 的 M6 风险；
-  Aliengo 较老、ROS 1 模型需转 ROS 2；Z1 与 Piper 质量同级，单换臂不解决 Go2；
-  但 **Aliengo 的负载/腿和官方一体模型** 更可能“走得动”。
-- 6D：D435i；相机加在头部/臂腕；Gazebo Classic depth camera。
+## 8. 迁移
 
-### 7.2 如果优先“三机性能 / 轻量 / CHAMP 官方”（推荐，需确认臂供货）
-
-**Unitree Go1 或 A1 + Interbotix ALOHA 6-DoF + D435i**
-
-- Go1/A1 12 kg；CHAMP 官方 Gazebo 预配置；官方 `go1_description`/`a1_description`；
-  Interbotix 6-DoF 650/750 mm、250/750 g、ROS 2 Humble + Gazebo Classic、BSD-3。
-- 单机 15–16 kg，三机 45–48 kg（比当前 58 kg 轻 20% 左右），是 3D 导航/9/9 和 M6
-  最稳的质量档；模型由两个官方 URDF 通过 xacro 组合，不是手缝 mesh。
-- 风险：**标准 WidowX/ViperX 6-DoF 已停产**，ALOHA 版单臂的供货/质量/价格需确认；
-  若只能买 ALOHA 双臂套件，成本/质量另算。A1/Go1 是 ROS 1 模型，需要 ROS 2 转换
-  （当前 exp6 已有 Go2+Piper 转换经验；`go2_nav2_ros2` 是 ROS 2 Humble + CHAMP 参考）。
-
-### 7.3 如果优先“最少改动/保留 Go2 底座”
-
-**Go2 + ALOHA 6-DoF + D435i**
-
-- 保留当前 Go2 官方描述/CHAMP 主线，替换 4.18 kg Piper；单机 18–19 kg，三机 54–57 kg。
-- 改动最小，但 Go2 不在 CHAMP 官方列表；质量只比当前轻 1–2 kg，**“走得很吃力”的
-  改善有限**；除非用户明确要保留 Go2，否则不作为首选。
-
-### 7.4 不推荐
-
-- **Go2+Z1**：Z1 4.5 kg，与 Piper 同级；手缝 mount；没有解决负重；只是换品牌。
-- **B2+Z1**：三机 193 kg，Gazebo/世界/门/实时因子不现实。
-- **ANYmal/Spot**：重/专有/臂不开放；与“开源方案”目标冲突。
-- **OpenManipulator-P**：5.76 kg 太重；**OpenManipulator-X** 4-DoF 不够 6D。
-- **标准 ViperX/WidowX 6-DoF**：已停产；不要把停产型号写进方案。
-- **当前 Go2+Piper**：退役。
-
-## 8. 决策建议
-
-- 如果用户最在意 **“不是强行缝合、官方一体”**：选 **Aliengo+Z1+D435i**，
-  接受三机 78 kg 的实时因子风险；M6 前先用 1 机/2 机压测。
-- 如果用户最在意 **三机 9/9 和走路的余量**：选 **Go1/A1+ALOHA+D435i**，
-  先确认 ALOHA 单臂供货/质量；这是我最推荐的 3D 导航平台。
-- 如果用户明确要 **保留 Go2**：选 **Go2+ALOHA+D435i**，并接受“改善有限”。
-- 相机统一 **D435i**；Gazebo Classic 用 `gazebo_ros` depth camera（稳定），
-  `realsense_ros2_gazebo` 只作候选（2022 起 WIP）。
-- 选定后：ADR-0018 Accepted → vendoring/`vendor_manifest` → 新 M1（URDF/质量/相机/
-  世界校验）→ 新 M2.2 CHAMP PoC（0.10 包线；0.15 未启用）→ 新 M2.1/M2 → M3 6D。
+1. ADR-0018 Accepted（本文件）；旧平台结果归档，不迁移。
+2. vendoring：A1 description、ViperX-300 description/ROS 2/Gazebo（或 A1+Piper 的
+   Piper）、D435i 模型/`gazebo_ros` depth；登记 `vendor_manifest.yaml`
+   （Unitree BSD-3、Interbotix BSD-3、RealSense Apache-2.0、CHAMP BSD-3）。
+3. 新 M1：A1+ViperX+D435i URDF/质量/CoM/相机/世界；`m1_world` 重跑。
+4. 新 M2.2 CHAMP PoC（0.10 包线；0.15 未启用）。
+5. 新 M2.1/M2 导航；M3 6D；M4 吸附；M5 闭环；M9.2 楼梯可选。
 
 ## 9. 参考来源
 

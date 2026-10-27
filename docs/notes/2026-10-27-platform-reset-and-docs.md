@@ -32,16 +32,21 @@ Aliengo 21.5 kg/13 kg 负载、Go1 12 kg、Go2 15 kg、D435i 0.3–3 m。
 Interbotix 的**标准 WidowX 250 S / ViperX 300 S 6-DoF 已停产**；ALOHA 版仍可评估
 （单臂供货/质量待确认）。
 
+**选定（2026-10-27）**：**A1 + ViperX-300 + D435i**（仿真；不买真机）。
+A1 12 kg，CHAMP 官方；A1+RL（exp4.2）只作楼梯参考，CHAMP 平地；
+ViperX-300 6-DoF/750 mm/750 g/ROS 2/Gazebo；D435i 0.3–3 m。
+单机约 15.5 kg、三机约 46.5 kg；备选 A1+Piper（~16.2/48.6）。
+
 | 组合 | 单机/三机质量（估） | 结论 |
 |---|---|---|
-| Aliengo + Z1 + D435i | ~26 / ~78 kg | 官方一体模型；CHAMP Aliengo；重，M6 需压测 |
-| Go1/A1 + ALOHA 6-DoF + D435i | ~15–16 / ~45–48 kg | 三机最稳；CHAMP 官方底座；ALOHA 单臂待确认 |
-| Go2 + ALOHA + D435i | ~18–19 / ~54–57 kg | 最少改动；Go2 不在 CHAMP 官方；改善有限 |
+| **A1 + ViperX-300 + D435i** | ~15.5 / ~46.5 kg | **选定**；CHAMP 官方底座 + 6-DoF 臂 + D435i |
+| A1 + Piper + D435i | ~16.2 / ~48.6 kg | 备选；复用现有 Piper |
+| Aliengo + Z1 + D435i | ~26 / ~78 kg | 官方一体但偏重；不选 |
 | Go2 + Z1 | ~19.6 / ~59 kg | Z1 4.5 与 Piper 同级；否决 |
 | B2 + Z1 | ~64.5 / ~193 kg | 三机不现实；否决 |
 
-相机统一 **D435i**；Gazebo Classic 用 `gazebo_ros` depth camera（`realsense_ros2_gazebo`
-WIP，仅备选）。决策记录 `docs/adr/0018-platform-reset.md`（Proposed，待用户拍板）。
+相机 **D435i**；Gazebo Classic 用 `gazebo_ros` depth camera（`realsense_ros2_gazebo`
+WIP，仅备选）。决策记录 `docs/adr/0018-platform-reset.md`（**Accepted**）。
 
 ## 旧平台 M2.3 状态（归档）
 

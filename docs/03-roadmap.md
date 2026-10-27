@@ -15,9 +15,11 @@
 
 - 新的推进顺序：**平台选型 → M0 文档/vendor → 新 M1（官方 URDF/mesh、质量/CoM、
   相机、世界校验）→ 新 M2.2 CHAMP PoC → 新 M2.1/M2 导航 → M3 视觉 6D**。
-- 选型调研见 `docs/platform/00-open-source-options.md`：A) **Aliengo+Z1+D435i**（官方
-  一体，~26 kg/机）；B) **Go1/A1+ALOHA 6-DoF+D435i**（三机最稳，~15–16 kg/机）；
-  C) **Go2+ALOHA+D435i**（最少改动，~18–19 kg/机）。待用户拍板后更新 ADR-0018。
+- **选定（2026-10-27）**：**Unitree A1 + Interbotix ViperX-300 6-DoF +
+  Intel RealSense D435i**（仿真；~15.5 kg/机、~46.5 kg/三机）。A1 是 CHAMP 官方
+  预配置，也是 exp4.2 A1+RL 爬楼梯参考的同一底座；平地 CHAMP，楼梯 A1+RL 只作参考
+  （M9.2 可选）。备选 **A1+Piper**（复用现有臂，~16.2/48.6）；Aliengo+Z1（26/78）
+  不选。详见 `docs/platform/00-open-source-options.md`、ADR-0018（Accepted）。
 - 旧 Go2+Piper 的 M2/M2.1/M2.2/M2.3 结果（包括 F2 0.1 m 栅格 3/3、M2.1 务实门）已归档到
   `docs/archive/status-2026-10-27-m2.3.md`、`docs/archive/handoff/`；**不得作为新平台证据**。
 - 下面的 M1–M5 细节仍描述旧平台（Go2+Piper、Piper 臂、WBC/CHAMP 历史）；新平台选定后

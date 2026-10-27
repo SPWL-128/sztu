@@ -1,8 +1,11 @@
-# ADR-0018：平台重置（Go2+Piper 退役，开源四足+臂+相机重选）
+# ADR-0018：平台重置（Go2+Piper 退役，A1 + ViperX-300 + D435i）
 
-- 状态：**Proposed**（用户已确认 Go2+Piper 不再作为最终方案；新组合待拍板）
+- 状态：**Accepted**（2026-10-27，用户确认：仿真技术验证，不买真机）
+- 选定：**Unitree A1 + Interbotix ViperX-300 6-DoF + Intel RealSense D435i**
+  - 备选：A1 + Piper（复用现有臂，约 16.2 kg/机）
+  - 楼梯：A1+RL（exp4.2）只作参考；CHAMP 负责平地；M9.2 可选
 - 日期：2026-10-27
-- 关联：M1、M2、M2.2、M3、M4、M5、M6；ADR-0008、ADR-0014、ADR-0015
+- 关联：M1、M2、M2.2、M3、M4、M5、M6、M9.2；ADR-0008、ADR-0014、ADR-0015
 
 ## 背景
 
@@ -18,39 +21,43 @@
 
 1. **Go2+Piper 退役**；旧平台 M2/M2.1/M2.2/M2.3 结果只作历史，不得作为新平台证据；
    归档到 `docs/archive/`。
-2. **保留 CHAMP** 作为导航腿控方案（模型驱动）；新平台必须重新做 CHAMP PoC
-   （新质量/CoM），0.15 m/s 仍不启用（ADR-0016 的 0.10 演示包线）。
-3. **新平台要求**：
-   - 底座：官方 URDF/mesh、Gazebo Classic + ROS 2 Humble、优先 CHAMP 官方预配置；
-   - 臂：6-DoF、质量尽量 ≤3 kg、臂展 ≥0.5 m、ROS 2 + Gazebo Classic、官方 URDF/惯性；
-   - 相机：RGB-D、0.3–3 m、ROS 2 + Gazebo Classic、支持 6D 方块位姿；
-   - 三机质量不高于当前 Go2+Piper（约 19.3 kg/机，58 kg/3 机）或可接受；
-   - 全部 vendored，xacro include 组合官方 URDF，不手缝 mesh。
-4. **候选组合**（详见 `docs/platform/00-open-source-options.md`）：
-   - **A（官方一体，模型最干净）**：Unitree **Aliengo + Z1 + D435i**；
-     `aliengoZ1_description` 官方 12+6；CHAMP Aliengo 官方；单机约 26 kg，
-     三机约 78 kg；3 机实时因子风险，M6 前先 1/2 机压测。
-   - **B（三机性能/轻量，推荐）**：Unitree **Go1/A1 + Interbotix ALOHA 6-DoF +
-     D435i**；CHAMP 官方底座；单机约 15–16 kg，三机约 45–48 kg；标准
-     WidowX/ViperX 6-DoF 已停产，ALOHA 单臂供货/质量需确认；A1/Go1 为 ROS 1 模型，
-     需 ROS 2 转换。
-   - **C（最少改动）**：**Go2 + ALOHA 6-DoF + D435i**；单机约 18–19 kg，
-     三机约 54–57 kg；Go2 不在 CHAMP 官方列表，改善有限。
-   - **否决**：Go2+Z1（Z1 4.5 kg，与 Piper 同级，手缝 mount）、B2+Z1（三机约 193 kg）、
-     ANYmal/Spot（重/专有）、OpenManipulator-P（5.76 kg）、OpenManipulator-X（4-DoF）、
-     标准 ViperX/WidowX（停产）。
-5. **相机统一 D435i**（0.3–3 m、RGB、~72 g）；Gazebo Classic 用 `gazebo_ros` depth
-   camera（稳定），`realsense_ros2_gazebo` 仅备选（WIP）。头部前向安装，腕部可选。
-6. **迁移顺序**：选型/ADR 接受 → vendoring/`vendor_manifest` → 新 M1（URDF/质量/CoM/
+2. **选定仿真平台：Unitree A1 + Interbotix ViperX-300 6-DoF + Intel RealSense D435i**。
+   - A1：12 kg，CHAMP 官方 `chvmp/robots` 预配置，官方 `unitree_ros/a1_description`；
+     也是 exp4.2 A1+RL 爬楼梯参考的同一底座（ADR-0008，只作参考）。
+   - ViperX-300：6-DoF、750 mm、750 g 工作负载、ROS 2 Humble + Gazebo Classic、
+     BSD-3、官方 URDF/惯性；标准硬件已停产，但**仿真使用其开源 URDF/ROS 2 包**，
+     不需要购买真机。
+   - D435i：0.3–3 m、RGB、~72 g、ROS 2；Gazebo Classic 用 `gazebo_ros` depth camera
+     （`realsense_ros2_gazebo` 仅备选）。
+   - 质量估算：12 + 3.5（ViperX 待 URDF 核实）+ 0.07 ≈ **15.5 kg/机**，
+     三机 ≈ **46.5 kg**（当前 Go2+Piper 19.2/57.6）。
+3. **备选（若 ViperX-300 集成/URDF 出问题）**：**A1 + Piper**（复用现有 4.18 kg 臂）；
+   约 16.2 kg/机、48.6 kg/三机；A1 负载 5 kg，仍可；模型是官方 A1 + 现有 Piper 的
+   xacro 组合。ViperX 优先因为更轻、6-DoF/750 mm。
+4. **楼梯**：**CHAMP 平地；A1+RL（exp4.2）只作楼梯参考**。A1+RL 不在 exp6 运行时，
+   需要时按 M9.2 研究项重新验证/回灌，不能把 exp4.2 结果当 exp6 证据。A1 是当前项目里
+   唯一有爬楼梯参考的底座。
+5. **保留 CHAMP** 作为导航腿控（模型驱动）；新平台重新做 CHAMP PoC（新质量/CoM），
+   0.15 m/s 仍不启用（ADR-0016 的 0.10 演示包线）。
+6. **否决**：Go2+Z1（Z1 4.5 kg 与 Piper 同级，手缝 mount）、Go2+Piper（当前，退役）、
+   B2+Z1（三机约 193 kg）、ANYmal/Spot（重/专有）、OpenManipulator-P（5.76 kg）、
+   OpenManipulator-X（4-DoF）、Aliengo+Z1（官方一体但 26/78 kg，仅作备选）。
+7. **迁移顺序**：vendoring/`vendor_manifest` → 新 M1（A1+ViperX+D435i URDF/质量/CoM/
    相机/世界校验）→ 新 M2.2 CHAMP PoC（0.10 包线）→ 新 M2.1/M2 导航 → M3 6D →
-   M4/M5。旧平台地图/证据不迁移；世界/桌子/筐可在新 M1 重新校验后复用。
+   M4/M5。旧平台地图/证据不迁移；世界/桌子/筐在新 M1 重新校验后复用。
+8. 用户明确：**不买真机，只做仿真技术验证**；硬件停产/价格不是 blocker，
+   只要求开源 URDF/ROS 2/Gazebo 模型可用、能完成 6D 识别 + 吸附抓取 + 稳定行走。
 
 ## 影响
 
 - 新平台 M1/M2 必须重跑；旧平台 9/9/M2.1 证据作废（归档保留）。
-- 三机路线：组合 A 78 kg/3 机，Gazebo 实时因子/16 核 15 GB 需要先压测；组合 B
-  45–48 kg，最稳；组合 C 54–57 kg，改动最小。
-- 组合 B 的 ALOHA 单臂供货/质量是**前置确认项**；若买不到/超预算，退组合 A。
+- A1+ViperX+D435i 约 15.5 kg/机、46.5 kg/三机，比当前 Go2+Piper 轻约 20%，
+  三机 Gazebo 实时因子风险低于 Aliengo+Z1（78 kg/三机）。
+- ViperX-300 标准硬件停产不影响仿真；vendoring 时从 Interbotix 官方 URDF/ROS 2 包
+  取模型，登记 BSD-3 来源；若质量/URDF 与预期不符，退 A1+Piper。
+- A1 是 ROS 1 模型，需要 ROS 2 转换（当前 exp6 已有 Go2+Piper 转换经验）；
+  CHAMP 用 `chvmp/robots` 的 A1 配置；Gazebo Classic。
+- 楼梯：CHAMP 平地；A1+RL 楼梯是研究/参考，M9.2 可选；不把 exp4.2 结果当 exp6 证据。
 - M3 的 D435i 6D 链路可在新 M1 后并行做离线数据；M4 的抓取站位/吸附重做。
 - ADR-0016 的 0.10 m/s 演示包线在新平台仍适用；0.15 继续不启用。
 
