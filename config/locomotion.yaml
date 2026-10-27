@@ -37,6 +37,9 @@ champ:
     min_stance_duration: 0.50
     max_stance_duration: 1.20
     stance_width_offset: 0.03
+    # Verified PoC 0.10 m/s envelope: 0.818 m / 10 s at scale 1.5 (~0.082 m/s).
+    # Do not force a higher scale to chase the commanded 0.10 m/s; the user
+    # explicitly asked to keep the previously verified fastest gait.
     command_linear_scale: 1.5
     knee_orientation: ">>"                # PoC 确认 Go2 膝向；不通过则回退到 CHAMP 参考配置
     odom_scaler: 1.0                      # 不使用 CHAMP odom；仅保留给 PoC 对照
@@ -56,6 +59,10 @@ arm:
 heading_hold:
   # 导航层航向保持：CHAMP 开环步态有 yaw 漂移，用 IMU（非真值）修正角速度。
   # PoC 测试仍向 /cmd_vel 发指令，本节点输出 /cmd_vel_champ 给 CHAMP。
+  # Keep the verified 0.05 cap; do not force a faster turn (user: don't change
+  # the verified gait).  The PoC turn is 0.20 rad/s, but the integration cap
+  # stays at the previously verified value; long-path timeout is handled by
+  # navigation.yaml goal_timeout_s=360.
   enabled: true
   use_heading_ref: true
   invert_linear: false

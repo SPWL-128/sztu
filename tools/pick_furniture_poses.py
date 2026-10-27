@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 from scipy import ndimage
+from scipy.spatial import cKDTree
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -74,6 +75,22 @@ def load_points(path: Path) -> tuple[np.ndarray, np.ndarray]:
     if normals.shape != points.shape:
         normals = np.zeros_like(points)
     return points, normals
+
+
+def load_obstacle_xy(path: Path, floor_z: float,
+                     min_height: float = 0.20,
+                     max_height: float = 0.90) -> np.ndarray:
+    """2D obstacle points from a floor planning map (furniture included).
+
+    The planner map is already cropped to the floor; the vertical band removes
+    the walkable floor and ceilings so the nearest distance is a footprint
+    clearance, not a floor-height artefact.
+    """
+    points, _ = load_points(path)
+    mask = (
+        (points[:, 2] >= floor_z + min_height) &
+        (points[:, 2] <= floor_z + max_height))
+    return points[mask, :2]
 
 
 def measure_floor_z(points: np.ndarray, normals: np.ndarray,
@@ -502,6 +519,20 @@ def validate_nav_targets(args: argparse.Namespace) -> dict:
         planning_z = float(floor.get("planning_z", surface + 0.75))
         grid = build_grid(points, surface, args.band, args.resolution,
                           normals=normals)
+        planning_map = (
+            Path(args.planning_map_dir) /
+            args.planning_map_template.format(floor=fid))
+        planning_tree = None
+        planning_note = ""
+        if planning_map.is_file():
+            obstacle_xy = load_obstacle_xy(planning_map, surface)
+            if obstacle_xy.size:
+                planning_tree = cKDTree(obstacle_xy)
+                planning_note = f"{planning_map} points={len(obstacle_xy)}"
+            else:
+                planning_note = f"{planning_map} has no obstacle points in band"
+        else:
+            planning_note = f"missing planning map {planning_map}"
         floor_targets = targets_by_floor.get(fid) or []
         checks.append({
             "name": f"{fid}:target_count",
@@ -582,6 +613,61 @@ def validate_nav_targets(args: argparse.Namespace) -> dict:
                     "status": "PASS" if hit else "FAIL",
                     "detail": "spawn->target straight line intersects table",
                 })
+
+            # The commanded target is planned_pose when present; nav_goal.py
+            # sends it directly.  Validate it against the same free-space grid
+            # plus the furniture-aware planning map and bound the snap so a
+            # hand-written planned_pose cannot bypass the target.
+            planned_raw = target.get("planned_pose") or target.get("pose")
+            try:
+                px, py, pz, _pyaw = _pose(
+                    planned_raw, f"{fid}.{tid}.planned_pose")
+            except ValueError as exc:
+                checks.append({
+                    "name": f"{fid}:{tid}:planned_pose", "status": "FAIL",
+                    "detail": str(exc)})
+            else:
+                checks.append({
+                    "name": f"{fid}:{tid}:planned_z",
+                    "status": "PASS" if abs(pz - planning_z) <= 0.02 else "FAIL",
+                    "detail": f"z={pz:.3f} planning_z={planning_z:.3f}",
+                })
+                pdist, pok, pcomponent = grid.values(px, py)
+                checks.append({
+                    "name": f"{fid}:{tid}:planned_free",
+                    "status": "PASS" if pok and pdist >= required_clearance else "FAIL",
+                    "detail": f"({px:.2f},{py:.2f}) dist={pdist:.3f} "
+                              f"need>={required_clearance:.3f}",
+                })
+                if pok:
+                    sdist, sok, scomponent = grid.values(*spawn_xy)
+                    checks.append({
+                        "name": f"{fid}:{tid}:planned_connectivity",
+                        "status": "PASS" if sok and scomponent == pcomponent else "FAIL",
+                        "detail": f"spawn_component={scomponent} "
+                                  f"planned_component={pcomponent}",
+                    })
+                snap = _dist((px, py), (tx, ty))
+                checks.append({
+                    "name": f"{fid}:{tid}:planned_snap",
+                    "status": "PASS" if snap <= args.max_planned_snap else "FAIL",
+                    "detail": f"snap={snap:.3f} max={args.max_planned_snap:.3f}",
+                })
+                if planning_tree is not None:
+                    clearance, _idx = planning_tree.query([px, py])
+                    required = DOG_FOOTPRINT + args.planned_clearance_margin
+                    checks.append({
+                        "name": f"{fid}:{tid}:planned_clearance",
+                        "status": "PASS" if clearance >= required else "FAIL",
+                        "detail": f"nearest={clearance:.3f} "
+                                  f"need>={required:.3f} ({planning_note})",
+                    })
+                else:
+                    checks.append({
+                        "name": f"{fid}:{tid}:planned_clearance",
+                        "status": "FAIL",
+                        "detail": planning_note,
+                    })
         checks.append({
             "name": f"{fid}:detour_required",
             "status": "PASS" if detour_ok else "FAIL",
@@ -622,6 +708,18 @@ def main() -> int:
         "--validate-nav-targets",
         help="validate config/nav_targets.yaml; requires --validate-layout")
     parser.add_argument("--robots", default=str(ROOT / "config/robots.yaml"))
+    parser.add_argument(
+        "--planning-map-dir", default=str(ROOT / "maps"),
+        help="directory with furniture-aware per-floor planning maps")
+    parser.add_argument(
+        "--planning-map-template", default="exp6_nav_{floor}.pcd",
+        help="per-floor planning map filename; {floor} is replaced")
+    parser.add_argument(
+        "--max-planned-snap", type=float, default=0.30,
+        help="max XY distance between pose and planned_pose")
+    parser.add_argument(
+        "--planned-clearance-margin", type=float, default=0.15,
+        help="required footprint-edge clearance at planned_pose")
     args = parser.parse_args()
 
     if args.validate_nav_targets:

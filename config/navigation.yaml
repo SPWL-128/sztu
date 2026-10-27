@@ -2,7 +2,10 @@
 schema_version: 1
 
 skill:
-  goal_timeout_s: 180.0
+  # M2.3: the 0.1 m grid produces longer supported paths; the F1 bin path is
+  # ~14.6 m at the 0.10 m/s demo envelope, so 180 s was too short.  This is an
+  # operational timeout, not a loosening of the endpoint/clearance gate.
+  goal_timeout_s: 360.0
   localization_timeout_s: 2.0
   # Aligned with open3d tracking_fitness_threshold (0.40).  The old 0.50 gate
   # rejected valid 0.44-0.49 tracking frames and caused LOCALIZATION_NOT_READY
@@ -39,10 +42,16 @@ localization_guard:
 planner:
   mode: 3d
   traversability: ground
-  resolution: 0.5
+  # M2.3: 0.1 m grid so the answer is not quantised to a 0.5 m cell centre and
+  # the path has enough lateral freedom for the 0.15 m footprint clearance.
+  # Ground support is restricted to the floor z (not table tops) below.
+  resolution: 0.1
   search_algorithm: astar
-  ground_snap_radius_cells: 12
-  ground_robot_radius: 0.25
+  ground_snap_radius_cells: 20
+  ground_robot_radius: 0.45
+  ground_support_depth_cells: 10
+  ground_support_xy_radius_cells: 1
+  ground_floor_tolerance: 0.15
   # Acceptance uses footprint-edge clearance: min distance from the truth
   # trajectory to map obstacle points minus this radius must be > 0.15 m.
   dog_footprint_radius: 0.28

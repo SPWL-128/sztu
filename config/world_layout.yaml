@@ -56,15 +56,19 @@ floors:
       pose: [1.2, 1.2, 1.5651, 0.7854]
     tables:
       - id: table_f2_a
-        pose: [1.4, -4.4, 1.5651, 1.5708]
+        # M2.3: moved 0.4 m south.  At the old y=-4.4 the north wall/table
+        # corridor was 0.89 m and the 0.5 g planning grid could not give a
+        # 0.15 m footprint clearance with the 0.56 m dog.  At y=-4.8 the
+        # 0.1 m grid has a cell with >0.2 m footprint clearance on both sides.
+        pose: [1.4, -4.8, 1.5651, 1.5708]
         observation:
           distance: 1.20
           height_offset: 0.0
         grasp_standoff: 0.38   # 名义值/接近方向先验；导航站位由检测位姿计算
         cubes:
-          - {id: cube_red_f2_a1, color: red, pose: [1.4, -4.6, 2.3551, 1.5708]}
-          - {id: cube_green_f2_a1, color: green, pose: [1.4, -4.4, 2.3551, 1.5708]}
-          - {id: cube_blue_f2_a1, color: blue, pose: [1.4, -4.2, 2.3551, 1.5708]}
+          - {id: cube_red_f2_a1, color: red, pose: [1.4, -5.0, 2.3551, 1.5708]}
+          - {id: cube_green_f2_a1, color: green, pose: [1.4, -4.8, 2.3551, 1.5708]}
+          - {id: cube_blue_f2_a1, color: blue, pose: [1.4, -4.6, 2.3551, 1.5708]}
 
   - id: F3
     name: "三层"
@@ -73,7 +77,9 @@ floors:
     bin:
       id: bin_blue_f3
       color: blue
-      standoff: 0.40
+      # 0.54 gives the 0.5 m grid a reachable cell with footprint clearance
+      # >0.15 m at the F3 bin (the old 0.40 cell corner was 0.126 m).
+      standoff: 0.54
       pose: [8.2, -6.4, 3.0795, 0.7854]
     tables:
       - id: table_f3_a

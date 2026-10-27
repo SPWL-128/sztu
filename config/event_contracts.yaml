@@ -46,7 +46,7 @@ tasks:
       - "task.result is terminal"
     timeouts_s:
       mission.state: 300
-      nav.result: 180
+      nav.result: 360
       grasp.attach: 60
       place.verified: 30
 
@@ -59,7 +59,7 @@ tasks:
       - "nav.goal_sent after nav.requested"
       - "nav.result is terminal"
     timeouts_s:
-      nav.result: 180
+      nav.result: 360
 
   locomotion:
     required_sequence:

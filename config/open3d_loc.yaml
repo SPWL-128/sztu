@@ -40,6 +40,14 @@ open3d_global_localization:
     # Short holdover: publish the last accepted map_from_odom + current odom
     # while tracking ICP is rejected; after this, report LOST.
     max_hold_s: 2.0
+    # M2.3 stationary hold: when the odom has not moved since the last ICP
+    # pass, freeze the accepted map->base pose (compensating odom drift)
+    # instead of re-fitting the static scan.  Without this, the ICP slides
+    # 2-4 cm/s against a symmetric wall/table and the M2.1 static max drifts
+    # from ~0.13 to >0.20 m.  Not a control input; truth is still separate.
+    stationary_hold_enabled: true
+    stationary_hold_linear_m: 0.03
+    stationary_hold_yaw_rad: 0.03
     status_publish_hz: 2.0
     odom_timeout_s: 1.0
     # M2.3 recovery: after the holdover, re-run multi-scale ICP against the

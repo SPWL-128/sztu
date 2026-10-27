@@ -33,7 +33,15 @@ python3 tools/pick_furniture_poses.py \
 ```
 
 > M2/M2.1 的 `--pcd` 应指向当次主图；如果地图源改变，必须重新校验自由区/连通性，
-> 不能沿用旧 `free_space_report.json`。M2.1 还要检查 `planned_pose` 是否仍在新图自由区。
+> 不能沿用旧 `free_space_report.json`。
+>
+> M2.3 起校验还会检查 `planned_pose`（实际发送给 nav3d 的目标）：
+> `planned_z` / `planned_free` / `planned_connectivity` / `planned_snap` /
+> `planned_clearance`。`planned_snap` 是 `pose→planned_pose` 的 XY 距离（默认上限 0.30 m）；
+> `planned_clearance` 用带家具的 `maps/exp6_nav_<floor>.pcd` 在 z 带
+> `[surface+0.2, surface+0.9]` 内建 KDTree，要求最近障碍距离 ≥ `0.28 + 0.15 = 0.43 m`。
+> 可用 `--planning-map-dir` / `--planning-map-template` / `--max-planned-snap` /
+> `--planned-clearance-margin` 覆盖。缺 `planned_pose` 时按 `pose` 校验。
 
 ## 1.1 `gen_furniture_models.py`（M1）
 

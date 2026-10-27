@@ -63,8 +63,8 @@ coverage:
   floor_cells_expected: 122880
   floor_cells_covered: 122880
   floor_coverage: 1.0
-generated_at: '2026-10-25T19:07:35+08:00'
-git_commit: 5d0cf83
+generated_at: '2026-10-27T18:12:49+08:00'
+git_commit: 23d7a74
 usage: M2.1 nav3d planning and open3d_loc localization map
 shell_file: maps/exp6_nav_F2_shell.pcd
 furniture:
@@ -73,7 +73,7 @@ furniture:
   model: models/exp6_table/model.sdf
   pose:
   - 1.4
-  - -4.4
+  - -4.8
   - 1.5651
   - 1.5708
   map_offset_xy:

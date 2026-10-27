@@ -1,0 +1,8 @@
+[ERROR] [1793013662.060281070] [m2_2_driver]: fall detected: roll=0.0 pitch=0.0 z=0.00
+phase stand: FALL, stopping remaining phases
+stand: fwd=+0.000 m lat=+0.000 m roll=0.0 pitch=0.0 yaw=+0.0 fall=True
+  PASS stand_attitude
+  PASS stand_xy_drift
+  PASS stand_yaw_drift
+  FAIL no_fall
+RESULT: FAIL

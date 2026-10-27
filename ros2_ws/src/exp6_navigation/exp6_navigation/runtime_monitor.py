@@ -13,7 +13,7 @@ import math
 import os
 
 import rclpy
-from geometry_msgs.msg import PoseStamped
+from geometry_msgs.msg import PoseStamped, PoseWithCovarianceStamped
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from rclpy.time import Time
@@ -36,6 +36,8 @@ class RuntimeMonitor(Node):
         self.declare_parameter("map_frame", "map")
         self.declare_parameter("base_frame", "base")
         self.declare_parameter("localization_topic", "localization_3d")
+        self.declare_parameter("initial_pose_topic", "initialpose")
+        self.declare_parameter("require_initial_pose", False)
         self.declare_parameter("confidence_topic", "localization_3d_confidence")
         self.declare_parameter("localization_status_topic", "localization/status")
         self.declare_parameter("locomotion_ready_topic", "locomotion/ready")
@@ -103,6 +105,9 @@ class RuntimeMonitor(Node):
         self.locomotion_state = ""
         self.locomotion_state_time: float | None = None
         self.odom_time: float | None = None
+        self.initial_pose_time: float | None = None
+        self.require_initial_pose = bool(
+            self.get_parameter("require_initial_pose").value)
         self.wbc_time: float | None = None
         self.wbc_ready = False
         self.stable_anchor: tuple[float, float, float] | None = None
@@ -118,6 +123,10 @@ class RuntimeMonitor(Node):
         self.create_subscription(
             Float32, str(self.get_parameter("confidence_topic").value),
             self._confidence_cb, 20)
+        self.create_subscription(
+            PoseWithCovarianceStamped,
+            str(self.get_parameter("initial_pose_topic").value),
+            self._initial_pose_cb, 10)
         self.create_subscription(
             Odometry, str(self.get_parameter("odom_world_topic").value),
             self._odom_cb, 20)
@@ -147,6 +156,14 @@ class RuntimeMonitor(Node):
     def _confidence_cb(self, msg: Float32) -> None:
         self.confidence = float(msg.data)
         self.confidence_time = self._now()
+
+    def _initial_pose_cb(self, _msg: PoseWithCovarianceStamped) -> None:
+        # The bootstrap injects a refined pose after the robot settles; open3d
+        # restarts ICP at that point.  Do not call the pre-injection pose
+        # stable: require a fresh stable window after this message.
+        self.initial_pose_time = self._now()
+        self.stable_anchor = None
+        self.stable_since = None
 
     def _odom_cb(self, _msg: Odometry) -> None:
         self.odom_time = self._now()
@@ -231,6 +248,8 @@ class RuntimeMonitor(Node):
             and pose_ok and confidence_ok)
         tf_ok = self._tf_ok()
         odom_ok = self._fresh(self.odom_time, self.odom_timeout)
+        initial_pose_ok = (
+            not self.require_initial_pose or self.initial_pose_time is not None)
         if self._fresh(self.locomotion_ready_time, self.locomotion_timeout):
             locomotion_ok = (
                 bool(self.locomotion_ready)
@@ -246,11 +265,14 @@ class RuntimeMonitor(Node):
             "open3d_state": self.localization_state,
             "tf": tf_ok,
             "odom_world": odom_ok,
+            "initial_pose": initial_pose_ok,
             "locomotion": locomotion_ok,
             "stable": stable_ok,
             "confidence": self.confidence,
         }
-        return (loc_ok and tf_ok and odom_ok and locomotion_ok and stable_ok), detail
+        return (
+            loc_ok and tf_ok and odom_ok and initial_pose_ok
+            and locomotion_ok and stable_ok), detail
 
     def _publish_locomotion(self, enabled: bool) -> None:
         self.locomotion_pub.publish(Bool(data=enabled))

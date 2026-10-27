@@ -94,6 +94,28 @@ with open(path, "w", encoding="utf-8") as fh:
     json.dump(summary, fh, ensure_ascii=False, indent=2)
 PY
 
+  if [ -n "${SUMMARY_METRICS_FILE:-}" ] && [ -f "$SUMMARY_METRICS_FILE" ]; then
+    python3 - "$OUT_DIR/summary.json" "$SUMMARY_METRICS_FILE" <<'PY'
+import json, sys
+summary_path, extra_path = sys.argv[1:3]
+with open(summary_path, encoding="utf-8") as fh:
+    summary = json.load(fh)
+with open(extra_path, encoding="utf-8") as fh:
+    extra = json.load(fh)
+for key in ("metrics", "thresholds"):
+    if isinstance(extra.get(key), dict):
+        summary.setdefault(key, {}).update(extra[key])
+for key in ("case", "source", "notes"):
+    if key in extra:
+        summary[key] = extra[key]
+for item in extra.get("artifacts") or []:
+    if item not in summary.setdefault("artifacts", []):
+        summary["artifacts"].append(item)
+with open(summary_path, "w", encoding="utf-8") as fh:
+    json.dump(summary, fh, ensure_ascii=False, indent=2)
+PY
+  fi
+
   echo
   if [ "$result" = "PASS" ]; then
     echo "RESULT: PASS"

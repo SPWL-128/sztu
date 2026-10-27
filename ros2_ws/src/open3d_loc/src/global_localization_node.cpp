@@ -258,6 +258,12 @@ private:
       0.0, declare_parameter<double>("max_tracking_correction_m", 0.0));
     max_hold_s_ = std::max(
       0.0, declare_parameter<double>("max_hold_s", 2.0));
+    stationary_hold_enabled_ =
+      declare_parameter<bool>("stationary_hold_enabled", true);
+    stationary_hold_linear_m_ = std::max(
+      0.0, declare_parameter<double>("stationary_hold_linear_m", 0.03));
+    stationary_hold_yaw_rad_ = std::max(
+      0.0, declare_parameter<double>("stationary_hold_yaw_rad", 0.03));
     status_publish_hz_ = std::max(
       0.5, declare_parameter<double>("status_publish_hz", 2.0));
     odom_timeout_s_ = std::max(
@@ -723,6 +729,39 @@ private:
         std::chrono::duration_cast<std::chrono::steady_clock::duration>(
         std::chrono::duration<double>(localization_interval_));
 
+      // Zero-velocity hold: when the platform has not moved since the last ICP
+      // pass, a stationary scan can still slide by a few centimetres per
+      // second against a symmetric wall/table.  Freeze the accepted map->base
+      // pose and compensate the odom drift instead of re-fitting.
+      if (initialized && !recovering && stationary_hold_enabled_ &&
+        have_previous_odom_)
+      {
+        const Eigen::Matrix4d delta =
+          previous_odom_from_base_.inverse() * odom_from_base;
+        const double translation = delta.block<3, 1>(0, 3).norm();
+        const double yaw = std::abs(std::atan2(delta(1, 0), delta(0, 0)));
+        if (translation <= stationary_hold_linear_m_ &&
+          yaw <= stationary_hold_yaw_rad_)
+        {
+          {
+            std::lock_guard<std::mutex> lock(state_mutex_);
+            if (initialized_ && !recovering_) {
+              map_from_odom_ = held_map_from_base_ * odom_from_base.inverse();
+              last_accepted_icp_stamp_ = now();
+              tracking_rejections_ = 0;
+            }
+          }
+          previous_odom_from_base_ = odom_from_base;
+          RCLCPP_INFO_THROTTLE(
+            get_logger(), *get_clock(), 5000,
+            "ICP tracking: stationary hold (translation=%.3f yaw=%.3f)",
+            translation, yaw);
+          continue;
+        }
+      }
+      previous_odom_from_base_ = odom_from_base;
+      have_previous_odom_ = true;
+
       const auto start = std::chrono::steady_clock::now();
       auto source = CropScan(scan, odom_from_base)->VoxelDownSample(voxel_size_fine_);
       source = LimitPointCount(source, maximum_source_points_);
@@ -880,6 +919,7 @@ private:
         if (recovering_) {
           if (accepted) {
             map_from_odom_ = candidate;
+            held_map_from_base_ = candidate * odom_from_base;
             last_accepted_icp_stamp_ = now();
             last_accepted_fitness_ = evaluation.fitness_;
             ++recovery_successes_;
@@ -896,6 +936,7 @@ private:
         } else if (!initialized_) {
           if (accepted) {
             map_from_odom_ = candidate;
+            held_map_from_base_ = candidate * odom_from_base;
             ++consecutive_initial_successes_;
             last_accepted_icp_stamp_ = now();
             last_accepted_fitness_ = evaluation.fitness_;
@@ -909,6 +950,7 @@ private:
           }
         } else if (accepted) {
           map_from_odom_ = candidate;
+          held_map_from_base_ = candidate * odom_from_base;
           last_accepted_icp_stamp_ = now();
           last_accepted_fitness_ = evaluation.fitness_;
           tracking_rejections_ = 0;
@@ -964,6 +1006,12 @@ private:
   double max_initial_correction_m_{0.0};
   double max_tracking_correction_m_{0.0};
   double max_hold_s_{2.0};
+  bool stationary_hold_enabled_{true};
+  double stationary_hold_linear_m_{0.03};
+  double stationary_hold_yaw_rad_{0.03};
+  bool have_previous_odom_{false};
+  Eigen::Matrix4d previous_odom_from_base_{Eigen::Matrix4d::Identity()};
+  Eigen::Matrix4d held_map_from_base_{Eigen::Matrix4d::Identity()};
   double status_publish_hz_{2.0};
   double odom_timeout_s_{1.0};
   bool recovery_enabled_{true};

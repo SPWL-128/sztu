@@ -125,6 +125,8 @@ struct GroundSearchOptions {
   int support_xy_radius_cells = 1;
   int support_depth_cells = 1;
   double robot_radius = 0.25;
+  double floor_z = std::numeric_limits<double>::quiet_NaN();
+  double floor_tolerance = 0.15;
   bool allow_diagonal = true;
   bool strict_direct_ground_support = false;
 };
@@ -226,16 +228,25 @@ bool hasGroundSupport(
   const GroundSearchOptions& options)
 {
   const double resolution = map.getResolution();
+  const auto is_floor_support = [&](const nav3d::common::Point3D & below) {
+      if (!std::isfinite(options.floor_z)) {
+        return true;
+      }
+      return std::abs(below.z - options.floor_z) <= options.floor_tolerance;
+    };
   if (options.strict_direct_ground_support) {
     const auto below = groundIndexToWorld({idx.x, idx.y, idx.z - 1}, resolution);
-    return map.isInBounds(below) && map.isOccupied(below);
+    return map.isInBounds(below) && map.isOccupied(below) &&
+           is_floor_support(below);
   }
 
   for (int dz = 1; dz <= std::max(1, options.support_depth_cells); ++dz) {
     for (int dx = -options.support_xy_radius_cells; dx <= options.support_xy_radius_cells; ++dx) {
       for (int dy = -options.support_xy_radius_cells; dy <= options.support_xy_radius_cells; ++dy) {
         const auto below = groundIndexToWorld({idx.x + dx, idx.y + dy, idx.z - dz}, resolution);
-        if (map.isInBounds(below) && map.isOccupied(below)) {
+        if (map.isInBounds(below) && map.isOccupied(below) &&
+          is_floor_support(below))
+        {
           return true;
         }
       }
@@ -1298,6 +1309,13 @@ private:
       declare_parameter<int>(
         "planning.ground_support_depth_cells",
         ground_search_options_.support_depth_cells);
+    ground_search_options_.floor_z =
+      declare_parameter<double>(
+        "planning.ground_floor_z", ground_search_options_.floor_z);
+    ground_search_options_.floor_tolerance =
+      declare_parameter<double>(
+        "planning.ground_floor_tolerance",
+        ground_search_options_.floor_tolerance);
     ground_search_options_.robot_radius =
       declare_parameter<double>("planning.ground_robot_radius", ground_search_options_.robot_radius);
     ground_search_options_.strict_direct_ground_support =
@@ -1360,6 +1378,12 @@ private:
     }
     if (ground_search_options_.support_depth_cells <= 0) {
       throw std::invalid_argument("planning.ground_support_depth_cells must be positive");
+    }
+    if (ground_search_options_.floor_tolerance < 0.0 ||
+      !std::isfinite(ground_search_options_.floor_tolerance))
+    {
+      throw std::invalid_argument(
+              "planning.ground_floor_tolerance must be non-negative and finite");
     }
     if (!std::isfinite(ground_search_options_.robot_radius) ||
         ground_search_options_.robot_radius < 0.0) {

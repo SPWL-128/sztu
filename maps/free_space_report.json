@@ -3,7 +3,7 @@
   "pcd": "maps/exp6_nav_shell_all.pcd",
   "layout": "config/world_layout.yaml",
   "nav_targets": "config/nav_targets.yaml",
-  "generated_at": "2026-10-27T01:29:34+08:00",
+  "generated_at": "2026-10-27T18:13:49+08:00",
   "result": "PASS",
   "checks": [
     {
@@ -32,6 +32,31 @@
       "detail": "gap=0.000 expected=(-1.00,-6.60)"
     },
     {
+      "name": "F1:f1_observe_table_a:planned_z",
+      "status": "PASS",
+      "detail": "z=0.810 planning_z=0.810"
+    },
+    {
+      "name": "F1:f1_observe_table_a:planned_free",
+      "status": "PASS",
+      "detail": "(-0.75,-6.75) dist=1.400 need>=0.480"
+    },
+    {
+      "name": "F1:f1_observe_table_a:planned_connectivity",
+      "status": "PASS",
+      "detail": "spawn_component=4 planned_component=4"
+    },
+    {
+      "name": "F1:f1_observe_table_a:planned_snap",
+      "status": "PASS",
+      "detail": "snap=0.292 max=0.300"
+    },
+    {
+      "name": "F1:f1_observe_table_a:planned_clearance",
+      "status": "PASS",
+      "detail": "nearest=1.160 need>=0.430 (/home/spwl/week3/exp6/maps/exp6_nav_F1.pcd points=23261)"
+    },
+    {
       "name": "F1:f1_bin_red:z",
       "status": "PASS",
       "detail": "z=0.810 planning_z=0.810"
@@ -52,6 +77,31 @@
       "detail": "gap=0.001 expected=(2.95,-4.35)"
     },
     {
+      "name": "F1:f1_bin_red:planned_z",
+      "status": "PASS",
+      "detail": "z=0.810 planning_z=0.810"
+    },
+    {
+      "name": "F1:f1_bin_red:planned_free",
+      "status": "PASS",
+      "detail": "(2.75,-4.25) dist=1.628 need>=0.480"
+    },
+    {
+      "name": "F1:f1_bin_red:planned_connectivity",
+      "status": "PASS",
+      "detail": "spawn_component=4 planned_component=4"
+    },
+    {
+      "name": "F1:f1_bin_red:planned_snap",
+      "status": "PASS",
+      "detail": "snap=0.220 max=0.300"
+    },
+    {
+      "name": "F1:f1_bin_red:planned_clearance",
+      "status": "PASS",
+      "detail": "nearest=0.619 need>=0.430 (/home/spwl/week3/exp6/maps/exp6_nav_F1.pcd points=23261)"
+    },
+    {
       "name": "F1:f1_detour_table_a:z",
       "status": "PASS",
       "detail": "z=0.810 planning_z=0.810"
@@ -59,7 +109,7 @@
     {
       "name": "F1:f1_detour_table_a:free",
       "status": "PASS",
-      "detail": "(-2.60,-7.00) dist=1.200 need>=0.480"
+      "detail": "(-3.25,-6.75) dist=0.600 need>=0.480"
     },
     {
       "name": "F1:f1_detour_table_a:connectivity",
@@ -70,6 +120,31 @@
       "name": "F1:f1_detour_table_a:detour",
       "status": "PASS",
       "detail": "spawn->target straight line intersects table"
+    },
+    {
+      "name": "F1:f1_detour_table_a:planned_z",
+      "status": "PASS",
+      "detail": "z=0.810 planning_z=0.810"
+    },
+    {
+      "name": "F1:f1_detour_table_a:planned_free",
+      "status": "PASS",
+      "detail": "(-3.25,-6.75) dist=0.600 need>=0.480"
+    },
+    {
+      "name": "F1:f1_detour_table_a:planned_connectivity",
+      "status": "PASS",
+      "detail": "spawn_component=4 planned_component=4"
+    },
+    {
+      "name": "F1:f1_detour_table_a:planned_snap",
+      "status": "PASS",
+      "detail": "snap=0.000 max=0.300"
+    },
+    {
+      "name": "F1:f1_detour_table_a:planned_clearance",
+      "status": "PASS",
+      "detail": "nearest=0.548 need>=0.430 (/home/spwl/week3/exp6/maps/exp6_nav_F1.pcd points=23261)"
     },
     {
       "name": "F1:detour_required",
@@ -97,6 +172,31 @@
       "detail": "spawn_component=1 target_component=1"
     },
     {
+      "name": "F2:f2_open_east:planned_z",
+      "status": "PASS",
+      "detail": "z=2.315 planning_z=2.315"
+    },
+    {
+      "name": "F2:f2_open_east:planned_free",
+      "status": "PASS",
+      "detail": "(3.25,-4.25) dist=1.800 need>=0.480"
+    },
+    {
+      "name": "F2:f2_open_east:planned_connectivity",
+      "status": "PASS",
+      "detail": "spawn_component=1 planned_component=1"
+    },
+    {
+      "name": "F2:f2_open_east:planned_snap",
+      "status": "PASS",
+      "detail": "snap=0.000 max=0.300"
+    },
+    {
+      "name": "F2:f2_open_east:planned_clearance",
+      "status": "PASS",
+      "detail": "nearest=1.564 need>=0.430 (/home/spwl/week3/exp6/maps/exp6_nav_F2.pcd points=23457)"
+    },
+    {
       "name": "F2:f2_open_north:z",
       "status": "PASS",
       "detail": "z=2.315 planning_z=2.315"
@@ -112,6 +212,31 @@
       "detail": "spawn_component=1 target_component=1"
     },
     {
+      "name": "F2:f2_open_north:planned_z",
+      "status": "PASS",
+      "detail": "z=2.315 planning_z=2.315"
+    },
+    {
+      "name": "F2:f2_open_north:planned_free",
+      "status": "PASS",
+      "detail": "(2.75,-3.75) dist=2.200 need>=0.480"
+    },
+    {
+      "name": "F2:f2_open_north:planned_connectivity",
+      "status": "PASS",
+      "detail": "spawn_component=1 planned_component=1"
+    },
+    {
+      "name": "F2:f2_open_north:planned_snap",
+      "status": "PASS",
+      "detail": "snap=0.000 max=0.300"
+    },
+    {
+      "name": "F2:f2_open_north:planned_clearance",
+      "status": "PASS",
+      "detail": "nearest=1.223 need>=0.430 (/home/spwl/week3/exp6/maps/exp6_nav_F2.pcd points=23457)"
+    },
+    {
       "name": "F2:f2_detour_table_a:z",
       "status": "PASS",
       "detail": "z=2.315 planning_z=2.315"
@@ -119,7 +244,7 @@
     {
       "name": "F2:f2_detour_table_a:free",
       "status": "PASS",
-      "detail": "(0.50,-4.40) dist=1.204 need>=0.480"
+      "detail": "(0.25,-4.25) dist=1.000 need>=0.480"
     },
     {
       "name": "F2:f2_detour_table_a:connectivity",
@@ -130,6 +255,31 @@
       "name": "F2:f2_detour_table_a:detour",
       "status": "PASS",
       "detail": "spawn->target straight line intersects table"
+    },
+    {
+      "name": "F2:f2_detour_table_a:planned_z",
+      "status": "PASS",
+      "detail": "z=2.315 planning_z=2.315"
+    },
+    {
+      "name": "F2:f2_detour_table_a:planned_free",
+      "status": "PASS",
+      "detail": "(0.25,-4.25) dist=1.000 need>=0.480"
+    },
+    {
+      "name": "F2:f2_detour_table_a:planned_connectivity",
+      "status": "PASS",
+      "detail": "spawn_component=1 planned_component=1"
+    },
+    {
+      "name": "F2:f2_detour_table_a:planned_snap",
+      "status": "PASS",
+      "detail": "snap=0.000 max=0.300"
+    },
+    {
+      "name": "F2:f2_detour_table_a:planned_clearance",
+      "status": "PASS",
+      "detail": "nearest=0.867 need>=0.430 (/home/spwl/week3/exp6/maps/exp6_nav_F2.pcd points=23457)"
     },
     {
       "name": "F2:detour_required",
@@ -162,6 +312,31 @@
       "detail": "gap=0.000 expected=(6.00,-3.40)"
     },
     {
+      "name": "F3:f3_observe_table_a:planned_z",
+      "status": "PASS",
+      "detail": "z=3.829 planning_z=3.829"
+    },
+    {
+      "name": "F3:f3_observe_table_a:planned_free",
+      "status": "PASS",
+      "detail": "(6.25,-3.25) dist=1.300 need>=0.480"
+    },
+    {
+      "name": "F3:f3_observe_table_a:planned_connectivity",
+      "status": "PASS",
+      "detail": "spawn_component=1 planned_component=1"
+    },
+    {
+      "name": "F3:f3_observe_table_a:planned_snap",
+      "status": "PASS",
+      "detail": "snap=0.292 max=0.300"
+    },
+    {
+      "name": "F3:f3_observe_table_a:planned_clearance",
+      "status": "PASS",
+      "detail": "nearest=1.060 need>=0.430 (/home/spwl/week3/exp6/maps/exp6_nav_F3.pcd points=31790)"
+    },
+    {
       "name": "F3:f3_bin_blue:z",
       "status": "PASS",
       "detail": "z=3.829 planning_z=3.829"
@@ -169,7 +344,7 @@
     {
       "name": "F3:f3_bin_blue:free",
       "status": "PASS",
-      "detail": "(8.65,-6.85) dist=1.400 need>=0.480"
+      "detail": "(8.75,-6.95) dist=1.300 need>=0.480"
     },
     {
       "name": "F3:f3_bin_blue:connectivity",
@@ -179,7 +354,32 @@
     {
       "name": "F3:f3_bin_blue:bin_pose",
       "status": "PASS",
-      "detail": "gap=0.001 expected=(8.65,-6.85)"
+      "detail": "gap=0.001 expected=(8.75,-6.95)"
+    },
+    {
+      "name": "F3:f3_bin_blue:planned_z",
+      "status": "PASS",
+      "detail": "z=3.829 planning_z=3.829"
+    },
+    {
+      "name": "F3:f3_bin_blue:planned_free",
+      "status": "PASS",
+      "detail": "(8.75,-7.25) dist=1.100 need>=0.480"
+    },
+    {
+      "name": "F3:f3_bin_blue:planned_connectivity",
+      "status": "PASS",
+      "detail": "spawn_component=1 planned_component=1"
+    },
+    {
+      "name": "F3:f3_bin_blue:planned_snap",
+      "status": "PASS",
+      "detail": "snap=0.298 max=0.300"
+    },
+    {
+      "name": "F3:f3_bin_blue:planned_clearance",
+      "status": "PASS",
+      "detail": "nearest=0.760 need>=0.430 (/home/spwl/week3/exp6/maps/exp6_nav_F3.pcd points=31790)"
     },
     {
       "name": "F3:f3_detour_table_a:z",
@@ -189,7 +389,7 @@
     {
       "name": "F3:f3_detour_table_a:free",
       "status": "PASS",
-      "detail": "(6.00,-6.10) dist=0.806 need>=0.480"
+      "detail": "(7.25,-6.75) dist=0.700 need>=0.480"
     },
     {
       "name": "F3:f3_detour_table_a:connectivity",
@@ -200,6 +400,31 @@
       "name": "F3:f3_detour_table_a:detour",
       "status": "PASS",
       "detail": "spawn->target straight line intersects table"
+    },
+    {
+      "name": "F3:f3_detour_table_a:planned_z",
+      "status": "PASS",
+      "detail": "z=3.829 planning_z=3.829"
+    },
+    {
+      "name": "F3:f3_detour_table_a:planned_free",
+      "status": "PASS",
+      "detail": "(7.25,-6.75) dist=0.700 need>=0.480"
+    },
+    {
+      "name": "F3:f3_detour_table_a:planned_connectivity",
+      "status": "PASS",
+      "detail": "spawn_component=1 planned_component=1"
+    },
+    {
+      "name": "F3:f3_detour_table_a:planned_snap",
+      "status": "PASS",
+      "detail": "snap=0.000 max=0.300"
+    },
+    {
+      "name": "F3:f3_detour_table_a:planned_clearance",
+      "status": "PASS",
+      "detail": "nearest=0.716 need>=0.430 (/home/spwl/week3/exp6/maps/exp6_nav_F3.pcd points=31790)"
     },
     {
       "name": "F3:detour_required",

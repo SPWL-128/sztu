@@ -114,6 +114,32 @@ def _launch_setup(context, *_args, **_kwargs):
     if assume_child in ("true", "false"):
         open3d["assume_odom_child_is_base"] = assume_child == "true"
 
+    # M2.3 bounded A/B knobs.  The default "config" keeps
+    # config/open3d_loc.yaml; any other value overrides one variable per run.
+    def _float_override(arg_name: str, key: str) -> None:
+        raw = LaunchConfiguration(arg_name).perform(context)
+        if raw and raw.lower() != "config":
+            open3d[key] = float(raw)
+
+    def _int_override(arg_name: str, key: str) -> None:
+        raw = LaunchConfiguration(arg_name).perform(context)
+        if raw and raw.lower() != "config":
+            open3d[key] = int(raw)
+
+    def _bool_override(arg_name: str, key: str) -> None:
+        raw = LaunchConfiguration(arg_name).perform(context).lower()
+        if raw in ("true", "false"):
+            open3d[key] = raw == "true"
+
+    _int_override("tracking_icp_method", "tracking_icp_method")
+    _bool_override("planar_mode", "planar_mode")
+    _float_override("submap_update_distance", "submap_update_distance")
+    _float_override(
+        "tracking_correspondence_multiplier",
+        "tracking_correspondence_multiplier")
+    _float_override("tracking_fitness_threshold", "tracking_fitness_threshold")
+    _float_override("max_tracking_correction_m", "max_tracking_correction_m")
+
     nav3d = copy.deepcopy(nav3d_cfg)
     nav3d.update({
         "use_sim_time": True,
@@ -132,6 +158,13 @@ def _launch_setup(context, *_args, **_kwargs):
             nav_cfg["planner"]["ground_snap_radius_cells"]),
         "planning.ground_robot_radius": float(
             nav_cfg["planner"]["ground_robot_radius"]),
+        "planning.ground_support_depth_cells": int(
+            nav_cfg["planner"]["ground_support_depth_cells"]),
+        "planning.ground_support_xy_radius_cells": int(
+            nav_cfg["planner"]["ground_support_xy_radius_cells"]),
+        "planning.ground_floor_z": surface_z,
+        "planning.ground_floor_tolerance": float(
+            nav_cfg["planner"]["ground_floor_tolerance"]),
         "planning.inflation_radius": float(
             nav_cfg["planner"]["inflation_radius"]),
         "planning.use_octomap_map": bool(
@@ -221,6 +254,9 @@ def _launch_setup(context, *_args, **_kwargs):
             "locomotion_status_topic"],
         "locomotion_timeout_s": float(
             nav_cfg["skill"]["locomotion_timeout_s"]),
+        "initial_pose_topic": "initialpose",
+        "require_initial_pose": bool(
+            loc_cfg["initial_pose"]["bootstrap"]["enabled"]),
         "allow_degraded_motion": bool(
             nav_cfg["skill"]["allow_degraded_tracking"]),
         "localization_timeout_s": float(
@@ -412,6 +448,17 @@ def generate_launch_description() -> LaunchDescription:
         DeclareLaunchArgument("map_pcd", default_value=""),
         DeclareLaunchArgument(
             "assume_odom_child_is_base", default_value="config"),
+        DeclareLaunchArgument(
+            "tracking_icp_method", default_value="config"),
+        DeclareLaunchArgument("planar_mode", default_value="config"),
+        DeclareLaunchArgument(
+            "submap_update_distance", default_value="config"),
+        DeclareLaunchArgument(
+            "tracking_correspondence_multiplier", default_value="config"),
+        DeclareLaunchArgument(
+            "tracking_fitness_threshold", default_value="config"),
+        DeclareLaunchArgument(
+            "max_tracking_correction_m", default_value="config"),
         DeclareLaunchArgument("stack_start_delay_s", default_value="25.0"),
         OpaqueFunction(function=_launch_setup),
     ])
