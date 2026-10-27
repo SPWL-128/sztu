@@ -1,9 +1,13 @@
 # 新会话提示词（复制给新会话）
 
+> ARCHIVED 2026-10-27：旧 Go2+Piper 平台资料；平台重置后仅作历史参考。
+> 当前平台选型见 `docs/platform/`；旧结果不得作为新平台证据。
+
+
 ```text
 你接手 /home/spwl/week3/exp6（ROS 2 Humble + Gazebo Classic，分支 feat/m2-nav）。
 先按顺序读：AGENTS.md、README.md、docs/05-status.md、docs/03-roadmap.md、
-handoff/m2_3_20261027/README.md、handoff/m2_3_20261027/F2_RESULTS.md；
+docs/archive/handoff/m2_3_20261027/README.md、docs/archive/handoff/m2_3_20261027/F2_RESULTS.md；
 然后 git log -1、git status，确认最新交接 commit 和工作区状态。
 
 目标：完成 M2.3 → M2，最终交付 M2.1 每层 ≥10 点（XY<0.15、yaw<10°、无>0.3m 跳变）、

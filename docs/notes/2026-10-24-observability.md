@@ -29,7 +29,7 @@
 - `AGENTS.md`：新增“可观测性先行”开发规则。
 - `scripts/acceptance/m0_repo_smoke.sh`：检查规范/配置并做最小 schema 校验。
 - `docs/02-interfaces.md`：说明事件是文件而非 ROS 接口；未来若加实时话题需另立契约。
-- `tools/README.md` / `docs/06-runbook.md`：登记 `tools/replay_events.py` 的契约（后续实现）。
+- `docs/tools.md` / `docs/06-runbook.md`：登记 `tools/replay_events.py` 的契约（后续实现）。
 
 ## 未做
 

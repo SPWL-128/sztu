@@ -1,5 +1,9 @@
 # F2 开发性结果（不是 M2.1/M2 正式证据）
 
+> ARCHIVED 2026-10-27：旧 Go2+Piper 平台资料；平台重置后仅作历史参考。
+> 当前平台选型见 `docs/platform/`；旧结果不得作为新平台证据。
+
+
 这些数值来自 2026-10-26 exp6 M2.2 集成调试，**满臂 1.0、0.10 m/s 指令**、
 `go2_piper_pd_controller` + `champ_policy_bridge`（不是 JTC）。
 只作为 M2.3 复现起点；没有正式 `evidence/` summary，也**没有 F2 的正式 PASS**。
@@ -47,6 +51,6 @@ icp:
 ## 4. 证据路径
 
 - 正式 PoC PASS（JTC）：`evidence/m2_2_locomotion/20261026-1250/`。
-- 本开发结果的记录：本文件 + `notes/2026-10-26-m2.3-localization-handoff.md`。
+- 本开发结果的记录：本文件 + `docs/notes/2026-10-26-m2.3-localization-handoff.md`。
 - `/tmp/m2_2_prior*.log`：M2.3 prior 门测试日志，不是 F2 点级成功日志；
   完整 F2 点级日志未保留。没有 F2 的正式 commit/evidence；本交接 commit 固定代码/配置。

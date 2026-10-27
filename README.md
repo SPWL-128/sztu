@@ -1,21 +1,34 @@
 # exp6 — 多机分拣搬运机器狗综合仿真
 
-实验六：在大世界里由三条 Go2+Piper 机器狗分区作业，完成「导航 → 视觉识别 → 抓取 → 搬运入筐」的完整闭环。当前 **M1 世界与静态资产已通过**（2026-10-25）；M2.2 CHAMP PoC 演示包线（0.05/0.10 m/s）已通过，但 **M2 仍未通过**：剩余阻塞是 **M2.3 定位/导航鲁棒性**（open3d 行走/遮挡丢锁 + F2/F1/F3 9/9），不是步态。M3 视觉不得提前集成。
+实验六：在大世界里由三条四足+机械臂机器狗分区作业，完成「导航 → 视觉识别 → 抓取 → 搬运入筐」的完整闭环。
 
-> **2026-10-27 最新**：PoC 的 **JTC effort + PID 已回灌 exp6 m2_2 主线**，旧 PD 不再用于
-> 导航腿控；FAST-LIO 启动时序已修（`stack_start_delay_s=25`）。机器人能直立、`M2_READY`，
-> F2 east/north 导航成功；detour 在局部子图下可走（loc mean 0.117/max 0.161），但 nav3d
-> 把 requested 0.5 吸附到 0.75，真值到目标 0.5 差 0.367 m。当前交接见
-> `handoff/m2_3_20261027/README.md`；M2 未通过，M3 禁止。
+> **2026-10-27 平台重置（当前）**：用户判断当前 **Go2+Piper** 组合“走得很吃力”，
+> 怀疑模型为强行缝合；决定不再把该平台作为最终方案。**CHAMP 步态保留**（0.10 m/s
+> 演示包线已验证），需要重新选 **开源四足底座 + 6-DoF 机械臂 + RGB-D 相机**，
+> 详见 `docs/platform/00-open-source-options.md`。调研结论：官方一体模型
+> **Aliengo+Z1+D435i**（~26 kg/机，模型最干净）；三机性能优先
+> **Go1/A1+ALOHA 6-DoF+D435i**（~15–16 kg/机）；最少改动 **Go2+ALOHA+D435i**。
+> 旧 Go2+Piper 的 M2.3 交接/结果已归档到 `docs/archive/handoff/`；
+> M2 未在新平台通过，M3 禁止集成。
+
+> **旧平台 M2.3 结果（历史，已归档）**：0.1 m 栅格 + F2 桌子南移 + 楼面支撑后，
+> F2 三目标导航严格通过（真值终点 0.158/0.206/0.163 m、足迹净空
+> 0.613/0.973/0.252 m）；F1 observe 通过，bin/detour 因 0.1 m 栅格长路径在 180 s
+> 超时（已改 360 s，未复验）；M2.1 严格 max<0.15 不可重复，采用 ADR-0017 务实门。
+> 详细旧交接见 `docs/archive/handoff/m2_3_20261027/`。
 
 ## 目标（一句话）
 
 三条狗分别在一层、二层、三层作业，**主线一狗一层、不跨层**；每层有一只与楼层颜色对应的大筐。狗导航到桌前，用 YOLO 识别本层所需颜色的方块并输出 6D 位姿；**根据方块位姿反算一个可导航的抓取站位并返回给狗**，狗到达站位后机械臂**直接吸附**抓取，再导航到本层大筐上方释放。跨层与运行时按策略选狗是 **M9 可选扩展**（M9.1 坡道 / M9.2 楼梯）。
 
+> 平台重置后，“三条 Go2+Piper”中的底座/臂/相机型号待 `docs/platform/` 选型确认；
+> 任务语义、命名空间、验收门不变。
+
 ## 已确认的技术决策
 
 | 主题 | 决策 |
 |---|---|
+| **平台重置（2026-10-27）** | 当前 Go2+Piper 不再作为最终方案；保留 CHAMP 步态，重新选开源四足底座 + 6-DoF 臂 + RGB-D 相机；旧平台结果归档，新平台重建 M1/M2（ADR-0018 拟议，见 `docs/platform/`） |
 | 多机 | 单 Gazebo 世界 + 每机独立命名空间/TF 前缀；实施按 1 机 → 2 机 → 3 机分步 |
 | 世界 | 沿用实验 5 的 `Building.world`，每层增加桌子、大筐、方块 |
 | 地图 | M2 实测旧先验 PCD 与 exp6 碰撞几何不一致；M2.1 已从 `Building_collision.stl` 做室内可见面 raycast 生成 exp6 自有地图，M7 再做自主探索建图（ADR-0013） |
@@ -39,8 +52,16 @@
 ```
 exp6/
 ├── AGENTS.md              # 每个新会话的工作流与铁律（必读）
-├── docs/                  # 项目文档（架构/接口/路线图/世界/状态/验收）
-│   └── adr/               # 架构决策记录
+├── 验收步骤.md            # 用户 GUI 验收入口（唯一中文文件名例外）
+├── docs/                  # 全部项目文档（架构/接口/路线图/世界/状态/验收）
+│   ├── adr/               # 架构决策记录
+│   ├── docs/notes/             # 每次会话记录
+│   ├── platform/          # 平台重置/开源底座+臂+相机选型
+│   ├── assets/            # maps/models/worlds/weights/datasets/evidence 目录说明
+│   ├── packages/          # 自研 ROS 包说明
+│   ├── tools.md           # 离线工具 CLI 契约
+│   ├── ros2_ws.md         # ROS 工作区说明
+│   └── archive/           # 过期文档归档（含 README 记录）
 ├── config/                # 机队、机器人、世界布局、任务参数
 ├── worlds/                # Gazebo 世界
 ├── models/                # 桌子、大筐、方块等模型
@@ -51,7 +72,6 @@ exp6/
 │   └── acceptance/        # 里程碑验收脚本（唯一可信结论来源）
 ├── tools/                 # 离线工具：布局选点、点云注入、数据集、训练
 ├── datasets/              # YOLO 数据集（图片/标签不入库）
-├── notes/                 # 每次会话的记录与证据索引
 ├── evidence/              # 验收输出（CSV/JSON/图）
 └── logs/                  # 运行日志（不入库）
 ```
@@ -70,10 +90,10 @@ M1 已通过证据：`evidence/m1_world/20261025-1344/summary.json`。
 完成布局/目标校验，M1 旧证据仍需重跑或明确记录。
 **M2.2 PoC（CHAMP）**：独立 PoC 已通过演示包线 0.05/0.10 m/s + 转向
 （`evidence/m2_2_locomotion/20261026-1250/`），正式 0.15 未启用；**JTC effort 已回灌
-exp6 m2_2 主线**并站住，F2 east/north 成功；下一步是 **M2.3 detour/定位/9/9**
-（见 `handoff/m2_3_20261027/`、`docs/03-roadmap.md`、`docs/07-issues.md` G13）。
-轻臂 A/B 留到定位修好后由用户决定。
-GUI 验收（观察项 + 终端命令）：`验收步骤.md`。
+exp6 m2_2 主线**并站住。旧平台 F2 三目标导航严格通过，但 F1/F3/9/9 未完成；平台重置后
+这些结果只作历史（`docs/archive/handoff/m2_3_20261027/`）。
+**当前下一步**：`docs/platform/` 选型 → 新平台 M1 重建 → CHAMP PoC → M2。
+GUI 验收（观察项 + 终端命令）：`验收步骤.md`（平台重置期间为占位）。
 三狗手动启动：`ros2 launch exp6_bringup exp6_m1.launch.py gui:=false`。
 
 ## 文档地图
@@ -91,3 +111,9 @@ GUI 验收（观察项 + 终端命令）：`验收步骤.md`。
 | `docs/07-issues.md` | 已知问题与踩坑记录 |
 | `docs/08-verification.md` | 验收规范与防作弊检查 |
 | `docs/09-observability.md` | 事件日志 schema、事件清单、日志与验收的边界 |
+| `docs/platform/` | 平台重置/开源底座+机械臂+相机选型与迁移计划 |
+| `docs/notes/` | 每次会话记录（`YYYY-mm-dd-<topic>.md`） |
+| `docs/archive/README.md` | 过期文档归档记录与规则 |
+| `docs/assets/` | maps/models/worlds/weights/datasets/evidence 目录说明 |
+| `docs/packages/` | 自研 ROS 包说明（如 exp6_bringup） |
+| `docs/tools.md` / `docs/ros2_ws.md` | 离线工具 CLI / ROS 工作区说明 |

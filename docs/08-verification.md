@@ -1,5 +1,10 @@
 # 验收规范（08-verification）
 
+> **2026-10-27 平台重置**：本文的 Go2+Piper 机器人/控制器/名称是旧平台描述；
+> 新平台选型见 `docs/platform/`，旧平台结果归档 `docs/archive/`。平台未定前，
+> 机器人专属接口/命令按历史处理；通用导航/验收/可观测性规则仍有效。
+
+
 ## 1. 原则
 
 1. **只有本仓库内重跑的结果算数**。前序实验的记录、截图、结论一律不能作为 exp6 的证据。
@@ -120,6 +125,11 @@ evidence/m<N>_<name>/<YYYYmmdd-HHMM>/
 | M9.2 | Gate 1–4 | 逐级通过；失败记录负结果 | 真值 + 日志/事件 |
 
 > 门限是"最低通过线"，不是目标值；调优后可在 `03-roadmap.md` 更新，但必须记录原因。
+>
+> **旧平台例外（2026-10-27，Go2+Piper 已退役）**：M2.1 旧平台采用 ADR-0017 务实门
+> （mean<0.20 / 静止 max<0.25 / 运动 max<0.30 / yaw<20° / 无 >0.3 m 跳变）；
+> M2.2 采用 ADR-0016 的 0.10 m/s 演示包线，0.15 m/s 未启用。新平台重新定义/重跑，
+> 不得沿用旧平台证据。
 
 ## 4. 防作弊检查（必须自动化）
 
@@ -194,27 +204,25 @@ evidence/m<N>_<name>/<YYYYmmdd-HHMM>/
 | `tools/gen_furniture_models.py` | ✅ 可用 |
 | `tools/entity_state_snapshot.py` | ✅ 可用（仅验收/监控） |
 | `scripts/acceptance/m2_1_map.sh` | ⬜ M2.1（新图来源/对齐/覆盖率） |
-| `scripts/acceptance/m2_1_localization.sh` | ⬜ M2.1（三层静止+运动） |
+| `scripts/acceptance/m2_1_localization.sh` | ✅ 旧平台已实现（ADR-0017 务实门；新平台待重跑） |
 | `scripts/acceptance/m2_2_locomotion.sh` | ✅ 可用（PoC 0.05/0.10 PASS；0.15 未启用） |
-| `scripts/acceptance/m2_nav.sh` | ⬜ M2（9/9） |
+| `scripts/acceptance/m2_nav.sh` | ✅ 旧平台已实现（F2 3/3 开发数据；F1/F3/9/9 未完成） |
 | `scripts/acceptance/m2_map_injection.sh` | ⬜ M2/M2.1 |
-| `scripts/check_no_cheats.sh` | ⬜ M2 |
-| `scripts/acceptance/m2_observability.sh` | ⬜ M2 |
+| `scripts/check_no_cheats.sh` | ✅ 可用 |
+| `scripts/acceptance/m2_observability.sh` | ✅ 旧平台已实现（正式 gate 待跑） |
 | `tools/build_collision_nav_map.py` | ✅ M2.1（碰撞 STL raycast） |
 | `tools/analyze_arm_com.py` | ✅ M2.2（URDF CoM/三足支撑分析） |
 | `tools/loc_compare.py` | ✅ M2.3（`localization_3d` vs `/odom_world`，仅验收） |
-| `tools/replay_events.py` | ⬜ M2 |
-| `tools/diagnose_run.py` | ⬜ M2 |
-| M2–M9 验收脚本 | ⬜ 随里程碑交付 |
+| `tools/replay_events.py` | ✅ 可用（旧平台事件回放） |
+| `tools/diagnose_run.py` | ✅ 可用（旧平台事件诊断） |
+| M2–M9 验收脚本 | ⬜ 随里程碑交付（新平台重建） |
 
-**2026-10-27 当前状态**：
+**2026-10-27 平台重置**：
 
-- m2_2 已改用 PoC 的 **JTC effort + PID**（`controllers_m2_2_jtc.yaml`），
-  CHAMP 直发 `leg_joint_trajectory_controller/joint_trajectory`；机器人站姿 roll/pitch≈0，
-  `M2_READY` 正常。旧 PD 只保留 M1/M2 legacy。
-- F2 开发性：east/north action 成功；detour 在局部子图 `3.5/2.0` 下 action 成功，
-  loc mean 0.117/max 0.161；但 nav3d 把 requested `0.5` 吸附到 `0.75`，真值到 0.5 差
-  0.367 m（>0.30）。全图 detour 会 LOST；`planner.resolution=0.2` 会超时（已回退 0.5）。
-- 因此 **M2/M2.1 仍未 PASS**：F1/F3、9/9、10 点采样、A/B、observability、evidence
-  都还没做；detour 目标/规划器需先决策（不得放宽 gate）。
-- 复现/交接：`handoff/m2_3_20261027/README.md`、`F2_RESULTS.md`。
+- 旧 Go2+Piper 的 M2.3 结果（F2 0.1 m 栅格 3/3、M2.1 务实门、F1 observe）已归档到
+  `docs/archive/status-2026-10-27-m2.3.md`、`docs/archive/handoff/`；旧平台退役。
+- **M2/M2.1 在旧平台未正式 PASS**（F1/F3/9/9、正式 evidence 未完成）；新平台
+  （`docs/platform/`）重建 M1/M2，不得沿用旧证据。
+- 旧 M2.3 的 detour 0.5→0.75 吸附问题已由 0.1 m 栅格 + 桌子南移 + 楼面支撑解决；
+  旧平台 F1 长路径 180 s 超时已改 360 s，未复验；这些只作历史。
+- 复现/交接：`docs/archive/handoff/m2_3_20261027/README.md`、`F2_RESULTS.md`。

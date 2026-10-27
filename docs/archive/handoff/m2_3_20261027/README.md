@@ -1,5 +1,9 @@
 # M2.3 / M2 交接（2026-10-27）
 
+> ARCHIVED 2026-10-27：旧 Go2+Piper 平台资料；平台重置后仅作历史参考。
+> 当前平台选型见 `docs/platform/`；旧结果不得作为新平台证据。
+
+
 > 新会话先读 `AGENTS.md` → `README.md` → `docs/05-status.md` → `docs/03-roadmap.md`
 > → 本文件 → `F2_RESULTS.md`。本文件是当前代码状态的直接交接；旧文档中关于
 > “M2.2 仍用 PD / F2 点级真值 0.164/0.239/0.108”的描述已被本文件取代。
@@ -171,8 +175,8 @@ python3 tools/loc_compare.py --seconds 12
 - detour planner 0.2 超时：`logs/locres-20261027-0230/`
 - launch 日志：`/tmp/commandcode/shellout/...`（临时，重启后可能丢失；以 `logs/` 和
   `evidence/` 为准）
-- 本轮专项记录：`notes/2026-10-27-m2.3-jtc-integration.md`
-- 旧 blocker 记录：`notes/2026-10-26-m2.3-nav-blocker.md`（其“M2.2 阻塞”已由 JTC 解决，
+- 本轮专项记录：`docs/notes/2026-10-27-m2.3-jtc-integration.md`
+- 旧 blocker 记录：`docs/notes/2026-10-26-m2.3-nav-blocker.md`（其“M2.2 阻塞”已由 JTC 解决，
   仅作历史）
 
 

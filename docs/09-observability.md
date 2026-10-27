@@ -290,4 +290,4 @@ suggested_check: target_link/parent_link、方块位姿、attach 服务返回
 - `locomotion/status|ready` 由 JTC m2_2 发布；旧 PD/`champ_policy_bridge` 不再用于 m2_2。
 - **仍未实现**：`tools/replay_events.py`、`tools/diagnose_run.py` 和
   `m2_observability.sh`；成功 + 强制失败 gate 未跑。不能把事件/诊断当 M2 PASS 判据。
-- 交接/复现：`handoff/m2_3_20261027/README.md`；M2 未通过。
+- 交接/复现：`docs/archive/handoff/m2_3_20261027/README.md`；M2 未通过。

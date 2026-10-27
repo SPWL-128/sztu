@@ -1,0 +1,6 @@
+schema OK: floors=3 robots=3 ids=15
+logging schema OK: 32 always_on events
+event contracts OK: tasks=6
+fleet schema OK: M6 allow_cross_floor=false
+[isolation] scanning: scripts config worlds models ros2_ws
+[isolation] PASS: no runtime references to exp1..exp5 / exp4.2

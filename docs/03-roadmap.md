@@ -7,17 +7,33 @@
 > 每个新包动工前先按 `docs/09-observability.md` 登记事件契约；日志/诊断用于定位，不作验收判据。
 > **日志与诊断优先**：先让“仿真测试 + 自动诊断”能定位问题，再补最小离线单测；不追求离线覆盖率（ADR-0011）。
 
+## 平台重置（2026-10-27，当前优先）
+
+> 用户决定当前 **Go2+Piper 平台退役**（“走得很吃力”，怀疑模型强行缝合）；保留 CHAMP
+> 步态，重新选开源四足底座 + 6-DoF 机械臂 + RGB-D 相机。详见 `docs/platform/`、
+> `docs/adr/0018-platform-reset.md`（拟议）。
+
+- 新的推进顺序：**平台选型 → M0 文档/vendor → 新 M1（官方 URDF/mesh、质量/CoM、
+  相机、世界校验）→ 新 M2.2 CHAMP PoC → 新 M2.1/M2 导航 → M3 视觉 6D**。
+- 选型调研见 `docs/platform/00-open-source-options.md`：A) **Aliengo+Z1+D435i**（官方
+  一体，~26 kg/机）；B) **Go1/A1+ALOHA 6-DoF+D435i**（三机最稳，~15–16 kg/机）；
+  C) **Go2+ALOHA+D435i**（最少改动，~18–19 kg/机）。待用户拍板后更新 ADR-0018。
+- 旧 Go2+Piper 的 M2/M2.1/M2.2/M2.3 结果（包括 F2 0.1 m 栅格 3/3、M2.1 务实门）已归档到
+  `docs/archive/status-2026-10-27-m2.3.md`、`docs/archive/handoff/`；**不得作为新平台证据**。
+- 下面的 M1–M5 细节仍描述旧平台（Go2+Piper、Piper 臂、WBC/CHAMP 历史）；新平台选定后
+  重写对应章节，旧章节按本规则归档。
+
 ## 总览
 
 | 里程碑 | 主题 | 关键产物 | 状态 |
 |---|---|---|---|
-| M0 | 工程基线 | git/docs/AGENTS/目录/配置/验收骨架/依赖清单 | ✅ |
-| M1 | 世界与静态资产 | 世界、桌/筐/方块模型、三层布局 YAML、三狗最小控制器栈 | ✅ |
-| M2 | 单机 3D 导航接口 | 单机全栈、地图注入、导航验收 | 🟨 未通过，拆出 M2.1/M2.2 |
-| M2.1 | 导航地图与定位修复门 | 碰撞一致地图、稳定定位、9/9 重跑 | 🟨 地图主体完成；detour 局部子图 max 0.161，A/B 待做 |
-| M2.2 | 步态运控替换与导航恢复 | CHAMP PoC、腿控替换、站立/直行/转向、9/9 重跑 | 🟨 PoC 0.05/0.10 PASS；JTC effort 已回灌主线并站住；F2 east/north 成功；detour/F1/F3/9/9 待完成；0.15 未启用 |
-| M2.3 | 定位/导航鲁棒性 | open3d 行走/遮挡、M2.1 10 点、M2 9/9 | 🟨 JTC + 局部子图 detour 可走；定位 max 0.161；nav3d snap 待修 |
-| M3 | 视觉 6D 位姿接口 | 三色 OBB 模型、6D 估计、静态验收 | ⬜ 未开始 |
+| M0 | 工程基线 | git/docs/AGENTS/目录/配置/验收骨架/依赖清单 | ✅（文档已整理；归档规则生效） |
+| M1 | 世界与静态资产 | 世界、桌/筐/方块模型、三层布局 YAML、三狗最小控制器栈 | ✅ 旧平台；新平台待重建 |
+| M2 | 单机 3D 导航接口 | 单机全栈、地图注入、导航验收 | 🟨 旧平台已归档；新平台待重建 |
+| M2.1 | 导航地图与定位修复门 | 碰撞一致地图、稳定定位、9/9 重跑 | 🟨 旧平台务实门；新平台待重建 |
+| M2.2 | 步态运控替换与导航恢复 | CHAMP PoC、腿控替换、站立/直行/转向、9/9 重跑 | 🟨 旧平台 PoC 0.05/0.10 PASS；新平台待重做 |
+| M2.3 | 定位/导航鲁棒性 | open3d 行走/遮挡、M2.1 10 点、M2 9/9 | 🟨 旧平台 F2 3/3 开发数据、F1/F3/9/9 未完成；归档 |
+| M3 | 视觉 6D 位姿接口 | 三色 OBB 模型、6D 估计、静态验收 | ⬜ 未开始（等新平台） |
 | M4 | 抓取接口 | 6D 位姿 → IK → 吸附 → 抬升 | ⬜ |
 | M5 | 单机任务闭环 | 导航→识别→抓取→入筐 | ⬜ |
 | M6 | 多机协同 | 命名空间化、机队协调、3 机同场 | ⬜ |
@@ -36,12 +52,12 @@
 - [x] `git init`、`.gitignore`、`.gitattributes`、初始提交
 - [x] `docs/` 全套（charter/architecture/interfaces/roadmap/world/status/runbook/issues/verification）
 - [x] `AGENTS.md`（唯一 agent 规范，不再保留 `agent.md` 指针）
-- [x] 目录骨架：`config/worlds/models/maps/weights/ros2_ws/scripts/tools/notes/datasets/evidence/logs`
+- [x] 目录骨架：`config/worlds/models/maps/weights/ros2_ws/scripts/tools/docs/notes/datasets/evidence/logs`
 - [x] `config/*.yaml` 模板（布局位置标记 `TBD`，禁止猜坐标）
 - [x] `scripts/env.sh`、`start_bg.sh`、`stop_all.sh`、`check_isolation.sh`
 - [x] `scripts/acceptance/` 契约、模板、`m0_repo_smoke.sh`
 - [x] `ros2_ws/vendor_manifest.yaml`（依赖来源与导入策略）
-- [x] `tools/README.md`（离线工具 CLI 契约）
+- [x] `docs/tools.md`（离线工具 CLI 契约）
 - [x] `docs/09-observability.md`（schema v2）+ `config/logging.yaml` + `config/event_contracts.yaml` + ADR-0009/0011（事件日志与诊断规则）
 
 **最小 demo**：`bash scripts/acceptance/m0_repo_smoke.sh` → PASS。
@@ -95,6 +111,9 @@ PCD 不含家具 → M2 用注入点解决；无控制器狗会塌 → M1 引入
 
 ## M2 单机 3D 导航接口
 
+> **旧平台历史（2026-10-27 平台重置）**：本节及 M2.1/M2.2/M2.3 的 Go2+Piper 结果已归档；
+> 新平台（底座/臂/相机）选定后按 `docs/platform/` 重写并重跑，不得沿用旧证据。
+
 **目标**：一条狗在本层完成 FAST-LIO + open3d_loc + nav3d 的 3D 定位与导航闭环。
 
 **任务**
@@ -137,6 +156,9 @@ M2 仍以 9/9 为最终门；M2.2 不能替代 M2。
 ---
 
 ## M2.1 导航地图与定位修复门
+
+> **旧平台历史**：旧 Go2+Piper 的 M2.1 采用 ADR-0017 务实门（mean<0.20 / max<0.25 /
+> 无 >0.3 m 跳变）；严格 max<0.15 未重复通过。新平台需重新定义/改进，不能沿用旧数据。
 
 **目标**：修复 M2 的地图/定位/导航根因，使 M2 原有 9/9 验收重新通过。M2.1 不是新能力，
 不引入视觉/抓取/任务闭环。
@@ -186,6 +208,9 @@ observability 与证据整理。M2.1 不因 M2.2 自动通过。
 ---
 
 ## M2.2 步态运控替换与导航恢复
+
+> **旧平台历史**：旧 Go2+Piper 采用 CHAMP，0.10 m/s 演示包线通过；正式 0.15 m/s 未通过、
+> 未启用（ADR-0016）。新平台保留 CHAMP 方案，但质量/CoM/PoC 必须重做。
 
 **目标**：用 vendored、现成的模型驱动步态控制器 **CHAMP** 替换不适配 Go2+Piper 质量的
 WBC policy/demo trot，恢复“狗能靠腿真实行走”的能力；保留 Go2+Piper 平台与 M1/M2.1 资产。
@@ -267,6 +292,9 @@ M2.2 不引入视觉/抓取/任务闭环。
 
 ## M2.3 定位/导航鲁棒性（2026-10-26 新增交接）
 
+> **旧平台历史（2026-10-27 平台重置）**：本节 Go2+Piper 的 F2 3/3、F1/F3/9/9、定位数据
+> 仅作历史；旧平台已退役。旧状态/交接归档到 `docs/archive/`；新平台重做 M1/M2。
+
 > 用户决定：0.15 m/s 暂不推进；CHAMP 0.10 m/s 作为稳定步态。M2.3 只解决
 > **M2.1 行走/遮挡定位 + M2 导航 9/9**，完成后 M2 才闭合，M3 才允许启动。
 > 轻臂 A/B 本轮不做，留到定位修好后再由用户决定；当前基线为满臂 4.18 kg。
@@ -314,7 +342,7 @@ M2.2 不引入视觉/抓取/任务闭环。
   全图 detour 会 `LOCALIZATION_LOST`；`planner.resolution=0.2` 会 `NAV_TIMEOUT`，已回退 0.5。
 - 当前阻塞：detour 目标/规划器需决策（目标改 0.75 或修 nav3d goal snap，不得放宽 gate）；
   M2.1 detour loc max 0.161 略超 0.15；F1/F3、9/9、验收脚本/evidence/observability 未完成。
-- 交接：`handoff/m2_3_20261027/README.md`、`F2_RESULTS.md`、`NEW_SESSION_PROMPT.md`。
+- 交接：`docs/archive/handoff/m2_3_20261027/README.md`、`F2_RESULTS.md`、`NEW_SESSION_PROMPT.md`。
   M2 未通过，M3 禁止。
 
 ## M3 视觉 6D 位姿接口

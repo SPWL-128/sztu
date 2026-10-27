@@ -1,5 +1,9 @@
 # M2.2 → M2.3 交接包（2026-10-26）
 
+> ARCHIVED 2026-10-27：旧 Go2+Piper 平台资料；平台重置后仅作历史参考。
+> 当前平台选型见 `docs/platform/`；旧结果不得作为新平台证据。
+
+
 这个目录是给接手 M2.3 的会话复现 M2.2 调参用的。**先看 `F2_DEV_RESULTS.md` 的
 “开发性、非 PASS”说明**；不要把 F2 点级结果当成 M2.1/M2 正式证据。
 
@@ -49,7 +53,7 @@ effort），高增益：
 | PoC JTC 配置与 PoC 包 | `poc/go2_piper_champ_poc/` |
 | open3d M2.3 配置/源 | `open3d/` |
 | PoC 正式证据 | `evidence/m2_2_poc_20261026-1250/` |
-| M2.3 交接 notes | `notes/2026-10-26-m2.3-localization-handoff.md` |
+| M2.3 交接 notes | `docs/notes/2026-10-26-m2.3-localization-handoff.md` |
 | /tmp 下 M2.3 prior 测试日志 | `logs/m2_2_prior*.log`（不是 F2 点级成功日志） |
 
 `ros2_ws/src/champ` 在仓库主工作区，未重复放进本目录；`exp6_locomotion` 依赖它。
@@ -80,7 +84,7 @@ effort），高增益：
   当时未提交；本交接 commit 才把代码/配置/结果记录固定下来。F2 点级成功日志
   （`/tmp/m2_2_*.log`）没有完整保留；`logs/m2_2_prior*.log` 是后来 M2.3 prior 门测试，
   不是 F2 点级成功日志。
-- 请用 `F2_DEV_RESULTS.md` 的数值和 `notes/` 作为交接记录；不要把它写成 M2 PASS。
+- 请用 `F2_DEV_RESULTS.md` 的数值和 `docs/notes/` 作为交接记录；不要把它写成 M2 PASS。
 
 ## 5. 复现注意
 

@@ -28,12 +28,15 @@ for f in \
   scripts/env.sh scripts/start_bg.sh scripts/stop_all.sh scripts/check_isolation.sh \
   scripts/collect_env.sh scripts/acceptance/lib.sh scripts/acceptance/_template.sh \
   scripts/acceptance/m1_world.sh \
-  ros2_ws/README.md ros2_ws/vendor_manifest.yaml tools/README.md notes/README.md; do
+  docs/ros2_ws.md docs/tools.md docs/notes/README.md docs/archive/README.md \
+  docs/platform/README.md docs/assets/maps.md docs/packages/exp6_bringup.md \
+  ros2_ws/vendor_manifest.yaml; do
   check_file "$f"
 done
 
-for d in docs docs/adr config worlds models maps weights ros2_ws ros2_ws/src \
-         scripts scripts/acceptance tools notes datasets evidence logs; do
+for d in docs docs/adr docs/notes docs/archive docs/assets docs/packages docs/platform \
+         config worlds models maps weights ros2_ws ros2_ws/src \
+         scripts scripts/acceptance tools datasets evidence logs; do
   check_dir "$d"
 done
 

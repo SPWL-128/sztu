@@ -44,7 +44,7 @@
 - `docs/adr/0011-diagnosis-first-verification.md`
 - `docs/03-roadmap.md`、`docs/08-verification.md`、`docs/01-architecture.md`
 - `docs/02-interfaces.md`、`docs/05-status.md`、`README.md`
-- `tools/README.md`、`docs/06-runbook.md`
+- `docs/tools.md`、`docs/06-runbook.md`
 - `scripts/acceptance/m0_repo_smoke.sh`
 
 ## 未做

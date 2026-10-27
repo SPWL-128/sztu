@@ -23,7 +23,8 @@
 4. `docs/01-architecture.md` + `docs/02-interfaces.md` —— 要改的东西在哪、契约是什么
 5. `docs/04-world-map.md`、`docs/07-issues.md` —— 世界坐标与已知坑
 6. `docs/09-observability.md` —— 事件日志 schema 与“日志/验收”边界
-7. 只读与本次任务相关的代码；不要全仓库漫游
+7. `docs/platform/` —— 平台重置/选型（Go2+Piper 旧平台已归档，见 `docs/archive/`）
+8. 只读与本次任务相关的代码；不要全仓库漫游
 
 读完先向用户复述：**本次目标 / 涉及接口 / 验收方式 / 预计改动文件**，再动手。
 
@@ -42,7 +43,7 @@
 5. **一次只跑一套 Gazebo**（本机资源有限）；启动前先 `scripts/stop_all.sh`。
 6. **路径全 ASCII**，不建中文目录/符号链接；文档可以中文。
    唯一例外：用户明确要求的根目录 `验收步骤.md`（仅此一个中文文件名；内容中文）。
-7. **文档与代码同步**：每次会话结束前更新 `docs/05-status.md`，并在 `notes/` 留一份会话记录。
+7. **文档与代码同步**：每次会话结束前更新 `docs/05-status.md`，并在 `docs/notes/` 留一份会话记录。
 8. **不修改** `.commandcode/taste/` 下的任何文件。
 9. **不删除/覆盖**用户的未提交改动；发现陌生文件先调查再动。
 10. **涉及破坏性操作**（删数据、强推、重置、卸载依赖）先征得用户同意。
@@ -54,6 +55,11 @@
     验收口径、资源成本、是否有更优方案等角度审视；有风险或更优方案要直接指出并说明理由，
     不得仅因"用户说了"就照单执行。只有用户明确要求"按我说的做/不要改"时才直接照办。
     最终决定权在用户，但必须先把权衡讲清楚。
+13. **文档治理与归档**：所有文档类文件放 `docs/` 下；根目录只保留 `README.md`、
+    `AGENTS.md`、`验收步骤.md` 三个入口（`验收步骤.md` 是用户要求的唯一中文文件名例外），
+    vendored 包的 README 随包保留。**每次任务最后修改完相关文档，必须检查是否有过期文档**：
+    过期文档用 `git mv` 移到 `docs/archive/`，在 `docs/archive/README.md` 登记日期、原因和
+    替代文档；不得直接删除，也不得让过期文档继续冒充当前状态。
 
 ---
 
@@ -80,7 +86,7 @@
 - **最小改动**：不做与当前里程碑无关的重构；不提前实现后续里程碑。
 - **先接口后实现**：接口变更必须同步更新 `docs/02-interfaces.md`。
 - **先 demo 后集成**：新能力必须在单机/单模块 demo 中通过，才允许进入系统集成。
-- **失败要留痕**：失败实验也写进 `notes/`，注明现象、日志位置、初步判断。
+- **失败要留痕**：失败实验也写进 `docs/notes/`，注明现象、日志位置、初步判断。
 - **验证顺序**：先让仿真跑通并产出可诊断事件，再用 `diagnose_run.py` 定位；最后才补最小离线单测。不追求离线覆盖率。
 
 ---
@@ -124,7 +130,7 @@ TF 前缀：robot1/  robot2/  robot3/     （map 为全局共享帧，不加前�
 ### 文件命名
 
 - 里程碑产物：`evidence/mN_<name>/<YYYYmmdd-HHMM>/...`
-- 会话记录：`notes/YYYY-mm-dd-<topic>.md`
+- 会话记录：`docs/notes/YYYY-mm-dd-<topic>.md`
 - 验收脚本：`scripts/acceptance/mN_<name>.sh`（M0 已提供模板）
 - 配置：`config/<domain>.yaml`，禁止把坐标写死在代码/launch 里
 
@@ -133,6 +139,9 @@ TF 前缀：robot1/  robot2/  robot3/     （map 为全局共享帧，不加前�
 - `config/` 只放配置；`worlds/`、`models/` 只放仿真资产；`maps/` 只放地图与元数据
 - `ros2_ws/src/` 下：`exp6_*` 为自研包，其余为 vendored（不得直接改，改动走 patch 记录）
 - `tools/` 放离线工具（不参与运行）；`scripts/` 放运行/验收脚本
+- `docs/` 放全部项目文档：`docs/notes/` 会话记录、`docs/archive/` 过期归档、
+  `docs/platform/` 平台选型、`docs/assets/` 目录资产说明、`docs/packages/` 自研包说明；
+  根目录只保留 `README.md`/`AGENTS.md`/`验收步骤.md`
 - `logs/` 只放运行日志：事件写入 `logs/<run_id>/<robot_id>/<node>.jsonl`，不入库；字段契约见 `docs/09-observability.md`
 
 ---
@@ -211,7 +220,7 @@ chore(vendor): 导入 nav3d 规划器
 ## 10. 每次会话结束前（Definition of Done）
 
 - [ ] 代码/配置已提交，`git status` 干净（除明确忽略项）
-- [ ] 验收脚本已运行，PASS/FAIL 与证据路径已写入 `notes/`
+- [ ] 验收脚本已运行，PASS/FAIL 与证据路径已写入 `docs/notes/`
 - [ ] `docs/05-status.md` 已更新（进度、阻塞、下一步）
 - [ ] `docs/02-interfaces.md` 与实际接口一致（有变更时）
 - [ ] 新增的坑写入 `docs/07-issues.md`
@@ -220,6 +229,8 @@ chore(vendor): 导入 nav3d 规划器
 - [ ] 若通过里程碑：打 tag，并在 `docs/03-roadmap.md` 勾选
 - [ ] M2.2：CHAMP PoC/集成证据、vendor manifest、`locomotion.status` 事件契约已更新
 - [ ] 每次推进版本/里程碑后：用本版本内容覆盖更新 `验收步骤.md`，不累积旧版本
+- [ ] 已检查过期文档并归档到 `docs/archive/`，在 `docs/archive/README.md` 登记；
+      `docs/README.md` 的索引与新目录结构一致
 
 ---
 
