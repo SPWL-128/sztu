@@ -6,7 +6,9 @@
 
 ## 1. 世界
 
-- 世界：`worlds/exp6_building.world`（M2.2 平地用 `worlds/exp6_flat.world`）；
+- 世界：`worlds/exp6_building.world`；
+- 平地世界：`worlds/exp6_flat.world`（只有 sun/ground_plane/physics，无墙体），用于 M2.2 步态与 **M3 感知 demo**；
+- M3 场景 = `exp6_flat.world` + 只用 `exp6_m3.launch.py` spawn 的 **F1** 家具（`config/bringup.yaml: m3.layout_floors: [F1]`），家具坐标仍来自本文件的布局，未改动；
 - 布局：`config/world_layout.yaml`；
 - 家具/方块/容器：`models/`；
 - 地图：`maps/exp6_nav_F1/F2/F3.pcd` 及 shell 地图；

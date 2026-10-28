@@ -93,14 +93,35 @@ bash /home/spwl/week3/exp6/scripts/acceptance/m3_perception.sh   # M3 一键验�
 
 可视化步骤、单步命令、判据表见 `验收步骤.md`；数据采集与训练见 `docs/06-runbook.md §8`。
 
-## 5. 下一步
+## 5. M3 → M4 交接要点
 
-1. M4：ViperX 抓取；相机在工具法兰上，靠近后只能看到一个方块，抓取站位要先用 M3 的 `detect_once` + `tools/plan_stance.py` 算（ADR-0007），再靠近重新检测；
+**能直接用的东西**
+
+- `detect_once`（`exp6_interfaces/srv/DetectBlocks`）返回**单帧原始**结果（不做稳定门），适合抓取前即时调用；
+- 话题 `perception/detections` 是稳定结果（3 帧一致才发），适合任务层选目标；
+- 位姿在 `robotN/base`，机械臂规划也在 base 系，**不需要**先跑定位栈；要 `map` 系时才需要 M2 的 FAST-LIO + open3d；
+- `tools/plan_stance.py` 用检测位姿反算二次站位（`config/mission.yaml: grasp_point`，standoff 0.38 m、reach ≤ 0.54 m）。
+
+**靠近后的几何约束（重要）**
+
+- 相机在工具法兰上方 0.05 m、臂基座前 0.37 m（展开姿态）；**近裁剪 0.2 m**：方块离镜头 < 0.2 m 时看不到，0.2–0.25 m 很勉强；
+- 按 `grasp_point.standoff_nominal=0.38 m` 站位时，相机离方块只有 **0.01–0.14 m**（取决于臂姿态）→ 用识别姿态靠近会**看不到目标**，M4 必须换一个"收臂/抬高"的近距离臂姿态再检测；
+- 该站位下基座前沿会伸到桌沿下（桌子静态、狗身比桌面低，物理上可行），手臂越过桌沿取方块时注意桌面 0.8105 m 高度；
+- 近距离时三个方块里通常**只有一个**在视野内，属正常。
+
+**不要依赖的东西**
+
+- 不要用固定 spawn 站位做抓取（启动滑移 0.17–0.53 m + 偏航 4–11°，见 M3-1）：M4 应导航到站位再检测；
+- 不要把 `config/world_layout.yaml` 的方块坐标当输入（那是布局真值，只能用于验收/数据集标注）。
+
+## 6. 下一步
+
+1. M4：ViperX 抓取；按上面的交接要点先用 `detect_once` + `tools/plan_stance.py` 算站位，再靠近重新检测；
 2. M4 前建议先处理 M3-1（启动滑移）或直接用导航到站，避免站位不确定；
 3. 机械臂质量 0.25→0.5→1.0 扫描（M2 的既有计划）；
 4. F2/F3 的 M2 严格 9/9 仍未跑（不阻塞）。
 
-## 6. 禁止事项
+## 7. 禁止事项
 
 - 不要恢复旧 CHAMP/旧 PoC/旧 WBC/旧 M2.2；
 - 不要用旧 0.05/0.10 速度门；
@@ -109,9 +130,9 @@ bash /home/spwl/week3/exp6/scripts/acceptance/m3_perception.sh   # M3 一键验�
 - 不要用日志/事件冒充验收证据，不要猜 PASS；
 - 不要在 `weights/` 里放非本仓库训练出来的权重。
 
-## 7. 关键文件
+## 8. 关键文件
 
-- 场景/启动：`config/bringup.yaml`（`m3` 段）、`ros2_ws/src/exp6_bringup/launch/exp6_m3.launch.py`、`scripts/m1_bringup.py`
+- 场景/启动：`config/bringup.yaml`（`m3` 段）、`ros2_ws/src/exp6_bringup/launch/exp6_m3.launch.py`、`scripts/m1_bringup.py`、`worlds/exp6_flat.world`
 - 感知：`ros2_ws/src/exp6_perception/`（`perception_node.py`、`geometry.py`、`detectors/`）
 - 接口：`ros2_ws/src/exp6_interfaces/msg/BlockDetection*.msg`、`srv/DetectBlocks.srv`
 - 配置：`config/perception.yaml`
