@@ -76,13 +76,24 @@ F1 证据 `evidence/m2_1_nav/20261028-1331/`（PASS 35/35）。
 - nav3d `controller.partial_goal_tolerance=0.40`，partial goal 直接 `succeed`，消除 `NAV_ABORTED` 竞态；
 - 不改世界/目标/地图迁就平台；定位正常是 M2 的完成条件之一。
 
-## 7. M3
+## 7. M3 感知
 
-- 三类方块检测；
-- 6D 位姿误差；
-- 稳定帧/置信度；
-- 深度/内参一致；
-- 不接真值。
+证据：`evidence/m3_perception/<timestamp>/summary.json`（一键脚本）。3 个站位 × 3 个方块，每站位 10 次 `detect_once`。
+
+| 项 | 门 |
+|---|---|
+| 相机 | `/camera/image_raw`、`/camera/depth/image_raw` ≥ 10 Hz（实测约 30 Hz） |
+| 检出 | 每站位 3/3 方块，三种颜色都出现 |
+| 位置误差 | ≤ **0.010 m**（base 系，真值对照） |
+| yaw 误差 | ≤ **5°**（立方体 90° 对称折算） |
+| 稳定性 | 10 次采样位置 std ≤ 0.015 m，yaw std ≤ 5° |
+| 置信度 | ≥ 0.40（`mission.yaml: selection.min_confidence`） |
+| 接口 | `detect_once` 单次 ≤ 5 s；`perception/detections` 稳定发布 |
+| 二次站位 | `tools/plan_stance.py` 算出的 standoff ∈ [0.30, 0.48] m 且 `reachable=true` |
+
+- 真值只用于对照（`/gazebo/get_entity_state`），不进入感知；
+- 门限与 `config/perception.yaml` 的 `stable`/`depth` 参数一致，任何一项不过即 FAIL；
+- 数据集与权重来源写入 `weights/train_report.json`；不得复用其他实验权重。
 
 ## 8. M4
 

@@ -76,12 +76,12 @@ scene:
   robot: robot1
   floor: F1
   world: worlds/exp6_flat.world
-  # 目标"有效站位" [x, y, z, yaw]：相机设计点，离方块中线 1.05 m（离桌前沿 0.75 m），
-  # 相机到方块约 0.68 m。留 0.75 m 是为了容纳启动滑移带来的 ±0.2 rad yaw 抖动。
-  stance: [-1.15, -6.60, 0.4005, 3.1416]
-  # 实际 spawn：bringup 的启动瞬态会让狗前滑约 0.31 m（见 docs/07-issues.md M3-1），
-  # 这里做一次性补偿，使稳定后的基座落在 stance 上。
-  spawn: [-0.84, -6.60, 0.4005, 3.1416]
+  # 目标"有效站位" [x, y, z, yaw]：机械臂展开后的相机设计点。
+  # 站位按"最坏启动滑移 0.53 m 时三个方块仍不出画"反推：相机到方块 0.68–1.04 m。
+  stance: [-0.93, -6.60, 0.4005, 3.1416]
+  # 实际 spawn：bringup 的启动瞬态会让狗前滑 0.17–0.53 m（见 docs/07-issues.md M3-1），
+  # 这里按典型值 0.31 m 补偿。
+  spawn: [-0.62, -6.60, 0.4005, 3.1416]
   spawn_settle_xy: [0.31, 0.0]
   arm_pose: [0.0, -0.40, 0.40, 0.0, 0.0, 0.0]   # 与 bringup.yaml: m3.arm_hold 一致
   cube_ids: [cube_red_f1_a1, cube_green_f1_a1, cube_blue_f1_a1]

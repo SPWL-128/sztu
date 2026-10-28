@@ -1,0 +1,3 @@
+RESULT: PASS
+SUMMARY: 11/11 checks passed (s1: max pos 4.1 mm, max yaw 0.56 deg)
+EVIDENCE: /home/spwl/week3/exp6/evidence/m3_perception/20261028-2005/raw/s1/summary_s1.json

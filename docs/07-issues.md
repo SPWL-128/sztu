@@ -52,10 +52,15 @@
 
 | ID | 问题 | 处理 |
 |---|---|---|
-| V1 | D435i 深度噪声/反光 | 深度中值、稳定帧、置信度 |
-| V2 | 6D 位姿在遮挡/桌面背景下抖动 | 多帧稳定、检测失败重试 |
-| V3 | ViperX 可达范围/桌面高度 | M4 用实际 URDF 重算抓取站位 |
+| V1 | D435i 深度噪声/反光 | 深度中值 + ROI 内缩 3 px + 稳定帧；实测位姿误差 2–6 mm |
+| V2 | 6D 位姿在遮挡/桌面背景下抖动 | 稳定帧门（3 帧、15 mm、5°）；0.25× 臂质量后末端抖动 < 0.05 mm |
+| V3 | ViperX 可达范围/桌面高度 | 臂长 0.54 m，桌面高 0.395 m（相对臂基座）；二次站位由 `tools/plan_stance.py` 反算 |
 | V4 | 夹爪抓取/吸附 | 先抓取验证，再放置/叠放 |
+| M3-1 | **启动瞬态滑移**：spawn 后 dog 前滑 0.18–0.39 m、yaw 偏 0.06–0.21 rad | 根因：unpause 到运控接管之间腿是 limp 的，塌一次再被撑起；`config/perception.yaml: scene.spawn` 做一次性补偿（0.31 m），稳定站位仍有 ±0.1 m/±0.2 rad 波动；验收用真值对照不受影响；M4 用导航到站可消除 |
+| M3-2 | 臂末端抖动约 3 mm（`arm_mass_scale=0.01`） | 惯性太小导致位置控制振荡；m3 profile 用 0.25×（`bringup.yaml`），M2 步态仍用 0.01× |
+| M3-3 | ultralytics 8.3 的 OBB 数据集标签是 8 点多边形（9 列），不是 xywhr（6 列） | `tools/capture_perception_dataset.py` 直接写多边形；6 列会被判为 corrupt |
+| M3-4 | `camera/image_raw` 存在但 launch 日志没有 "Publishing image" 行 | 插件源码用 `camera_name + "/image_raw"`，日志被注释；实测 30 Hz、RGB8、非黑，可放心使用 |
+| M3-5 | `vision_msgs` 未安装 | 自定义 `exp6_interfaces` 消息，不引入 apt 依赖 |
 
 ## 文档/流程
 

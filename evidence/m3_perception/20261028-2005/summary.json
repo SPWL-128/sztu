@@ -1,0 +1,282 @@
+{
+  "milestone": "m3_perception",
+  "case": "m3_perception",
+  "result": "FAIL",
+  "metrics": {
+    "checks_passed": 40,
+    "checks_failed": 4,
+    "per_stance": {
+      "s1": {
+        "max_position_error_m": 0.004134045297450666,
+        "max_yaw_error_deg": 0.5587499064140502,
+        "std_position_m": 0.000580379691071415,
+        "std_yaw_deg": 0.23656905383525448,
+        "min_confidence": 0.9638458490371704,
+        "max_latency_ms": 583.7069249973865,
+        "image_hz": 25.294117647058822
+      },
+      "s2": {
+        "max_position_error_m": 0.0035287564509144703,
+        "max_yaw_error_deg": 0.7496102087616237,
+        "std_position_m": 0.0005107052769954434,
+        "std_yaw_deg": 0.20927088661843524,
+        "min_confidence": 0.9018487334251404,
+        "max_latency_ms": 500.9392949868925,
+        "image_hz": 24.968394437420983
+      },
+      "s3": {
+        "max_position_error_m": 0.22944004710159288,
+        "max_yaw_error_deg": 8.283874782452386,
+        "std_position_m": 0.04929303886986519,
+        "std_yaw_deg": 2.171316189628381,
+        "min_confidence": 0.8804225325584412,
+        "max_latency_ms": 630.6556449999334,
+        "image_hz": 26.459356246590286
+      }
+    },
+    "stances": 3,
+    "max_position_error_m": 0.22944004710159288,
+    "max_yaw_error_deg": 8.283874782452386,
+    "max_latency_ms": 630.6556449999334,
+    "min_confidence": 0.8804225325584412
+  },
+  "checks": [
+    {
+      "status": "PASS",
+      "name": "preflight:clean",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "stance:s1:ready",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "stance:s1:backend",
+      "detail": "yolo_obb"
+    },
+    {
+      "status": "PASS",
+      "name": "s1:service:ready",
+      "detail": "detect_once + get_entity_state"
+    },
+    {
+      "status": "PASS",
+      "name": "s1:perception:stable_output",
+      "detail": "3 colours detected"
+    },
+    {
+      "status": "PASS",
+      "name": "s1:truth:available",
+      "detail": "red=[1.27993, 0.32759, 0.45268], green=[1.29828, 0.12844, 0.45176], blue=[1.31663, -0.07072, 0.45084]"
+    },
+    {
+      "status": "PASS",
+      "name": "s1:camera:image_hz",
+      "detail": "25.3 Hz"
+    },
+    {
+      "status": "PASS",
+      "name": "s1:camera:depth",
+      "detail": "depth image consumed by detect_once"
+    },
+    {
+      "status": "PASS",
+      "name": "s1:detection:3of3",
+      "detail": "10/10 samples with 3 blocks"
+    },
+    {
+      "status": "PASS",
+      "name": "s1:pose:position_error",
+      "detail": "max 4.13 mm <= 10 mm"
+    },
+    {
+      "status": "PASS",
+      "name": "s1:pose:yaw_error",
+      "detail": "max 0.56 deg <= 5.0 deg"
+    },
+    {
+      "status": "PASS",
+      "name": "s1:pose:stability",
+      "detail": "std pos 0.58 mm, std yaw 0.24 deg"
+    },
+    {
+      "status": "PASS",
+      "name": "s1:detection:confidence",
+      "detail": "min 0.96 >= 0.40"
+    },
+    {
+      "status": "PASS",
+      "name": "s1:service:latency",
+      "detail": "max 584 ms"
+    },
+    {
+      "status": "PASS",
+      "name": "stance:s1:plan_stance",
+      "detail": "reachable=True"
+    },
+    {
+      "status": "PASS",
+      "name": "stance:s2:ready",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "stance:s2:backend",
+      "detail": "yolo_obb"
+    },
+    {
+      "status": "PASS",
+      "name": "s2:service:ready",
+      "detail": "detect_once + get_entity_state"
+    },
+    {
+      "status": "PASS",
+      "name": "s2:perception:stable_output",
+      "detail": "3 colours detected"
+    },
+    {
+      "status": "PASS",
+      "name": "s2:truth:available",
+      "detail": "red=[1.33949, 0.18413, 0.44975], green=[1.33222, -0.01574, 0.44948], blue=[1.32495, -0.2156, 0.44921]"
+    },
+    {
+      "status": "PASS",
+      "name": "s2:camera:image_hz",
+      "detail": "25.0 Hz"
+    },
+    {
+      "status": "PASS",
+      "name": "s2:camera:depth",
+      "detail": "depth image consumed by detect_once"
+    },
+    {
+      "status": "PASS",
+      "name": "s2:detection:3of3",
+      "detail": "10/10 samples with 3 blocks"
+    },
+    {
+      "status": "PASS",
+      "name": "s2:pose:position_error",
+      "detail": "max 3.53 mm <= 10 mm"
+    },
+    {
+      "status": "PASS",
+      "name": "s2:pose:yaw_error",
+      "detail": "max 0.75 deg <= 5.0 deg"
+    },
+    {
+      "status": "PASS",
+      "name": "s2:pose:stability",
+      "detail": "std pos 0.51 mm, std yaw 0.21 deg"
+    },
+    {
+      "status": "PASS",
+      "name": "s2:detection:confidence",
+      "detail": "min 0.90 >= 0.40"
+    },
+    {
+      "status": "PASS",
+      "name": "s2:service:latency",
+      "detail": "max 501 ms"
+    },
+    {
+      "status": "PASS",
+      "name": "stance:s2:plan_stance",
+      "detail": "reachable=True"
+    },
+    {
+      "status": "PASS",
+      "name": "stance:s3:ready",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "stance:s3:backend",
+      "detail": "yolo_obb"
+    },
+    {
+      "status": "PASS",
+      "name": "s3:service:ready",
+      "detail": "detect_once + get_entity_state"
+    },
+    {
+      "status": "PASS",
+      "name": "s3:perception:stable_output",
+      "detail": "3 colours detected"
+    },
+    {
+      "status": "PASS",
+      "name": "s3:truth:available",
+      "detail": "red=[1.07324, 0.47336, 0.44846], green=[1.12314, 0.27968, 0.44783], blue=[1.17305, 0.08601, 0.44721]"
+    },
+    {
+      "status": "PASS",
+      "name": "s3:camera:image_hz",
+      "detail": "26.5 Hz"
+    },
+    {
+      "status": "PASS",
+      "name": "s3:camera:depth",
+      "detail": "depth image consumed by detect_once"
+    },
+    {
+      "status": "PASS",
+      "name": "s3:detection:3of3",
+      "detail": "10/10 samples with 3 blocks"
+    },
+    {
+      "status": "FAIL",
+      "name": "s3:pose:position_error",
+      "detail": "max 229.44 mm <= 10 mm"
+    },
+    {
+      "status": "FAIL",
+      "name": "s3:pose:yaw_error",
+      "detail": "max 8.28 deg <= 5.0 deg"
+    },
+    {
+      "status": "FAIL",
+      "name": "s3:pose:stability",
+      "detail": "std pos 49.29 mm, std yaw 2.17 deg"
+    },
+    {
+      "status": "PASS",
+      "name": "s3:detection:confidence",
+      "detail": "min 0.88 >= 0.40"
+    },
+    {
+      "status": "PASS",
+      "name": "s3:service:latency",
+      "detail": "max 631 ms"
+    },
+    {
+      "status": "FAIL",
+      "name": "stance:s3:probe",
+      "detail": "exit=1"
+    },
+    {
+      "status": "PASS",
+      "name": "stance:s3:plan_stance",
+      "detail": "reachable=True"
+    }
+  ],
+  "artifacts": [
+    "raw/checks.tsv",
+    "logs/commands.log"
+  ],
+  "timestamp": "2026-10-28T20:06:41+08:00",
+  "git_commit": "139ce9a",
+  "root": "/home/spwl/week3/exp6",
+  "thresholds": {
+    "max_position_error_m": 0.01,
+    "max_yaw_error_deg": 5.0,
+    "max_std_position_m": 0.015,
+    "max_std_yaw_deg": 5.0,
+    "min_confidence": 0.4,
+    "min_image_hz": 10.0,
+    "max_latency_s": 5.0
+  },
+  "source": "m3_perception.sh"
+}

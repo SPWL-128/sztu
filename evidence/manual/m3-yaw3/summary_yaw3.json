@@ -1,0 +1,186 @@
+{
+  "milestone": "m3_perception",
+  "case": "m3_perception_stance_yaw3",
+  "run_id": "20261028-1951",
+  "result": "PASS",
+  "metrics": {
+    "stance": "yaw3",
+    "samples": 8,
+    "max_position_error_m": 0.004675799375227442,
+    "max_yaw_error_deg": 0.17042488109225928,
+    "std_position_m": 0.00017757861688875797,
+    "std_yaw_deg": 0.06269034019789406,
+    "min_confidence": 0.9146609306335449,
+    "max_latency_ms": 924.658563992125,
+    "image_hz": 27.535131029244216,
+    "truth": {
+      "base_world": {
+        "xyz": [
+          -1.01611,
+          -6.60156,
+          0.39778
+        ],
+        "yaw_deg": -175.87
+      },
+      "red": {
+        "xyz": [
+          1.19524,
+          0.11357,
+          0.45209
+        ],
+        "yaw": -4.129993084266935
+      },
+      "green": {
+        "xyz": [
+          1.18084,
+          -0.08591,
+          0.4525
+        ],
+        "yaw": -4.129993084266935
+      },
+      "blue": {
+        "xyz": [
+          1.16644,
+          -0.28539,
+          0.4529
+        ],
+        "yaw": -4.129993084266935
+      }
+    },
+    "per_color_position_error_m": {
+      "red": [
+        0.004675799375227442,
+        0.004660489108157613,
+        0.0046659883440437885,
+        0.004581442104598346,
+        0.00460550122286616,
+        0.004360640580353483,
+        0.004367758633936514,
+        0.0042225431758556925
+      ],
+      "green": [
+        0.0026582490533705893,
+        0.002656948449274406,
+        0.002672263754174678,
+        0.002705492567058873,
+        0.0027025390857197025,
+        0.0026812026979695846,
+        0.002646623323559384,
+        0.002752207152707076
+      ],
+      "blue": [
+        0.003730644499380106,
+        0.003748657765123184,
+        0.0038146417097145243,
+        0.003817393537591639,
+        0.003756380746891089,
+        0.003840158781641282,
+        0.003754093621256068,
+        0.004068247450498986
+      ]
+    },
+    "per_color_yaw_error_deg": {
+      "red": [
+        0.03733268653505206,
+        0.039057765690216684,
+        0.01729951522236206,
+        0.014758114452831705,
+        0.012250392161803347,
+        0.009809659088176659,
+        0.008247660379225863,
+        0.000904373447042417
+      ],
+      "green": [
+        0.021234348348457388,
+        0.022232584667619903,
+        0.0173103659535343,
+        0.014772397620163247,
+        0.012246119853415394,
+        0.009805480081411133,
+        0.008230882259709915,
+        0.0009076574407060889
+      ],
+      "blue": [
+        0.007583919976553943,
+        0.006040350397057637,
+        0.042460798038462144,
+        0.17042488109225928,
+        0.07948758961506996,
+        0.10094108563848181,
+        0.1185518966638881,
+        0.14974109340352015
+      ]
+    }
+  },
+  "thresholds": {
+    "max_position_error_m": 0.01,
+    "max_yaw_error_deg": 5.0,
+    "max_std_position_m": 0.015,
+    "max_std_yaw_deg": 5.0,
+    "min_confidence": 0.4,
+    "min_image_hz": 10.0,
+    "max_latency_s": 5.0
+  },
+  "checks": [
+    {
+      "name": "service:ready",
+      "passed": true,
+      "detail": "detect_once + get_entity_state"
+    },
+    {
+      "name": "perception:stable_output",
+      "passed": true,
+      "detail": "3 colours detected"
+    },
+    {
+      "name": "truth:available",
+      "passed": true,
+      "detail": "red=[1.19524, 0.11357, 0.45209], green=[1.18084, -0.08591, 0.4525], blue=[1.16644, -0.28539, 0.4529]"
+    },
+    {
+      "name": "camera:image_hz",
+      "passed": true,
+      "detail": "27.5 Hz"
+    },
+    {
+      "name": "camera:depth",
+      "passed": true,
+      "detail": "depth image consumed by detect_once"
+    },
+    {
+      "name": "detection:3of3",
+      "passed": true,
+      "detail": "8/8 samples with 3 blocks"
+    },
+    {
+      "name": "pose:position_error",
+      "passed": true,
+      "detail": "max 4.68 mm <= 10 mm"
+    },
+    {
+      "name": "pose:yaw_error",
+      "passed": true,
+      "detail": "max 0.17 deg <= 5.0 deg"
+    },
+    {
+      "name": "pose:stability",
+      "passed": true,
+      "detail": "std pos 0.18 mm, std yaw 0.06 deg"
+    },
+    {
+      "name": "detection:confidence",
+      "passed": true,
+      "detail": "min 0.91 >= 0.40"
+    },
+    {
+      "name": "service:latency",
+      "passed": true,
+      "detail": "max 925 ms"
+    }
+  ],
+  "artifacts": {
+    "raw": "/home/spwl/week3/exp6/evidence/manual/m3-yaw3/raw"
+  },
+  "timestamp": "2026-10-28T19:51:43",
+  "root": "/home/spwl/week3/exp6"
+}

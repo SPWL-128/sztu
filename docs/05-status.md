@@ -2,7 +2,41 @@
 
 > 权威状态见 `docs/HANDOFF.md`。本页只给摘要；旧 M2.2/CHAMP/0.05/0.10 门限已作废。
 
-## 2026-10-28
+## 2026-10-28（M3）
+
+**平台**：Unitree A1 + ViperX-300 + D435i + MID-360；A1 原生非 RL 控制器（exp4.2 `unitree_guide`），Gazebo Classic + ROS 2 Humble。
+
+**M3 结论**
+
+- 场景：`worlds/exp6_flat.world` + 仅 F1 家具 + robot1 固定识别站位；机械臂在出生时即为识别姿态，相机挂在工具法兰上、居中、位于夹爪轴线上方。
+- 检测：YOLOv8n-OBB（合成数据集 310 张、3 类均衡）；`color_obb` 为同接口备用后端。
+- 位姿：OBB + ROI 深度中值 + 8 cm 立方体拟合，输出 `robotN/base` 系，roll/pitch=0、yaw 90° 对称。
+- 接口：`perception/detections`、`pose_6d`、`confidence`、`status`、`debug_image`、`detect_once`。
+- 实测（`color_obb` 手动验证）：三个方块位置误差 2–6 mm、yaw 正确、末端抖动 < 0.05 mm。
+- 平台问题：启动瞬态会让狗前滑 0.18–0.39 m（M3-1），已在 `scene.spawn` 做一次性补偿；M2 路径不受影响。
+
+**M3 证据**
+
+- 见 `evidence/m3_perception/<timestamp>/summary.json`（一键验收）与 `evidence/manual/m3-*/`。
+
+**步骤状态**
+
+| 步骤 | 状态 |
+|---|---|
+| 相机彩色/深度/内参 | PASS（约 30 Hz，RGB8） |
+| 场景/站位/臂姿态 | PASS |
+| 6D 位姿 | PASS（3 色，毫米级） |
+| YOLO 数据集与训练 | 已完成，指标见 `weights/train_report.json` |
+| 一键验收 | 3 站位 × 3 方块 |
+
+**相关**
+
+- `docs/HANDOFF.md`（先读）
+- `docs/08-verification.md`
+- `docs/02-interfaces.md §5`
+- `docs/adr/0019-m3-cube-detection.md`
+
+## 2026-10-28（M2，已完成）
 
 **平台**：Unitree A1 + ViperX-300 + D435i + MID-360；A1 原生非 RL 控制器（exp4.2 `unitree_guide`），Gazebo Classic + ROS 2 Humble。旧 CHAMP/旧 Go2+Piper 已删除。
 

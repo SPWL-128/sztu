@@ -18,6 +18,7 @@ ACTIVE_RUNTIME=(
   ros2_ws/src/exp6_locomotion
   ros2_ws/src/exp6_common
   ros2_ws/src/exp6_interfaces
+  ros2_ws/src/exp6_perception
 )
 
 scan() {

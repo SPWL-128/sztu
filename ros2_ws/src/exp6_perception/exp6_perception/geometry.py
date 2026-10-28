@@ -65,11 +65,67 @@ def normalize_quarter_turn(yaw: float) -> float:
     return float((yaw + quarter / 2.0) % quarter - quarter / 2.0)
 
 
-def _edge_yaw(corners_base: np.ndarray) -> float:
-    """Yaw of the cube edge that is most horizontal (base z is up)."""
-    edges = [corners_base[(i + 1) % 4] - corners_base[i] for i in range(4)]
-    best = min(edges, key=lambda edge: abs(edge[2]))
-    return normalize_quarter_turn(math.atan2(float(best[1]), float(best[0])))
+def _masked_pixels(depth: np.ndarray, corners: np.ndarray, erode_px: int,
+                   dmin: float, dmax: float):
+    height, width = depth.shape[:2]
+    mask = np.zeros((height, width), dtype=np.uint8)
+    cv2.fillPoly(mask, [np.round(corners).astype(np.int32)], 255)
+    if erode_px > 0:
+        kernel = np.ones((2 * int(erode_px) + 1, 2 * int(erode_px) + 1),
+                         np.uint8)
+        mask = cv2.erode(mask, kernel)
+    ys, xs = np.nonzero(mask)
+    if xs.size == 0:
+        return None
+    values = depth[ys, xs]
+    valid = np.isfinite(values) & (values > dmin) & (values < dmax)
+    if not valid.any():
+        return None
+    return xs[valid], ys[valid], values[valid]
+
+
+def cube_face(points_base: np.ndarray, tolerance: float = 0.004,
+              iterations: int = 120, seed: int = 0):
+    """Dominant vertical cube face from the OBB point cloud.
+
+    Returns ``(yaw, normal, centroid)`` where ``normal`` points away from the
+    face (either side), ``centroid`` is the visible face centre and ``yaw`` is
+    folded to [-pi/4, pi/4).  ``None`` when no vertical plane dominates.
+    """
+    if points_base.shape[0] < 40:
+        return None
+    count = points_base.shape[0]
+    points = points_base
+    if count > 800:
+        stride = count // 800 + 1
+        points = points_base[::stride]
+        count = points.shape[0]
+    rng = np.random.default_rng(seed)
+    best_count = 0
+    best_mask = None
+    for _ in range(iterations):
+        sample = points[rng.choice(count, 3, replace=False)]
+        normal = np.cross(sample[1] - sample[0], sample[2] - sample[0])
+        norm = float(np.linalg.norm(normal))
+        if norm < 1e-9:
+            continue
+        normal /= norm
+        distances = np.abs((points - sample[0]) @ normal)
+        inliers = distances < tolerance
+        inlier_count = int(inliers.sum())
+        if inlier_count > best_count:
+            best_count = inlier_count
+            best_mask = inliers
+    if best_mask is None or best_count < max(40, int(0.35 * count)):
+        return None
+    inlier_points = points[best_mask]
+    centroid = inlier_points.mean(axis=0)
+    _, _, vh = np.linalg.svd(inlier_points - centroid)
+    normal = vh[2] / max(float(np.linalg.norm(vh[2])), 1e-12)
+    if abs(float(normal[2])) > 0.6:
+        return None  # horizontal patch (table), not a cube face
+    yaw = normalize_quarter_turn(math.atan2(float(normal[1]), float(normal[0])))
+    return yaw, normal, centroid
 
 
 def estimate_block_pose(color: str, confidence: float, corners: np.ndarray,
@@ -80,24 +136,48 @@ def estimate_block_pose(color: str, confidence: float, corners: np.ndarray,
     """OBB corners + depth -> 3D block pose in the base frame.
 
     ``rotation``/``translation`` map the optical frame into the base frame.
+    The cube centre is the visible face centre pushed half an edge along that
+    face normal, which is exact for oblique views.
     """
     corners = np.asarray(corners, dtype=np.float64).reshape(4, 2)
+    height, width = depth.shape[:2]
+    if (corners[:, 0].min() < 1.0 or corners[:, 1].min() < 1.0
+            or corners[:, 0].max() > width - 2.0
+            or corners[:, 1].max() > height - 2.0):
+        return None  # clipped by the image border: the face centroid is biased
     center_px = corners.mean(axis=0)
     z, pixels = roi_depth(depth, corners, erode_px, dmin, dmax)
     if not math.isfinite(z) or pixels < 8:
         return None
 
-    face_centre = rotation @ backproject(center_px[0], center_px[1], z, k) \
-        + translation
-    ray = face_centre - translation
-    norm = float(np.linalg.norm(ray))
-    if norm < 1e-6:
+    masked = _masked_pixels(depth, corners, erode_px, dmin, dmax)
+    if masked is None:
         return None
-    centre = face_centre + (ray / norm) * (face_offset_fraction * cube_size)
+    xs, ys, values = masked
+    fx, fy, cx, cy = k[0], k[4], k[2], k[5]
+    points_optical = np.stack([
+        (xs - cx) * values / fx,
+        (ys - cy) * values / fy,
+        values,
+    ], axis=1)
+    points_base = (rotation @ points_optical.T).T + translation
 
-    corners_optical = np.array(
-        [backproject(u, v, z, k) for u, v in corners])
-    corners_base = (rotation @ corners_optical.T).T + translation
-    yaw = _edge_yaw(corners_base)
+    face = cube_face(points_base)
+    if face is None:
+        face_centre = rotation @ backproject(center_px[0], center_px[1], z, k) \
+            + translation
+        ray = face_centre - translation
+        norm = float(np.linalg.norm(ray))
+        if norm < 1e-6:
+            return None
+        centre = face_centre + (ray / norm) * (face_offset_fraction * cube_size)
+        yaw = None
+    else:
+        yaw, normal, face_centre = face
+        if float(np.dot(normal, face_centre - translation)) < 0.0:
+            normal = -normal  # point into the cube, away from the camera
+        centre = face_centre + normal * (face_offset_fraction * cube_size)
+    if yaw is None:
+        return None
     return BlockPose(color=color, confidence=float(confidence), xyz=centre,
                      yaw=yaw, depth_m=z, pixels=pixels)

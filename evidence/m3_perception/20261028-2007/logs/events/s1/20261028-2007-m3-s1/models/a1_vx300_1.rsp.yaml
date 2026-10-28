@@ -1,0 +1,536 @@
+/**:
+  ros__parameters:
+    robot_description: "<robot name=\"a1_vx300\">\n  <material name=\"black\">\n \
+      \   <color rgba=\"0.0 0.0 0.0 1.0\" />\n  </material>\n  <material name=\"blue\"\
+      >\n    <color rgba=\"0.0 0.0 0.8 1.0\" />\n  </material>\n  <material name=\"\
+      green\">\n    <color rgba=\"0.0 0.8 0.0 1.0\" />\n  </material>\n  <material\
+      \ name=\"grey\">\n    <color rgba=\"0.2 0.2 0.2 1.0\" />\n  </material>\n  <material\
+      \ name=\"silver\">\n    <color rgba=\"0.913725490196 0.913725490196 0.847058823529\
+      \ 1.0\" />\n  </material>\n  <material name=\"orange\">\n    <color rgba=\"\
+      1.0 0.423529411765 0.0392156862745 1.0\" />\n  </material>\n  <material name=\"\
+      brown\">\n    <color rgba=\"0.870588235294 0.811764705882 0.764705882353 1.0\"\
+      \ />\n  </material>\n  <material name=\"red\">\n    <color rgba=\"0.8 0.0 0.0\
+      \ 1.0\" />\n  </material>\n  <material name=\"white\">\n    <color rgba=\"1.0\
+      \ 1.0 1.0 1.0\" />\n  </material>\n  <link name=\"base\">\n    <visual>\n  \
+      \    <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh\
+      \ filename=\"package://a1_vx300_description/vendor/a1/meshes/trunk.dae\" scale=\"\
+      1 1 1\" />\n      </geometry>\n      <material name=\"orange\" />\n    </visual>\n\
+      \    <collision>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n\
+      \        <box size=\"0.267 0.194 0.114\" />\n      </geometry>\n    </collision>\n\
+      \    <inertial>\n      <origin rpy=\"0 0 0\" xyz=\"0.0 0.0041 -0.0005\" />\n\
+      \      <mass value=\"6.0\" />\n      <inertia ixx=\"0.0158533\" ixy=\"-3.66e-05\"\
+      \ ixz=\"-6.11e-05\" iyy=\"0.0377999\" iyz=\"-2.75e-05\" izz=\"0.0456542\" />\n\
+      \    </inertial>\n  </link>\n  <joint name=\"imu_joint\" type=\"fixed\">\n \
+      \   <parent link=\"base\" />\n    <child link=\"imu_link\" />\n    <origin rpy=\"\
+      0 0 0\" xyz=\"0 0 0\" />\n  </joint>\n  <link name=\"imu_link\">\n    <inertial>\n\
+      \      <mass value=\"0.001\" />\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n\
+      \      <inertia ixx=\"0.0001\" ixy=\"0\" ixz=\"0\" iyy=\"0.0001\" iyz=\"0\"\
+      \ izz=\"0.0001\" />\n    </inertial>\n    <visual>\n      <origin rpy=\"0 0\
+      \ 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <box size=\"0.001 0.001 0.001\"\
+      \ />\n      </geometry>\n      <material name=\"red\" />\n    </visual>\n  \
+      \  <collision>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n\
+      \        <box size=\".001 .001 .001\" />\n      </geometry>\n    </collision>\n\
+      \  </link>\n  <joint name=\"FR_hip_joint\" type=\"revolute\">\n    <origin rpy=\"\
+      0 0 0\" xyz=\"0.1805 -0.047 0\" />\n    <parent link=\"base\" />\n    <child\
+      \ link=\"FR_hip\" />\n    <axis xyz=\"1 0 0\" />\n    <dynamics damping=\"0.01\"\
+      \ friction=\"0.2\" />\n    <limit effort=\"33.5\" lower=\"-0.802851455917\"\
+      \ upper=\"0.802851455917\" velocity=\"21\" />\n  </joint>\n  <link name=\"FR_hip\"\
+      >\n    <visual>\n      <origin rpy=\"3.14159265359 0 0\" xyz=\"0 0 0\" />\n\
+      \      <geometry>\n        <mesh filename=\"package://a1_vx300_description/vendor/a1/meshes/hip.dae\"\
+      \ scale=\"1 1 1\" />\n      </geometry>\n      <material name=\"orange\" />\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"1.57079632679 0 0\" xyz=\"\
+      0 0 0\" />\n      <geometry>\n        <cylinder length=\"0.04\" radius=\"0.046\"\
+      \ />\n      </geometry>\n    </collision>\n    <inertial>\n      <origin rpy=\"\
+      0 0 0\" xyz=\"-0.003311 -0.000635 3.1e-05\" />\n      <mass value=\"0.696\"\
+      \ />\n      <inertia ixx=\"0.000469246\" ixy=\"9.409e-06\" ixz=\"-3.42e-07\"\
+      \ iyy=\"0.00080749\" iyz=\"4.66e-07\" izz=\"0.000552929\" />\n    </inertial>\n\
+      \  </link>\n  <joint name=\"FR_hip_fixed\" type=\"fixed\">\n    <origin rpy=\"\
+      0 0 0\" xyz=\"0 -0.081 0\" />\n    <parent link=\"FR_hip\" />\n    <child link=\"\
+      FR_thigh_shoulder\" />\n  </joint>\n  <link name=\"FR_thigh_shoulder\">\n  \
+      \  <collision>\n      <origin rpy=\"1.57079632679 0 0\" xyz=\"0 0 0\" />\n \
+      \     <geometry>\n        <cylinder length=\"0.032\" radius=\"0.041\" />\n \
+      \     </geometry>\n    </collision>\n  </link>\n  <joint name=\"FR_thigh_joint\"\
+      \ type=\"revolute\">\n    <origin rpy=\"0 0 0\" xyz=\"0 -0.0838 0\" />\n   \
+      \ <parent link=\"FR_hip\" />\n    <child link=\"FR_thigh\" />\n    <axis xyz=\"\
+      0 1 0\" />\n    <dynamics damping=\"0.01\" friction=\"0.2\" />\n    <limit effort=\"\
+      33.5\" lower=\"-1.0471975512\" upper=\"4.18879020479\" velocity=\"21\" />\n\
+      \  </joint>\n  <link name=\"FR_thigh\">\n    <visual>\n      <origin rpy=\"\
+      0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"package://a1_vx300_description/vendor/a1/meshes/thigh_mirror.dae\"\
+      \ scale=\"1 1 1\" />\n      </geometry>\n      <material name=\"orange\" />\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"0 1.57079632679 0\" xyz=\"\
+      0 0 -0.1\" />\n      <geometry>\n        <box size=\"0.2 0.0245 0.034\" />\n\
+      \      </geometry>\n    </collision>\n    <inertial>\n      <origin rpy=\"0\
+      \ 0 0\" xyz=\"-0.003237 0.022327 -0.027326\" />\n      <mass value=\"1.013\"\
+      \ />\n      <inertia ixx=\"0.005529065\" ixy=\"-4.825e-06\" ixz=\"0.000343869\"\
+      \ iyy=\"0.005139339\" iyz=\"-2.2448e-05\" izz=\"0.001367788\" />\n    </inertial>\n\
+      \  </link>\n  <joint name=\"FR_calf_joint\" type=\"revolute\">\n    <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 -0.2\" />\n    <parent link=\"FR_thigh\" />\n    <child\
+      \ link=\"FR_calf\" />\n    <axis xyz=\"0 1 0\" />\n    <dynamics damping=\"\
+      0.01\" friction=\"0.2\" />\n    <limit effort=\"33.5\" lower=\"-2.69653369433\"\
+      \ upper=\"-0.916297857297\" velocity=\"21\" />\n  </joint>\n  <link name=\"\
+      FR_calf\">\n    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n   \
+      \   <geometry>\n        <mesh filename=\"package://a1_vx300_description/vendor/a1/meshes/calf.dae\"\
+      \ scale=\"1 1 1\" />\n      </geometry>\n      <material name=\"orange\" />\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"0 1.57079632679 0\" xyz=\"\
+      0 0 -0.1\" />\n      <geometry>\n        <box size=\"0.2 0.016 0.016\" />\n\
+      \      </geometry>\n    </collision>\n    <inertial>\n      <origin rpy=\"0\
+      \ 0 0\" xyz=\"0.006435 0.0 -0.107388\" />\n      <mass value=\"0.166\" />\n\
+      \      <inertia ixx=\"0.002997972\" ixy=\"0.0\" ixz=\"-0.000141163\" iyy=\"\
+      0.003014022\" iyz=\"0.0\" izz=\"3.2426e-05\" />\n    </inertial>\n  </link>\n\
+      \  <joint name=\"FR_foot_fixed\" type=\"fixed\">\n    <origin rpy=\"0 0 0\"\
+      \ xyz=\"0 0 -0.2\" />\n    <parent link=\"FR_calf\" />\n    <child link=\"FR_foot\"\
+      \ />\n  </joint>\n  <link name=\"FR_foot\">\n    <visual>\n      <origin rpy=\"\
+      0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <sphere radius=\"0.01\"\
+      \ />\n      </geometry>\n      <material name=\"orange\" />\n    </visual>\n\
+      \    <collision>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n\
+      \        <sphere radius=\"0.02\" />\n      </geometry>\n    </collision>\n \
+      \   <inertial>\n      <mass value=\"0.06\" />\n      <inertia ixx=\"9.6e-06\"\
+      \ ixy=\"0.0\" ixz=\"0.0\" iyy=\"9.6e-06\" iyz=\"0.0\" izz=\"9.6e-06\" />\n \
+      \   </inertial>\n  </link>\n  <joint name=\"FL_hip_joint\" type=\"revolute\"\
+      >\n    <origin rpy=\"0 0 0\" xyz=\"0.1805 0.047 0\" />\n    <parent link=\"\
+      base\" />\n    <child link=\"FL_hip\" />\n    <axis xyz=\"1 0 0\" />\n    <dynamics\
+      \ damping=\"0.01\" friction=\"0.2\" />\n    <limit effort=\"33.5\" lower=\"\
+      -0.802851455917\" upper=\"0.802851455917\" velocity=\"21\" />\n  </joint>\n\
+      \  <link name=\"FL_hip\">\n    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"\
+      0 0 0\" />\n      <geometry>\n        <mesh filename=\"package://a1_vx300_description/vendor/a1/meshes/hip.dae\"\
+      \ scale=\"1 1 1\" />\n      </geometry>\n      <material name=\"orange\" />\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"1.57079632679 0 0\" xyz=\"\
+      0 0 0\" />\n      <geometry>\n        <cylinder length=\"0.04\" radius=\"0.046\"\
+      \ />\n      </geometry>\n    </collision>\n    <inertial>\n      <origin rpy=\"\
+      0 0 0\" xyz=\"-0.003311 0.000635 3.1e-05\" />\n      <mass value=\"0.696\" />\n\
+      \      <inertia ixx=\"0.000469246\" ixy=\"-9.409e-06\" ixz=\"-3.42e-07\" iyy=\"\
+      0.00080749\" iyz=\"-4.66e-07\" izz=\"0.000552929\" />\n    </inertial>\n  </link>\n\
+      \  <joint name=\"FL_hip_fixed\" type=\"fixed\">\n    <origin rpy=\"0 0 0\" xyz=\"\
+      0 0.081 0\" />\n    <parent link=\"FL_hip\" />\n    <child link=\"FL_thigh_shoulder\"\
+      \ />\n  </joint>\n  <link name=\"FL_thigh_shoulder\">\n    <collision>\n   \
+      \   <origin rpy=\"1.57079632679 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n \
+      \       <cylinder length=\"0.032\" radius=\"0.041\" />\n      </geometry>\n\
+      \    </collision>\n  </link>\n  <joint name=\"FL_thigh_joint\" type=\"revolute\"\
+      >\n    <origin rpy=\"0 0 0\" xyz=\"0 0.0838 0\" />\n    <parent link=\"FL_hip\"\
+      \ />\n    <child link=\"FL_thigh\" />\n    <axis xyz=\"0 1 0\" />\n    <dynamics\
+      \ damping=\"0.01\" friction=\"0.2\" />\n    <limit effort=\"33.5\" lower=\"\
+      -1.0471975512\" upper=\"4.18879020479\" velocity=\"21\" />\n  </joint>\n  <link\
+      \ name=\"FL_thigh\">\n    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\"\
+      \ />\n      <geometry>\n        <mesh filename=\"package://a1_vx300_description/vendor/a1/meshes/thigh.dae\"\
+      \ scale=\"1 1 1\" />\n      </geometry>\n      <material name=\"orange\" />\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"0 1.57079632679 0\" xyz=\"\
+      0 0 -0.1\" />\n      <geometry>\n        <box size=\"0.2 0.0245 0.034\" />\n\
+      \      </geometry>\n    </collision>\n    <inertial>\n      <origin rpy=\"0\
+      \ 0 0\" xyz=\"-0.003237 -0.022327 -0.027326\" />\n      <mass value=\"1.013\"\
+      \ />\n      <inertia ixx=\"0.005529065\" ixy=\"4.825e-06\" ixz=\"0.000343869\"\
+      \ iyy=\"0.005139339\" iyz=\"2.2448e-05\" izz=\"0.001367788\" />\n    </inertial>\n\
+      \  </link>\n  <joint name=\"FL_calf_joint\" type=\"revolute\">\n    <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 -0.2\" />\n    <parent link=\"FL_thigh\" />\n    <child\
+      \ link=\"FL_calf\" />\n    <axis xyz=\"0 1 0\" />\n    <dynamics damping=\"\
+      0.01\" friction=\"0.2\" />\n    <limit effort=\"33.5\" lower=\"-2.69653369433\"\
+      \ upper=\"-0.916297857297\" velocity=\"21\" />\n  </joint>\n  <link name=\"\
+      FL_calf\">\n    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n   \
+      \   <geometry>\n        <mesh filename=\"package://a1_vx300_description/vendor/a1/meshes/calf.dae\"\
+      \ scale=\"1 1 1\" />\n      </geometry>\n      <material name=\"orange\" />\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"0 1.57079632679 0\" xyz=\"\
+      0 0 -0.1\" />\n      <geometry>\n        <box size=\"0.2 0.016 0.016\" />\n\
+      \      </geometry>\n    </collision>\n    <inertial>\n      <origin rpy=\"0\
+      \ 0 0\" xyz=\"0.006435 0.0 -0.107388\" />\n      <mass value=\"0.166\" />\n\
+      \      <inertia ixx=\"0.002997972\" ixy=\"0.0\" ixz=\"-0.000141163\" iyy=\"\
+      0.003014022\" iyz=\"0.0\" izz=\"3.2426e-05\" />\n    </inertial>\n  </link>\n\
+      \  <joint name=\"FL_foot_fixed\" type=\"fixed\">\n    <origin rpy=\"0 0 0\"\
+      \ xyz=\"0 0 -0.2\" />\n    <parent link=\"FL_calf\" />\n    <child link=\"FL_foot\"\
+      \ />\n  </joint>\n  <link name=\"FL_foot\">\n    <visual>\n      <origin rpy=\"\
+      0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <sphere radius=\"0.01\"\
+      \ />\n      </geometry>\n      <material name=\"orange\" />\n    </visual>\n\
+      \    <collision>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n\
+      \        <sphere radius=\"0.02\" />\n      </geometry>\n    </collision>\n \
+      \   <inertial>\n      <mass value=\"0.06\" />\n      <inertia ixx=\"9.6e-06\"\
+      \ ixy=\"0.0\" ixz=\"0.0\" iyy=\"9.6e-06\" iyz=\"0.0\" izz=\"9.6e-06\" />\n \
+      \   </inertial>\n  </link>\n  <joint name=\"RR_hip_joint\" type=\"revolute\"\
+      >\n    <origin rpy=\"0 0 0\" xyz=\"-0.1805 -0.047 0\" />\n    <parent link=\"\
+      base\" />\n    <child link=\"RR_hip\" />\n    <axis xyz=\"1 0 0\" />\n    <dynamics\
+      \ damping=\"0.01\" friction=\"0.2\" />\n    <limit effort=\"33.5\" lower=\"\
+      -0.802851455917\" upper=\"0.802851455917\" velocity=\"21\" />\n  </joint>\n\
+      \  <link name=\"RR_hip\">\n    <visual>\n      <origin rpy=\"3.14159265359 3.14159265359\
+      \ 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"package://a1_vx300_description/vendor/a1/meshes/hip.dae\"\
+      \ scale=\"1 1 1\" />\n      </geometry>\n      <material name=\"orange\" />\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"1.57079632679 0 0\" xyz=\"\
+      0 0 0\" />\n      <geometry>\n        <cylinder length=\"0.04\" radius=\"0.046\"\
+      \ />\n      </geometry>\n    </collision>\n    <inertial>\n      <origin rpy=\"\
+      0 0 0\" xyz=\"0.003311 -0.000635 3.1e-05\" />\n      <mass value=\"0.696\" />\n\
+      \      <inertia ixx=\"0.000469246\" ixy=\"-9.409e-06\" ixz=\"3.42e-07\" iyy=\"\
+      0.00080749\" iyz=\"4.66e-07\" izz=\"0.000552929\" />\n    </inertial>\n  </link>\n\
+      \  <joint name=\"RR_hip_fixed\" type=\"fixed\">\n    <origin rpy=\"0 0 0\" xyz=\"\
+      0 -0.081 0\" />\n    <parent link=\"RR_hip\" />\n    <child link=\"RR_thigh_shoulder\"\
+      \ />\n  </joint>\n  <link name=\"RR_thigh_shoulder\">\n    <collision>\n   \
+      \   <origin rpy=\"1.57079632679 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n \
+      \       <cylinder length=\"0.032\" radius=\"0.041\" />\n      </geometry>\n\
+      \    </collision>\n  </link>\n  <joint name=\"RR_thigh_joint\" type=\"revolute\"\
+      >\n    <origin rpy=\"0 0 0\" xyz=\"0 -0.0838 0\" />\n    <parent link=\"RR_hip\"\
+      \ />\n    <child link=\"RR_thigh\" />\n    <axis xyz=\"0 1 0\" />\n    <dynamics\
+      \ damping=\"0.01\" friction=\"0.2\" />\n    <limit effort=\"33.5\" lower=\"\
+      -1.0471975512\" upper=\"4.18879020479\" velocity=\"21\" />\n  </joint>\n  <link\
+      \ name=\"RR_thigh\">\n    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\"\
+      \ />\n      <geometry>\n        <mesh filename=\"package://a1_vx300_description/vendor/a1/meshes/thigh_mirror.dae\"\
+      \ scale=\"1 1 1\" />\n      </geometry>\n      <material name=\"orange\" />\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"0 1.57079632679 0\" xyz=\"\
+      0 0 -0.1\" />\n      <geometry>\n        <box size=\"0.2 0.0245 0.034\" />\n\
+      \      </geometry>\n    </collision>\n    <inertial>\n      <origin rpy=\"0\
+      \ 0 0\" xyz=\"-0.003237 0.022327 -0.027326\" />\n      <mass value=\"1.013\"\
+      \ />\n      <inertia ixx=\"0.005529065\" ixy=\"-4.825e-06\" ixz=\"0.000343869\"\
+      \ iyy=\"0.005139339\" iyz=\"-2.2448e-05\" izz=\"0.001367788\" />\n    </inertial>\n\
+      \  </link>\n  <joint name=\"RR_calf_joint\" type=\"revolute\">\n    <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 -0.2\" />\n    <parent link=\"RR_thigh\" />\n    <child\
+      \ link=\"RR_calf\" />\n    <axis xyz=\"0 1 0\" />\n    <dynamics damping=\"\
+      0.01\" friction=\"0.2\" />\n    <limit effort=\"33.5\" lower=\"-2.69653369433\"\
+      \ upper=\"-0.916297857297\" velocity=\"21\" />\n  </joint>\n  <link name=\"\
+      RR_calf\">\n    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n   \
+      \   <geometry>\n        <mesh filename=\"package://a1_vx300_description/vendor/a1/meshes/calf.dae\"\
+      \ scale=\"1 1 1\" />\n      </geometry>\n      <material name=\"orange\" />\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"0 1.57079632679 0\" xyz=\"\
+      0 0 -0.1\" />\n      <geometry>\n        <box size=\"0.2 0.016 0.016\" />\n\
+      \      </geometry>\n    </collision>\n    <inertial>\n      <origin rpy=\"0\
+      \ 0 0\" xyz=\"0.006435 0.0 -0.107388\" />\n      <mass value=\"0.166\" />\n\
+      \      <inertia ixx=\"0.002997972\" ixy=\"0.0\" ixz=\"-0.000141163\" iyy=\"\
+      0.003014022\" iyz=\"0.0\" izz=\"3.2426e-05\" />\n    </inertial>\n  </link>\n\
+      \  <joint name=\"RR_foot_fixed\" type=\"fixed\">\n    <origin rpy=\"0 0 0\"\
+      \ xyz=\"0 0 -0.2\" />\n    <parent link=\"RR_calf\" />\n    <child link=\"RR_foot\"\
+      \ />\n  </joint>\n  <link name=\"RR_foot\">\n    <visual>\n      <origin rpy=\"\
+      0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <sphere radius=\"0.01\"\
+      \ />\n      </geometry>\n      <material name=\"orange\" />\n    </visual>\n\
+      \    <collision>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n\
+      \        <sphere radius=\"0.02\" />\n      </geometry>\n    </collision>\n \
+      \   <inertial>\n      <mass value=\"0.06\" />\n      <inertia ixx=\"9.6e-06\"\
+      \ ixy=\"0.0\" ixz=\"0.0\" iyy=\"9.6e-06\" iyz=\"0.0\" izz=\"9.6e-06\" />\n \
+      \   </inertial>\n  </link>\n  <joint name=\"RL_hip_joint\" type=\"revolute\"\
+      >\n    <origin rpy=\"0 0 0\" xyz=\"-0.1805 0.047 0\" />\n    <parent link=\"\
+      base\" />\n    <child link=\"RL_hip\" />\n    <axis xyz=\"1 0 0\" />\n    <dynamics\
+      \ damping=\"0.01\" friction=\"0.2\" />\n    <limit effort=\"33.5\" lower=\"\
+      -0.802851455917\" upper=\"0.802851455917\" velocity=\"21\" />\n  </joint>\n\
+      \  <link name=\"RL_hip\">\n    <visual>\n      <origin rpy=\"0 3.14159265359\
+      \ 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"package://a1_vx300_description/vendor/a1/meshes/hip.dae\"\
+      \ scale=\"1 1 1\" />\n      </geometry>\n      <material name=\"orange\" />\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"1.57079632679 0 0\" xyz=\"\
+      0 0 0\" />\n      <geometry>\n        <cylinder length=\"0.04\" radius=\"0.046\"\
+      \ />\n      </geometry>\n    </collision>\n    <inertial>\n      <origin rpy=\"\
+      0 0 0\" xyz=\"0.003311 0.000635 3.1e-05\" />\n      <mass value=\"0.696\" />\n\
+      \      <inertia ixx=\"0.000469246\" ixy=\"9.409e-06\" ixz=\"3.42e-07\" iyy=\"\
+      0.00080749\" iyz=\"-4.66e-07\" izz=\"0.000552929\" />\n    </inertial>\n  </link>\n\
+      \  <joint name=\"RL_hip_fixed\" type=\"fixed\">\n    <origin rpy=\"0 0 0\" xyz=\"\
+      0 0.081 0\" />\n    <parent link=\"RL_hip\" />\n    <child link=\"RL_thigh_shoulder\"\
+      \ />\n  </joint>\n  <link name=\"RL_thigh_shoulder\">\n    <collision>\n   \
+      \   <origin rpy=\"1.57079632679 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n \
+      \       <cylinder length=\"0.032\" radius=\"0.041\" />\n      </geometry>\n\
+      \    </collision>\n  </link>\n  <joint name=\"RL_thigh_joint\" type=\"revolute\"\
+      >\n    <origin rpy=\"0 0 0\" xyz=\"0 0.0838 0\" />\n    <parent link=\"RL_hip\"\
+      \ />\n    <child link=\"RL_thigh\" />\n    <axis xyz=\"0 1 0\" />\n    <dynamics\
+      \ damping=\"0.01\" friction=\"0.2\" />\n    <limit effort=\"33.5\" lower=\"\
+      -1.0471975512\" upper=\"4.18879020479\" velocity=\"21\" />\n  </joint>\n  <link\
+      \ name=\"RL_thigh\">\n    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\"\
+      \ />\n      <geometry>\n        <mesh filename=\"package://a1_vx300_description/vendor/a1/meshes/thigh.dae\"\
+      \ scale=\"1 1 1\" />\n      </geometry>\n      <material name=\"orange\" />\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"0 1.57079632679 0\" xyz=\"\
+      0 0 -0.1\" />\n      <geometry>\n        <box size=\"0.2 0.0245 0.034\" />\n\
+      \      </geometry>\n    </collision>\n    <inertial>\n      <origin rpy=\"0\
+      \ 0 0\" xyz=\"-0.003237 -0.022327 -0.027326\" />\n      <mass value=\"1.013\"\
+      \ />\n      <inertia ixx=\"0.005529065\" ixy=\"4.825e-06\" ixz=\"0.000343869\"\
+      \ iyy=\"0.005139339\" iyz=\"2.2448e-05\" izz=\"0.001367788\" />\n    </inertial>\n\
+      \  </link>\n  <joint name=\"RL_calf_joint\" type=\"revolute\">\n    <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 -0.2\" />\n    <parent link=\"RL_thigh\" />\n    <child\
+      \ link=\"RL_calf\" />\n    <axis xyz=\"0 1 0\" />\n    <dynamics damping=\"\
+      0.01\" friction=\"0.2\" />\n    <limit effort=\"33.5\" lower=\"-2.69653369433\"\
+      \ upper=\"-0.916297857297\" velocity=\"21\" />\n  </joint>\n  <link name=\"\
+      RL_calf\">\n    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n   \
+      \   <geometry>\n        <mesh filename=\"package://a1_vx300_description/vendor/a1/meshes/calf.dae\"\
+      \ scale=\"1 1 1\" />\n      </geometry>\n      <material name=\"orange\" />\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"0 1.57079632679 0\" xyz=\"\
+      0 0 -0.1\" />\n      <geometry>\n        <box size=\"0.2 0.016 0.016\" />\n\
+      \      </geometry>\n    </collision>\n    <inertial>\n      <origin rpy=\"0\
+      \ 0 0\" xyz=\"0.006435 0.0 -0.107388\" />\n      <mass value=\"0.166\" />\n\
+      \      <inertia ixx=\"0.002997972\" ixy=\"0.0\" ixz=\"-0.000141163\" iyy=\"\
+      0.003014022\" iyz=\"0.0\" izz=\"3.2426e-05\" />\n    </inertial>\n  </link>\n\
+      \  <joint name=\"RL_foot_fixed\" type=\"fixed\">\n    <origin rpy=\"0 0 0\"\
+      \ xyz=\"0 0 -0.2\" />\n    <parent link=\"RL_calf\" />\n    <child link=\"RL_foot\"\
+      \ />\n  </joint>\n  <link name=\"RL_foot\">\n    <visual>\n      <origin rpy=\"\
+      0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <sphere radius=\"0.01\"\
+      \ />\n      </geometry>\n      <material name=\"orange\" />\n    </visual>\n\
+      \    <collision>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n\
+      \        <sphere radius=\"0.02\" />\n      </geometry>\n    </collision>\n \
+      \   <inertial>\n      <mass value=\"0.06\" />\n      <inertia ixx=\"9.6e-06\"\
+      \ ixy=\"0.0\" ixz=\"0.0\" iyy=\"9.6e-06\" iyz=\"0.0\" izz=\"9.6e-06\" />\n \
+      \   </inertial>\n  </link>\n  <material name=\"interbotix_black\">\n    <texture\
+      \ filename=\"package://a1_vx300_description/vendor/vx300/meshes/interbotix_black.png\"\
+      \ />\n  </material>\n  <link name=\"arm_base_link\">\n    <visual>\n      <origin\
+      \ rpy=\"0 0 1.5707963267948966\" xyz=\"0 0 0\" />\n      <geometry>\n      \
+      \  <mesh filename=\"package://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_1_base.stl\"\
+      \ scale=\"0.001 0.001 0.001\" />\n      </geometry>\n      <material name=\"\
+      interbotix_black\" />\n    </visual>\n    <inertial>\n      <origin rpy=\"0\
+      \ 0 1.5707963267948966\" xyz=\"-0.0534774000 -0.0005625750 0.0205961000\" />\n\
+      \      <mass value=\"0.2422585\" />\n      <inertia ixx=\"0.001506\" ixy=\"\
+      1.17825e-05\" ixz=\"9.6275e-07\" iyy=\"0.000425\" iyz=\"-2.10375e-05\" izz=\"\
+      0.0017905\" />\n    </inertial>\n  </link>\n  <joint name=\"waist\" type=\"\
+      revolute\">\n    <axis xyz=\"0 0 1\" />\n    <limit effort=\"10\" lower=\"-3.141582653589793\"\
+      \ upper=\"3.141582653589793\" velocity=\"3.141592653589793\" />\n    <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0.079\" />\n    <parent link=\"arm_base_link\" />\n\
+      \    <child link=\"shoulder_link\" />\n    <dynamics friction=\"0.1\" />\n \
+      \ </joint>\n  <link name=\"shoulder_link\">\n    <visual>\n      <origin rpy=\"\
+      0 0 1.5707963267948966\" xyz=\"0 0 -0.003\" />\n      <geometry>\n        <mesh\
+      \ filename=\"package://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_2_shoulder.stl\"\
+      \ scale=\"0.001 0.001 0.001\" />\n      </geometry>\n      <material name=\"\
+      interbotix_black\" />\n    </visual>\n    <inertial>\n      <origin rpy=\"0\
+      \ 0 1.5707963267948966\" xyz=\"0.0002592330 -0.0000033552 0.0116129000\" />\n\
+      \      <mass value=\"0.1996535\" />\n      <inertia ixx=\"0.0002347\" ixy=\"\
+      -2.5e-10\" ixz=\"-4.775e-09\" iyy=\"0.0002845\" iyz=\"1.4892e-06\" izz=\"0.00030025\"\
+      \ />\n    </inertial>\n  </link>\n  <joint name=\"shoulder\" type=\"revolute\"\
+      >\n    <axis xyz=\"0 1 0\" />\n    <limit effort=\"20\" lower=\"-1.8500490071139892\"\
+      \ upper=\"1.2566370614359172\" velocity=\"3.141592653589793\" />\n    <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0.04805\" />\n    <parent link=\"shoulder_link\" />\n\
+      \    <child link=\"upper_arm_link\" />\n    <dynamics friction=\"0.1\" />\n\
+      \  </joint>\n  <link name=\"upper_arm_link\">\n    <visual>\n      <origin rpy=\"\
+      0 0 1.5707963267948966\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"\
+      package://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_3_upper_arm.stl\"\
+      \ scale=\"0.001 0.001 0.001\" />\n      </geometry>\n      <material name=\"\
+      interbotix_black\" />\n    </visual>\n    <inertial>\n      <origin rpy=\"0\
+      \ 0 1.5707963267948966\" xyz=\"0.0206949000 0.0000000004 0.2264590000\" />\n\
+      \      <mass value=\"0.198148\" />\n      <inertia ixx=\"0.00223125\" ixy=\"\
+      0.0\" ixz=\"0.0\" iyy=\"0.00223425\" iyz=\"0.00030025\" izz=\"0.000233925\"\
+      \ />\n    </inertial>\n  </link>\n  <joint name=\"elbow\" type=\"revolute\"\
+      >\n    <axis xyz=\"0 1 0\" />\n    <limit effort=\"15\" lower=\"-1.7627825445142729\"\
+      \ upper=\"1.6057029118347832\" velocity=\"3.141592653589793\" />\n    <origin\
+      \ rpy=\"0 0 0\" xyz=\"0.05955 0 0.3\" />\n    <parent link=\"upper_arm_link\"\
+      \ />\n    <child link=\"forearm_link\" />\n    <dynamics friction=\"0.1\" />\n\
+      \  </joint>\n  <link name=\"forearm_link\">\n    <visual>\n      <origin rpy=\"\
+      0 0 1.5707963267948966\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"\
+      package://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_4_forearm.stl\"\
+      \ scale=\"0.001 0.001 0.001\" />\n      </geometry>\n      <material name=\"\
+      interbotix_black\" />\n    </visual>\n    <inertial>\n      <origin rpy=\"0\
+      \ 0 1.5707963267948966\" xyz=\"0.1812650000 -0.0002065037 0.0000000000\" />\n\
+      \      <mass value=\"0.13616475\" />\n      <inertia ixx=\"0.00136175\" ixy=\"\
+      -2.995e-06\" ixz=\"0.0\" iyy=\"5.6675e-05\" iyz=\"0.0\" izz=\"0.0013935\" />\n\
+      \    </inertial>\n  </link>\n  <joint name=\"wrist_angle\" type=\"revolute\"\
+      >\n    <axis xyz=\"0 1 0\" />\n    <limit effort=\"5\" lower=\"-1.8675022996339325\"\
+      \ upper=\"2.234021442552742\" velocity=\"3.141592653589793\" />\n    <origin\
+      \ rpy=\"0 0 0\" xyz=\"0.3 0 0\" />\n    <parent link=\"forearm_link\" />\n \
+      \   <child link=\"wrist_link\" />\n    <dynamics friction=\"0.1\" />\n  </joint>\n\
+      \  <link name=\"wrist_link\">\n    <visual>\n      <origin rpy=\"0 0 1.5707963267948966\"\
+      \ xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"package://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_5_wrist.stl\"\
+      \ scale=\"0.001 0.001 0.001\" />\n      </geometry>\n      <material name=\"\
+      interbotix_black\" />\n    </visual>\n    <inertial>\n      <origin rpy=\"0\
+      \ 0 1.5707963267948966\" xyz=\"0.0467430000 -0.0000076652 0.0105650000\" />\n\
+      \      <mass value=\"0.02884875\" />\n      <inertia ixx=\"1.15775e-05\" ixy=\"\
+      4.875e-09\" ixz=\"5.75e-10\" iyy=\"1.1285e-05\" iyz=\"1.05005e-06\" izz=\"1.3175e-05\"\
+      \ />\n    </inertial>\n  </link>\n  <joint name=\"wrist_rotate\" type=\"revolute\"\
+      >\n    <axis xyz=\"1 0 0\" />\n    <limit effort=\"1\" lower=\"-3.141582653589793\"\
+      \ upper=\"3.141582653589793\" velocity=\"3.141592653589793\" />\n    <origin\
+      \ rpy=\"0 0 0\" xyz=\"0.069744 0 0\" />\n    <parent link=\"wrist_link\" />\n\
+      \    <child link=\"gripper_link\" />\n    <dynamics friction=\"0.1\" />\n  </joint>\n\
+      \  <link name=\"gripper_link\">\n    <visual>\n      <origin rpy=\"0 0 1.5707963267948966\"\
+      \ xyz=\"-0.02 0 0\" />\n      <geometry>\n        <mesh filename=\"package://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_6_gripper.stl\"\
+      \ scale=\"0.001 0.001 0.001\" />\n      </geometry>\n      <material name=\"\
+      interbotix_black\" />\n    </visual>\n    <inertial>\n      <origin rpy=\"0\
+      \ 0 1.5707963267948966\" xyz=\"0.0230010000 0.0000000000 0.0115230000\" />\n\
+      \      <mass value=\"0.0244165\" />\n      <inertia ixx=\"8.17e-06\" ixy=\"\
+      0.0\" ixz=\"0.0\" iyy=\"6.09e-06\" iyz=\"6.9625e-08\" izz=\"5.2975e-06\" />\n\
+      \    </inertial>\n  </link>\n  <joint name=\"ee_arm\" type=\"fixed\">\n    <axis\
+      \ xyz=\"1 0 0\" />\n    <origin rpy=\"0 0 0\" xyz=\"0.042825 0 0\" />\n    <parent\
+      \ link=\"gripper_link\" />\n    <child link=\"ee_arm_link\" />\n  </joint>\n\
+      \  <link name=\"ee_arm_link\">\n    <inertial>\n      <mass value=\"0.00025\"\
+      \ />\n      <inertia ixx=\"2.5e-05\" ixy=\"0.0\" ixz=\"0.0\" iyy=\"2.5e-05\"\
+      \ iyz=\"0.0\" izz=\"2.5e-05\" />\n    </inertial>\n  </link>\n  <joint name=\"\
+      gripper\" type=\"revolute\">\n    <axis xyz=\"1 0 0\" />\n    <limit effort=\"\
+      1\" velocity=\"3.141592653589793\" lower=\"-3.14159265\" upper=\"3.14159265\"\
+      \ />\n    <origin rpy=\"0 0 0\" xyz=\"0.005675 0 0\" />\n    <parent link=\"\
+      ee_arm_link\" />\n    <child link=\"gripper_prop_link\" />\n    <dynamics friction=\"\
+      0.1\" />\n  </joint>\n  <link name=\"gripper_prop_link\">\n    <visual>\n  \
+      \    <origin rpy=\"0 0 1.5707963267948966\" xyz=\"-0.0685 0 0\" />\n      <geometry>\n\
+      \        <mesh filename=\"package://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_7_gripper_prop.stl\"\
+      \ scale=\"0.001 0.001 0.001\" />\n      </geometry>\n      <material name=\"\
+      interbotix_black\" />\n    </visual>\n    <inertial>\n      <origin rpy=\"0\
+      \ 0 1.5707963267948966\" xyz=\"0.0023780000 0.0000000285 0.0000000000\" />\n\
+      \      <mass value=\"0.00200225\" />\n      <inertia ixx=\"5.0965e-07\" ixy=\"\
+      0.0\" ixz=\"1.63975e-07\" iyy=\"1.074475e-06\" iyz=\"0.0\" izz=\"5.949e-07\"\
+      \ />\n    </inertial>\n  </link>\n  <joint name=\"gripper_bar\" type=\"fixed\"\
+      >\n    <axis xyz=\"1 0 0\" />\n    <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n\
+      \    <parent link=\"ee_arm_link\" />\n    <child link=\"gripper_bar_link\" />\n\
+      \  </joint>\n  <link name=\"gripper_bar_link\">\n    <visual>\n      <origin\
+      \ rpy=\"0 0 1.5707963267948966\" xyz=\"-0.063 0 0\" />\n      <geometry>\n \
+      \       <mesh filename=\"package://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_8_gripper_bar.stl\"\
+      \ scale=\"0.001 0.001 0.001\" />\n      </geometry>\n      <material name=\"\
+      interbotix_black\" />\n    </visual>\n    <inertial>\n      <origin rpy=\"0\
+      \ 0 1.5707963267948966\" xyz=\"0.0067940000 -0.0000004272 -0.0007760000\" />\n\
+      \      <mass value=\"0.0377465\" />\n      <inertia ixx=\"1.97375e-05\" ixy=\"\
+      -3e-10\" ixz=\"3.3525e-08\" iyy=\"8.2075e-05\" iyz=\"4.36625e-07\" izz=\"7.7375e-05\"\
+      \ />\n    </inertial>\n  </link>\n  <joint name=\"ee_bar\" type=\"fixed\">\n\
+      \    <axis xyz=\"1 0 0\" />\n    <origin rpy=\"0 0 0\" xyz=\"0.025875 0 0\"\
+      \ />\n    <parent link=\"gripper_bar_link\" />\n    <child link=\"fingers_link\"\
+      \ />\n  </joint>\n  <link name=\"fingers_link\">\n    <inertial>\n      <mass\
+      \ value=\"0.00025\" />\n      <inertia ixx=\"2.5e-05\" ixy=\"0.0\" ixz=\"0.0\"\
+      \ iyy=\"2.5e-05\" iyz=\"0.0\" izz=\"2.5e-05\" />\n    </inertial>\n  </link>\n\
+      \  <joint name=\"left_finger\" type=\"prismatic\">\n    <axis xyz=\"0 1 0\"\
+      \ />\n    <limit effort=\"5\" lower=\"0.021\" upper=\"0.057\" velocity=\"1\"\
+      \ />\n    <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n    <parent link=\"fingers_link\"\
+      \ />\n    <child link=\"left_finger_link\" />\n    <dynamics friction=\"0.1\"\
+      \ />\n  </joint>\n  <link name=\"left_finger_link\">\n    <visual>\n      <origin\
+      \ rpy=\"1.5707963267948966 -3.141592653589793 1.5707963267948966\" xyz=\"-0.0404\
+      \ -0.0575 0\" />\n      <geometry>\n        <mesh filename=\"package://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_9_gripper_finger.stl\"\
+      \ scale=\"0.001 0.001 0.001\" />\n      </geometry>\n      <material name=\"\
+      interbotix_black\" />\n    </visual>\n    <inertial>\n      <origin rpy=\"3.141592653589793\
+      \ 3.141592653589793 1.5707963267948966\" xyz=\"0.0173440000 -0.0060692000 0.0000000000\"\
+      \ />\n      <mass value=\"0.008699\" />\n      <inertia ixx=\"6.0825e-06\" ixy=\"\
+      -6.001e-07\" ixz=\"0.0\" iyy=\"3.1375e-06\" iyz=\"0.0\" izz=\"3.5425e-06\" />\n\
+      \    </inertial>\n  </link>\n  <joint name=\"right_finger\" type=\"prismatic\"\
+      >\n    <axis xyz=\"0 1 0\" />\n    <limit effort=\"5\" lower=\"-0.057\" upper=\"\
+      -0.021\" velocity=\"1\" />\n    <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n   \
+      \ <parent link=\"fingers_link\" />\n    <child link=\"right_finger_link\" />\n\
+      \    <dynamics friction=\"0.1\" />\n  </joint>\n  <link name=\"right_finger_link\"\
+      >\n    <visual>\n      <origin rpy=\"-1.5707963267948966 3.141592653589793 -1.5707963267948966\"\
+      \ xyz=\"-0.0404 0.0575 0 \" />\n      <geometry>\n        <mesh filename=\"\
+      package://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_9_gripper_finger.stl\"\
+      \ scale=\"0.001 0.001 0.001\" />\n      </geometry>\n      <material name=\"\
+      interbotix_black\" />\n    </visual>\n    <inertial>\n      <origin rpy=\"0\
+      \ 3.141592653589793 1.5707963267948966\" xyz=\"0.0173440000 0.0060692000  0.0000000000\"\
+      \ />\n      <mass value=\"0.008699\" />\n      <inertia ixx=\"6.0825e-06\" ixy=\"\
+      6.00025e-07\" ixz=\"0.0\" iyy=\"3.1375e-06\" iyz=\"0.0\" izz=\"3.5425e-06\"\
+      \ />\n    </inertial>\n  </link>\n  <joint name=\"ee_gripper\" type=\"fixed\"\
+      >\n    <axis xyz=\"1 0 0\" />\n    <origin rpy=\"0 0 0\" xyz=\"0.0385 0 0\"\
+      \ />\n    <parent link=\"fingers_link\" />\n    <child link=\"ee_gripper_link\"\
+      \ />\n  </joint>\n  <link name=\"ee_gripper_link\">\n    <inertial>\n      <mass\
+      \ value=\"0.00025\" />\n      <inertia ixx=\"2.5e-05\" ixy=\"0.0\" ixz=\"0.0\"\
+      \ iyy=\"2.5e-05\" iyz=\"0.0\" izz=\"2.5e-05\" />\n    </inertial>\n  </link>\n\
+      \  <joint name=\"arm_mount_joint\" type=\"fixed\">\n    <origin xyz=\"0.02 0\
+      \ 0.057\" rpy=\"0 0 0\" />\n    <parent link=\"base\" />\n    <child link=\"\
+      arm_base_link\" />\n  </joint>\n  <link name=\"d435_camera_link\">\n    <inertial>\n\
+      \      <mass value=\"0.072\" />\n      <origin xyz=\"0 0 0\" rpy=\"0 0 0\" />\n\
+      \      <inertia ixx=\"0.003881243\" ixy=\"0\" ixz=\"0\" iyy=\"0.000498940\"\
+      \ iyz=\"0\" izz=\"0.003879257\" />\n    </inertial>\n    <visual>\n      <origin\
+      \ xyz=\"0.0106 0 0\" rpy=\"1.5707963 0 1.5707963\" />\n      <geometry>\n  \
+      \      <mesh filename=\"package://a1_vx300_description/vendor/d435i/meshes/d435.dae\"\
+      \ scale=\"1 1 1\" />\n      </geometry>\n    </visual>\n  </link>\n  <joint\
+      \ name=\"d435_mount_joint\" type=\"fixed\">\n    <origin xyz=\"0.0 0.0 0.05\"\
+      \ rpy=\"0 0 0\" />\n    <parent link=\"ee_arm_link\" />\n    <child link=\"\
+      d435_camera_link\" />\n  </joint>\n  <joint name=\"d435_color_optical_joint\"\
+      \ type=\"fixed\">\n    <origin xyz=\"0 0 0\" rpy=\"-1.5707963 0 -1.5707963\"\
+      \ />\n    <parent link=\"d435_camera_link\" />\n    <child link=\"d435_color_optical_frame\"\
+      \ />\n  </joint>\n  <link name=\"d435_color_optical_frame\" />\n  <gazebo reference=\"\
+      d435_camera_link\">\n    <sensor name=\"d435_depth\" type=\"depth\">\n     \
+      \ <always_on>true</always_on>\n      <update_rate>30</update_rate>\n      <camera>\n\
+      \        <horizontal_fov>1.211</horizontal_fov>\n        <image>\n         \
+      \ <width>640</width>\n          <height>480</height>\n          <format>R8G8B8</format>\n\
+      \        </image>\n        <clip>\n          <near>0.2</near>\n          <far>5.0</far>\n\
+      \        </clip>\n      </camera>\n      <plugin name=\"d435_ros\" filename=\"\
+      libgazebo_ros_camera.so\">\n        <ros>\n          <namespace>/robot1</namespace>\n\
+      \        </ros>\n        <camera_name>camera</camera_name>\n        <frame_name>robot1/d435_color_optical_frame</frame_name>\n\
+      \        <min_depth>0.2</min_depth>\n        <max_depth>5.0</max_depth>\n  \
+      \    </plugin>\n    </sensor>\n  </gazebo>\n  <link name=\"mid360_base_link\"\
+      >\n    <inertial>\n      <mass value=\"0.265\" />\n      <origin xyz=\"0 0 0.030\"\
+      \ rpy=\"0 0 0\" />\n      <inertia ixx=\"0.00010\" ixy=\"0\" ixz=\"0\" iyy=\"\
+      0.00010\" iyz=\"0\" izz=\"0.00010\" />\n    </inertial>\n    <visual>\n    \
+      \  <geometry>\n        <mesh filename=\"package://livox_laser_simulation/meshes/livox_mid360_gazebo.dae\"\
+      \ />\n      </geometry>\n    </visual>\n  </link>\n  <joint name=\"mid360_mount_joint\"\
+      \ type=\"fixed\">\n    <origin xyz=\"-0.10 0 0.20\" rpy=\"0 0.785 0\" />\n \
+      \   <parent link=\"base\" />\n    <child link=\"mid360_base_link\" />\n  </joint>\n\
+      \  <joint name=\"mid360_scan_joint\" type=\"fixed\">\n    <origin xyz=\"-0.012\
+      \ 0 0.047\" rpy=\"0 0 0\" />\n    <parent link=\"mid360_base_link\" />\n   \
+      \ <child link=\"livox_frame\" />\n  </joint>\n  <link name=\"livox_frame\">\n\
+      \    <inertial>\n      <mass value=\"0.001\" />\n      <origin xyz=\"0 0 0\"\
+      \ rpy=\"0 0 0\" />\n      <inertia ixx=\"1e-7\" ixy=\"0\" ixz=\"0\" iyy=\"1e-7\"\
+      \ iyz=\"0\" izz=\"1e-7\" />\n    </inertial>\n  </link>\n  <joint name=\"mid360_imu_joint\"\
+      \ type=\"fixed\">\n    <origin xyz=\"0.011 0.02329 -0.04412\" rpy=\"0 0 0\"\
+      \ />\n    <parent link=\"livox_frame\" />\n    <child link=\"livox_imu_frame\"\
+      \ />\n  </joint>\n  <link name=\"livox_imu_frame\">\n    <inertial>\n      <mass\
+      \ value=\"0.001\" />\n      <origin xyz=\"0 0 0\" rpy=\"0 0 0\" />\n      <inertia\
+      \ ixx=\"1e-7\" ixy=\"0\" ixz=\"0\" iyy=\"1e-7\" iyz=\"0\" izz=\"1e-7\" />\n\
+      \    </inertial>\n  </link>\n  <gazebo reference=\"livox_frame\">\n    <sensor\
+      \ name=\"livox_lidar\" type=\"ray\">\n      <pose>0 0 0 0 0 0</pose>\n     \
+      \ <always_on>true</always_on>\n      <visualize>false</visualize>\n      <update_rate>200</update_rate>\n\
+      \      <ray>\n        <scan>\n          <horizontal>\n            <samples>1</samples>\n\
+      \            <resolution>1</resolution>\n            <min_angle>0</min_angle>\n\
+      \            <max_angle>0</max_angle>\n          </horizontal>\n        </scan>\n\
+      \        <range>\n          <min>0.1</min>\n          <max>70.0</max>\n    \
+      \      <resolution>0.002</resolution>\n        </range>\n        <noise>\n \
+      \         <type>gaussian</type>\n          <mean>0.0</mean>\n          <stddev>0.0</stddev>\n\
+      \        </noise>\n      </ray>\n      <plugin name=\"gazebo_ros_lidar\" filename=\"\
+      liblivox_laser_simulation.so\">\n        <ray>\n          <scan>\n         \
+      \   <horizontal>\n              <samples>1</samples>\n              <resolution>1</resolution>\n\
+      \              <min_angle>0</min_angle>\n              <max_angle>0</max_angle>\n\
+      \            </horizontal>\n          </scan>\n          <range>\n         \
+      \   <min>0.1</min>\n            <max>70.0</max>\n            <resolution>0.002</resolution>\n\
+      \          </range>\n          <noise>\n            <type>gaussian</type>\n\
+      \            <mean>0.0</mean>\n            <stddev>0.0</stddev>\n          </noise>\n\
+      \        </ray>\n        <ros>\n          <namespace>/robot1</namespace>\n \
+      \         <remapping>~/out:=livox/lidar</remapping>\n        </ros>\n      \
+      \  <frame_name>robot1/livox_frame</frame_name>\n        <point_rate>200000</point_rate>\n\
+      \        <publish_rate>10</publish_rate>\n        <downsample>1</downsample>\n\
+      \        <noise_stddev>0.02</noise_stddev>\n        <csv_file_name>package://livox_laser_simulation/scan_mode/mid360.csv</csv_file_name>\n\
+      \      </plugin>\n    </sensor>\n  </gazebo>\n  <gazebo reference=\"livox_imu_frame\"\
+      >\n    <sensor name=\"livox_imu\" type=\"imu\">\n      <always_on>true</always_on>\n\
+      \      <update_rate>200</update_rate>\n      <plugin name=\"livox_imu_ros\"\
+      \ filename=\"libgazebo_ros_imu_sensor.so\">\n        <ros>\n          <namespace>/robot1</namespace>\n\
+      \          <remapping>~/out:=livox/imu</remapping>\n        </ros>\n       \
+      \ <frame_name>robot1/livox_imu_frame</frame_name>\n        <initial_orientation_as_reference>false</initial_orientation_as_reference>\n\
+      \      </plugin>\n    </sensor>\n  </gazebo>\n  <gazebo reference=\"imu_link\"\
+      >\n    <sensor name=\"base_imu\" type=\"imu\">\n      <always_on>true</always_on>\n\
+      \      <update_rate>200</update_rate>\n      <plugin name=\"imu_ros\" filename=\"\
+      libgazebo_ros_imu_sensor.so\">\n        <ros>\n          <namespace>/robot1</namespace>\n\
+      \          <remapping>~/out:=imu/data</remapping>\n        </ros>\n        <frame_name>robot1/imu_link</frame_name>\n\
+      \        <initial_orientation_as_reference>false</initial_orientation_as_reference>\n\
+      \      </plugin>\n    </sensor>\n  </gazebo>\n  <gazebo reference=\"FL_foot\"\
+      >\n    <mu1>0.6</mu1>\n    <mu2>0.6</mu2>\n    <kp>1e6</kp>\n    <kd>1.0</kd>\n\
+      \  </gazebo>\n  <gazebo reference=\"FR_foot\">\n    <mu1>0.6</mu1>\n    <mu2>0.6</mu2>\n\
+      \    <kp>1e6</kp>\n    <kd>1.0</kd>\n  </gazebo>\n  <gazebo reference=\"RL_foot\"\
+      >\n    <mu1>0.6</mu1>\n    <mu2>0.6</mu2>\n    <kp>1e6</kp>\n    <kd>1.0</kd>\n\
+      \  </gazebo>\n  <gazebo reference=\"RR_foot\">\n    <mu1>0.6</mu1>\n    <mu2>0.6</mu2>\n\
+      \    <kp>1e6</kp>\n    <kd>1.0</kd>\n  </gazebo>\n  <gazebo>\n    <plugin name=\"\
+      ground_truth_odom\" filename=\"libgazebo_ros_p3d.so\">\n      <ros>\n      \
+      \  <namespace>/robot1</namespace>\n        <remapping>odom:=odom_ground_truth</remapping>\n\
+      \      </ros>\n      <body_name>base</body_name>\n      <frame_name>world</frame_name>\n\
+      \      <update_rate>100</update_rate>\n      <xyz_offset>0 0 0</xyz_offset>\n\
+      \      <rpy_offset>0 0 0</rpy_offset>\n    </plugin>\n  </gazebo>\n  <gazebo>\n\
+      \    <plugin name=\"odom_world\" filename=\"libgazebo_ros_p3d.so\">\n      <ros>\n\
+      \        <namespace>/robot1</namespace>\n        <remapping>odom:=odom_world</remapping>\n\
+      \      </ros>\n      <body_name>base</body_name>\n      <frame_name>world</frame_name>\n\
+      \      <update_rate>100</update_rate>\n      <xyz_offset>0 0 0</xyz_offset>\n\
+      \      <rpy_offset>0 0 0</rpy_offset>\n    </plugin>\n  </gazebo>\n<ros2_control\
+      \ name=\"A1ViperXSystem\" type=\"system\"><hardware><plugin>gazebo_ros2_control/GazeboSystem</plugin></hardware><joint\
+      \ name=\"FL_hip_joint\"><command_interface name=\"effort\" /><state_interface\
+      \ name=\"position\" /><state_interface name=\"velocity\" /><state_interface\
+      \ name=\"effort\" /></joint><joint name=\"FL_thigh_joint\"><command_interface\
+      \ name=\"effort\" /><state_interface name=\"position\" /><state_interface name=\"\
+      velocity\" /><state_interface name=\"effort\" /></joint><joint name=\"FL_calf_joint\"\
+      ><command_interface name=\"effort\" /><state_interface name=\"position\" /><state_interface\
+      \ name=\"velocity\" /><state_interface name=\"effort\" /></joint><joint name=\"\
+      FR_hip_joint\"><command_interface name=\"effort\" /><state_interface name=\"\
+      position\" /><state_interface name=\"velocity\" /><state_interface name=\"effort\"\
+      \ /></joint><joint name=\"FR_thigh_joint\"><command_interface name=\"effort\"\
+      \ /><state_interface name=\"position\" /><state_interface name=\"velocity\"\
+      \ /><state_interface name=\"effort\" /></joint><joint name=\"FR_calf_joint\"\
+      ><command_interface name=\"effort\" /><state_interface name=\"position\" /><state_interface\
+      \ name=\"velocity\" /><state_interface name=\"effort\" /></joint><joint name=\"\
+      RL_hip_joint\"><command_interface name=\"effort\" /><state_interface name=\"\
+      position\" /><state_interface name=\"velocity\" /><state_interface name=\"effort\"\
+      \ /></joint><joint name=\"RL_thigh_joint\"><command_interface name=\"effort\"\
+      \ /><state_interface name=\"position\" /><state_interface name=\"velocity\"\
+      \ /><state_interface name=\"effort\" /></joint><joint name=\"RL_calf_joint\"\
+      ><command_interface name=\"effort\" /><state_interface name=\"position\" /><state_interface\
+      \ name=\"velocity\" /><state_interface name=\"effort\" /></joint><joint name=\"\
+      RR_hip_joint\"><command_interface name=\"effort\" /><state_interface name=\"\
+      position\" /><state_interface name=\"velocity\" /><state_interface name=\"effort\"\
+      \ /></joint><joint name=\"RR_thigh_joint\"><command_interface name=\"effort\"\
+      \ /><state_interface name=\"position\" /><state_interface name=\"velocity\"\
+      \ /><state_interface name=\"effort\" /></joint><joint name=\"RR_calf_joint\"\
+      ><command_interface name=\"effort\" /><state_interface name=\"position\" /><state_interface\
+      \ name=\"velocity\" /><state_interface name=\"effort\" /></joint><joint name=\"\
+      waist\"><command_interface name=\"position\" /><state_interface name=\"position\"\
+      \ /><state_interface name=\"velocity\" /></joint><joint name=\"shoulder\"><command_interface\
+      \ name=\"position\" /><state_interface name=\"position\" /><state_interface\
+      \ name=\"velocity\" /></joint><joint name=\"elbow\"><command_interface name=\"\
+      position\" /><state_interface name=\"position\" /><state_interface name=\"velocity\"\
+      \ /></joint><joint name=\"wrist_angle\"><command_interface name=\"position\"\
+      \ /><state_interface name=\"position\" /><state_interface name=\"velocity\"\
+      \ /></joint><joint name=\"wrist_rotate\"><command_interface name=\"position\"\
+      \ /><state_interface name=\"position\" /><state_interface name=\"velocity\"\
+      \ /></joint><joint name=\"gripper\"><command_interface name=\"position\" /><state_interface\
+      \ name=\"position\" /><state_interface name=\"velocity\" /></joint><joint name=\"\
+      left_finger\"><command_interface name=\"position\" /><state_interface name=\"\
+      position\" /><state_interface name=\"velocity\" /></joint><joint name=\"right_finger\"\
+      ><command_interface name=\"position\" /><state_interface name=\"position\" /><state_interface\
+      \ name=\"velocity\" /></joint></ros2_control><gazebo><plugin name=\"gazebo_ros2_control\"\
+      \ filename=\"libgazebo_ros2_control.so\"><parameters>/home/spwl/week3/exp6/logs/20261028-2007-m3-s1/models/a1_vx300_1.controllers.yaml</parameters><ros><namespace>/robot1</namespace></ros></plugin></gazebo></robot>"
+    frame_prefix: robot1/
+    use_sim_time: true

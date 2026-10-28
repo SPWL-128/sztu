@@ -92,7 +92,20 @@ bash /home/spwl/week3/exp6/scripts/acceptance/m2_2_locomotion.sh
 - 可视化：Gazebo 用 `gui:=true`；RViz 用 `rviz2 -d config/exp6_m2.rviz`（robot1；F2/F3 先把配置里的 `/robot1` 替换）；完整终端步骤见 `验收步骤.md`；
 - 每次启动前 `scripts/stop_all.sh` + 清理 `/dev/shm/fastrtps_*`（脚本已做）。
 
-## 8. 诊断
+## 8. M3 视觉 6D（flat world + 固定识别站位）
+
+- 入口：`ros2 launch exp6_bringup exp6_m3.launch.py gui:=true robot:=robot1 run_id:=manual-m3`；
+- 场景：`worlds/exp6_flat.world` + 只 spawn F1 家具（`bringup.yaml: m3.layout_floors`）；robot1 的 spawn 来自 `config/perception.yaml: scene.spawn`，稳定后落在 `scene.stance` 附近（启动滑移见 `docs/07-issues.md` M3-1）；
+- 臂：出生即识别姿态 `startup_pose_m3.json` + `arm_hold [0,-0.40,0.40,0,0,0]`；相机在工具法兰上方，世界高约 0.93 m、前伸 0.37 m；
+- 检测后端：`config/perception.yaml: detector.backend`（`yolo_obb` 默认，`color_obb` 备用）；可用 launch 参数 `backend:=color_obb` 临时覆盖；
+- 权重：`weights/exp6_yolo_obb.pt`（`weights/train_report.json` 记录 mAP/延迟/SHA256）；缺失时用 `backend:=color_obb`；
+- 观察：`ros2 run rqt_image_view rqt_image_view /robot1/perception/debug_image`；
+- 接口演示：`ros2 service call /robot1/perception/detect_once exp6_interfaces/srv/DetectBlocks "{color_filter: ''}"`；
+- 验收：`bash scripts/acceptance/m3_perception.sh`（3 站位 × 3 方块 + 稳定性 + 服务延迟）；
+- 数据集：`bash scripts/dev/collect_perception_dataset.sh`；训练：`tools/train_yolo_obb.py`；
+- 不支持：走路状态下识别（M3 是静态站位）、`map` 系输出（无定位栈时只有 `robotN/base`）。
+
+## 9. 诊断
 
 - 控制频率：`/clock` 1000 Hz（`config/gazebo.yaml`），`controller_manager` 1000 Hz；`gazebo_ros2_control` 会报 “desired 0.001 s faster than sim period 0.002 s”，实际按 500 Hz 物理更新；
 - 控制器状态：`/robotN/unitree_guide/state`（10 Hz JSON：`fsm/est_z/roll/pitch/yaw/height_guard`）；

@@ -69,16 +69,39 @@
 | `/robotN/navigation/navigate` | action `exp6_interfaces/NavigateTo` | 导航目标 |
 | `/robotN/navigation/state` | `std_msgs/String` | 导航状态 |
 
-M3/M4 的 perception/grasp/mission/fleet 接口尚未实现；以下 5–7 节是目标契约，当前不要当作可用话题。
+M4 的 grasp/mission/fleet 接口尚未实现；第 6–7 节是目标契约，当前不要当作可用话题。第 5 节感知接口已在 M3 落地。
 
-## 5. 感知接口
+## 5. 感知接口（M3 已实现）
+
+`vision_msgs` 未安装，消息定义在 `exp6_interfaces`。
 
 | 话题/服务 | 类型 | 说明 |
 |---|---|---|
-| `/robotN/perception/detections` | `vision_msgs/Detection3DArray` | YOLO-OBB 检测 |
-| `/robotN/perception/detect_once` | service `Trigger` | 单次检测 |
-| `/robotN/perception/pose_6d` | `geometry_msgs/PoseStamped` | 方块 6D 位姿 |
-| `/robotN/perception/confidence` | `std_msgs/Float32` | 检测置信度 |
+| `/robotN/perception/detections` | `exp6_interfaces/BlockDetectionArray` | 稳定后的全部方块；`header.frame_id = robotN/base` |
+| `/robotN/perception/pose_6d` | `geometry_msgs/PoseStamped` | 单个方块位姿（最高置信度，或 `runtime.target_color` 指定） |
+| `/robotN/perception/pose_6d_map` | `geometry_msgs/PoseStamped` | 仅当 TF 存在 `map→robotN/base` 时发布 |
+| `/robotN/perception/confidence` | `std_msgs/Float32` | 对应 `pose_6d` 的置信度 |
+| `/robotN/perception/status` | `std_msgs/String` | `OK` / `DEGRADED` / `FAILED` |
+| `/robotN/perception/debug_image` | `sensor_msgs/Image` | `output.publish_debug_image` 打开时画 OBB/类别/中心 |
+| `/robotN/perception/detect_once` | service `exp6_interfaces/DetectBlocks` | 单帧同步检测；`color_filter` 为空=全部 |
+
+消息字段：
+
+```text
+BlockDetection: string block_id, string color, float32 confidence,
+                geometry_msgs/Pose pose, geometry_msgs/Vector3 size
+BlockDetectionArray: std_msgs/Header header, BlockDetection[] detections
+DetectBlocks:  req  string color_filter
+               resp bool success, string message, std_msgs/Header header,
+                    BlockDetection[] detections
+```
+
+约定：
+
+- 位姿是方块**中心**，`roll/pitch = 0`（桌面放置假设），`yaw` 归一到 `[-45°, 45°)`（立方体 90° 对称）；
+- `size` 为 0.08 m 立方体；
+- 稳定门：连续 `stable.frames` 帧位置标准差 ≤ `max_position_std`、yaw 标准差 ≤ `max_yaw_std_deg` 才发布（`config/perception.yaml`）；
+- `pose_6d`/`detections` 只发布稳定结果，`detect_once` 返回**单帧原始结果**（供 M4 按需触发）。
 
 ## 6. 抓取接口
 

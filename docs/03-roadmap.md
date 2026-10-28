@@ -74,11 +74,13 @@
 
 ## M3 视觉 6D
 
-- D435i 彩色/深度/内参；
-- YOLO-OBB 颜色/方块检测；
-- 稳定帧、深度中值、6D 位姿、置信度；
-- 沿用 `config/perception.yaml` 和 `weights/`；
-- 不接真值进感知。
+- D435i 彩色/深度/内参（`/robotN/camera/image_raw`、`/camera/depth/image_raw`、`/camera/camera_info`，实测约 30 Hz）；
+- 检测：YOLOv8n-OBB（`weights/exp6_yolo_obb.pt`，合成数据集训练）；`detector.backend: color_obb` 为同接口备用后端；
+- 位姿：OBB → ROI 深度中值 → 前表面反投影 + 半个边长回推 → yaw 取最水平棱方向；`robotN/base` 系输出；
+- 接口：`perception/detections`、`pose_6d`、`confidence`、`status`、`debug_image`、`detect_once`（见 `docs/02-interfaces.md §5`）；
+- 场景：`worlds/exp6_flat.world` + F1 家具 + robot1 固定识别站位；臂姿态 `[0,-0.40,0.40,0,0,0]`，相机在工具法兰上方；
+- 沿用 `config/perception.yaml`；训练/采集工具 `tools/train_yolo_obb.py`、`tools/capture_perception_dataset.py`；
+- 不接真值进入感知（真值只用于数据集标注与验收对照）。
 
 ## M4 抓取/放置/叠放
 
