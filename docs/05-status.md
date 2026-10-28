@@ -8,26 +8,28 @@
 
 **M3 结论**
 
-- 场景：`worlds/exp6_flat.world` + 仅 F1 家具 + robot1 固定识别站位；机械臂在出生时即为识别姿态，相机挂在工具法兰上、居中、位于夹爪轴线上方。
-- 检测：YOLOv8n-OBB（合成数据集 310 张、3 类均衡）；`color_obb` 为同接口备用后端。
-- 位姿：OBB + ROI 深度中值 + 8 cm 立方体拟合，输出 `robotN/base` 系，roll/pitch=0、yaw 90° 对称。
+- 场景：`worlds/exp6_flat.world` + 仅 F1 家具 + robot1 固定识别站位；机械臂在出生时即为识别姿态，相机挂在工具法兰 `ee_arm_link` 上、居中、位于夹爪轴线上方。
+- 检测：YOLOv8n-OBB（合成数据集 310 张、3 类均衡；mAP50 0.995 / mAP50-95 0.908 / CPU 14.9 ms）；`color_obb` 为同接口备用后端。
+- 位姿：OBB + ROI 深度 + RANSAC 拟合可见立面（法向给 yaw、面心回推半边长），输出 `robotN/base`，yaw 90° 对称。
 - 接口：`perception/detections`、`pose_6d`、`confidence`、`status`、`debug_image`、`detect_once`。
-- 实测（`color_obb` 手动验证）：三个方块位置误差 2–6 mm、yaw 正确、末端抖动 < 0.05 mm。
-- 平台问题：启动瞬态会让狗前滑 0.18–0.39 m（M3-1），已在 `scene.spawn` 做一次性补偿；M2 路径不受影响。
+- 一键验收 **PASS 46/46**：3 站位 × 3 方块，位置 ≤ 5.0 mm、yaw ≤ 0.80°、std ≤ 1.0 mm/0.27°、置信度 ≥ 0.90。
+- 冻结的识别站位/臂姿态与启动滑移问题见 `docs/HANDOFF.md §2` 和 `docs/07-issues.md` M3-1。
 
 **M3 证据**
 
-- 见 `evidence/m3_perception/<timestamp>/summary.json`（一键验收）与 `evidence/manual/m3-*/`。
+- `evidence/m3_perception/20261028-2007/summary.json`（PASS 46/46）；
+- `evidence/m3_perception/20261028-2005/`（保留的 FAIL：采样期间场景仍在漂移，促使 driver 增加稳定门）；
+- 手工验证：`evidence/manual/m3-yolo`、`m3-yaw3`、`m3-final`、`m3-final2`、`m3-far`。
 
 **步骤状态**
 
 | 步骤 | 状态 |
 |---|---|
-| 相机彩色/深度/内参 | PASS（约 30 Hz，RGB8） |
-| 场景/站位/臂姿态 | PASS |
-| 6D 位姿 | PASS（3 色，毫米级） |
-| YOLO 数据集与训练 | 已完成，指标见 `weights/train_report.json` |
-| 一键验收 | 3 站位 × 3 方块 |
+| 相机彩色/深度/内参 | PASS（`image_raw` RGB8、`depth/image_raw` 32FC1，约 30 Hz） |
+| 场景/站位/臂姿态 | PASS（`scene.spawn` / `scene.stance` / `m3.arm_hold` 已冻结） |
+| 6D 位姿 | PASS（3 站位 × 3 方块，≤5.0 mm / 0.80°） |
+| YOLO 数据集与训练 | PASS（mAP50 0.995 / mAP50-95 0.908 / 14.9 ms） |
+| 一键验收 | PASS 46/46 |
 
 **相关**
 
