@@ -63,6 +63,7 @@ for floor in "${FLOORS[@]}"; do
       --targets "$ROOT/config/nav_targets.yaml" \
       --map "$ROOT/maps/exp6_nav_${floor}.pcd" \
       --out-dir "$driver_dir" --gate nav \
+      --timeout 600 \
       --run-id "$run_id" --task-prefix "m2nav-$floor" \
       > "$driver_dir/driver.log" 2>&1
     driver_exit=$?

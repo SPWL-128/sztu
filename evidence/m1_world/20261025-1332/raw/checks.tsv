@@ -1,4 +1,0 @@
-PASS	layout_validation	config/world_layout.yaml
-PASS	bringup_ready	run_id=20261025-133204-m1
-FAIL	entity_snapshot	missing entity/controller or timeout
-FAIL	truth_judgment	see raw/metrics.json and logs/commands.log

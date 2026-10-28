@@ -1,0 +1,61 @@
+{
+  "target": "f1_bin_red",
+  "requested_pose": [
+    2.947,
+    -4.347,
+    0.8105,
+    -0.7854
+  ],
+  "commanded_pose": [
+    2.75,
+    -4.25,
+    0.8105,
+    -0.7854
+  ],
+  "command_source": "planned_pose",
+  "action_success": true,
+  "error_code": "OK",
+  "final_pose_localization": [
+    2.7128705848337913,
+    -4.214008754323729,
+    0.4221512560148737
+  ],
+  "truth_endpoint": [
+    2.649692592917372,
+    -4.277321007923747,
+    0.40628296346324894,
+    -0.11180879934697707
+  ],
+  "truth_source": "/robot1/odom_ground_truth",
+  "truth_stamp": 283.108,
+  "result_time": 8602.886995089,
+  "endpoint_xy_error_m": 0.10396159574385858,
+  "floor_z_error_m": 0.007782963463248915,
+  "expected_base_z": 0.3985,
+  "surface_z": 0.0605,
+  "planning_z": 0.8105,
+  "min_center_clearance_m": 0.6810710265843767,
+  "min_footprint_clearance_m": 0.40107102658437666,
+  "closest_obstacle_point": [
+    3.117156982421875,
+    -4.757575988769531
+  ],
+  "closest_obstacle_time": 8602.806997189,
+  "nav3d": {},
+  "nav3d_status": "navigate_goal_reached",
+  "static_samples": 10,
+  "static_xy_max_m": 0.09711992662106729,
+  "static_xy_mean_m": 0.0834286797216832,
+  "static_yaw_max_deg": 0.3473491775815586,
+  "static_status": [
+    "OK"
+  ],
+  "moving_samples": 1449,
+  "moving_xy_max_m": 0.165234108022618,
+  "moving_xy_mean_m": 0.1303044963425688,
+  "moving_yaw_max_deg": 7.176786334148016,
+  "loc_jumps_over_0_3_m": [],
+  "loc_max_jump_m": 0.0,
+  "loc_status_final": "OK",
+  "locomotion_status_final": "{\"ready\": true, \"state\": \"READY\", \"controller\": \"unitree_guide\", \"robot_id\": \"robot1\", \"reason\": \"guide_ready\"}"
+}

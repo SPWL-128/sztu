@@ -9,19 +9,16 @@ setup(
     data_files=[
         ("share/ament_index/resource_index/packages", ["resource/" + package_name]),
         ("share/" + package_name, ["package.xml"]),
-        ("share/" + package_name + "/config", glob("config/*.yaml")),
     ],
     install_requires=["setuptools"],
     zip_safe=True,
     maintainer="exp6",
     maintainer_email="exp6@example.com",
-    description="CHAMP locomotion integration for exp6 Go2+Piper",
+    description="A1 native non-RL locomotion supervisor for exp6",
     license="BSD-3-Clause",
     entry_points={
         "console_scripts": [
-            "champ_supervisor = exp6_locomotion.champ_supervisor:main",
-            "heading_hold = exp6_locomotion.heading_hold:main",
-            "champ_policy_bridge = exp6_locomotion.champ_policy_bridge:main",
+            "unitree_supervisor = exp6_locomotion.unitree_supervisor:main",
         ],
     },
 )

@@ -16,25 +16,27 @@ for f in \
   docs/README.md docs/00-charter.md docs/01-architecture.md docs/02-interfaces.md \
   docs/03-roadmap.md docs/04-world-map.md docs/05-status.md docs/06-runbook.md \
   docs/07-issues.md docs/08-verification.md docs/09-observability.md \
+  docs/HANDOFF.md 验收步骤.md \
   docs/adr/0001-single-world-namespaces.md docs/adr/0002-map-strategy.md \
   docs/adr/0003-yolo-obb-6d-pose.md docs/adr/0004-attach-grasp.md \
   docs/adr/0005-vendoring-independence.md docs/adr/0006-fleet-coordination.md \
-  docs/adr/0007-grasp-stance-from-detection.md docs/adr/0008-platform-reuse-boundary.md \
-  docs/adr/0009-observability-events.md docs/adr/0010-m6-collaboration-m9-cross-floor.md \
-  docs/adr/0011-diagnosis-first-verification.md docs/adr/0012-m1-minimal-controller-bringup.md \
+  docs/adr/0007-grasp-stance-from-detection.md \
+  docs/adr/0009-observability-events.md \
+  docs/adr/0011-diagnosis-first-verification.md \
+  docs/adr/0018-platform-reset.md \
   config/robots.yaml config/world_layout.yaml config/fleet.yaml config/mission.yaml \
   config/perception.yaml config/navigation.yaml config/localization.yaml config/logging.yaml \
   config/event_contracts.yaml config/bringup.yaml \
   scripts/env.sh scripts/start_bg.sh scripts/stop_all.sh scripts/check_isolation.sh \
   scripts/collect_env.sh scripts/acceptance/lib.sh scripts/acceptance/_template.sh \
   scripts/acceptance/m1_world.sh \
-  docs/ros2_ws.md docs/tools.md docs/notes/README.md docs/archive/README.md \
+  docs/ros2_ws.md docs/tools.md \
   docs/platform/README.md docs/assets/maps.md docs/packages/exp6_bringup.md \
   ros2_ws/vendor_manifest.yaml; do
   check_file "$f"
 done
 
-for d in docs docs/adr docs/notes docs/archive docs/assets docs/packages docs/platform \
+for d in docs docs/adr docs/assets docs/packages docs/platform \
          config worlds models maps weights ros2_ws ros2_ws/src \
          scripts scripts/acceptance tools datasets evidence logs; do
   check_dir "$d"

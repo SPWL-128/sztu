@@ -1,0 +1,246 @@
+{
+  "milestone": "m2_2_locomotion",
+  "case": "m2_2_locomotion",
+  "result": "PASS",
+  "metrics": {
+    "checks_passed": 24,
+    "checks_failed": 0,
+    "stand": {
+      "mode": "stand",
+      "samples": 1417,
+      "sim_duration_s": 30.5,
+      "start_z_m": 0.3973,
+      "end_z_m": 0.3972,
+      "dz_m": -0.0001,
+      "min_base_height_m": 0.3367,
+      "max_base_height_m": 0.3368,
+      "start_base_height_m": 0.3368,
+      "end_base_height_m": 0.3367,
+      "forward_m": 0.0009,
+      "lateral_m": 0.0004,
+      "mean_forward_speed_mps": 0.0,
+      "max_abs_roll_deg": 0.04,
+      "max_abs_pitch_deg": 0.397,
+      "max_abs_calf_rad": 1.3243,
+      "max_abs_calf_effort_nm": 7.328,
+      "yaw_change_rad": 0.0012,
+      "yaw_rate_mean_radps": 0.0,
+      "height_guard_events": 0,
+      "est_z_min": 0.3168,
+      "est_z_max": 0.3169,
+      "surface_z_m": 0.0605,
+      "commanded_speed_mps": 0.0,
+      "commanded_yaw_rate_radps": 0.0,
+      "result": "PASS",
+      "robot": "robot1",
+      "git_commit": "37c4d54"
+    },
+    "walk": {
+      "mode": "walk",
+      "samples": 493,
+      "sim_duration_s": 10.5,
+      "start_z_m": 0.3972,
+      "end_z_m": 0.4036,
+      "dz_m": 0.0064,
+      "min_base_height_m": 0.3367,
+      "max_base_height_m": 0.3435,
+      "start_base_height_m": 0.3367,
+      "end_base_height_m": 0.3431,
+      "forward_m": 2.1116,
+      "lateral_m": 0.007,
+      "mean_forward_speed_mps": 0.2011,
+      "max_abs_roll_deg": 3.294,
+      "max_abs_pitch_deg": 0.6,
+      "max_abs_calf_rad": 1.8729,
+      "max_abs_calf_effort_nm": 14.471,
+      "yaw_change_rad": 0.0048,
+      "yaw_rate_mean_radps": 0.0005,
+      "height_guard_events": 0,
+      "est_z_min": 0.3168,
+      "est_z_max": 0.324,
+      "surface_z_m": 0.0605,
+      "commanded_speed_mps": 0.2,
+      "commanded_yaw_rate_radps": 0.0,
+      "result": "PASS",
+      "robot": "robot1",
+      "git_commit": "37c4d54"
+    },
+    "turn": {
+      "mode": "turn",
+      "samples": 258,
+      "sim_duration_s": 5.5,
+      "start_z_m": 0.4007,
+      "end_z_m": 0.4025,
+      "dz_m": 0.0018,
+      "min_base_height_m": 0.3383,
+      "max_base_height_m": 0.343,
+      "start_base_height_m": 0.3402,
+      "end_base_height_m": 0.342,
+      "forward_m": -0.005,
+      "lateral_m": -0.0063,
+      "mean_forward_speed_mps": -0.0009,
+      "max_abs_roll_deg": 3.165,
+      "max_abs_pitch_deg": 0.933,
+      "max_abs_calf_rad": 1.9511,
+      "max_abs_calf_effort_nm": 15.495,
+      "yaw_change_rad": 0.9116,
+      "yaw_rate_mean_radps": 0.1657,
+      "height_guard_events": 0,
+      "est_z_min": 0.3189,
+      "est_z_max": 0.3228,
+      "surface_z_m": 0.0605,
+      "commanded_speed_mps": 0.0,
+      "commanded_yaw_rate_radps": 0.2,
+      "result": "PASS",
+      "robot": "robot1",
+      "git_commit": "37c4d54"
+    }
+  },
+  "checks": [
+    {
+      "status": "PASS",
+      "name": "preflight",
+      "detail": "stale processes cleared"
+    },
+    {
+      "status": "PASS",
+      "name": "m1_ready",
+      "detail": "run_id=20261028-0221-m22"
+    },
+    {
+      "status": "PASS",
+      "name": "probe:stand",
+      "detail": "/home/spwl/week3/exp6/evidence/m2_2_locomotion/20261028-0221/raw/stand/metrics.json"
+    },
+    {
+      "status": "PASS",
+      "name": "probe:walk",
+      "detail": "/home/spwl/week3/exp6/evidence/m2_2_locomotion/20261028-0221/raw/walk_0.20/metrics.json"
+    },
+    {
+      "status": "PASS",
+      "name": "probe:turn",
+      "detail": "/home/spwl/week3/exp6/evidence/m2_2_locomotion/20261028-0221/raw/turn_0.20/metrics.json"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:stand:height",
+      "detail": "min=0.3367 need>0.28"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:stand:roll",
+      "detail": "max=0.04 need<5"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:stand:pitch",
+      "detail": "max=0.397 need<5"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:stand:yaw",
+      "detail": "change=0.0012"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:walk:height",
+      "detail": "min=0.3367 need>0.25"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:walk:height_drift",
+      "detail": "dz=0.0064 need<0.08"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:walk:speed",
+      "detail": "mean=0.2011 command=0.2"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:walk:lateral",
+      "detail": "lateral=0.007 need<0.15"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:walk:roll",
+      "detail": "max=3.294 need<12"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:walk:pitch",
+      "detail": "max=0.6 need<12"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:walk:calf",
+      "detail": "max=1.8729 need<2.5"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:turn:yaw",
+      "detail": "change=0.9116 need>0.5"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:turn:height",
+      "detail": "min=0.3383 need>0.25"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:stand:guard",
+      "detail": "events=0"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:stand:result",
+      "detail": "probe=PASS"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:walk:guard",
+      "detail": "events=0"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:walk:result",
+      "detail": "probe=PASS"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:turn:guard",
+      "detail": "events=0"
+    },
+    {
+      "status": "PASS",
+      "name": "m22:turn:result",
+      "detail": "probe=PASS"
+    }
+  ],
+  "artifacts": [
+    "raw/checks.tsv",
+    "logs/commands.log",
+    "raw/stand/samples.csv",
+    "raw/stand/metrics.json",
+    "raw/walk_0.20/samples.csv",
+    "raw/walk_0.20/metrics.json",
+    "raw/turn_0.20/samples.csv",
+    "raw/turn_0.20/metrics.json"
+  ],
+  "timestamp": "2026-10-28T02:23:08+08:00",
+  "git_commit": "37c4d54",
+  "root": "/home/spwl/week3/exp6",
+  "thresholds": {
+    "stand_min_base_height_m": 0.28,
+    "walk_min_base_height_m": 0.25,
+    "walk_max_dz_m": 0.08,
+    "walk_min_forward_speed_mps": 0.1,
+    "walk_max_lateral_m": 0.15,
+    "walk_max_roll_deg": 12.0,
+    "walk_max_pitch_deg": 12.0,
+    "walk_max_calf_abs_rad": 2.5,
+    "turn_min_yaw_change_rad": 0.5,
+    "max_height_guard_events": 0
+  }
+}

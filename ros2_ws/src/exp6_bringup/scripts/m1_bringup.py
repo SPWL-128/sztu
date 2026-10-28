@@ -12,6 +12,8 @@ import time
 import traceback
 import xml.etree.ElementTree as ET
 
+import json
+
 import rclpy
 from ament_index_python.packages import get_package_share_directory
 from controller_manager_msgs.srv import (
@@ -27,6 +29,7 @@ from rclpy.node import Node
 from rclpy.parameter import Parameter
 from std_msgs.msg import Float64MultiArray
 from std_srvs.srv import Empty
+from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 import yaml
 
 
@@ -275,7 +278,7 @@ class M1Bringup(Node):
 
     def hold_gripper(self, robot: dict, positions: list[float],
                      duration_s: float) -> None:
-        topic = f"/{robot['id']}/gripper_effort_controller/commands"
+        topic = f"/{robot['id']}/gripper_position_controller/commands"
         publisher = self.create_publisher(Float64MultiArray, topic, 10)
         message = Float64MultiArray()
         message.data = [float(value) for value in positions]
@@ -286,6 +289,74 @@ class M1Bringup(Node):
         self.gripper_publishers[robot["id"]] = publisher
         self.get_logger().info(
             f"{robot['id']}: gripper hold published to {topic}")
+
+    def hold_legs(self, robot: dict, positions: list[float],
+                  rate_hz: float, duration_s: float) -> None:
+        topic = f"/{robot['id']}/leg_position_controller/commands"
+        publisher = self.create_publisher(Float64MultiArray, topic, 10)
+        message = Float64MultiArray()
+        message.data = [float(value) for value in positions]
+        deadline = time.monotonic() + duration_s
+        period = 1.0 / max(rate_hz, 0.1)
+        while time.monotonic() < deadline:
+            publisher.publish(message)
+            time.sleep(period)
+        self.get_logger().info(f"{robot['id']}: leg hold published to {topic}")
+
+    def hold_all(self, robot: dict, leg_positions: list[float],
+                 arm_positions: list[float], gripper_positions: list[float],
+                 duration_s: float, rate_hz: float = 50.0) -> None:
+        """Publish every hold target together so no controller starts at zero."""
+        messages = []
+        arm_topic = f"/{robot['id']}/arm_position_controller/commands"
+        arm_msg = Float64MultiArray()
+        arm_msg.data = [float(value) for value in arm_positions]
+        messages.append((
+            self.create_publisher(Float64MultiArray, arm_topic, 10), arm_msg))
+        gripper_topic = f"/{robot['id']}/gripper_position_controller/commands"
+        gripper_msg = Float64MultiArray()
+        gripper_msg.data = [float(value) for value in gripper_positions]
+        messages.append((
+            self.create_publisher(Float64MultiArray, gripper_topic, 10),
+            gripper_msg))
+        if leg_positions:
+            leg_topic = (
+                f"/{robot['id']}/leg_joint_trajectory_controller/"
+                "joint_trajectory")
+            leg_pub = self.create_publisher(JointTrajectory, leg_topic, 10)
+            trajectory = JointTrajectory()
+            trajectory.joint_names = [
+                "FL_hip_joint", "FL_thigh_joint", "FL_calf_joint",
+                "FR_hip_joint", "FR_thigh_joint", "FR_calf_joint",
+                "RL_hip_joint", "RL_thigh_joint", "RL_calf_joint",
+                "RR_hip_joint", "RR_thigh_joint", "RR_calf_joint",
+            ]
+            point = JointTrajectoryPoint()
+            point.positions = [float(value) for value in leg_positions]
+            point.time_from_start.sec = 1
+            trajectory.points = [point]
+            leg_pub.publish(trajectory)
+        deadline = time.monotonic() + duration_s
+        period = 1.0 / max(rate_hz, 0.1)
+        while time.monotonic() < deadline:
+            for publisher, message in messages:
+                publisher.publish(message)
+            time.sleep(period)
+        self.get_logger().info(
+            f"{robot['id']}: hold published to legs/arm/gripper")
+
+    def _leg_hold_positions(self) -> list[float]:
+        description = Path(get_package_share_directory("a1_vx300_description"))
+        pose = json.loads(
+            (description / "config" / "startup_pose.json").read_text(
+                encoding="utf-8"))
+        order = [
+            "FL_hip_joint", "FL_thigh_joint", "FL_calf_joint",
+            "FR_hip_joint", "FR_thigh_joint", "FR_calf_joint",
+            "RL_hip_joint", "RL_thigh_joint", "RL_calf_joint",
+            "RR_hip_joint", "RR_thigh_joint", "RR_calf_joint",
+        ]
+        return [float(pose[name]) for name in order]
 
     def _spawn_layout(self, layout: dict, config: dict) -> None:
         floor_collision = config.get("floor_collision") or {}
@@ -342,22 +413,17 @@ class M1Bringup(Node):
 
     def _spawn_robots(self, robots: list[dict], config: dict, profile: str,
                       layout: dict) -> None:
-        description = Path(get_package_share_directory("go2_piper_description"))
-        if profile == "m2_2":
-            controllers_yaml = (
-                description / "config" / "controllers_m2_2_jtc.yaml")
-            # PoC PASS uses JTC with effort command + PID, not position JTC.
-            leg_interface = "effort"
-        else:
-            controllers_yaml = description / "config" / "controllers.yaml"
-            leg_interface = "effort"
-        generator = Path(__file__).with_name("gen_robot_sdf.py")
+        description = Path(get_package_share_directory("a1_vx300_description"))
+        generator = description / "scripts" / "build_robot.py"
+        locomotion_path = self.bringup_path.parent / "locomotion.yaml"
+        arm_mass_scale = 1.0
+        if locomotion_path.is_file():
+            locomotion_cfg = yaml.safe_load(
+                locomotion_path.read_text(encoding="utf-8"))
+            arm_mass_scale = float(
+                (locomotion_cfg.get("arm") or {}).get("mass_scale", 1.0))
         model_dir = self.logs_dir / self.run_id / "models"
         model_dir.mkdir(parents=True, exist_ok=True)
-        surfaces = {
-            floor["id"]: float(floor["surface_z"])
-            for floor in layout.get("floors", [])
-        }
         for robot in robots:
             entity = robot["entity"]
             sdf = model_dir / f"{entity}.sdf"
@@ -366,12 +432,10 @@ class M1Bringup(Node):
                 "--entity", entity,
                 "--namespace", robot["namespace"],
                 "--frame-prefix", robot["frame_prefix"],
-                "--controllers", str(controllers_yaml),
                 "--out", str(sdf),
                 "--profile", profile,
-                "--leg-interface", leg_interface,
-                "--target-z", str(
-                    surfaces.get(robot["floor"], 0.0) + 0.305),
+                "--arm-mass-scale", str(arm_mass_scale),
+                "--leg-interface", "effort",
             ], check=True)
             self.start_robot_state_publisher(robot, sdf.with_suffix(".urdf"))
             self.spawn(entity, sdf, robot["spawn"], namespace=robot["namespace"])
@@ -412,28 +476,30 @@ class M1Bringup(Node):
             for robot in robots:
                 self.prepare_controllers(
                     robot, list(config["controllers"]), config["controller_timeout_s"])
-            # Match the PoC: stage the folded arm (and gripper hold) before
-            # activation/unpause.  With the 4.18 kg Piper arm, waiting until
-            # after activation lets the arm swing from the startup pose and
-            # tips the robot before CHAMP/JTC can stabilise it.
+            # Match the verified start-up ordering: stage the folded arm and
+            # closed gripper before activation/unpause.  The A1 model's SDF
+            # already starts in the same pose, so this only primes the command
+            # controllers; it does not hold the robot up.
             hold = config["arm_hold"]
+            leg_positions = []
+            gripper_positions = list(
+                hold.get("gripper_positions", [0.030, -0.030]))
             for robot in robots:
-                self.hold_arm(robot, hold["positions"], hold["rate_hz"], 0.5)
-            if profile == "m2_2":
-                for robot in robots:
-                    self.hold_gripper(robot, [0.0, 0.0], 0.5)
+                self.hold_all(
+                    robot, leg_positions, hold["positions"],
+                    gripper_positions, 0.5)
             # The controller_manager only advances inside the Gazebo update
             # loop, so activate after unpausing.  Load/configure stays paused.
             unpause = self._unpause(list(config["unpause_services"]))
             for robot in robots:
                 self.activate_controllers(
                     robot, list(config["controllers"]), config["controller_timeout_s"])
+            # Publish all three hold targets immediately and concurrently.
+            # Sequential holds let the other controllers fall back to zero.
             for robot in robots:
-                self.hold_arm(robot, hold["positions"], hold["rate_hz"],
-                              hold["duration_s"])
-            if profile == "m2_2":
-                for robot in robots:
-                    self.hold_gripper(robot, [0.0, 0.0], 1.0)
+                self.hold_all(
+                    robot, leg_positions, hold["positions"],
+                    gripper_positions, hold["duration_s"])
             # Health gate after the arm is folded; do not insert it before the
             # first arm command or the robot can drift during bring-up.
             self.wait_clock_advance()

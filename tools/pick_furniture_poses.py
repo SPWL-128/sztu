@@ -312,6 +312,8 @@ def _dist(a: tuple[float, float], b: tuple[float, float]) -> float:
 def validate_layout(args: argparse.Namespace) -> dict:
     layout = yaml.safe_load(Path(args.validate_layout).read_text(encoding="utf-8"))
     robots = yaml.safe_load(Path(args.robots).read_text(encoding="utf-8"))
+    bringup = yaml.safe_load(Path(args.bringup).read_text(encoding="utf-8"))["m1"]
+    spawn_height = float(bringup.get("spawn_height_m", 0.29))
     points, normals = load_points(Path(args.pcd))
     checks: list[dict] = []
     floors = layout.get("floors") or []
@@ -446,8 +448,8 @@ def validate_layout(args: argparse.Namespace) -> dict:
             continue
         grid = floor_geometry[fid]["grid"]
         surface = float(next(f for f in floors if f.get("id") == fid)["surface_z"])
-        if abs(sz - (surface + 0.34)) > 0.05:
-            checks.append({"name": f"{rid}:spawn_z", "status": "FAIL", "detail": f"{sz} vs {surface + 0.34:.3f}"})
+        if abs(sz - (surface + spawn_height)) > 0.05:
+            checks.append({"name": f"{rid}:spawn_z", "status": "FAIL", "detail": f"{sz} vs {surface + spawn_height:.3f}"})
         dist, ok, _ = grid.values(sx, sy)
         need = DOG_FOOTPRINT + 0.20
         checks.append({"name": f"{rid}:spawn_clearance", "status": "PASS" if ok and dist >= need else "FAIL",
@@ -708,6 +710,9 @@ def main() -> int:
         "--validate-nav-targets",
         help="validate config/nav_targets.yaml; requires --validate-layout")
     parser.add_argument("--robots", default=str(ROOT / "config/robots.yaml"))
+    parser.add_argument(
+        "--bringup", default=str(ROOT / "config/bringup.yaml"),
+        help="bringup config for spawn_height_m")
     parser.add_argument(
         "--planning-map-dir", default=str(ROOT / "maps"),
         help="directory with furniture-aware per-floor planning maps")

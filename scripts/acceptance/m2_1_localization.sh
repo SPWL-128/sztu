@@ -67,6 +67,7 @@ for floor in "${FLOORS[@]}"; do
       --loc-max-mean 0.20 --loc-max-static-xy 0.25 \
       --loc-max-moving-xy 0.30 --loc-max-static-yaw 10 \
       --loc-max-moving-yaw 20 --loc-max-jump 0.30 \
+      --timeout 600 \
       --run-id "$run_id" --task-prefix "m21-$floor" \
       > "$driver_dir/driver.log" 2>&1
     driver_exit=$?

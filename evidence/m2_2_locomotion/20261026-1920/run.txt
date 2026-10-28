@@ -1,6 +1,0 @@
-repo=/home/spwl/week3/exp6
-commit=0adb8e5
-phases=stand,walk050,walk010,turn
-walk_attitude_deg=12
-gait={'stance_duration': 0.5, 'swing_duration': 0.25, 'walking_height': 0.3, 'adaptive_stance': True, 'target_step_length': 0.05, 'min_stance_duration': 0.5, 'stance_width_offset': 0.03, 'command_linear_scale': 1.5}
-{'arm_mass_scale': 0.1}

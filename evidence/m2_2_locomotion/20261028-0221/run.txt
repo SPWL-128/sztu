@@ -1,0 +1,8 @@
+profile=m2_2
+world=/home/spwl/week3/exp6/worlds/exp6_flat.world
+speed=0.20
+yaw_rate=0.20
+run_id=20261028-0221-m22
+stand: python3 tools/gait_probe.py --mode stand --duration 30
+walk:  python3 tools/gait_probe.py --mode walk --speed 0.20 --duration 10 --ramp 2
+turn:  python3 tools/gait_probe.py --mode turn --yaw-rate 0.20 --duration 5 --ramp 1

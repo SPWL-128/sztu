@@ -1,0 +1,3 @@
+# A1-only exp4.2 baseline, flat world, 0.30 m/s ramp 2 s / hold 6 s
+ros2 launch exp6_bringup exp6_m1.launch.py gui:=false robot_filter:=robot1 profile:=a1_only world:=/home/spwl/week3/exp6/worlds/exp6_flat.world run_id:=auto-gait-011533
+python3 tools/gait_probe.py --speed 0.30 --duration 6.0 --ramp 2.0

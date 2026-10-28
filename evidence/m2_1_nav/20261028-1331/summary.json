@@ -1,0 +1,282 @@
+{
+  "milestone": "m2_1_nav",
+  "case": "m2_1_localization_3floors",
+  "result": "PASS",
+  "metrics": {
+    "checks_passed": 35,
+    "checks_failed": 0,
+    "floors": {
+      "F1": {
+        "result": "PASS",
+        "targets": {
+          "f1_observe_table_a": {
+            "action_success": true,
+            "error_code": "OK",
+            "endpoint_xy_error_m": 0.24036092146207677,
+            "min_footprint_clearance_m": 1.1326323895499015,
+            "static_xy_max_m": 0.11455269639221877,
+            "moving_xy_max_m": 0.23701982675683475,
+            "loc_max_jump_m": 0.0,
+            "truth_endpoint": [
+              -0.5113692283296303,
+              -6.721212374566448,
+              0.40225780623824614,
+              -2.5180050285916304
+            ],
+            "commanded_pose": [
+              -0.75,
+              -6.75,
+              0.8105,
+              3.1416
+            ]
+          },
+          "f1_bin_red": {
+            "action_success": true,
+            "error_code": "OK",
+            "endpoint_xy_error_m": 0.21031735708833427,
+            "min_footprint_clearance_m": 0.4156804567645893,
+            "static_xy_max_m": 0.06518527227380366,
+            "moving_xy_max_m": 0.166761832666607,
+            "loc_max_jump_m": 0.0,
+            "truth_endpoint": [
+              2.5612326952589815,
+              -4.3427377773802744,
+              0.4083208791603087,
+              0.11100151804134163
+            ],
+            "commanded_pose": [
+              2.75,
+              -4.25,
+              0.8105,
+              -0.7854
+            ]
+          },
+          "f1_detour_table_a": {
+            "action_success": true,
+            "error_code": "OK",
+            "endpoint_xy_error_m": 0.2770420072771514,
+            "min_footprint_clearance_m": 0.13245822819867192,
+            "static_xy_max_m": 0.1377323233198022,
+            "moving_xy_max_m": 0.16680189609018908,
+            "loc_max_jump_m": 0.0,
+            "truth_endpoint": [
+              -2.9799074725379024,
+              -6.688337204042557,
+              0.4039908994144647,
+              -2.613816286388909
+            ],
+            "commanded_pose": [
+              -3.25,
+              -6.75,
+              0.8105,
+              0.7854
+            ]
+          }
+        }
+      }
+    },
+    "nav_success": 3,
+    "nav_total": 3,
+    "max_endpoint_xy_error_m": 0.2770420072771514,
+    "min_footprint_clearance_m": 0.13245822819867192,
+    "static_xy_max_m": 0.1377323233198022,
+    "moving_xy_max_m": 0.23701982675683475,
+    "loc_max_jump_m": 0.0
+  },
+  "checks": [
+    {
+      "status": "PASS",
+      "name": "preflight",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "precheck:check_no_cheats",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "precheck:nav_targets",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "floor:F1:ready",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_observe_table_a:accepted",
+      "detail": "accepted"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_observe_table_a:action_success",
+      "detail": "success=True error=OK"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_observe_table_a:static_mean",
+      "detail": "mean=0.10684902322101061 need<0.2"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_observe_table_a:static_xy",
+      "detail": "samples=10 max=0.11455269639221877 need<0.25"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_observe_table_a:static_yaw",
+      "detail": "max=0.3441160220761737 need<10.0"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_observe_table_a:moving_mean",
+      "detail": "mean=0.16442951500491695 need<0.2"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_observe_table_a:moving_xy",
+      "detail": "samples=127 max=0.23701982675683475 need<0.3"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_observe_table_a:moving_yaw",
+      "detail": "max=4.263798191676581 need<20.0"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_observe_table_a:loc_jump",
+      "detail": "max=0.000 max_allowed=0.3"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_observe_table_a:loc_status",
+      "detail": "static_status=['OK']"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_bin_red:accepted",
+      "detail": "accepted"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_bin_red:action_success",
+      "detail": "success=True error=OK"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_bin_red:static_mean",
+      "detail": "mean=0.052747716114606845 need<0.2"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_bin_red:static_xy",
+      "detail": "samples=10 max=0.06518527227380366 need<0.25"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_bin_red:static_yaw",
+      "detail": "max=0.5416666459787132 need<10.0"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_bin_red:moving_mean",
+      "detail": "mean=0.1154895762033474 need<0.2"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_bin_red:moving_xy",
+      "detail": "samples=350 max=0.166761832666607 need<0.3"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_bin_red:moving_yaw",
+      "detail": "max=5.285330678839662 need<20.0"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_bin_red:loc_jump",
+      "detail": "max=0.000 max_allowed=0.3"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_bin_red:loc_status",
+      "detail": "static_status=['OK']"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_detour_table_a:accepted",
+      "detail": "accepted"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_detour_table_a:action_success",
+      "detail": "success=True error=OK"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_detour_table_a:static_mean",
+      "detail": "mean=0.12770861355306584 need<0.2"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_detour_table_a:static_xy",
+      "detail": "samples=10 max=0.1377323233198022 need<0.25"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_detour_table_a:static_yaw",
+      "detail": "max=1.93385544976647 need<10.0"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_detour_table_a:moving_mean",
+      "detail": "mean=0.10324259181815856 need<0.2"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_detour_table_a:moving_xy",
+      "detail": "samples=714 max=0.16680189609018908 need<0.3"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_detour_table_a:moving_yaw",
+      "detail": "max=5.898319721074782 need<20.0"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_detour_table_a:loc_jump",
+      "detail": "max=0.000 max_allowed=0.3"
+    },
+    {
+      "status": "PASS",
+      "name": "F1:f1_detour_table_a:loc_status",
+      "detail": "static_status=['OK']"
+    },
+    {
+      "status": "PASS",
+      "name": "floor:F1:driver",
+      "detail": ""
+    }
+  ],
+  "artifacts": [
+    "raw/checks.tsv",
+    "logs/commands.log",
+    "/home/spwl/week3/exp6/evidence/m2_1_nav/20261028-1331/raw/F1/summary.json"
+  ],
+  "timestamp": "2026-10-28T13:35:07+08:00",
+  "git_commit": "37c4d54",
+  "root": "/home/spwl/week3/exp6",
+  "thresholds": {
+    "nav_max_xy_error_m": 0.3,
+    "floor_z_tolerance_m": 0.2,
+    "footprint_clearance_m": 0.15,
+    "loc_max_mean_m": 0.2,
+    "loc_max_static_xy_m": 0.25,
+    "loc_max_moving_xy_m": 0.3,
+    "loc_max_static_yaw_deg": 10.0,
+    "loc_max_moving_yaw_deg": 20.0,
+    "loc_max_jump_m": 0.3
+  }
+}

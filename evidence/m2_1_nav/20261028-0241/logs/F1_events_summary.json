@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "run_id": "20261028-0241-m21loc-F1",
+  "event_count": 8,
+  "first_sim_time": 0.0,
+  "last_sim_time": 44.902,
+  "by_event": {
+    "localization.status": 2,
+    "locomotion.ready": 1,
+    "log.flush": 1,
+    "nav.goal_sent": 1,
+    "nav.requested": 1,
+    "run.end": 1,
+    "run.start": 1
+  },
+  "by_robot": {
+    "fleet": 3,
+    "robot1": 5
+  },
+  "by_level": {
+    "INFO": 8
+  },
+  "unknown_events": [],
+  "dropped_events": 0,
+  "errors_by_code": {},
+  "mission_state_durations_s": {},
+  "task_ids": [
+    "m21-F1-f1_observe_table_a"
+  ],
+  "parse_errors": [],
+  "note": "timeline replay only; not an acceptance verdict"
+}

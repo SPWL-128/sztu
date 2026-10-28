@@ -1,0 +1,1507 @@
+<sdf version="1.7">
+  <model name="a1_vx300_1">
+    <ros2_control name="A1ViperXSystem" type="system">
+      <hardware>
+        <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+      </hardware>
+      <joint name="FL_hip_joint">
+        <command_interface name="effort" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+        <state_interface name="effort" />
+      </joint>
+      <joint name="FL_thigh_joint">
+        <command_interface name="effort" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+        <state_interface name="effort" />
+      </joint>
+      <joint name="FL_calf_joint">
+        <command_interface name="effort" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+        <state_interface name="effort" />
+      </joint>
+      <joint name="FR_hip_joint">
+        <command_interface name="effort" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+        <state_interface name="effort" />
+      </joint>
+      <joint name="FR_thigh_joint">
+        <command_interface name="effort" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+        <state_interface name="effort" />
+      </joint>
+      <joint name="FR_calf_joint">
+        <command_interface name="effort" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+        <state_interface name="effort" />
+      </joint>
+      <joint name="RL_hip_joint">
+        <command_interface name="effort" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+        <state_interface name="effort" />
+      </joint>
+      <joint name="RL_thigh_joint">
+        <command_interface name="effort" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+        <state_interface name="effort" />
+      </joint>
+      <joint name="RL_calf_joint">
+        <command_interface name="effort" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+        <state_interface name="effort" />
+      </joint>
+      <joint name="RR_hip_joint">
+        <command_interface name="effort" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+        <state_interface name="effort" />
+      </joint>
+      <joint name="RR_thigh_joint">
+        <command_interface name="effort" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+        <state_interface name="effort" />
+      </joint>
+      <joint name="RR_calf_joint">
+        <command_interface name="effort" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+        <state_interface name="effort" />
+      </joint>
+      <joint name="waist">
+        <command_interface name="position" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+      </joint>
+      <joint name="shoulder">
+        <command_interface name="position" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+      </joint>
+      <joint name="elbow">
+        <command_interface name="position" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+      </joint>
+      <joint name="wrist_angle">
+        <command_interface name="position" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+      </joint>
+      <joint name="wrist_rotate">
+        <command_interface name="position" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+      </joint>
+      <joint name="gripper">
+        <command_interface name="position" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+      </joint>
+      <joint name="left_finger">
+        <command_interface name="position" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+      </joint>
+      <joint name="right_finger">
+        <command_interface name="position" />
+        <state_interface name="position" />
+        <state_interface name="velocity" />
+      </joint>
+    </ros2_control>
+    <link name="base">
+      <inertial>
+        <pose>-0.003406 0.003921 0.009051 0 -0 0</pose>
+        <mass>6.27769</mass>
+        <inertia>
+          <ixx>0.0286893</ixx>
+          <ixy>-0.000118793</ixy>
+          <ixz>0.00442888</ixz>
+          <iyy>0.052273</iyy>
+          <iyz>0.000203359</iyz>
+          <izz>0.0475296</izz>
+        </inertia>
+      </inertial>
+      <collision name="base_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.267 0.194 0.114</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="base_fixed_joint_lump__imu_link_collision_1">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.001 0.001 0.001</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="base_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://a1_vx300_description/vendor/a1/meshes/trunk.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="base_fixed_joint_lump__arm_base_link_visual_1">
+        <pose>0.02 0 0.057 0 -0 1.5708</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_1_base.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="base_fixed_joint_lump__imu_link_visual_2">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.001 0.001 0.001</size>
+          </box>
+        </geometry>
+      </visual>
+      <visual name="base_fixed_joint_lump__mid360_base_link_visual_3">
+        <pose>-0.1 0 0.2 0 0.785 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://livox_laser_simulation/meshes/livox_mid360_gazebo.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <sensor name="base_imu" type="imu">
+        <always_on>1</always_on>
+        <update_rate>200</update_rate>
+        <plugin name="imu_ros" filename="libgazebo_ros_imu_sensor.so">
+          <ros>
+            <namespace>/robot1</namespace>
+            <remapping>~/out:=imu/data</remapping>
+          </ros>
+          <frame_name>robot1/imu_link</frame_name>
+          <initial_orientation_as_reference>0</initial_orientation_as_reference>
+        </plugin>
+        <pose>0 0 0 0 -0 0</pose>
+      </sensor>
+      <sensor name="livox_lidar" type="ray">
+        <always_on>1</always_on>
+        <visualize>0</visualize>
+        <update_rate>200</update_rate>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>1</samples>
+              <resolution>1</resolution>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.1</min>
+            <max>70</max>
+            <resolution>0.002</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>0</stddev>
+          </noise>
+        </ray>
+        <plugin name="gazebo_ros_lidar" filename="liblivox_laser_simulation.so">
+          <ray>
+            <scan>
+              <horizontal>
+                <samples>1</samples>
+                <resolution>1</resolution>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+              </horizontal>
+            </scan>
+            <range>
+              <min>0.1</min>
+              <max>70.0</max>
+              <resolution>0.002</resolution>
+            </range>
+            <noise>
+              <type>gaussian</type>
+              <mean>0.0</mean>
+              <stddev>0.0</stddev>
+            </noise>
+          </ray>
+          <ros>
+            <namespace>/robot1</namespace>
+            <remapping>~/out:=livox/lidar</remapping>
+          </ros>
+          <frame_name>robot1/livox_frame</frame_name>
+          <point_rate>200000</point_rate>
+          <publish_rate>10</publish_rate>
+          <downsample>1</downsample>
+          <noise_stddev>0.02</noise_stddev>
+          <csv_file_name>package://livox_laser_simulation/scan_mode/mid360.csv</csv_file_name>
+        </plugin>
+        <pose>-0.075268 0 0.241729 0 0.785 0</pose>
+      </sensor>
+      <sensor name="livox_imu" type="imu">
+        <always_on>1</always_on>
+        <update_rate>200</update_rate>
+        <plugin name="livox_imu_ros" filename="libgazebo_ros_imu_sensor.so">
+          <ros>
+            <namespace>/robot1</namespace>
+            <remapping>~/out:=livox/imu</remapping>
+          </ros>
+          <frame_name>robot1/livox_imu_frame</frame_name>
+          <initial_orientation_as_reference>0</initial_orientation_as_reference>
+        </plugin>
+        <pose>-0.098672 0.02329 0.202744 0 0.785 0</pose>
+      </sensor>
+    </link>
+    <joint name="FL_hip_joint" type="revolute">
+      <pose relative_to="base">0.1805 0.047 0 0 -0 0</pose>
+      <parent>base</parent>
+      <child>FL_hip</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <initial_position>0</initial_position>
+        <limit>
+          <lower>-0.802851</lower>
+          <upper>0.802851</upper>
+          <effort>33.5</effort>
+          <velocity>21</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.01</damping>
+          <friction>0.2</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="FL_hip">
+      <pose relative_to="FL_hip_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.003311 0.000635 3.1e-05 0 -0 0</pose>
+        <mass>0.696</mass>
+        <inertia>
+          <ixx>0.000469246</ixx>
+          <ixy>-9.409e-06</ixy>
+          <ixz>-3.42e-07</ixz>
+          <iyy>0.00080749</iyy>
+          <iyz>-4.66e-07</iyz>
+          <izz>0.000552929</izz>
+        </inertia>
+      </inertial>
+      <collision name="FL_hip_collision">
+        <pose>0 0 0 1.5708 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.04</length>
+            <radius>0.046</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="FL_hip_fixed_joint_lump__FL_thigh_shoulder_collision_1">
+        <pose>0 0.081 0 1.5708 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.032</length>
+            <radius>0.041</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="FL_hip_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://a1_vx300_description/vendor/a1/meshes/hip.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="FL_thigh_joint" type="revolute">
+      <pose relative_to="FL_hip">0 0.0838 0 0 -0 0</pose>
+      <parent>FL_hip</parent>
+      <child>FL_thigh</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <initial_position>0.67</initial_position>
+        <limit>
+          <lower>-1.0472</lower>
+          <upper>4.18879</upper>
+          <effort>33.5</effort>
+          <velocity>21</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.01</damping>
+          <friction>0.2</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="FL_thigh">
+      <pose relative_to="FL_thigh_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.003237 -0.022327 -0.027326 0 -0 0</pose>
+        <mass>1.013</mass>
+        <inertia>
+          <ixx>0.00552906</ixx>
+          <ixy>4.825e-06</ixy>
+          <ixz>0.000343869</ixz>
+          <iyy>0.00513934</iyy>
+          <iyz>2.2448e-05</iyz>
+          <izz>0.00136779</izz>
+        </inertia>
+      </inertial>
+      <collision name="FL_thigh_collision">
+        <pose>0 0 -0.1 0 1.5708 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 0.0245 0.034</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="FL_thigh_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://a1_vx300_description/vendor/a1/meshes/thigh.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="FL_calf_joint" type="revolute">
+      <pose relative_to="FL_thigh">0 0 -0.2 0 -0 0</pose>
+      <parent>FL_thigh</parent>
+      <child>FL_calf</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <initial_position>-1.3</initial_position>
+        <limit>
+          <lower>-2.69653</lower>
+          <upper>-0.916298</upper>
+          <effort>33.5</effort>
+          <velocity>21</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.01</damping>
+          <friction>0.2</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="FL_calf">
+      <pose relative_to="FL_calf_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.004727 0 -0.131975 0 -0 0</pose>
+        <mass>0.226</mass>
+        <inertia>
+          <ixx>0.00338557</ixx>
+          <ixy>0</ixy>
+          <ixz>-0.000167427</ixz>
+          <iyy>0.00340344</iyy>
+          <iyz>0</iyz>
+          <izz>4.38509e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name="FL_calf_collision">
+        <pose>0 0 -0.1 0 1.5708 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 0.016 0.016</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="FL_calf_fixed_joint_lump__FL_foot_collision_1">
+        <pose>0 0 -0.2 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.02</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <contact>
+            <ode>
+              <kp>1e+06</kp>
+              <kd>1</kd>
+            </ode>
+          </contact>
+          <friction>
+            <ode>
+              <mu>0.6</mu>
+              <mu2>0.6</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="FL_calf_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://a1_vx300_description/vendor/a1/meshes/calf.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="FL_calf_fixed_joint_lump__FL_foot_visual_1">
+        <pose>0 0 -0.2 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.01</radius>
+          </sphere>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="FR_hip_joint" type="revolute">
+      <pose relative_to="base">0.1805 -0.047 0 0 -0 0</pose>
+      <parent>base</parent>
+      <child>FR_hip</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <initial_position>0</initial_position>
+        <limit>
+          <lower>-0.802851</lower>
+          <upper>0.802851</upper>
+          <effort>33.5</effort>
+          <velocity>21</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.01</damping>
+          <friction>0.2</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="FR_hip">
+      <pose relative_to="FR_hip_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.003311 -0.000635 3.1e-05 0 -0 0</pose>
+        <mass>0.696</mass>
+        <inertia>
+          <ixx>0.000469246</ixx>
+          <ixy>9.409e-06</ixy>
+          <ixz>-3.42e-07</ixz>
+          <iyy>0.00080749</iyy>
+          <iyz>4.66e-07</iyz>
+          <izz>0.000552929</izz>
+        </inertia>
+      </inertial>
+      <collision name="FR_hip_collision">
+        <pose>0 0 0 1.5708 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.04</length>
+            <radius>0.046</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="FR_hip_fixed_joint_lump__FR_thigh_shoulder_collision_1">
+        <pose>0 -0.081 0 1.5708 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.032</length>
+            <radius>0.041</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="FR_hip_visual">
+        <pose>0 0 0 -3.14159 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://a1_vx300_description/vendor/a1/meshes/hip.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="FR_thigh_joint" type="revolute">
+      <pose relative_to="FR_hip">0 -0.0838 0 0 -0 0</pose>
+      <parent>FR_hip</parent>
+      <child>FR_thigh</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <initial_position>0.67</initial_position>
+        <limit>
+          <lower>-1.0472</lower>
+          <upper>4.18879</upper>
+          <effort>33.5</effort>
+          <velocity>21</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.01</damping>
+          <friction>0.2</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="FR_thigh">
+      <pose relative_to="FR_thigh_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.003237 0.022327 -0.027326 0 -0 0</pose>
+        <mass>1.013</mass>
+        <inertia>
+          <ixx>0.00552906</ixx>
+          <ixy>-4.825e-06</ixy>
+          <ixz>0.000343869</ixz>
+          <iyy>0.00513934</iyy>
+          <iyz>-2.2448e-05</iyz>
+          <izz>0.00136779</izz>
+        </inertia>
+      </inertial>
+      <collision name="FR_thigh_collision">
+        <pose>0 0 -0.1 0 1.5708 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 0.0245 0.034</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="FR_thigh_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://a1_vx300_description/vendor/a1/meshes/thigh_mirror.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="FR_calf_joint" type="revolute">
+      <pose relative_to="FR_thigh">0 0 -0.2 0 -0 0</pose>
+      <parent>FR_thigh</parent>
+      <child>FR_calf</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <initial_position>-1.3</initial_position>
+        <limit>
+          <lower>-2.69653</lower>
+          <upper>-0.916298</upper>
+          <effort>33.5</effort>
+          <velocity>21</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.01</damping>
+          <friction>0.2</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="FR_calf">
+      <pose relative_to="FR_calf_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.004727 0 -0.131975 0 -0 0</pose>
+        <mass>0.226</mass>
+        <inertia>
+          <ixx>0.00338557</ixx>
+          <ixy>0</ixy>
+          <ixz>-0.000167427</ixz>
+          <iyy>0.00340344</iyy>
+          <iyz>0</iyz>
+          <izz>4.38509e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name="FR_calf_collision">
+        <pose>0 0 -0.1 0 1.5708 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 0.016 0.016</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="FR_calf_fixed_joint_lump__FR_foot_collision_1">
+        <pose>0 0 -0.2 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.02</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <contact>
+            <ode>
+              <kp>1e+06</kp>
+              <kd>1</kd>
+            </ode>
+          </contact>
+          <friction>
+            <ode>
+              <mu>0.6</mu>
+              <mu2>0.6</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="FR_calf_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://a1_vx300_description/vendor/a1/meshes/calf.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="FR_calf_fixed_joint_lump__FR_foot_visual_1">
+        <pose>0 0 -0.2 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.01</radius>
+          </sphere>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="RL_hip_joint" type="revolute">
+      <pose relative_to="base">-0.1805 0.047 0 0 -0 0</pose>
+      <parent>base</parent>
+      <child>RL_hip</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <initial_position>0</initial_position>
+        <limit>
+          <lower>-0.802851</lower>
+          <upper>0.802851</upper>
+          <effort>33.5</effort>
+          <velocity>21</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.01</damping>
+          <friction>0.2</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="RL_hip">
+      <pose relative_to="RL_hip_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.003311 0.000635 3.1e-05 0 -0 0</pose>
+        <mass>0.696</mass>
+        <inertia>
+          <ixx>0.000469246</ixx>
+          <ixy>9.409e-06</ixy>
+          <ixz>3.42e-07</ixz>
+          <iyy>0.00080749</iyy>
+          <iyz>-4.66e-07</iyz>
+          <izz>0.000552929</izz>
+        </inertia>
+      </inertial>
+      <collision name="RL_hip_collision">
+        <pose>0 0 0 1.5708 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.04</length>
+            <radius>0.046</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="RL_hip_fixed_joint_lump__RL_thigh_shoulder_collision_1">
+        <pose>0 0.081 0 1.5708 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.032</length>
+            <radius>0.041</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="RL_hip_visual">
+        <pose>0 0 0 3.14159 -0 3.14159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://a1_vx300_description/vendor/a1/meshes/hip.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="RL_thigh_joint" type="revolute">
+      <pose relative_to="RL_hip">0 0.0838 0 0 -0 0</pose>
+      <parent>RL_hip</parent>
+      <child>RL_thigh</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <initial_position>0.67</initial_position>
+        <limit>
+          <lower>-1.0472</lower>
+          <upper>4.18879</upper>
+          <effort>33.5</effort>
+          <velocity>21</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.01</damping>
+          <friction>0.2</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="RL_thigh">
+      <pose relative_to="RL_thigh_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.003237 -0.022327 -0.027326 0 -0 0</pose>
+        <mass>1.013</mass>
+        <inertia>
+          <ixx>0.00552906</ixx>
+          <ixy>4.825e-06</ixy>
+          <ixz>0.000343869</ixz>
+          <iyy>0.00513934</iyy>
+          <iyz>2.2448e-05</iyz>
+          <izz>0.00136779</izz>
+        </inertia>
+      </inertial>
+      <collision name="RL_thigh_collision">
+        <pose>0 0 -0.1 0 1.5708 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 0.0245 0.034</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="RL_thigh_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://a1_vx300_description/vendor/a1/meshes/thigh.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="RL_calf_joint" type="revolute">
+      <pose relative_to="RL_thigh">0 0 -0.2 0 -0 0</pose>
+      <parent>RL_thigh</parent>
+      <child>RL_calf</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <initial_position>-1.3</initial_position>
+        <limit>
+          <lower>-2.69653</lower>
+          <upper>-0.916298</upper>
+          <effort>33.5</effort>
+          <velocity>21</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.01</damping>
+          <friction>0.2</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="RL_calf">
+      <pose relative_to="RL_calf_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.004727 0 -0.131975 0 -0 0</pose>
+        <mass>0.226</mass>
+        <inertia>
+          <ixx>0.00338557</ixx>
+          <ixy>0</ixy>
+          <ixz>-0.000167427</ixz>
+          <iyy>0.00340344</iyy>
+          <iyz>0</iyz>
+          <izz>4.38509e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name="RL_calf_collision">
+        <pose>0 0 -0.1 0 1.5708 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 0.016 0.016</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="RL_calf_fixed_joint_lump__RL_foot_collision_1">
+        <pose>0 0 -0.2 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.02</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <contact>
+            <ode>
+              <kp>1e+06</kp>
+              <kd>1</kd>
+            </ode>
+          </contact>
+          <friction>
+            <ode>
+              <mu>0.6</mu>
+              <mu2>0.6</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="RL_calf_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://a1_vx300_description/vendor/a1/meshes/calf.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="RL_calf_fixed_joint_lump__RL_foot_visual_1">
+        <pose>0 0 -0.2 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.01</radius>
+          </sphere>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="RR_hip_joint" type="revolute">
+      <pose relative_to="base">-0.1805 -0.047 0 0 -0 0</pose>
+      <parent>base</parent>
+      <child>RR_hip</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <initial_position>0</initial_position>
+        <limit>
+          <lower>-0.802851</lower>
+          <upper>0.802851</upper>
+          <effort>33.5</effort>
+          <velocity>21</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.01</damping>
+          <friction>0.2</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="RR_hip">
+      <pose relative_to="RR_hip_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.003311 -0.000635 3.1e-05 0 -0 0</pose>
+        <mass>0.696</mass>
+        <inertia>
+          <ixx>0.000469246</ixx>
+          <ixy>-9.409e-06</ixy>
+          <ixz>3.42e-07</ixz>
+          <iyy>0.00080749</iyy>
+          <iyz>4.66e-07</iyz>
+          <izz>0.000552929</izz>
+        </inertia>
+      </inertial>
+      <collision name="RR_hip_collision">
+        <pose>0 0 0 1.5708 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.04</length>
+            <radius>0.046</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="RR_hip_fixed_joint_lump__RR_thigh_shoulder_collision_1">
+        <pose>0 -0.081 0 1.5708 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.032</length>
+            <radius>0.041</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="RR_hip_visual">
+        <pose>0 0 0 0 -0 3.14159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://a1_vx300_description/vendor/a1/meshes/hip.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="RR_thigh_joint" type="revolute">
+      <pose relative_to="RR_hip">0 -0.0838 0 0 -0 0</pose>
+      <parent>RR_hip</parent>
+      <child>RR_thigh</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <initial_position>0.67</initial_position>
+        <limit>
+          <lower>-1.0472</lower>
+          <upper>4.18879</upper>
+          <effort>33.5</effort>
+          <velocity>21</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.01</damping>
+          <friction>0.2</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="RR_thigh">
+      <pose relative_to="RR_thigh_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.003237 0.022327 -0.027326 0 -0 0</pose>
+        <mass>1.013</mass>
+        <inertia>
+          <ixx>0.00552906</ixx>
+          <ixy>-4.825e-06</ixy>
+          <ixz>0.000343869</ixz>
+          <iyy>0.00513934</iyy>
+          <iyz>-2.2448e-05</iyz>
+          <izz>0.00136779</izz>
+        </inertia>
+      </inertial>
+      <collision name="RR_thigh_collision">
+        <pose>0 0 -0.1 0 1.5708 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 0.0245 0.034</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="RR_thigh_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://a1_vx300_description/vendor/a1/meshes/thigh_mirror.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="RR_calf_joint" type="revolute">
+      <pose relative_to="RR_thigh">0 0 -0.2 0 -0 0</pose>
+      <parent>RR_thigh</parent>
+      <child>RR_calf</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <initial_position>-1.3</initial_position>
+        <limit>
+          <lower>-2.69653</lower>
+          <upper>-0.916298</upper>
+          <effort>33.5</effort>
+          <velocity>21</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.01</damping>
+          <friction>0.2</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="RR_calf">
+      <pose relative_to="RR_calf_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.004727 0 -0.131975 0 -0 0</pose>
+        <mass>0.226</mass>
+        <inertia>
+          <ixx>0.00338557</ixx>
+          <ixy>0</ixy>
+          <ixz>-0.000167427</ixz>
+          <iyy>0.00340344</iyy>
+          <iyz>0</iyz>
+          <izz>4.38509e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name="RR_calf_collision">
+        <pose>0 0 -0.1 0 1.5708 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 0.016 0.016</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="RR_calf_fixed_joint_lump__RR_foot_collision_1">
+        <pose>0 0 -0.2 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.02</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <contact>
+            <ode>
+              <kp>1e+06</kp>
+              <kd>1</kd>
+            </ode>
+          </contact>
+          <friction>
+            <ode>
+              <mu>0.6</mu>
+              <mu2>0.6</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="RR_calf_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://a1_vx300_description/vendor/a1/meshes/calf.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="RR_calf_fixed_joint_lump__RR_foot_visual_1">
+        <pose>0 0 -0.2 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.01</radius>
+          </sphere>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="waist" type="revolute">
+      <pose relative_to="base">0.02 0 0.136 0 -0 0</pose>
+      <parent>base</parent>
+      <child>shoulder_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <initial_position>0</initial_position>
+        <limit>
+          <lower>-3.14158</lower>
+          <upper>3.14158</upper>
+          <effort>10</effort>
+          <velocity>3.14159</velocity>
+        </limit>
+        <dynamics>
+          <damping>0</damping>
+          <friction>0.1</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="shoulder_link">
+      <pose relative_to="waist">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.000259 -3e-06 0.011613 0 -0 1.5708</pose>
+        <mass>0.00798614</mass>
+        <inertia>
+          <ixx>9.388e-06</ixx>
+          <ixy>-1e-11</ixy>
+          <ixz>-1.91e-10</ixz>
+          <iyy>1.138e-05</iyy>
+          <iyz>5.9568e-08</iyz>
+          <izz>1.201e-05</izz>
+        </inertia>
+      </inertial>
+      <visual name="shoulder_link_visual">
+        <pose>0 0 -0.003 0 -0 1.5708</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_2_shoulder.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="shoulder" type="revolute">
+      <pose relative_to="shoulder_link">0 0 0.04805 0 -0 0</pose>
+      <parent>shoulder_link</parent>
+      <child>upper_arm_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <initial_position>-1.1</initial_position>
+        <limit>
+          <lower>-1.85005</lower>
+          <upper>1.25664</upper>
+          <effort>20</effort>
+          <velocity>3.14159</velocity>
+        </limit>
+        <dynamics>
+          <damping>0</damping>
+          <friction>0.1</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="upper_arm_link">
+      <pose relative_to="shoulder">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.020695 0 0.226459 0 -0 1.5708</pose>
+        <mass>0.00792592</mass>
+        <inertia>
+          <ixx>8.925e-05</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>8.937e-05</iyy>
+          <iyz>1.201e-05</iyz>
+          <izz>9.357e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name="upper_arm_link_visual">
+        <pose>0 0 0 0 -0 1.5708</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_3_upper_arm.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="elbow" type="revolute">
+      <pose relative_to="upper_arm_link">0.05955 0 0.3 0 -0 0</pose>
+      <parent>upper_arm_link</parent>
+      <child>forearm_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <initial_position>1.5</initial_position>
+        <limit>
+          <lower>-1.76278</lower>
+          <upper>1.6057</upper>
+          <effort>15</effort>
+          <velocity>3.14159</velocity>
+        </limit>
+        <dynamics>
+          <damping>0</damping>
+          <friction>0.1</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="forearm_link">
+      <pose relative_to="elbow">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.181265 -0.000207 0 0 -0 1.5708</pose>
+        <mass>0.00544659</mass>
+        <inertia>
+          <ixx>5.447e-05</ixx>
+          <ixy>-1.198e-07</ixy>
+          <ixz>0</ixz>
+          <iyy>2.267e-06</iyy>
+          <iyz>0</iyz>
+          <izz>5.574e-05</izz>
+        </inertia>
+      </inertial>
+      <visual name="forearm_link_visual">
+        <pose>0 0 0 0 -0 1.5708</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_4_forearm.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="wrist_angle" type="revolute">
+      <pose relative_to="forearm_link">0.3 0 0 0 -0 0</pose>
+      <parent>forearm_link</parent>
+      <child>wrist_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <initial_position>-0.4</initial_position>
+        <limit>
+          <lower>-1.8675</lower>
+          <upper>2.23402</upper>
+          <effort>5</effort>
+          <velocity>3.14159</velocity>
+        </limit>
+        <dynamics>
+          <damping>0</damping>
+          <friction>0.1</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="wrist_link">
+      <pose relative_to="wrist_angle">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.000737 0.04429 0.019851 0 -0 1.5708</pose>
+        <mass>0.0731539</mass>
+        <inertia>
+          <ixx>0.000501986</ixx>
+          <ixy>-2.38918e-06</ixy>
+          <ixz>-4.82269e-07</ixz>
+          <iyy>0.0038841</iyy>
+          <iyz>-4.58885e-07</iyz>
+          <izz>0.00388457</izz>
+        </inertia>
+      </inertial>
+      <visual name="wrist_link_visual">
+        <pose>0 0 0 0 -0 1.5708</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_5_wrist.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="wrist_link_fixed_joint_lump__d435_camera_link_visual_1">
+        <pose>0.0106 0.0275 0.02 1.5708 0 1.5708</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://a1_vx300_description/vendor/d435i/meshes/d435.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <sensor name="d435_depth" type="depth">
+        <always_on>1</always_on>
+        <update_rate>30</update_rate>
+        <camera>
+          <horizontal_fov>1.211</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.2</near>
+            <far>5</far>
+          </clip>
+        </camera>
+        <plugin name="d435_ros" filename="libgazebo_ros_camera.so">
+          <ros>
+            <namespace>/robot1</namespace>
+          </ros>
+          <camera_name>camera</camera_name>
+          <frame_name>robot1/d435_color_optical_frame</frame_name>
+          <min_depth>0.2</min_depth>
+          <max_depth>5.0</max_depth>
+        </plugin>
+        <pose>0 0.045 0.02 0 -0 0</pose>
+      </sensor>
+    </link>
+    <joint name="wrist_rotate" type="revolute">
+      <pose relative_to="wrist_link">0.069744 0 0 0 -0 0</pose>
+      <parent>wrist_link</parent>
+      <child>gripper_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <initial_position>0</initial_position>
+        <limit>
+          <lower>-3.14158</lower>
+          <upper>3.14158</upper>
+          <effort>1</effort>
+          <velocity>3.14159</velocity>
+        </limit>
+        <dynamics>
+          <damping>0</damping>
+          <friction>0.1</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="gripper_link">
+      <pose relative_to="wrist_rotate">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.039566 -0 0.004006 0 -0 1.5708</pose>
+        <mass>0.00251652</mass>
+        <inertia>
+          <ixx>4.68142e-06</ixx>
+          <ixy>-1.84842e-11</ixy>
+          <ixz>1.33792e-09</ixz>
+          <iyy>6.61679e-06</iyy>
+          <iyz>-1.77954e-07</iyz>
+          <izz>6.78182e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name="gripper_link_visual">
+        <pose>-0.02 0 0 0 -0 1.5708</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_6_gripper.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="gripper_link_fixed_joint_lump__gripper_bar_link_visual_1">
+        <pose>-0.020175 0 0 0 -0 1.5708</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_8_gripper_bar.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="gripper" type="revolute">
+      <pose relative_to="gripper_link">0.0485 0 0 0 -0 0</pose>
+      <parent>gripper_link</parent>
+      <child>gripper_prop_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <initial_position>0</initial_position>
+        <limit>
+          <lower>-3.14159</lower>
+          <upper>3.14159</upper>
+          <effort>1</effort>
+          <velocity>3.14159</velocity>
+        </limit>
+        <dynamics>
+          <damping>0</damping>
+          <friction>0.1</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="gripper_prop_link">
+      <pose relative_to="gripper">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.002378 0 0 0 -0 1.5708</pose>
+        <mass>8.009e-05</mass>
+        <inertia>
+          <ixx>2.0386e-08</ixx>
+          <ixy>0</ixy>
+          <ixz>6.559e-09</ixz>
+          <iyy>4.2979e-08</iyy>
+          <iyz>0</iyz>
+          <izz>2.3796e-08</izz>
+        </inertia>
+      </inertial>
+      <visual name="gripper_prop_link_visual">
+        <pose>-0.0685 0 0 0 -0 1.5708</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_7_gripper_prop.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="left_finger" type="prismatic">
+      <pose relative_to="gripper_link">0.0687 0 0 0 -0 0</pose>
+      <parent>gripper_link</parent>
+      <child>left_finger_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <initial_position>0.03</initial_position>
+        <limit>
+          <lower>0.021</lower>
+          <upper>0.057</upper>
+          <effort>5</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <damping>0</damping>
+          <friction>0.1</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="left_finger_link">
+      <pose relative_to="left_finger">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.017344 -0.006069 0 -0 0 -1.5708</pose>
+        <mass>0.00034796</mass>
+        <inertia>
+          <ixx>2.433e-07</ixx>
+          <ixy>-2.4004e-08</ixy>
+          <ixz>0</ixz>
+          <iyy>1.255e-07</iyy>
+          <iyz>0</iyz>
+          <izz>1.417e-07</izz>
+        </inertia>
+      </inertial>
+      <visual name="left_finger_link_visual">
+        <pose>-0.0404 -0.0575 0 -1.5708 -0 -1.5708</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_9_gripper_finger.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="right_finger" type="prismatic">
+      <pose relative_to="gripper_link">0.0687 0 0 0 -0 0</pose>
+      <parent>gripper_link</parent>
+      <child>right_finger_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <initial_position>-0.03</initial_position>
+        <limit>
+          <lower>-0.057</lower>
+          <upper>-0.021</upper>
+          <effort>5</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <damping>0</damping>
+          <friction>0.1</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="right_finger_link">
+      <pose relative_to="right_finger">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.017344 0.006069 0 3.14159 0 -1.5708</pose>
+        <mass>0.00034796</mass>
+        <inertia>
+          <ixx>2.433e-07</ixx>
+          <ixy>2.4001e-08</ixy>
+          <ixz>0</ixz>
+          <iyy>1.255e-07</iyy>
+          <iyz>0</iyz>
+          <izz>1.417e-07</izz>
+        </inertia>
+      </inertial>
+      <visual name="right_finger_link_visual">
+        <pose>-0.0404 0.0575 0 1.5708 0 1.5708</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://a1_vx300_description/vendor/vx300/meshes/vx300_meshes/vx300_9_gripper_finger.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <plugin name="ground_truth_odom" filename="libgazebo_ros_p3d.so">
+      <ros>
+        <namespace>/robot1</namespace>
+        <remapping>odom:=odom_ground_truth</remapping>
+      </ros>
+      <body_name>base</body_name>
+      <frame_name>world</frame_name>
+      <update_rate>100</update_rate>
+      <xyz_offset>0 0 0</xyz_offset>
+      <rpy_offset>0 0 0</rpy_offset>
+    </plugin>
+    <plugin name="odom_world" filename="libgazebo_ros_p3d.so">
+      <ros>
+        <namespace>/robot1</namespace>
+        <remapping>odom:=odom_world</remapping>
+      </ros>
+      <body_name>base</body_name>
+      <frame_name>world</frame_name>
+      <update_rate>100</update_rate>
+      <xyz_offset>0 0 0</xyz_offset>
+      <rpy_offset>0 0 0</rpy_offset>
+    </plugin>
+    <static>false</static>
+    <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+      <parameters>/home/spwl/week3/exp6/logs/20261028-0310-m21loc-F1/models/a1_vx300_1.controllers.yaml</parameters>
+      <ros>
+        <namespace>/robot1</namespace>
+      </ros>
+    </plugin>
+  </model>
+</sdf>

@@ -1,0 +1,12 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+[WARN] [1793165789.696123846] [navigate_driver]: New publisher discovered on topic '/clock', offering incompatible QoS. No messages will be received from it. Last incompatible policy: RELIABILITY
+[navigate_driver] robot1 f1_observe_table_a -> (-0.750,-6.750,0.810)
+[navigate_driver] robot1 f1_bin_red -> (2.750,-4.250,0.810)
+[navigate_driver] robot1 f1_detour_table_a -> (-3.250,-6.750,0.810)
+RESULT: FAIL
+  FAIL f1_detour_table_a:action_success: success=False error=NAV_ABORTED
+  FAIL f1_detour_table_a:nav_success: success=False error=NAV_ABORTED
+  FAIL f1_detour_table_a:nav_endpoint: truth=0.337 max=0.3
+SUMMARY: 15 passed, 3 failed (F1 robot1, gate=nav)
+EVIDENCE: /home/spwl/week3/exp6/evidence/m2_nav/20261028-1335/raw/F1

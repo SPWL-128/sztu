@@ -1,0 +1,32 @@
+EVIDENCE: /home/spwl/week3/exp6/evidence/m2_2_locomotion/20261028-0221/raw/stand
+RESULT: PASS
+{
+  "mode": "stand",
+  "samples": 1417,
+  "sim_duration_s": 30.5,
+  "start_z_m": 0.3973,
+  "end_z_m": 0.3972,
+  "dz_m": -0.0001,
+  "min_base_height_m": 0.3367,
+  "max_base_height_m": 0.3368,
+  "start_base_height_m": 0.3368,
+  "end_base_height_m": 0.3367,
+  "forward_m": 0.0009,
+  "lateral_m": 0.0004,
+  "mean_forward_speed_mps": 0.0,
+  "max_abs_roll_deg": 0.04,
+  "max_abs_pitch_deg": 0.397,
+  "max_abs_calf_rad": 1.3243,
+  "max_abs_calf_effort_nm": 7.328,
+  "yaw_change_rad": 0.0012,
+  "yaw_rate_mean_radps": 0.0,
+  "height_guard_events": 0,
+  "est_z_min": 0.3168,
+  "est_z_max": 0.3169,
+  "surface_z_m": 0.0605,
+  "commanded_speed_mps": 0.0,
+  "commanded_yaw_rate_radps": 0.0,
+  "result": "PASS",
+  "robot": "robot1",
+  "git_commit": "37c4d54"
+}

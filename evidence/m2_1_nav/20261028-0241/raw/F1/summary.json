@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "case": "navigate_driver_localization",
+  "robot": "robot1",
+  "floor": "F1",
+  "targets": [
+    "f1_observe_table_a",
+    "f1_bin_red",
+    "f1_detour_table_a"
+  ],
+  "truth_source": "/robot1/odom_ground_truth",
+  "map": "/home/spwl/week3/exp6/maps/exp6_nav_F1.pcd",
+  "gate": "localization",
+  "thresholds": {
+    "nav_max_xy_error_m": 0.3,
+    "floor_z_tolerance_m": 0.2,
+    "footprint_clearance_m": 0.15,
+    "loc_max_mean_m": 0.2,
+    "loc_max_static_xy_m": 0.25,
+    "loc_max_moving_xy_m": 0.3,
+    "loc_max_static_yaw_deg": 10.0,
+    "loc_max_moving_yaw_deg": 20.0,
+    "loc_max_jump_m": 0.3
+  },
+  "checks": [
+    {
+      "name": "f1_observe_table_a:result",
+      "status": "FAIL",
+      "detail": "timeout 600.0s"
+    },
+    {
+      "name": "f1_bin_red:accepted",
+      "status": "FAIL",
+      "detail": "goal rejected or send timeout"
+    },
+    {
+      "name": "f1_detour_table_a:accepted",
+      "status": "FAIL",
+      "detail": "goal rejected or send timeout"
+    }
+  ],
+  "results": [
+    {
+      "target": "f1_observe_table_a",
+      "error": "result_timeout"
+    },
+    {
+      "target": "f1_bin_red",
+      "error": "goal_rejected"
+    },
+    {
+      "target": "f1_detour_table_a",
+      "error": "goal_rejected"
+    }
+  ],
+  "result": "FAIL",
+  "run_id": "20261028-0241-m21loc-F1",
+  "timestamp": "2026-10-28T02:52:55+0800"
+}

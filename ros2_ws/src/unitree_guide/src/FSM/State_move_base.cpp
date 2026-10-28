@@ -1,0 +1,54 @@
+/**********************************************************************
+ Copyright (c) 2020-2023, Unitree Robotics.Co.Ltd. All rights reserved.
+***********************************************************************/
+#ifdef COMPILE_WITH_MOVE_BASE
+
+#include "FSM/State_move_base.h"
+#include <cmath>
+
+State_move_base::State_move_base(CtrlComponents *ctrlComp)
+    :State_Trotting(ctrlComp), _vx(0.0), _vy(0.0), _wz(0.0){
+    _stateName = FSMStateName::MOVE_BASE;
+    _stateNameString = "move_base";
+    initRecv();
+}
+
+FSMStateName State_move_base::checkChange(){
+    if(_lowState->userCmd == UserCommand::L2_B){
+        return FSMStateName::PASSIVE;
+    }
+    else if(_lowState->userCmd == UserCommand::L2_A){
+        return FSMStateName::FIXEDSTAND;
+    }
+    else{
+        return FSMStateName::MOVE_BASE;
+    }
+}
+
+void State_move_base::getUserCmd(){
+    setHighCmd(_vx, _vy, _wz);
+    rclcpp::spin_some(node_);
+}
+
+void State_move_base::twistCallback(const geometry_msgs::msg::Twist::SharedPtr msg){
+    _vx = msg->linear.x;
+    _vy = msg->linear.y;
+    _wz = msg->angular.z;
+    if (std::abs(_vx) + std::abs(_vy) + std::abs(_wz) > 0.01) {
+        _ctrlComp->ioInter->requestMoveBase();
+    }
+}
+
+void State_move_base::spinOnce(){
+    if (node_) {
+        rclcpp::spin_some(node_);
+    }
+}
+
+void State_move_base::initRecv(){
+    node_ = rclcpp::Node::make_shared("state_move_base");
+    _cmdSub = node_->create_subscription<geometry_msgs::msg::Twist>(
+        "cmd_vel", 1, std::bind(&State_move_base::twistCallback, this, std::placeholders::_1));
+}
+
+#endif  // COMPILE_WITH_MOVE_BASE

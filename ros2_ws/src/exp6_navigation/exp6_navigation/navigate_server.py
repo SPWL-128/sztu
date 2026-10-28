@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import threading
 import time
 
@@ -157,6 +158,12 @@ class NavigateServer(Node):
         self.locomotion_ready_time: float | None = None
         self.locomotion_state = ""
         self.locomotion_state_time: float | None = None
+        # nav3d plans in the 0.1/0.2 m grid; its path z is not always the
+        # floor planning_z.  Give the tracker the planned z so it does not
+        # reject the current start pose and publish zero cmd_vel.
+        self.nav3d_planned_z: float | None = None
+        self.nav3d_partial = False
+        self._planned_start_sent = False
         self.last_guard_pose: tuple[float, float] | None = None
         self.last_guard_time: float | None = None
         self.jump_lost_until = 0.0
@@ -185,6 +192,9 @@ class NavigateServer(Node):
         self.create_subscription(
             String, str(self.get_parameter("locomotion_status_topic").value),
             self._locomotion_status_cb, 20, callback_group=self.cb_group)
+        self.create_subscription(
+            String, "nav3d/status", self._nav3d_status_cb, 20,
+            callback_group=self.cb_group)
 
         self.nav_client = ActionClient(
             self, NavigateToPose,
@@ -274,6 +284,19 @@ class NavigateServer(Node):
             self.locomotion_ready = bool(status.get("ready"))
             self.locomotion_ready_time = self._now()
 
+    def _nav3d_status_cb(self, msg: String) -> None:
+        match = re.search(
+            r"planned_goal=\(?([-\d.]+),([-\d.]+),([-\d.]+)", msg.data)
+        if not match:
+            return
+        self.nav3d_planned_z = float(match.group(3))
+        self.nav3d_partial = "partial_goal_reached" in msg.data
+        if not self._planned_start_sent:
+            start = self._nav3d_pose_msg()
+            if start is not None:
+                self.start_pub.publish(start)
+                self._planned_start_sent = True
+
     def _localization_health(self, for_new_goal: bool) -> tuple[bool, str]:
         now = self._now()
         if now < self.jump_lost_until:
@@ -357,7 +380,9 @@ class NavigateServer(Node):
         msg = self._current_pose_msg()
         if msg is None:
             return None
-        if self.planning_z > 0.0:
+        if self.nav3d_planned_z is not None:
+            msg.pose.position.z = self.nav3d_planned_z
+        elif self.planning_z > 0.0:
             msg.pose.position.z = self.planning_z
         return msg
 
@@ -502,6 +527,9 @@ class NavigateServer(Node):
         self._nav_status = None
         self._nav_goal_handle = None
         self._nav_rejected = False
+        self.nav3d_planned_z = None
+        self.nav3d_partial = False
+        self._planned_start_sent = False
 
         self.logger.event(
             "nav.requested", level="INFO", critical=False,
@@ -687,6 +715,17 @@ class NavigateServer(Node):
             return self._finish(
                 goal_handle, False, "NAV_PARTIAL_GOAL", final_pose, started,
                 detail=f"distance={distance:.3f} yaw={yaw_error:.3f}")
+        if (self._nav_status == GoalStatus.STATUS_ABORTED
+                and self.nav3d_partial):
+            # nav3d planned a nearby reachable goal instead of the exact
+            # request.  M2 accepts it if the localization final pose is still
+            # inside the same 0.30 m endpoint envelope and on the right floor.
+            distance = _distance(final_pose, target)
+            floor_error = abs(final_pose.pose.position.z - self.expected_base_z)
+            if distance <= position_tolerance and floor_error <= self.floor_z_tolerance:
+                return self._finish(
+                    goal_handle, True, "OK", final_pose, started,
+                    detail=f"partial_goal distance={distance:.3f}")
         if self._nav_status == GoalStatus.STATUS_CANCELED:
             return self._finish(
                 goal_handle, False, "NAV_CANCELED", final_pose, started)

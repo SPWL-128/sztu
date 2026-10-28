@@ -1,0 +1,19 @@
+PASS	m22:stand:height	min=0.3367 need>0.28
+PASS	m22:stand:roll	max=0.04 need<5
+PASS	m22:stand:pitch	max=0.397 need<5
+PASS	m22:stand:yaw	change=0.0012
+PASS	m22:walk:height	min=0.3367 need>0.25
+PASS	m22:walk:height_drift	dz=0.0064 need<0.08
+PASS	m22:walk:speed	mean=0.2011 command=0.2
+PASS	m22:walk:lateral	lateral=0.007 need<0.15
+PASS	m22:walk:roll	max=3.294 need<12
+PASS	m22:walk:pitch	max=0.6 need<12
+PASS	m22:walk:calf	max=1.8729 need<2.5
+PASS	m22:turn:yaw	change=0.9116 need>0.5
+PASS	m22:turn:height	min=0.3383 need>0.25
+PASS	m22:stand:guard	events=0
+PASS	m22:stand:result	probe=PASS
+PASS	m22:walk:guard	events=0
+PASS	m22:walk:result	probe=PASS
+PASS	m22:turn:guard	events=0
+PASS	m22:turn:result	probe=PASS

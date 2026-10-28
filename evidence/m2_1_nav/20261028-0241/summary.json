@@ -1,0 +1,117 @@
+{
+  "milestone": "m2_1_nav",
+  "case": "m2_1_localization_3floors",
+  "result": "FAIL",
+  "metrics": {
+    "checks_passed": 4,
+    "checks_failed": 4,
+    "floors": {
+      "F1": {
+        "result": "FAIL",
+        "targets": {
+          "f1_observe_table_a": {
+            "action_success": null,
+            "error_code": null,
+            "endpoint_xy_error_m": null,
+            "min_footprint_clearance_m": null,
+            "static_xy_max_m": null,
+            "moving_xy_max_m": null,
+            "loc_max_jump_m": null,
+            "truth_endpoint": null,
+            "commanded_pose": null
+          },
+          "f1_bin_red": {
+            "action_success": null,
+            "error_code": null,
+            "endpoint_xy_error_m": null,
+            "min_footprint_clearance_m": null,
+            "static_xy_max_m": null,
+            "moving_xy_max_m": null,
+            "loc_max_jump_m": null,
+            "truth_endpoint": null,
+            "commanded_pose": null
+          },
+          "f1_detour_table_a": {
+            "action_success": null,
+            "error_code": null,
+            "endpoint_xy_error_m": null,
+            "min_footprint_clearance_m": null,
+            "static_xy_max_m": null,
+            "moving_xy_max_m": null,
+            "loc_max_jump_m": null,
+            "truth_endpoint": null,
+            "commanded_pose": null
+          }
+        }
+      }
+    },
+    "nav_success": 0,
+    "nav_total": 3,
+    "max_endpoint_xy_error_m": null,
+    "min_footprint_clearance_m": null,
+    "static_xy_max_m": null,
+    "moving_xy_max_m": null,
+    "loc_max_jump_m": 0.0
+  },
+  "checks": [
+    {
+      "status": "PASS",
+      "name": "preflight",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "precheck:check_no_cheats",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "precheck:nav_targets",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "floor:F1:ready",
+      "detail": ""
+    },
+    {
+      "status": "FAIL",
+      "name": "F1:f1_observe_table_a:result",
+      "detail": "timeout 600.0s"
+    },
+    {
+      "status": "FAIL",
+      "name": "F1:f1_bin_red:accepted",
+      "detail": "goal rejected or send timeout"
+    },
+    {
+      "status": "FAIL",
+      "name": "F1:f1_detour_table_a:accepted",
+      "detail": "goal rejected or send timeout"
+    },
+    {
+      "status": "FAIL",
+      "name": "floor:F1:driver",
+      "detail": "exit=1"
+    }
+  ],
+  "artifacts": [
+    "raw/checks.tsv",
+    "logs/commands.log",
+    "/home/spwl/week3/exp6/evidence/m2_1_nav/20261028-0241/raw/F1/summary.json"
+  ],
+  "timestamp": "2026-10-28T02:53:01+08:00",
+  "git_commit": "37c4d54",
+  "root": "/home/spwl/week3/exp6",
+  "thresholds": {
+    "nav_max_xy_error_m": 0.3,
+    "floor_z_tolerance_m": 0.2,
+    "footprint_clearance_m": 0.15,
+    "loc_max_mean_m": 0.2,
+    "loc_max_static_xy_m": 0.25,
+    "loc_max_moving_xy_m": 0.3,
+    "loc_max_static_yaw_deg": 10.0,
+    "loc_max_moving_yaw_deg": 20.0,
+    "loc_max_jump_m": 0.3
+  }
+}

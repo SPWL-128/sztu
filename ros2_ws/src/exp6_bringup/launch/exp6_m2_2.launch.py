@@ -67,8 +67,6 @@ def _launch_setup(context, *_args, **_kwargs):
         Path(get_package_share_directory("nav3d_ros2_bridge"))
         / "config" / "nav3d_bridge.yaml")["nav3d_bridge_node"]["ros__parameters"]
     locomotion_cfg = _load(root / "config" / "locomotion.yaml")
-    loco_share = Path(get_package_share_directory("exp6_locomotion"))
-    wbc_share = Path(get_package_share_directory("go2_piper_wbc"))
 
     floor_id = str(robot["floor"])
     default_map = root / "maps" / f"exp6_nav_{floor_id}.pcd"
@@ -183,9 +181,11 @@ def _launch_setup(context, *_args, **_kwargs):
         "safety.replan_cooldown_sec": float(
             nav_cfg["safety"]["replan_cooldown_sec"]),
         "controller.enabled": bool(nav_cfg["controller"]["enabled"]),
+        "controller.map_command_safety": bool(
+            nav_cfg["controller"]["map_command_safety"]),
         "controller.control_dt": float(nav_cfg["controller"]["control_dt"]),
         "controller.max_speed": float(
-            locomotion_cfg["champ"]["demo_max_linear_x"]),
+            locomotion_cfg["unitree"]["max_linear_x"]),
         "controller.max_yaw_rate": float(nav_cfg["controller"]["max_yaw_rate"]),
         "controller.goal_tolerance": float(nav_cfg["controller"]["goal_tolerance"]),
         "controller.motion_model": nav_cfg["controller"]["motion_model"],
@@ -370,50 +370,6 @@ def _launch_setup(context, *_args, **_kwargs):
             package="twist_mux", executable="twist_mux", name="twist_mux",
             namespace=namespace, output="screen", parameters=[twist_cfg],
             remappings=[("cmd_vel_out", "cmd_vel")]),
-        Node(
-            package="exp6_locomotion", executable="heading_hold",
-            name="heading_hold", namespace=namespace, output="screen",
-            parameters=[{
-                "input_topic": "cmd_vel",
-                "output_topic": "cmd_vel_champ",
-                "imu_topic": "imu/data",
-                "enable_topic": "wbc/locomotion_enabled",
-                "use_heading_ref": bool(
-                    locomotion_cfg["heading_hold"].get("use_heading_ref", True)),
-                "invert_linear": bool(
-                    locomotion_cfg["heading_hold"].get("invert_linear", False)),
-                "kp": float(locomotion_cfg["heading_hold"].get("kp", 0.3)),
-                "kd": float(locomotion_cfg["heading_hold"].get("kd", 0.10)),
-                "max_angular": float(
-                    locomotion_cfg["heading_hold"].get("max_angular", 0.05)),
-            }]),
-        Node(
-            package="exp6_locomotion", executable="champ_supervisor",
-            name="champ_supervisor", namespace=namespace, output="screen",
-            parameters=[{
-                "robot_id": robot_id,
-                "urdf_topic": "robot_description",
-                "controller_manager": namespace + "/controller_manager",
-                "controllers": bringup_cfg.get(
-                    "controllers",
-                    ["joint_state_broadcaster", "go2_piper_pd_controller",
-                     "arm_position_controller"]),
-                "gait_config": str(root / "config" / "locomotion.yaml"),
-                "joints_map": str(loco_share / "config" / "champ_joints.yaml"),
-                "links_map": str(loco_share / "config" / "champ_links.yaml"),
-                "logs_dir": str(Path(os.environ.get("EXP6_LOGS", root / "logs"))),
-                "run_id": run_id,
-                "ready_topic": "locomotion/ready",
-                "status_topic": "wbc/status",
-                "locomotion_status_topic": "locomotion/status",
-                "enabled_topic": "wbc/locomotion_enabled",
-                "command_topic": "cmd_vel_champ",
-                "joint_controller_topic":
-                    "leg_joint_trajectory_controller/joint_trajectory",
-                # Let the JTC settle in the startup pose before switching to
-                # CHAMP, matching the verified PoC ordering.
-                "champ_start_delay_s": 4.0,
-            }]),
         Node(
             package="exp6_navigation", executable="navigate_server",
             name="navigate_server", namespace=namespace, output="screen",

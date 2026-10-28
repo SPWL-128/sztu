@@ -1,0 +1,32 @@
+EVIDENCE: /home/spwl/week3/exp6/evidence/m2_2_locomotion/20261028-0221/raw/turn_0.20
+RESULT: PASS
+{
+  "mode": "turn",
+  "samples": 258,
+  "sim_duration_s": 5.5,
+  "start_z_m": 0.4007,
+  "end_z_m": 0.4025,
+  "dz_m": 0.0018,
+  "min_base_height_m": 0.3383,
+  "max_base_height_m": 0.343,
+  "start_base_height_m": 0.3402,
+  "end_base_height_m": 0.342,
+  "forward_m": -0.005,
+  "lateral_m": -0.0063,
+  "mean_forward_speed_mps": -0.0009,
+  "max_abs_roll_deg": 3.165,
+  "max_abs_pitch_deg": 0.933,
+  "max_abs_calf_rad": 1.9511,
+  "max_abs_calf_effort_nm": 15.495,
+  "yaw_change_rad": 0.9116,
+  "yaw_rate_mean_radps": 0.1657,
+  "height_guard_events": 0,
+  "est_z_min": 0.3189,
+  "est_z_max": 0.3228,
+  "surface_z_m": 0.0605,
+  "commanded_speed_mps": 0.0,
+  "commanded_yaw_rate_radps": 0.2,
+  "result": "PASS",
+  "robot": "robot1",
+  "git_commit": "37c4d54"
+}

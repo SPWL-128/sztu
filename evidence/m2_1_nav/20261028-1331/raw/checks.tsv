@@ -1,0 +1,35 @@
+PASS	preflight	
+PASS	precheck:check_no_cheats	
+PASS	precheck:nav_targets	
+PASS	floor:F1:ready	
+PASS	F1:f1_observe_table_a:accepted	accepted
+PASS	F1:f1_observe_table_a:action_success	success=True error=OK
+PASS	F1:f1_observe_table_a:static_mean	mean=0.10684902322101061 need<0.2
+PASS	F1:f1_observe_table_a:static_xy	samples=10 max=0.11455269639221877 need<0.25
+PASS	F1:f1_observe_table_a:static_yaw	max=0.3441160220761737 need<10.0
+PASS	F1:f1_observe_table_a:moving_mean	mean=0.16442951500491695 need<0.2
+PASS	F1:f1_observe_table_a:moving_xy	samples=127 max=0.23701982675683475 need<0.3
+PASS	F1:f1_observe_table_a:moving_yaw	max=4.263798191676581 need<20.0
+PASS	F1:f1_observe_table_a:loc_jump	max=0.000 max_allowed=0.3
+PASS	F1:f1_observe_table_a:loc_status	static_status=['OK']
+PASS	F1:f1_bin_red:accepted	accepted
+PASS	F1:f1_bin_red:action_success	success=True error=OK
+PASS	F1:f1_bin_red:static_mean	mean=0.052747716114606845 need<0.2
+PASS	F1:f1_bin_red:static_xy	samples=10 max=0.06518527227380366 need<0.25
+PASS	F1:f1_bin_red:static_yaw	max=0.5416666459787132 need<10.0
+PASS	F1:f1_bin_red:moving_mean	mean=0.1154895762033474 need<0.2
+PASS	F1:f1_bin_red:moving_xy	samples=350 max=0.166761832666607 need<0.3
+PASS	F1:f1_bin_red:moving_yaw	max=5.285330678839662 need<20.0
+PASS	F1:f1_bin_red:loc_jump	max=0.000 max_allowed=0.3
+PASS	F1:f1_bin_red:loc_status	static_status=['OK']
+PASS	F1:f1_detour_table_a:accepted	accepted
+PASS	F1:f1_detour_table_a:action_success	success=True error=OK
+PASS	F1:f1_detour_table_a:static_mean	mean=0.12770861355306584 need<0.2
+PASS	F1:f1_detour_table_a:static_xy	samples=10 max=0.1377323233198022 need<0.25
+PASS	F1:f1_detour_table_a:static_yaw	max=1.93385544976647 need<10.0
+PASS	F1:f1_detour_table_a:moving_mean	mean=0.10324259181815856 need<0.2
+PASS	F1:f1_detour_table_a:moving_xy	samples=714 max=0.16680189609018908 need<0.3
+PASS	F1:f1_detour_table_a:moving_yaw	max=5.898319721074782 need<20.0
+PASS	F1:f1_detour_table_a:loc_jump	max=0.000 max_allowed=0.3
+PASS	F1:f1_detour_table_a:loc_status	static_status=['OK']
+PASS	floor:F1:driver	

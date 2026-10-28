@@ -11,9 +11,9 @@ pcd_path: maps/exp6_nav_F1.pcd
 
 initial_pose:
   source: spawn_pose             # spawn_pose | manual | global_search
-  base_height_m: 0.281           # M1 实测：base 相对可站立楼面的高度
+  base_height_m: 0.338           # A1 native controller standing height; M1 实测后冻结
   manual: null                   # [x, y, z, roll, pitch, yaw]
-  # 出生点 yaw 是运动学先验；WBC 起身会让 base 转 1–3°。站稳后用 base IMU
+  # 出生点 yaw 是运动学先验；A1 收臂/落地会让 base 转 1–3°。站稳后用 base IMU
   # 的绝对 yaw 重新注入 initialpose（IMU 是传感器，不是 Gazebo 真值）。
   bootstrap:
     enabled: true

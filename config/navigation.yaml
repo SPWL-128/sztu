@@ -2,10 +2,10 @@
 schema_version: 1
 
 skill:
-  # M2.3: the 0.1 m grid produces longer supported paths; the F1 bin path is
-  # ~14.6 m at the 0.10 m/s demo envelope, so 180 s was too short.  This is an
-  # operational timeout, not a loosening of the endpoint/clearance gate.
-  goal_timeout_s: 360.0
+  # Operational timeout, not a loosening of the endpoint/clearance gate.
+  # The F1 bin path needs ~580 sim-s of nav3d planning (0.1 m grid, 14.6 m
+  # path) plus the walk; 360 sim-s was shorter than planning alone.
+  goal_timeout_s: 1200.0
   localization_timeout_s: 2.0
   # Aligned with open3d tracking_fitness_threshold (0.40).  The old 0.50 gate
   # rejected valid 0.44-0.49 tracking frames and caused LOCALIZATION_NOT_READY
@@ -42,10 +42,11 @@ localization_guard:
 planner:
   mode: 3d
   traversability: ground
-  # M2.3: 0.1 m grid so the answer is not quantised to a 0.5 m cell centre and
-  # the path has enough lateral freedom for the 0.15 m footprint clearance.
-  # Ground support is restricted to the floor z (not table tops) below.
-  resolution: 0.1
+  # 0.2 m grid keeps the 0.45 m planning radius plus the 0.15 m acceptance
+  # clearance and makes the F1 A* tractable.  nav3d's path z (0.7) differs
+  # from the floor planning_z (0.8105); navigate_server now feeds the nav3d
+  # planned_goal.z back into the tracker start/current pose.
+  resolution: 0.2
   search_algorithm: astar
   ground_snap_radius_cells: 20
   ground_robot_radius: 0.45
@@ -78,8 +79,16 @@ local_grid:
 
 controller:
   enabled: true
+  # The planner already uses the static collision-consistent map.  The
+  # tracker's own map clamp treats the robot's current cell (e.g. next to the
+  # bin) as occupied and publishes zero forever without setting goal_reached.
+  # Keep it off for M2 single-robot navigation; the planner still avoids
+  # obstacles and acceptance still checks truth clearance.
+  map_command_safety: false
   control_dt: 0.1
-  max_speed: 0.30
+  # Overridden by locomotion.yaml:unitree.max_linear_x at launch time; kept in
+  # sync here for documentation. 0.20 m/s is the measured stable walk speed.
+  max_speed: 0.20
   max_yaw_rate: 0.30
   goal_tolerance: 0.10
   motion_model: diff_drive

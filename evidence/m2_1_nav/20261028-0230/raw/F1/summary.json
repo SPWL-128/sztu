@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "case": "navigate_driver_localization",
+  "robot": "robot1",
+  "floor": "F1",
+  "targets": [
+    "f1_observe_table_a",
+    "f1_bin_red",
+    "f1_detour_table_a"
+  ],
+  "truth_source": "/robot1/odom_ground_truth",
+  "map": "/home/spwl/week3/exp6/maps/exp6_nav_F1.pcd",
+  "gate": "localization",
+  "thresholds": {
+    "nav_max_xy_error_m": 0.3,
+    "floor_z_tolerance_m": 0.2,
+    "footprint_clearance_m": 0.15,
+    "loc_max_mean_m": 0.2,
+    "loc_max_static_xy_m": 0.25,
+    "loc_max_moving_xy_m": 0.3,
+    "loc_max_static_yaw_deg": 10.0,
+    "loc_max_moving_yaw_deg": 20.0,
+    "loc_max_jump_m": 0.3
+  },
+  "checks": [
+    {
+      "name": "f1_observe_table_a:accepted",
+      "status": "PASS",
+      "detail": "accepted"
+    },
+    {
+      "name": "f1_observe_table_a:action_success",
+      "status": "PASS",
+      "detail": "success=True error=OK"
+    },
+    {
+      "name": "f1_observe_table_a:static_mean",
+      "status": "PASS",
+      "detail": "mean=0.09212044782910066 need<0.2"
+    },
+    {
+      "name": "f1_observe_table_a:static_xy",
+      "status": "PASS",
+      "detail": "samples=10 max=0.11082912901097965 need<0.25"
+    },
+    {
+      "name": "f1_observe_table_a:static_yaw",
+      "status": "PASS",
+      "detail": "max=0.2304865982169417 need<10.0"
+    },
+    {
+      "name": "f1_observe_table_a:moving_mean",
+      "status": "PASS",
+      "detail": "mean=0.14701733555492844 need<0.2"
+    },
+    {
+      "name": "f1_observe_table_a:moving_xy",
+      "status": "PASS",
+      "detail": "samples=836 max=0.1971805806981877 need<0.3"
+    },
+    {
+      "name": "f1_observe_table_a:moving_yaw",
+      "status": "PASS",
+      "detail": "max=3.9481940463026093 need<20.0"
+    },
+    {
+      "name": "f1_observe_table_a:loc_jump",
+      "status": "PASS",
+      "detail": "max=0.000 max_allowed=0.3"
+    },
+    {
+      "name": "f1_observe_table_a:loc_status",
+      "status": "PASS",
+      "detail": "static_status=['OK']"
+    },
+    {
+      "name": "f1_bin_red:accepted",
+      "status": "PASS",
+      "detail": "accepted"
+    },
+    {
+      "name": "f1_bin_red:action_success",
+      "status": "PASS",
+      "detail": "success=True error=OK"
+    },
+    {
+      "name": "f1_bin_red:static_mean",
+      "status": "PASS",
+      "detail": "mean=0.07192297459742106 need<0.2"
+    },
+    {
+      "name": "f1_bin_red:static_xy",
+      "status": "PASS",
+      "detail": "samples=10 max=0.08123451158416603 need<0.25"
+    },
+    {
+      "name": "f1_bin_red:static_yaw",
+      "status": "PASS",
+      "detail": "max=0.3372704089656362 need<10.0"
+    },
+    {
+      "name": "f1_bin_red:moving_mean",
+      "status": "PASS",
+      "detail": "mean=0.07715181510283549 need<0.2"
+    },
+    {
+      "name": "f1_bin_red:moving_xy",
+      "status": "PASS",
+      "detail": "samples=1943 max=0.20833441577144413 need<0.3"
+    },
+    {
+      "name": "f1_bin_red:moving_yaw",
+      "status": "PASS",
+      "detail": "max=6.692437600395925 need<20.0"
+    },
+    {
+      "name": "f1_bin_red:loc_jump",
+      "status": "PASS",
+      "detail": "max=0.000 max_allowed=0.3"
+    },
+    {
+      "name": "f1_bin_red:loc_status",
+      "status": "PASS",
+      "detail": "static_status=['OK']"
+    },
+    {
+      "name": "f1_detour_table_a:result",
+      "status": "FAIL",
+      "detail": "timeout 300.0s"
+    }
+  ],
+  "results": [
+    {
+      "target": "f1_observe_table_a",
+      "requested_pose": [
+        -1.0,
+        -6.6,
+        0.8105,
+        3.1416
+      ],
+      "commanded_pose": [
+        -0.75,
+        -6.75,
+        0.8105,
+        3.1416
+      ],
+      "command_source": "planned_pose",
+      "action_success": true,
+      "error_code": "OK",
+      "final_pose_localization": [
+        -0.7999955495862294,
+        -6.69964442812304,
+        0.4254909472471722
+      ],
+      "truth_endpoint": [
+        -0.6969207875177158,
+        -6.730465357098489,
+        0.40292313482948017,
+        -2.1178837608790984
+      ],
+      "truth_source": "/robot1/odom_ground_truth",
+      "truth_stamp": 127.906,
+      "result_time": 6923.758337477,
+      "endpoint_xy_error_m": 0.05655974779849202,
+      "floor_z_error_m": 0.0044231348294801465,
+      "expected_base_z": 0.3985,
+      "surface_z": 0.0605,
+      "planning_z": 0.8105,
+      "min_center_clearance_m": 1.2147829173258184,
+      "min_footprint_clearance_m": 0.9347829173258184,
+      "closest_obstacle_point": [
+        -1.9099996089935303,
+        -6.719998836517334
+      ],
+      "closest_obstacle_time": 6923.730839053,
+      "nav3d": {},
+      "nav3d_status": "navigate_goal_reached",
+      "static_samples": 10,
+      "static_xy_max_m": 0.11082912901097965,
+      "static_xy_mean_m": 0.09212044782910066,
+      "static_yaw_max_deg": 0.2304865982169417,
+      "static_status": [
+        "OK"
+      ],
+      "moving_samples": 836,
+      "moving_xy_max_m": 0.1971805806981877,
+      "moving_xy_mean_m": 0.14701733555492844,
+      "moving_yaw_max_deg": 3.9481940463026093,
+      "loc_jumps_over_0_3_m": [],
+      "loc_max_jump_m": 0.0,
+      "loc_status_final": "OK",
+      "locomotion_status_final": "{\"ready\": true, \"state\": \"READY\", \"controller\": \"unitree_guide\", \"robot_id\": \"robot1\", \"reason\": \"guide_ready\"}"
+    },
+    {
+      "target": "f1_bin_red",
+      "requested_pose": [
+        2.947,
+        -4.347,
+        0.8105,
+        -0.7854
+      ],
+      "commanded_pose": [
+        2.75,
+        -4.25,
+        0.8105,
+        -0.7854
+      ],
+      "command_source": "planned_pose",
+      "action_success": true,
+      "error_code": "OK",
+      "final_pose_localization": [
+        2.672274342127675,
+        -4.253828188608486,
+        0.4230069484326401
+      ],
+      "truth_endpoint": [
+        2.603922332701174,
+        -4.282328590961837,
+        0.4034904442199746,
+        0.667439478782498
+      ],
+      "truth_source": "/robot1/odom_ground_truth",
+      "truth_stamp": 327.416,
+      "result_time": 7131.690568893,
+      "endpoint_xy_error_m": 0.14961224106684684,
+      "floor_z_error_m": 0.004990444219974577,
+      "expected_base_z": 0.3985,
+      "surface_z": 0.0605,
+      "planning_z": 0.8105,
+      "min_center_clearance_m": 0.6990308868703622,
+      "min_footprint_clearance_m": 0.41903088687036216,
+      "closest_obstacle_point": [
+        3.0888729095458984,
+        -4.785860538482666
+      ],
+      "closest_obstacle_time": 7131.6393225,
+      "nav3d": {},
+      "nav3d_status": "navigate_goal_reached",
+      "static_samples": 10,
+      "static_xy_max_m": 0.08123451158416603,
+      "static_xy_mean_m": 0.07192297459742106,
+      "static_yaw_max_deg": 0.3372704089656362,
+      "static_status": [
+        "OK"
+      ],
+      "moving_samples": 1943,
+      "moving_xy_max_m": 0.20833441577144413,
+      "moving_xy_mean_m": 0.07715181510283549,
+      "moving_yaw_max_deg": 6.692437600395925,
+      "loc_jumps_over_0_3_m": [],
+      "loc_max_jump_m": 0.0,
+      "loc_status_final": "OK",
+      "locomotion_status_final": "{\"ready\": true, \"state\": \"READY\", \"controller\": \"unitree_guide\", \"robot_id\": \"robot1\", \"reason\": \"guide_ready\"}"
+    },
+    {
+      "target": "f1_detour_table_a",
+      "error": "result_timeout"
+    }
+  ],
+  "result": "FAIL",
+  "run_id": "20261028-0230-m21loc-F1",
+  "timestamp": "2026-10-28T02:41:07+0800"
+}

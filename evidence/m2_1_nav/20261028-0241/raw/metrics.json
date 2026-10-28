@@ -1,0 +1,65 @@
+{
+  "metrics": {
+    "floors": {
+      "F1": {
+        "result": "FAIL",
+        "targets": {
+          "f1_observe_table_a": {
+            "action_success": null,
+            "error_code": null,
+            "endpoint_xy_error_m": null,
+            "min_footprint_clearance_m": null,
+            "static_xy_max_m": null,
+            "moving_xy_max_m": null,
+            "loc_max_jump_m": null,
+            "truth_endpoint": null,
+            "commanded_pose": null
+          },
+          "f1_bin_red": {
+            "action_success": null,
+            "error_code": null,
+            "endpoint_xy_error_m": null,
+            "min_footprint_clearance_m": null,
+            "static_xy_max_m": null,
+            "moving_xy_max_m": null,
+            "loc_max_jump_m": null,
+            "truth_endpoint": null,
+            "commanded_pose": null
+          },
+          "f1_detour_table_a": {
+            "action_success": null,
+            "error_code": null,
+            "endpoint_xy_error_m": null,
+            "min_footprint_clearance_m": null,
+            "static_xy_max_m": null,
+            "moving_xy_max_m": null,
+            "loc_max_jump_m": null,
+            "truth_endpoint": null,
+            "commanded_pose": null
+          }
+        }
+      }
+    },
+    "nav_success": 0,
+    "nav_total": 3,
+    "max_endpoint_xy_error_m": null,
+    "min_footprint_clearance_m": null,
+    "static_xy_max_m": null,
+    "moving_xy_max_m": null,
+    "loc_max_jump_m": 0.0
+  },
+  "thresholds": {
+    "nav_max_xy_error_m": 0.3,
+    "floor_z_tolerance_m": 0.2,
+    "footprint_clearance_m": 0.15,
+    "loc_max_mean_m": 0.2,
+    "loc_max_static_xy_m": 0.25,
+    "loc_max_moving_xy_m": 0.3,
+    "loc_max_static_yaw_deg": 10.0,
+    "loc_max_moving_yaw_deg": 20.0,
+    "loc_max_jump_m": 0.3
+  },
+  "artifacts": [
+    "/home/spwl/week3/exp6/evidence/m2_1_nav/20261028-0241/raw/F1/summary.json"
+  ]
+}

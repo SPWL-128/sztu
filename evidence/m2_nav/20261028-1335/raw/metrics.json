@@ -1,0 +1,95 @@
+{
+  "metrics": {
+    "floors": {
+      "F1": {
+        "result": "FAIL",
+        "targets": {
+          "f1_observe_table_a": {
+            "action_success": true,
+            "error_code": "OK",
+            "endpoint_xy_error_m": 0.19689411385254788,
+            "min_footprint_clearance_m": 1.0777873962982343,
+            "static_xy_max_m": 0.11719381451375632,
+            "moving_xy_max_m": 0.24001446770131732,
+            "loc_max_jump_m": 0.0,
+            "truth_endpoint": [
+              -0.5568013201254982,
+              -6.787967909667637,
+              0.40478193830676334,
+              -2.4609296444483277
+            ],
+            "commanded_pose": [
+              -0.75,
+              -6.75,
+              0.8105,
+              3.1416
+            ]
+          },
+          "f1_bin_red": {
+            "action_success": true,
+            "error_code": "OK",
+            "endpoint_xy_error_m": 0.23359399356333044,
+            "min_footprint_clearance_m": 0.4088497579707244,
+            "static_xy_max_m": 0.06986098920687776,
+            "moving_xy_max_m": 0.2113470560331839,
+            "loc_max_jump_m": 0.0,
+            "truth_endpoint": [
+              2.5506625013277073,
+              -4.371781424905192,
+              0.40484926676617283,
+              0.2794148956952103
+            ],
+            "commanded_pose": [
+              2.75,
+              -4.25,
+              0.8105,
+              -0.7854
+            ]
+          },
+          "f1_detour_table_a": {
+            "action_success": false,
+            "error_code": "NAV_ABORTED",
+            "endpoint_xy_error_m": 0.33696770034149814,
+            "min_footprint_clearance_m": 0.15269903931462103,
+            "static_xy_max_m": 0.10455275706902958,
+            "moving_xy_max_m": 0.16555540920433287,
+            "loc_max_jump_m": 0.0,
+            "truth_endpoint": [
+              -2.9473390346623103,
+              -6.601866374059448,
+              0.40506786817956403,
+              -1.9228906719976737
+            ],
+            "commanded_pose": [
+              -3.25,
+              -6.75,
+              0.8105,
+              0.7854
+            ]
+          }
+        }
+      }
+    },
+    "nav_success": 2,
+    "nav_total": 3,
+    "max_endpoint_xy_error_m": 0.33696770034149814,
+    "min_footprint_clearance_m": 0.15269903931462103,
+    "static_xy_max_m": 0.11719381451375632,
+    "moving_xy_max_m": 0.24001446770131732,
+    "loc_max_jump_m": 0.0
+  },
+  "thresholds": {
+    "nav_max_xy_error_m": 0.3,
+    "floor_z_tolerance_m": 0.2,
+    "footprint_clearance_m": 0.15,
+    "loc_max_mean_m": 0.15,
+    "loc_max_static_xy_m": 0.15,
+    "loc_max_moving_xy_m": 0.15,
+    "loc_max_static_yaw_deg": 10.0,
+    "loc_max_moving_yaw_deg": 10.0,
+    "loc_max_jump_m": 0.3
+  },
+  "artifacts": [
+    "/home/spwl/week3/exp6/evidence/m2_nav/20261028-1335/raw/F1/summary.json"
+  ]
+}

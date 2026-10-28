@@ -1237,6 +1237,8 @@ private:
   void configureController()
   {
     controller_enabled_ = declare_parameter<bool>("controller.enabled", true);
+    controller_map_command_safety_ = declare_parameter<bool>(
+      "controller.map_command_safety", true);
     if (occupancy_grid_max_cells_ <= 0) {
       throw std::invalid_argument("map.occupancy_grid_max_cells must be positive");
     }
@@ -2469,6 +2471,18 @@ private:
     std::optional<nav3d::controller::TrajectoryCommand> previous_command)
   {
     pruneExpiredLocalObservations();
+    // M2: the planner already uses the static collision-consistent map.  The
+    // tracker's extra map clamp treats the robot's current cell (e.g. next to
+    // the bin) as occupied and silently publishes zero forever without setting
+    // goal_reached.  Keep the clamp opt-in for dynamic-obstacle runs.
+    if (!controller_map_command_safety_) {
+      return trajectory_tracker_->computeCommand(
+        trajectory,
+        current_position,
+        current_yaw,
+        goal,
+        previous_command);
+    }
     return makePlanningMap([&](const nav3d::map::IMap& planning_map) {
       return trajectory_tracker_->computeCommand(
         trajectory,
@@ -3114,7 +3128,6 @@ private:
     if (nav3d::common::distance(
           pending_goal->requested_goal,
           pending_goal->planned_goal) > planningGoalTolerance()) {
-      pending_goal->handle->abort(result);
       std::ostringstream status;
       status << "navigate_partial_goal_reached planned_goal="
              << pending_goal->planned_goal.x << ","
@@ -3124,7 +3137,10 @@ private:
              << pending_goal->requested_goal.x << ","
              << pending_goal->requested_goal.y << ","
              << pending_goal->requested_goal.z;
+      // Publish the status before aborting so navigate_server can classify the
+      // partial result instead of seeing a generic NAV_ABORTED.
       publishStatus(status.str());
+      pending_goal->handle->abort(result);
       RCLCPP_WARN(get_logger(), "%s", status.str().c_str());
       return;
     }
@@ -3280,6 +3296,7 @@ private:
   double local_grid_max_observation_age_sec_ = 2.0;
   double local_grid_max_future_stamp_sec_ = 0.2;
   bool controller_enabled_ = false;
+  bool controller_map_command_safety_ = true;
   double safety_replan_cooldown_sec_ = 0.15;
   std::chrono::steady_clock::time_point last_safety_replan_at_{};
   double safety_local_replan_lookahead_distance_ = 6.0;

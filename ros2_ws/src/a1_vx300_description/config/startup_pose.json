@@ -1,0 +1,22 @@
+{
+  "FL_hip_joint": 0.0,
+  "FL_thigh_joint": 0.67,
+  "FL_calf_joint": -1.30,
+  "FR_hip_joint": 0.0,
+  "FR_thigh_joint": 0.67,
+  "FR_calf_joint": -1.30,
+  "RL_hip_joint": 0.0,
+  "RL_thigh_joint": 0.67,
+  "RL_calf_joint": -1.30,
+  "RR_hip_joint": 0.0,
+  "RR_thigh_joint": 0.67,
+  "RR_calf_joint": -1.30,
+  "waist": 0.0,
+  "shoulder": -1.10,
+  "elbow": 1.50,
+  "wrist_angle": -0.40,
+  "wrist_rotate": 0.0,
+  "gripper": 0.0,
+  "left_finger": 0.030,
+  "right_finger": -0.030
+}
