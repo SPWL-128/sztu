@@ -88,8 +88,7 @@
 
 ## 9. 当前下一步
 
-1. 先读 `docs/HANDOFF.md`；**M2.2 已 PASS**，不要再用旧的 A1-only 失败结论/CHAMP/旧 0.05/0.10 门限；
-2. M2.1/M2：F1 前两个目标已 PASS；先修 `f1_detour_table_a` 的 nav3d `partial=true` 后 `cmd_vel=0`（见 `docs/07-issues.md` M2-1）；
-3. 修好后跑 F1 M2.1 3/3 + F1 M2 nav，再 F2/F3，最后 9/9；速度 0.20 m/s，nav3d 0.2 m 栅格，driver 600 s；
-4. 机械臂 0.01→0.05→0.1→0.25→0.5→1.0 质量扫描，改 `mass_scale` 时同步 `BalanceCtrl _mass`；
-5. 每次任务结束更新 `docs/HANDOFF.md`、`docs/05-status.md` 和对应证据。
+1. 先读 `docs/HANDOFF.md`；**M2.2 PASS、M2.1 F1 3/3、M2 F1 3/3 功能 PASS**，不要再用旧的 A1-only 失败结论/CHAMP/旧 0.05/0.10 门限；
+2. 用户 2026-10-28 口径：能导航、定位正常、步态不摔即 M2 完成；严格 9/9/F2/F3 未跑，不作为当前阻塞；
+3. 下一步：机械臂 0.01→0.05→0.1→0.25→0.5→1.0 质量扫描，改 `mass_scale` 时同步 `BalanceCtrl _mass`；之后可补 F2/F3 严格 9/9；
+4. 每次任务结束更新 `docs/HANDOFF.md`、`docs/05-status.md` 和对应证据。

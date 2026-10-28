@@ -1,0 +1,23 @@
+PASS	preflight	
+PASS	precheck:check_no_cheats	
+PASS	precheck:nav_targets	
+PASS	floor:F1:ready	
+PASS	F1:f1_observe_table_a:accepted	accepted
+PASS	F1:f1_observe_table_a:action_success	success=True error=OK
+PASS	F1:f1_observe_table_a:nav_success	success=True error=OK
+PASS	F1:f1_observe_table_a:nav_endpoint	truth=0.088 max=0.4
+PASS	F1:f1_observe_table_a:floor_z	error=0.003 max=0.2
+PASS	F1:f1_observe_table_a:footprint_clearance	min=0.9445418973312025 need>0.15
+PASS	F1:f1_bin_red:accepted	accepted
+PASS	F1:f1_bin_red:action_success	success=True error=OK
+PASS	F1:f1_bin_red:nav_success	success=True error=OK
+PASS	F1:f1_bin_red:nav_endpoint	truth=0.255 max=0.4
+PASS	F1:f1_bin_red:floor_z	error=0.006 max=0.2
+PASS	F1:f1_bin_red:footprint_clearance	min=0.39564094690014195 need>0.15
+PASS	F1:f1_detour_table_a:accepted	accepted
+PASS	F1:f1_detour_table_a:action_success	success=True error=OK
+PASS	F1:f1_detour_table_a:nav_success	success=True error=OK
+PASS	F1:f1_detour_table_a:nav_endpoint	truth=0.262 max=0.4
+PASS	F1:f1_detour_table_a:floor_z	error=0.006 max=0.2
+FAIL	F1:f1_detour_table_a:footprint_clearance	min=0.13364393385264106 need>0.15
+FAIL	floor:F1:driver	exit=1

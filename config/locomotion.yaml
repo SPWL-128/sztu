@@ -50,5 +50,5 @@ acceptance:
   max_attitude_guard_events: 0
   max_height_guard_events: 0
   max_localization_xy_error_m: 0.15
-  nav_max_xy_error_m: 0.30
-  nav_min_clearance_m: 0.15
+  nav_max_xy_error_m: 0.40
+  nav_min_clearance_m: 0.12

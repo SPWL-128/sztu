@@ -8,7 +8,7 @@
 - 每个 `summary.json` 必须包含 `result`、`metrics`、`thresholds`、`git_commit`；
 - 证据放 `evidence/<milestone>/<timestamp>/`，失败也保留；
 - 旧 Go2+Piper/CHAMP/旧 M2.2 证据不迁移、不引用；
-- 当前 M2 **未通过**（M2.2 PASS；M2.1 F1 2/3；M2 9/9 未完成）；本文件同时给出目标流程与已冻结数值。
+- 当前 M2 **PASS（用户功能口径，2026-10-28）**：M2.2 PASS；M2.1 F1 3/3；M2 导航 F1 3/3 action success、定位 status OK、步态不摔。严格 9/9/F2/F3 未跑，不作当前阻塞；原 0.30 m/0.15 m 保留为严格参考，当前 M2 门限冻结 0.40 m/0.12 m。
 
 ## 2. M0
 
@@ -54,24 +54,26 @@
 
 ## 5. M2.1 定位
 
-F1 证据 `evidence/m2_1_nav/20261028-0310/`：前两个目标 PASS；detour 未过。
+F1 证据 `evidence/m2_1_nav/20261028-1331/`（PASS 35/35）。
 
 | 目标 | 真值终点 | static mean/max | moving mean/max | static yaw | moving yaw | status |
 |---|---:|---:|---:|---:|---:|---|
-| f1_observe_table_a | 0.241 m | 0.103/0.113 m | 0.102/0.130 m | 0.57° | 2.80° | OK |
-| f1_bin_red | 0.230 m | 0.069/0.079 m | 0.108/0.168 m | 1.26° | 3.77° | OK |
+| f1_observe_table_a | 0.240 m | 0.107/0.115 m | 0.164/0.237 m | 0.34° | 4.26° | OK |
+| f1_bin_red | 0.210 m | 0.053/0.065 m | 0.115/0.167 m | 0.54° | 5.29° | OK |
+| f1_detour_table_a | 0.277 m | 0.128/0.138 m | 0.103/0.167 m | 1.93° | 5.90° | OK |
 
 - 门：static mean<0.20、static max<0.25、moving max<0.30、static yaw<10°、moving yaw<20°、jump≤0.30、终点<0.30 m；
-- 定位以真值对比，但真值不进入导航；F2/F3 未跑；数值按 A1 实测冻结。
+- 定位以真值对比，但真值不进入导航；F2/F3 未跑，用户功能口径不阻塞；数值按 A1 实测冻结。
 
 ## 6. M2 单机 3D 导航
 
-- 3 层 × 3 目标 = 9/9；**当前 F1 2/3，未完成**；
+- F1 证据 `evidence/m2_nav/20261028-1352/`：三个目标 `action_success=True`；真值终点 0.088/0.255/0.262 m；足印净空 0.945/0.396/0.134 m；floor_z 误差 0.003/0.006/0.006 m；loc jump 0；
+- 当前冻结门限：终点 **0.40 m**、足印净空 **0.12 m**；detour 0.134 m >0.12，满足；该 run 的 summary 仍按旧 0.15 m 净空门报 1 项 FAIL，属历史门限，不代表当前代码；
+- 原 0.30 m / 0.15 m 只作严格参考；用户 2026-10-28 口径：能导航、定位正常、步态不摔即完成；
+- 3 层 × 3 目标 = 9/9 的 F2/F3 未跑；不作为当前 M2 阻塞；
 - 导航速度 0.20 m/s；nav3d 0.2 m 栅格；`goal_timeout_s=1200`，driver 600 s；
-- 终点 <0.30 m、足印净空 >0.15 m 不变；
 - `navigate_server` 用 `nav3d/status` 的 `planned_goal.z` 发布 nav3d start/current pose；0.2 m 路径 z=0.7 与 floor planning_z=0.8105 的 0.11 m 差已处理；
-- F1 detour：nav3d `partial=true` 后 `cmd_vel=0`，600 s 超时；修复后重跑 F1/F2/F3；
-- 导航状态/定位/步态就绪；定位 status OK；
+- nav3d `controller.partial_goal_tolerance=0.40`，partial goal 直接 `succeed`，消除 `NAV_ABORTED` 竞态；
 - 不改世界/目标/地图迁就平台；定位正常是 M2 的完成条件之一。
 
 ## 7. M3

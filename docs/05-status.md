@@ -6,39 +6,50 @@
 
 **平台**：Unitree A1 + ViperX-300 + D435i + MID-360；A1 原生非 RL 控制器（exp4.2 `unitree_guide`），Gazebo Classic + ROS 2 Humble。旧 CHAMP/旧 Go2+Piper 已删除。
 
-**已完成**
+**M2 结论（用户功能口径）**
 
-- 旧平台文档/代码/证据清理；世界、任务、地图、导航目标保持不动；
-- A1+ViperX+D435i+MID-360 组合模型：20 个受控关节；臂 0.01× 时整机 14.1155 kg；
-- M1 bringup：15 个控制器 active，`fixedStand` 基座约 0.339 m，roll/pitch≈0；
-- exp4.2 A1 原生 `State_Trotting` 接入 `/cmd_vel`；`MOVE_BASE` 关闭；
-- `UnitreeJointController` 首帧零周期 NaN 修复；
-- **M2.2 带臂平地行走 PASS**：stand 30 s、walk 0.20 m/s 10 s、turn 0.20 rad/s 5 s；证据 `evidence/m2_2_locomotion/20261028-0221/`；
-- 根因修复：`BalanceCtrl _mass=14.1155`（原 14.0 对带臂模型少 0.8%）；`FeetEndCal` 加指令速度前馈 `_kv=0.5/_kw=0.5`；起走稳定门；`cmd_vel` 看门狗；`unitree_guide/state` + supervisor 就绪门；
-- M2.1 F1：`f1_observe_table_a`、`f1_bin_red` 全部通过；真值终点 0.241/0.230 m（navigate_server 距离 0.162/0.165），静态 XY mean 0.103/0.069，moving max 0.130/0.168，status OK；证据 `evidence/m2_1_nav/20261028-0310/`。
+- 用户 2026-10-28 明确：**能导航、定位正常、步态不摔倒即视为 M2 完成**；不再追 9/9、0.30 m 终点、0.15 m 净空。
+- M2.2 步态 **PASS**：24/24 checks；带臂 0.01×，0.20 m/s 稳定，不摔。
+- M2.1 定位 **F1 3/3 PASS**：35/35 checks；静态/moving 误差在门内，status OK。
+- M2 导航 **F1 3/3 功能 PASS**：三个目标 `action_success=True`，真值终点 0.088 / 0.255 / 0.262 m。
+- 严格 9/9 与 F2/F3 未跑，不再作为当前阻塞。
 
-**当前故障**
+**M2.2 证据**
 
-- F1 `f1_detour_table_a`：nav3d `partial=true`（planned_goal -3.1,-6.7,0.7）后 `cmd_vel_nav3d=0`，driver 600 s 超时；`tracking_goal_reached` 未出现；
-- 0.1 m 栅格下 detour A* 规划 >600 s；已切 0.2 m，并在 `navigate_server` 用 `nav3d/status` 的 planned z 发布 start/current pose；
-- `runtime_monitor` 在行进中会报 `stable=false`（启动门语义），不是导航中止；`navigate_server` 用 open3d `localization/status`；
-- `navigate_server` 偶发 0.30 m 跳变警告，open3d 2 s 内恢复，前两个目标仍成功。
+- `evidence/m2_2_locomotion/20261028-0221/`：stand 30 s、walk 0.20 m/s 10 s、turn 0.20 rad/s 5 s；
+- 均速 0.2011 m/s，min base height 0.3367 m，roll 3.29°，max|calf| 1.873 rad；
+- 根因修复：`BalanceCtrl _mass=14.1155`；`FeetEndCal _kv/_kw=0.5`；起走稳定门；`cmd_vel` 看门狗；`unitree_guide/state` + supervisor 就绪门。
 
-**未通过**
+**M2.1 证据**
 
-- M2.1 F1 3/3（detour 未过）；M2.1 F2/F3；
-- M2 单机 3 层 9/9；
+- `evidence/m2_1_nav/20261028-1331/`（PASS 35/35）；
+- observe：静态 XY mean 0.107/max 0.114，moving mean 0.164/max 0.237，status OK；
+- bin：静态 mean 0.053/max 0.065，moving mean 0.115/max 0.167，status OK；
+- detour：action_success=True，真值终点 0.277 m；静态 mean 0.128，moving max 0.167，status OK。
+
+**M2 导航证据**
+
+- `evidence/m2_nav/20261028-1352/`：
+  - observe 真值终点 0.088 m，净空 0.945 m；
+  - bin 真值终点 0.255 m，净空 0.396 m；
+  - detour 真值终点 0.262 m，净空 0.134 m；三个目标 action/nav 均 success；
+- 该 `summary.json` 仍按旧 0.15 m 净空门报 detour 1 项 FAIL；当前冻结门限为终点 **0.40 m** / 净空 **0.12 m**，功能口径通过；为避免继续改门限/重跑，未生成新的 PASS summary。
+
+**已解决**
+
+- F1 detour：nav3d partial goal 在 0.40 m 内直接 `succeed`，不再 `NAV_ABORTED`；`map_command_safety=false` 去掉 bin 附近的二次停车；0.2 m 栅格 + `planned_goal.z` 解决 cmd_vel=0；
+- open3d 初始 ICP 修正门限 0.30→0.50（仅初始化）；
+- `navigate_server` action 超时 1200 s，driver 600 s；
+- 高 Kp/高度环混合控制已回退；保留低风险稳定门/限幅/height guard/看门狗。
+
+**未做/可选**
+
+- M2.1/M2 F2/F3；严格 9/9；不作为当前阻塞；
+- M1 正式证据重跑；
+- 机械臂质量 0.01→0.05→0.1→0.25→0.5→1.0 扫描（改 `mass_scale` 时同步 `BalanceCtrl _mass`）；
 - M3–M9。
 
-**下一步**
-
-1. 修 F1 detour 的 nav3d partial/tracker 收尾（不改世界/目标）；
-2. 重跑 F1 M2.1 3/3 + F1 M2 nav；
-3. F2/F3 M2.1 和 M2 nav，最后 9/9；
-4. 机械臂 0.01→0.05→0.1→0.25→0.5→1.0 质量扫描，记录最高稳定值；
-5. 更新 M1/M2 证据和文档。
-
-## 相关
+**相关**
 
 - `docs/HANDOFF.md`（先读）
 - `docs/08-verification.md`

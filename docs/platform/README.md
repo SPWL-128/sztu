@@ -20,7 +20,7 @@
 - 旧 Go2+Piper、CHAMP、旧 PoC 已退役，不再并行维护；
 - 行走调试当前把臂质量缩放到 **0.01×**（`config/locomotion.yaml: arm.mass_scale`），以提高 A1 原生控制器的稳定性；这是调试值，不是最终物理真实性；
 - 控制/规划/感知不使用 Gazebo 真值；真值只做验收；
-- 当前 M1 运行验证通过，M2.2/M2 未通过；详见 `docs/HANDOFF.md`。
+- 当前 M1 运行验证通过，M2.2 **PASS**，M2 按用户 2026-10-28 功能口径 **PASS**（F1 3/3；F2/F3/严格 9/9 未跑）；详见 `docs/HANDOFF.md`。
 
 ## 文件
 

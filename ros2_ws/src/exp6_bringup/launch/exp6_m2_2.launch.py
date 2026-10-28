@@ -183,6 +183,8 @@ def _launch_setup(context, *_args, **_kwargs):
         "controller.enabled": bool(nav_cfg["controller"]["enabled"]),
         "controller.map_command_safety": bool(
             nav_cfg["controller"]["map_command_safety"]),
+        "controller.partial_goal_tolerance": float(
+            nav_cfg["controller"]["partial_goal_tolerance"]),
         "controller.control_dt": float(nav_cfg["controller"]["control_dt"]),
         "controller.max_speed": float(
             locomotion_cfg["unitree"]["max_linear_x"]),

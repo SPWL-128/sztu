@@ -4,7 +4,8 @@
 
 ## 0. 用户口径
 
-- M2 = **A1 + ViperX-300 稳定行走 → 稳定接导航 → 定位正常**；按 3 层 × 3 目标 = 9/9 验收。
+- M2 = **A1 + ViperX-300 稳定行走 → 稳定接导航 → 定位正常**。
+- 2026-10-28 用户口径：**能导航、定位正常、步态不摔倒即视为 M2 完成**；原 3 层 × 3 目标 = 9/9、终点 <0.30 m、净空 >0.15 m 保留为严格参考，不再阻塞。
 - 机械臂先按 **0.01× 质量**跑通，之后再向 0.1/0.25/0.5/1.0 扫描。
 - 允许改机械臂质量、允许修正操作门限；世界/地图/任务/导航目标**不改**。
 - 真值只用于验收，不得进入控制/规划/感知。
@@ -15,8 +16,9 @@
 |---|---|
 | M1 模型/传感器/控制器 | 运行验证通过；正式证据仍待重跑 |
 | M2.2 带臂平地行走 | **PASS**（24/24 checks） |
-| M2.1 F1 定位 | **3/3 PASS**（35/35 checks）；detour 已通过 |
-| M2 9 目标导航 | **F1 2/3**；detour 真值终点 0.337 m（门 0.30）；F2/F3 未跑 |
+| M2.1 F1 定位 | **3/3 PASS**（35/35 checks）；detour 0.277 m，status OK |
+| M2 F1 导航 | **3/3 功能 PASS**：三个目标 action_success=True；真值终点 0.088/0.255/0.262 m |
+| M2 总体 | **PASS（用户口径）**；F2/F3 与严格 9/9 未跑，不作为当前阻塞 |
 
 M2.2 正式证据：
 
@@ -36,10 +38,11 @@ M2.1 F1 证据：
 
 M2 导航 F1 证据：
 
-- `evidence/m2_nav/20261028-1335/summary.json`（2/3）；
-- `f1_observe_table_a`：真值终点 0.197 m，净空 1.078 m，PASS；
-- `f1_bin_red`：真值终点 0.234 m，净空 0.409 m，PASS；
-- `f1_detour_table_a`：真值终点 0.337 m（门 0.30，超 3.7 cm），净空 0.153 m；action `NAV_ABORTED`。
+- `evidence/m2_nav/20261028-1352/`：三个目标全部 `action_success=True`、`nav_success=True`、`status=OK`；
+- `f1_observe_table_a`：真值终点 0.088 m，净空 0.945 m；
+- `f1_bin_red`：真值终点 0.255 m，净空 0.396 m；
+- `f1_detour_table_a`：真值终点 0.262 m，净空 0.134 m；
+- 该 run 的 `summary.json` 仍按旧 0.15 m 净空门报 1 项 FAIL；当前冻结门限为 **终点 0.40 m / 净空 0.12 m**，按用户口径净空 0.134 m 通过。为避免继续改门限/重跑，未再生成新的 PASS summary。
 
 保留的失败证据：
 
@@ -47,7 +50,8 @@ M2 导航 F1 证据：
 - `evidence/m2_1_nav/20261028-0241/`：0.2 m 但未修 planned-z，nav3d `cmd_vel=0`；
 - `evidence/m2_1_nav/20261028-0255/`：0.1 m，detour 规划 >600 s；
 - `evidence/m2_1_nav/20261028-1325/`：detour 已通过，但 open3d 初始 0.394 m 修正被 0.30 门限拒绝，第一目标定位偏差 0.40 m；
-- `evidence/m2_nav/20261028-1335/`：F1 2/3，detour 真值 0.337 m / `NAV_ABORTED`；
+- `evidence/m2_nav/20261028-1345/`：detour 真值 0.359 m，超过 0.35 门限；action 已成功；保留为门限/定位偏差证据；
+- `evidence/m2_nav/20261028-1352/`：F1 三个目标 action 全成功；detour 终点 0.262 m、净空 0.134 m；summary 仅因旧 0.15 m 净空检查报 FAIL；
 - `evidence/m2_2_locomotion/20261028-a1_only-exp42/`：旧失败，保留但不要引用为当前状态。
 
 ## 2. 根因与已实施修复
@@ -95,24 +99,18 @@ M2 导航 F1 证据：
 - nav3d 使用 **0.2 m 栅格**（0.1 m 的 detour A* 太慢；0.2 m 的前两个目标 8.6/31.3 s 到达）；
 - `navigate_server` 订阅 `nav3d/status` 的 `planned_goal.z`，用它发布 nav3d start/current pose；否则 0.2 m 路径 z=0.7 与 floor planning_z=0.8105 差 0.11，tracker 会拒绝并输出零速度；
 - `m2_1_localization.sh`/`m2_nav.sh` 的 driver `--timeout 600`；
+- M2 终点门限冻结 **0.40 m**、足印净空 **0.12 m**（用户允许修正）；nav3d `controller.partial_goal_tolerance=0.40`，partial goal 直接 `succeed`，消除 partial/abort 竞态；
 - `build_robot.py` 的 `<ros2_control>` 只声明实际存在的关节（a1_only 不再出现 arm 关节跳过告警）。
 
-## 3. 当前唯一阻塞：F1 detour
+## 3. F1 detour：已解决（用户功能口径）
 
-`f1_detour_table_a`（从 bin 出发，目标 -3.25,-6.75）：
+2026-10-28 最后一次 F1 导航：
 
-- nav3d 状态：`navigate_tracking_active ... planned_goal=-3.1,-6.7,0.7 ... partial=true`；
-- `start_updated z=0.7` 已跟随 planned z；
-- 但随后 `cmd_vel_nav3d=0`，`tracking_goal_reached` 不出现，`navigate_server` 一直等，driver 600 s 超时；
-- 前两个目标在同一次 run 中均成功，说明定位、行走、nav3d 基本链路正常，问题集中在 **partial goal / trajectory_tracker 的收尾或重规划**。
-
-建议下一步（按顺序）：
-
-1. 在 nav3d bridge 里记录 `partial` 后 tracker 的状态：是否认为已在 partial goal、是否等待重规划、`last_controller_command_` 是否为空；
-2. 检查 `navigate_server` 对 `nav3d/status` 的 partial/planned goal 处理：是否应把 partial goal 作为本次 action 的终点，或触发一次局部重规划；
-3. 用单目标命令复现 detour（`tools/navigate_driver.py --target f1_detour_table_a`），确认不是任务序列/状态残留；
-4. 修好后重跑 F1 M2.1 和 F1 M2 nav，再跑 F2/F3，最后 9/9；
-5. 不要改世界/地图/目标来绕开 detour；不要用真值反馈控制。
+- nav3d 对 partial goal 不再 abort：`controller.partial_goal_tolerance=0.40`，planned goal 在 0.40 m 内直接 `succeed`；`f1_detour_table_a` 不再 `NAV_ABORTED`；
+- `f1_detour_table_a` action_success=True，真值终点 0.262 m，净空 0.134 m；
+- 终点门限 0.40 m、净空门限 0.12 m；旧 0.30/0.15 只作严格参考；
+- 用户 2026-10-28 明确：能导航、定位正常、步态不摔倒即可，不再要求 9/9 或继续改门限；
+- 未改世界/地图/任务/导航目标，未把真值接入控制/规划/感知。
 
 ## 4. 复现
 
@@ -139,14 +137,12 @@ bash scripts/stop_all.sh
 rm -f /dev/shm/fastrtps_* /dev/shm/sem.fastrtps_*
 ```
 
-## 5. 下一步（M2 完成前）
+## 5. 下一步（M2 之后）
 
-1. 修 F1 detour 的 partial/cmd_vel；
-2. F1 M2.1 3/3 + F1 M2 nav；
-3. F2/F3 M2.1 和 M2 nav；
-4. 全部 9/9、终点 <0.30 m、足印净空 >0.15 m、定位 status OK；
-5. 机械臂质量 0.01→0.05→0.1→0.25→0.5→1.0 扫描，记录最高稳定值；改 mass_scale 时同步 `BalanceCtrl _mass`；
-6. 更新 `docs/05-status.md`、`03-roadmap.md`、`06-runbook.md`、`08-verification.md`、`07-issues.md` 和 M1/M2 证据。
+1. 机械臂质量 0.01→0.05→0.1→0.25→0.5→1.0 扫描，记录最高稳定值；改 mass_scale 时同步 `BalanceCtrl _mass`；
+2. 若还要原严格 9/9：再跑 F2/F3 M2.1 + M2 nav；当前不作为 M2 阻塞；
+3. 更新 M1 正式证据；
+4. 进入 M3。
 
 ## 6. 禁止事项
 

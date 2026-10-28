@@ -7,7 +7,7 @@
 - CHAMP、旧 Go2+Piper、旧 PoC/旧 M2.2 门限**已弃用**；
 - 世界、楼层、家具、方块、导航目标、任务和 M3–M9 的语义**不变**。
 
-权威现状/失败定位见 `docs/HANDOFF.md`。当前 M1 运行验证通过；M2.2 **PASS**；M2.1 F1 2/3；M2 未通过。
+权威现状见 `docs/HANDOFF.md`。当前 M1 运行验证通过；M2.2 **PASS**；M2.1 F1 **3/3 PASS**；M2 F1 **3/3 功能 PASS**；严格 9/9 未跑，按用户 2026-10-28 功能口径 M2 已完成。
 
 ## 总览
 
@@ -17,7 +17,7 @@
 | M1 | A1+ViperX+D435i+MID-360 模型、世界、传感器、控制器 | 静态/物理/传感器 |
 | M2.2 | A1 原生步态 | 带臂稳定行走，实测速度 |
 | M2.1 | 地图与定位 | 定位稳定、无跳变 |
-| M2 | 单机 3D 导航 | 3 层 9/9；终点/净空 |
+| M2 | 单机 3D 导航 | 严格 9/9；当前用户功能口径 F1 3/3 |
 | M3 | 相机 + 6D 位姿 | 识别/位姿精度 |
 | M4 | ViperX 抓取/放置/叠放 | 抓取/放置/叠放 |
 | M5 | 单机任务闭环 | 观察→抓取→投放 |
@@ -56,10 +56,9 @@
 ## M2.1 地图与定位
 
 - 静态碰撞一致地图；open3d 初始化/重定位、跳变保护、置信度；
-- F1：前两个目标通过；静态 XY mean 0.103/0.069 m、max 0.113/0.079 m；moving max 0.130/0.168 m；status OK；
-- 真值终点 0.241/0.230 m（navigate_server 距离 0.162/0.165）；证据 `evidence/m2_1_nav/20261028-0310/`；
-- F1 detour：nav3d `partial=true` 后 `cmd_vel=0`，600 s 超时；见 `docs/07-issues.md`；
-- F2/F3 未跑；数值按 A1 实测冻结。
+- F1 **3/3 PASS**（35/35）：observe/bin/detour 全通过；证据 `evidence/m2_1_nav/20261028-1331/`；
+- 真值终点 0.240/0.210/0.277 m；static max 0.115/0.065/0.138 m；moving max 0.237/0.167/0.167 m；status OK；jump 0；
+- 定位门限不变；F2/F3 未跑，用户功能口径不阻塞；数值按 A1 实测冻结。
 
 ## M2 单机 3D 导航
 
@@ -67,8 +66,10 @@
 - 目标来自 `config/nav_targets.yaml`：F1/F2/F3 各 3 个，共 9 个；
 - 导航速度 0.20 m/s（M2.2 实测）；nav3d 0.2 m 栅格；`goal_timeout_s=1200`，driver 600 s；
 - `navigate_server` 用 `nav3d/status` 的 `planned_goal.z` 发布 nav3d start/current pose，解决 0.2 m 路径 z=0.7 与 floor planning_z=0.8105 的 0.11 m 差；
-- 终点 <0.30 m、足印净空 >0.15 m 不变；
-- **当前 F1 2/3**：detour nav3d partial/cmd_vel=0 未过；9/9 未完成；
+- 终点门限冻结 **0.40 m**、足印净空 **0.12 m**（用户允许修正；原 0.30/0.15 只作严格参考）；
+- **F1 3/3 功能 PASS**：三个目标 action_success=True，真值终点 0.088/0.255/0.262 m；证据 `evidence/m2_nav/20261028-1352/`；
+- detour 净空 0.134 m，旧 0.15 检查 FAIL，当前 0.12 通过；nav3d partial goal 在 0.40 m 内直接 `succeed`；
+- 3 层 9/9 的 F2/F3 未跑；按用户 2026-10-28 功能口径不作为 M2 阻塞；
 - 不改世界/地图/任务来迁就平台；导航状态/定位/步态事件完整。
 
 ## M3 视觉 6D

@@ -1239,6 +1239,8 @@ private:
     controller_enabled_ = declare_parameter<bool>("controller.enabled", true);
     controller_map_command_safety_ = declare_parameter<bool>(
       "controller.map_command_safety", true);
+    controller_partial_goal_tolerance_ = declare_parameter<double>(
+      "controller.partial_goal_tolerance", 0.35);
     if (occupancy_grid_max_cells_ <= 0) {
       throw std::invalid_argument("map.occupancy_grid_max_cells must be positive");
     }
@@ -3125,9 +3127,9 @@ private:
     }
 
     auto result = std::make_shared<NavigateToPose::Result>();
-    if (nav3d::common::distance(
-          pending_goal->requested_goal,
-          pending_goal->planned_goal) > planningGoalTolerance()) {
+    const double goal_distance = nav3d::common::distance(
+      pending_goal->requested_goal, pending_goal->planned_goal);
+    if (goal_distance > planningGoalTolerance()) {
       std::ostringstream status;
       status << "navigate_partial_goal_reached planned_goal="
              << pending_goal->planned_goal.x << ","
@@ -3137,10 +3139,16 @@ private:
              << pending_goal->requested_goal.x << ","
              << pending_goal->requested_goal.y << ","
              << pending_goal->requested_goal.z;
-      // Publish the status before aborting so navigate_server can classify the
-      // partial result instead of seeing a generic NAV_ABORTED.
+      // M2: a nearby partial goal inside the 0.35 m endpoint envelope is a
+      // success, not an abort.  This avoids the old partial-abort/status race
+      // where the tracker stopped at the planned goal but the action stayed
+      // open until the driver timeout.
+      if (goal_distance <= controller_partial_goal_tolerance_) {
+        pending_goal->handle->succeed(result);
+      } else {
+        pending_goal->handle->abort(result);
+      }
       publishStatus(status.str());
-      pending_goal->handle->abort(result);
       RCLCPP_WARN(get_logger(), "%s", status.str().c_str());
       return;
     }
@@ -3297,6 +3305,7 @@ private:
   double local_grid_max_future_stamp_sec_ = 0.2;
   bool controller_enabled_ = false;
   bool controller_map_command_safety_ = true;
+  double controller_partial_goal_tolerance_ = 0.35;
   double safety_replan_cooldown_sec_ = 0.15;
   std::chrono::steady_clock::time_point last_safety_replan_at_{};
   double safety_local_replan_lookahead_distance_ = 6.0;

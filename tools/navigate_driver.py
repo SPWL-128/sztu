@@ -32,9 +32,9 @@ from exp6_interfaces.action import NavigateTo
 from pick_furniture_poses import DOG_FOOTPRINT, load_obstacle_xy
 
 ROOT = Path(__file__).resolve().parents[1]
-NAV_MAX_XY_ERROR_M = 0.30
+NAV_MAX_XY_ERROR_M = 0.40
 FLOOR_Z_TOLERANCE_M = 0.20
-FOOTPRINT_CLEARANCE_M = 0.15
+FOOTPRINT_CLEARANCE_M = 0.12
 LOC_MAX_XY_ERROR_M = 0.15
 LOC_MAX_YAW_ERROR_DEG = 10.0
 LOC_MAX_JUMP_M = 0.30

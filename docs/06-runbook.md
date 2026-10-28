@@ -86,8 +86,9 @@ bash /home/spwl/week3/exp6/scripts/acceptance/m2_2_locomotion.sh
 - 导航：`bash scripts/acceptance/m2_nav.sh --floors F1`；
 - 导航速度 0.20 m/s；nav3d 0.2 m 栅格；`navigation.yaml: goal_timeout_s=1200`；driver `--timeout 600`；
 - `navigate_server` 订阅 `nav3d/status` 的 `planned_goal.z`，用该 z 发布 nav3d start/current pose；否则 0.2 m 路径 z=0.7 与 floor planning_z=0.8105 的 0.11 m 差会让 tracker 输出零速度；
-- 当前 F1 2/3：前两个目标 PASS；`f1_detour_table_a` nav3d `partial=true` 后 `cmd_vel=0`，600 s 超时；F2/F3 未跑；
-- 目标来自 `config/nav_targets.yaml`；终点 <0.30 m、足印净空 >0.15 m；不改世界/地图/目标；
+- F1 **3/3 功能 PASS**：三个目标 action_success=True，真值终点 0.088/0.255/0.262 m；证据 `evidence/m2_nav/20261028-1352/`；
+- detour 净空 0.134 m；旧 0.15 检查会报 FAIL，当前冻结净空 **0.12 m**、终点 **0.40 m**；用户 2026-10-28 功能口径通过；
+- F2/F3 与严格 9/9 未跑；需要时再按 `--floors F2`、`F3` 跑；不改世界/地图/目标；
 - 每次启动前 `scripts/stop_all.sh` + 清理 `/dev/shm/fastrtps_*`（脚本已做）。
 
 ## 8. 诊断

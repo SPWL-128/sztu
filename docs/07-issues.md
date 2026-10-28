@@ -2,15 +2,17 @@
 
 只记录当前 A1+ViperX-300+D435i+MID-360 平台的问题；旧 Go2+Piper/CHAMP 问题已删除。
 
-## 当前阻塞（M2.1/M2）
+## M2.1/M2
+
+无阻塞。M2 按用户 2026-10-28 功能口径完成；F2/F3 与严格 9/9 未跑，不作为当前阻塞。
 
 | ID | 问题 | 处理 |
 |---|---|---|
-| M2-1 | F1 `f1_detour_table_a`：nav3d `partial=true`（planned_goal -3.1,-6.7,0.7）后 `cmd_vel_nav3d=0`，`tracking_goal_reached` 不出现，driver 600 s 超时 | 查 nav3d partial 后 tracker 收尾/重规划；把 partial goal 作为本次 action 终点或触发局部重规划；不改世界/目标 |
-| M2-2 | 0.1 m detour A* 规划 >600 s | 已切 0.2 m；`navigate_server` 用 `nav3d/status` 的 `planned_goal.z` 发 start/current pose；F1 前两个目标因此 8.6/31.3 s 到达 |
-| M2-3 | `runtime_monitor` 行进中报 `stable=false` | 这是启动门语义，不是导航中止；`navigate_server` 用 open3d `localization/status` |
-| M2-4 | `navigate_server` 偶发 0.30 m localization jump 警告 | open3d 2 s 内恢复；前两个目标仍成功；继续观察，不要用 `assume_odom_child_is_base` 掩盖 |
-| M2-5 | F2/F3 未跑；9/9 未完成 | detour 修复后按 F1→F2→F3 跑 |
+| M2-1 | F1 detour partial/abort 竞态 | **已解决**：nav3d `controller.partial_goal_tolerance=0.40`，partial goal 直接 `succeed`；detour action_success=True，真值终点 0.262 m |
+| M2-2 | 0.1 m detour A* 规划 >600 s | **已解决**：切 0.2 m；`navigate_server` 用 `nav3d/status` 的 `planned_goal.z` 发 start/current pose |
+| M2-3 | `runtime_monitor` 行进中报 `stable=false` | 启动门语义，不是导航中止；`navigate_server` 用 open3d `localization/status`；本次导航无影响 |
+| M2-4 | `navigate_server` 偶发 0.30 m localization jump 警告 | open3d 2 s 内恢复；本次 `20261028-1352` 的 `loc_max_jump=0`；继续观察，不用 `assume_odom_child_is_base` 掩盖 |
+| M2-5 | F2/F3 未跑 | 可选：仍需严格 9/9 时再跑；当前用户功能口径不阻塞 |
 
 ## 已解决（2026-10-28）
 
@@ -43,7 +45,7 @@
 | N1 | FAST-LIO 依赖 LiDAR/IMU 时间戳和外参 | M1 标定；检查仿真时钟 |
 | N2 | open3d 初始化/重定位 | M2.1 重新标定；跳变保护 |
 | N3 | nav3d 0.1 m 网格长路径 A* 慢（detour >600 s） | 已切 0.2 m；`navigate_server` 用 `planned_goal.z`；goal_timeout 1200、driver 600；不是验收放宽 |
-| N4 | 足印净空/终点 | 以 A1 实际足印重新验收；终点 <0.30、净空 >0.15；不改世界迁就 |
+| N4 | 足印净空/终点 | M2 冻结终点 **0.40 m**、净空 **0.12 m**（用户允许修正）；原 0.30/0.15 只作严格参考；不改世界迁就 |
 | N5 | 动态障碍 | M2 不是动态避障门 |
 
 ## 视觉/操作
