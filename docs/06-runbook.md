@@ -89,6 +89,7 @@ bash /home/spwl/week3/exp6/scripts/acceptance/m2_2_locomotion.sh
 - F1 **3/3 功能 PASS**：三个目标 action_success=True，真值终点 0.088/0.255/0.262 m；证据 `evidence/m2_nav/20261028-1352/`；
 - detour 净空 0.134 m；旧 0.15 检查会报 FAIL，当前冻结净空 **0.12 m**、终点 **0.40 m**；用户 2026-10-28 功能口径通过；
 - F2/F3 与严格 9/9 未跑；需要时再按 `--floors F2`、`F3` 跑；不改世界/地图/目标；
+- 可视化：Gazebo 用 `gui:=true`；RViz 用 `rviz2 -d config/exp6_m2.rviz`（robot1；F2/F3 先把配置里的 `/robot1` 替换）；完整终端步骤见 `验收步骤.md`；
 - 每次启动前 `scripts/stop_all.sh` + 清理 `/dev/shm/fastrtps_*`（脚本已做）。
 
 ## 8. 诊断
