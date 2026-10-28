@@ -79,9 +79,9 @@ scene:
   # 目标"有效站位" [x, y, z, yaw]：机械臂展开后的相机设计点。
   # 站位按"最坏启动滑移 0.53 m 时三个方块仍不出画"反推：相机到方块 0.68–1.04 m。
   stance: [-0.93, -6.60, 0.4005, 3.1416]
-  # 实际 spawn：bringup 的启动瞬态会让狗前滑 0.17–0.53 m（见 docs/07-issues.md M3-1），
-  # 这里按典型值 0.31 m 补偿。
-  spawn: [-0.62, -6.60, 0.4005, 3.1416]
+  # 实际 spawn：bringup 的启动瞬态会让狗前滑 0.17–0.53 m 并顺时针偏 4–11°
+  # （见 docs/07-issues.md M3-1）；这里按典型值补偿：x +0.31 m、yaw +0.12 rad。
+  spawn: [-0.62, -6.60, 0.4005, 3.2616]
   spawn_settle_xy: [0.31, 0.0]
   arm_pose: [0.0, -0.40, 0.40, 0.0, 0.0, 0.0]   # 与 bringup.yaml: m3.arm_hold 一致
   cube_ids: [cube_red_f1_a1, cube_green_f1_a1, cube_blue_f1_a1]

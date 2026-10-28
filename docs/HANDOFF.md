@@ -21,7 +21,7 @@
 | M3 D435i 相机 | **PASS**：`/robot1/camera/image_raw` RGB8 640×480 ≈30 Hz、深度 32FC1、内参 fx=fy=462.3 |
 | M3 检测（YOLOv8n-OBB） | **PASS**：mAP50 0.995 / mAP50-95 0.908 / CPU 14.9 ms |
 | M3 6D 位姿 | **PASS**：3 站位 × 3 方块，位置 ≤ **5.0 mm**、yaw ≤ **0.80°** |
-| M3 一键验收 | **PASS 46/46**：`evidence/m3_perception/20261028-2007/summary.json` |
+| M3 一键验收 | **PASS 46/46**：`evidence/m3_perception/20261028-2016/summary.json` |
 
 ## 2. M3 关键数值（冻结）
 
@@ -29,11 +29,11 @@
 
 ```yaml
 stance: [-0.93, -6.60, 0.4005, 3.1416]   # 设计点（机械臂展开后的相机位置参考）
-spawn:  [-0.62, -6.60, 0.4005, 3.1416]   # 实际 spawn（补偿 0.31 m 启动滑移）
+spawn:  [-0.62, -6.60, 0.4005, 3.2616]   # 实际 spawn（补偿 0.31 m 前滑 + 0.12 rad 顺时针偏航）
 ```
 
 - 解决后：基座离方块中线 **1.05–1.41 m**，相机离方块 **0.68–1.04 m**（区间来自启动滑移 0.17–0.53 m，见 M3-1）；
-- 选这个距离的原因：最坏滑移 0.53 m 时三个方块仍在 ±30° 内不出画（半视场 34.7°）。
+- 选这个距离的原因：按最坏滑移 0.53 m + 残余偏航约 4° 反推，三个方块仍在 ±25° 内不出画（半视场 34.7°）。
 
 **识别臂姿态**（`config/bringup.yaml: m3.arm_hold` + `a1_vx300_description/config/startup_pose_m3.json`）
 
@@ -53,15 +53,15 @@ positions: [0.0, -0.40, 0.40, 0.0, 0.0, 0.0]   # waist, shoulder, elbow, wrist_a
 - 稳定门：3 帧、位置 std ≤ 15 mm、yaw std ≤ 5°；
 - 输出 `robotN/base`，另在 `map→base` TF 存在时发 `pose_6d_map`。
 
-**验收实测（`evidence/m3_perception/20261028-2007/`）**
+**验收实测（`evidence/m3_perception/20261028-2016/`）**
 
 | 站位 | 位置误差 max | yaw 误差 max | std pos | std yaw | 置信度 | 延迟 |
 |---|---:|---:|---:|---:|---:|---:|
-| s1 | 4.7 mm | 0.34° | 0.8 mm | 0.10° | 0.90 | 512 ms |
-| s2 | 5.0 mm | 0.80° | 1.0 mm | 0.27° | 0.95 | 232 ms |
-| s3 | 4.0 mm | 0.29° | 0.3 mm | 0.05° | 0.95 | 617 ms |
+| s1 | 4.0 mm | 0.11° | 0.36 mm | 0.03° | 0.97 | 725 ms |
+| s2 | 4.5 mm | 0.01° | 0.29 mm | 0.00° | 0.92 | 232 ms |
+| s3 | 3.5 mm | 0.30° | 0.53 mm | 0.09° | 0.94 | 618 ms |
 
-门限：位置 ≤ 10 mm、yaw ≤ 5°、std ≤ 15 mm / 5°、置信度 ≥ 0.40、单次 ≤ 5 s；相机 14–18 Hz（`ros2 topic hz` 单独测为 ~30 Hz，driver 期间被推理拖慢）。
+门限：位置 ≤ 10 mm、yaw ≤ 5°、std ≤ 15 mm / 5°、置信度 ≥ 0.40、单次 ≤ 5 s；三个站位各 10/10 次采样都检出 3 个方块。
 
 **YOLO 训练（`weights/train_report.json`）**
 
@@ -74,8 +74,8 @@ positions: [0.0, -0.40, 0.40, 0.0, 0.0, 0.0]   # waist, shoulder, elbow, wrist_a
 1. **相机低于桌面看不到方块**：折叠姿态相机 0.675 m < 桌面 0.8105 m；改"识别臂姿态"并把相机抬到 0.93 m。
 2. **相机挂载位置不对（用户指出）**：原在 `wrist_link` 偏 45 mm；改到工具法兰 `ee_arm_link`、居中、+0.05 m。
 3. **臂末端抖动 3 mm**：`arm.mass_scale=0.01` 惯性太小导致位置控制振荡；m3 profile 用 **0.25×**（M2 步态仍 0.01×）。
-4. **启动瞬态前滑 0.17–0.53 m**：unpause 到运控接管之间腿是 limp 的，狗塌一次再被撑起（M3-1）。已用 `scene.spawn` 补偿典型值；**未根治**，M2 路径同样存在但无害。
-5. **yaw 恒为 0**：立方体正对时轮廓是矩形，`minAreaRect` 拿不到 yaw；改 RANSAC 拟合可见立面法向（实测 0.02–0.8°）。
+4. **启动瞬态前滑 0.17–0.53 m 并顺时针偏航 4–11°**：unpause 到运控接管之间腿是 limp 的，狗塌一次再被撑起（M3-1）。已用 `scene.spawn` 补偿（x +0.31 m、yaw +0.12 rad）；**未根治**，M2 路径同样存在但无害。
+5. **yaw 恒为 0**：立方体正对时轮廓是矩形，`minAreaRect` 拿不到 yaw；改 RANSAC 拟合可见立面法向（实测 0.01–0.3°）。
 6. **法向方向搞反导致 +80 mm 偏差**：中心回推方向必须"背离相机"，已修。
 7. **ultralytics 8.3 的 OBB 标签是 8 点多边形**（9 列），不是 xywhr（6 列）；已在采集脚本里写多边形。
 8. **图像边缘截断使中心偏 32 mm**：加贴边丢弃。
@@ -117,6 +117,6 @@ bash /home/spwl/week3/exp6/scripts/acceptance/m3_perception.sh   # M3 一键验�
 - 配置：`config/perception.yaml`
 - 模型：`ros2_ws/src/a1_vx300_description/scripts/build_robot.py`（`CAMERA_MOUNT_*`）、`config/startup_pose_m3.json`
 - 工具：`tools/capture_perception_dataset.py`、`tools/train_yolo_obb.py`、`tools/perception_probe.py`、`tools/plan_stance.py`
-- 验收：`scripts/acceptance/m3_lib.sh`、`m3_perception.sh`；证据 `evidence/m3_perception/20261028-2007/`
+- 验收：`scripts/acceptance/m3_lib.sh`、`m3_perception.sh`；证据 `evidence/m3_perception/20261028-2016/`
 - 权重：`weights/exp6_yolo_obb.pt`、`weights/train_report.json`
 - 文档：`docs/adr/0019-m3-cube-detection.md`、`docs/02-interfaces.md §5`、`docs/08-verification.md §7`

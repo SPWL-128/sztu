@@ -1,0 +1,46 @@
+PASS	preflight:clean	
+PASS	stance:s1:ready	
+PASS	stance:s1:backend	yolo_obb
+PASS	s1:service:ready	detect_once + get_entity_state
+PASS	s1:perception:stable_output	3 colours detected
+PASS	s1:scene:settled	base pose stable
+PASS	s1:truth:available	red=[1.29064, 0.11792, 0.44692], green=[1.27967, -0.08177, 0.44678], blue=[1.2687, -0.28147, 0.44664]
+PASS	s1:camera:image_hz	19.8 Hz
+PASS	s1:camera:depth	depth image consumed by detect_once
+PASS	s1:detection:3of3	10/10 samples with 3 blocks
+PASS	s1:pose:position_error	max 4.03 mm <= 10 mm
+PASS	s1:pose:yaw_error	max 0.11 deg <= 5.0 deg
+PASS	s1:pose:stability	std pos 0.36 mm, std yaw 0.03 deg
+PASS	s1:detection:confidence	min 0.97 >= 0.40
+PASS	s1:service:latency	max 725 ms
+PASS	stance:s1:plan_stance	reachable=True
+PASS	stance:s2:ready	
+PASS	stance:s2:backend	yolo_obb
+PASS	s2:service:ready	detect_once + get_entity_state
+PASS	s2:perception:stable_output	3 colours detected
+PASS	s2:scene:settled	base pose stable
+PASS	s2:truth:available	red=[1.39057, 0.18987, 0.45139], green=[1.38672, -0.0101, 0.45121], blue=[1.38287, -0.21006, 0.45102]
+PASS	s2:camera:image_hz	19.3 Hz
+PASS	s2:camera:depth	depth image consumed by detect_once
+PASS	s2:detection:3of3	10/10 samples with 3 blocks
+PASS	s2:pose:position_error	max 4.54 mm <= 10 mm
+PASS	s2:pose:yaw_error	max 0.01 deg <= 5.0 deg
+PASS	s2:pose:stability	std pos 0.29 mm, std yaw 0.00 deg
+PASS	s2:detection:confidence	min 0.92 >= 0.40
+PASS	s2:service:latency	max 692 ms
+PASS	stance:s2:plan_stance	reachable=True
+PASS	stance:s3:ready	
+PASS	stance:s3:backend	yolo_obb
+PASS	s3:service:ready	detect_once + get_entity_state
+PASS	s3:perception:stable_output	3 colours detected
+PASS	s3:scene:settled	base pose stable
+PASS	s3:truth:available	red=[1.19995, 0.33987, 0.45201], green=[1.22913, 0.14201, 0.45184], blue=[1.2583, -0.05585, 0.45167]
+PASS	s3:camera:image_hz	17.4 Hz
+PASS	s3:camera:depth	depth image consumed by detect_once
+PASS	s3:detection:3of3	10/10 samples with 3 blocks
+PASS	s3:pose:position_error	max 3.48 mm <= 10 mm
+PASS	s3:pose:yaw_error	max 0.30 deg <= 5.0 deg
+PASS	s3:pose:stability	std pos 0.53 mm, std yaw 0.09 deg
+PASS	s3:detection:confidence	min 0.94 >= 0.40
+PASS	s3:service:latency	max 618 ms
+PASS	stance:s3:plan_stance	reachable=True

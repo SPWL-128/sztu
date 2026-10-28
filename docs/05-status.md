@@ -17,7 +17,7 @@
 
 **M3 证据**
 
-- `evidence/m3_perception/20261028-2007/summary.json`（PASS 46/46）；
+- `evidence/m3_perception/20261028-2016/summary.json`（PASS 46/46）；
 - `evidence/m3_perception/20261028-2005/`（保留的 FAIL：采样期间场景仍在漂移，促使 driver 增加稳定门）；
 - 手工验证：`evidence/manual/m3-yolo`、`m3-yaw3`、`m3-final`、`m3-final2`、`m3-far`。
 

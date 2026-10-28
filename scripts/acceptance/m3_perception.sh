@@ -15,9 +15,9 @@ SAMPLES="${EXP6_M3_SAMPLES:-10}"
 # stance name : spawn x,y,z,yaw (spawn is drift-compensated; the settled base
 # lands ~0.3 m further forward, see docs/07-issues.md M3-1)
 STANCES=(
-  "s1:-0.62,-6.60,0.4005,3.1416"
-  "s2:-0.58,-6.56,0.4005,3.1616"
-  "s3:-0.66,-6.64,0.4005,3.1216"
+  "s1:-0.62,-6.60,0.4005,3.2616"
+  "s2:-0.58,-6.56,0.4005,3.2816"
+  "s3:-0.66,-6.64,0.4005,3.2416"
 )
 
 while [ "$#" -gt 0 ]; do
