@@ -181,3 +181,54 @@ m2_2_gait:
     top_offset_m: 0.0
   expected_base_height_m: 0.338
   sensor_ready_timeout_s: 60.0
+
+m3:
+  # M3 视觉场景：flat world + 只 spawn F1 家具；机械臂在启动时平滑展开到
+  # “识别姿态”（相机前伸 0.24 m、世界高约 0.90 m、光轴水平）。
+  # 站姿由 exp6_m3.launch.py 的 stance 参数（config/perception.yaml: scene.stance）
+  # 通过 spawn_overrides 覆盖，不改 robots.yaml。
+  profile: m3
+  service_timeout_s: 240.0
+  controller_timeout_s: 180.0
+  entity_timeout_s: 30.0
+  settle_seconds: 3.0
+  spawn_height_m: 0.34
+  controllers:
+    - joint_state_broadcaster
+    - FL_hip_controller
+    - FL_thigh_controller
+    - FL_calf_controller
+    - FR_hip_controller
+    - FR_thigh_controller
+    - FR_calf_controller
+    - RL_hip_controller
+    - RL_thigh_controller
+    - RL_calf_controller
+    - RR_hip_controller
+    - RR_thigh_controller
+    - RR_calf_controller
+    - arm_position_controller
+    - gripper_position_controller
+  arm_hold:
+    # [waist, shoulder, elbow, wrist_angle, wrist_rotate, gripper]
+    positions: [0.0, -0.40, 0.40, 0.0, 0.0, 0.0]
+    gripper_positions: [0.030, -0.030]
+    rate_hz: 30.0
+    ramp_seconds: 0.0
+    duration_s: 1.0
+  # 出生即识别姿态：避免启动时动态展开臂把机体向前推（实测滑移 0.2-0.4 m）。
+  startup_pose: startup_pose_m3.json
+  # 静态站立场景：用 0.25× 臂质量抑制位置控制的末端抖动（0.01× 惯性太小）。
+  # M2 步态仍用 locomotion.yaml 的 0.01×，不受影响。
+  arm_mass_scale: 0.25
+  layout_floors: [F1]
+  unpause_services:
+    - /unpause_physics
+    - /gazebo/unpause_physics
+  floor_collision:
+    enabled: true
+    model: exp6_floor_collision
+    center_xy: [1.455, -0.39]
+    top_offset_m: 0.0
+  expected_base_height_m: 0.338
+  sensor_ready_timeout_s: 60.0

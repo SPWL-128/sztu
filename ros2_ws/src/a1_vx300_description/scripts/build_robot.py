@@ -8,7 +8,7 @@ files.  This script only performs the exp6 composition:
   and the ``floating_base`` fixed joint are removed.
 * ViperX link names lose the ``vx300/`` prefix; its base link becomes
   ``arm_base_link`` and is fixed to ``base``.
-* A D435i is mounted eye-in-hand on ``wrist_link``.
+* A D435i is mounted eye-in-hand on the tool flange (``ee_arm_link``).
 * A MID-360 is mounted front-top on ``base``.
 * exp6 Gazebo sensors, ros2_control interfaces and the truth odometry plugins
   are added.  No base stabilizer / force assist plugin is added.
@@ -53,7 +53,10 @@ PAYLOAD_COLLISION_LINKS = ARM_LINKS | {
 }
 
 ARM_MOUNT_XYZ = "0.02 0 0.057"
-CAMERA_MOUNT_XYZ = "0.0 0.045 0.02"
+# Eye-in-hand: centred on the tool flange, above the gripper axis so the
+# fingers do not occlude the view.  The lens looks along the tool +x.
+CAMERA_MOUNT_PARENT = "ee_arm_link"
+CAMERA_MOUNT_XYZ = "0.0 0.0 0.05"
 LIDAR_MOUNT_XYZ = "-0.10 0 0.20"
 
 A1_MESH_PREFIX = "package://a1_description/meshes/"
@@ -188,14 +191,14 @@ def _add_d435i(root: ET.Element, frame_prefix: str, namespace: str) -> None:
     ET.SubElement(geometry, "box", {"size": "0.02505 0.090 0.025"})
     visual = ET.SubElement(link, "visual")
     ET.SubElement(visual, "origin", {
-        "xyz": "0.0106 -0.0175 0", "rpy": "1.5707963 0 1.5707963"})
+        "xyz": "0.0106 0 0", "rpy": "1.5707963 0 1.5707963"})
     geometry = ET.SubElement(visual, "geometry")
     ET.SubElement(geometry, "mesh", {
         "filename": "package://a1_vx300_description/vendor/d435i/meshes/d435.dae",
         "scale": "1 1 1",
     })
 
-    _add_fixed_joint(root, "d435_mount_joint", "wrist_link",
+    _add_fixed_joint(root, "d435_mount_joint", CAMERA_MOUNT_PARENT,
                      "d435_camera_link", CAMERA_MOUNT_XYZ)
     _add_fixed_joint(root, "d435_color_optical_joint", "d435_camera_link",
                      "d435_color_optical_frame", "0 0 0",
@@ -420,11 +423,11 @@ def _write_controllers(out: Path, namespace: str,
     return path
 
 
-def _validate_startup_pose() -> dict[str, float]:
+def _validate_startup_pose(path: Path) -> dict[str, float]:
     pose = {
         str(name): float(value)
         for name, value in json.loads(
-            STARTUP_POSE.read_text(encoding="utf-8")).items()
+            path.read_text(encoding="utf-8")).items()
     }
     missing = [
         name for name in LEG_JOINTS + ARM_JOINTS + FINGER_JOINTS
@@ -442,14 +445,15 @@ def main() -> int:
     parser.add_argument("--frame-prefix", default="")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--arm-mass-scale", type=float, default=1.0)
-    parser.add_argument("--profile", choices=["a1_only", "m1", "m2_2", "m2_2_gait"], default="m1")
+    parser.add_argument("--startup-pose", type=Path, default=STARTUP_POSE)
+    parser.add_argument("--profile", choices=["a1_only", "m1", "m2_2", "m2_2_gait", "m3"], default="m1")
     parser.add_argument(
         "--leg-interface", choices=["effort", "position"], default="effort")
     args = parser.parse_args()
 
     if not A1_URDF.is_file() or not VX_URDF.is_file():
         raise SystemExit("vendored A1/ViperX URDF is missing")
-    pose = _validate_startup_pose()
+    pose = _validate_startup_pose(args.startup_pose)
 
     a1_tree = _load_a1()
     root = a1_tree.getroot()
@@ -504,7 +508,7 @@ def main() -> int:
         str(PACKAGE_ROOT / "scripts" / "generate_sdf.py"),
         "--input", str(urdf_path),
         "--output", str(args.out),
-        "--startup", str(STARTUP_POSE),
+        "--startup", str(args.startup_pose),
         "--controllers", str(controllers_path),
         "--namespace", "/" + args.namespace.strip("/"),
         "--entity", args.entity,

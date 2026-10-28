@@ -70,6 +70,7 @@ class M1Bringup(Node):
         self.declare_parameter("case", os.environ.get("EXP6_CASE", "m1_world"))
         self.declare_parameter("seed", 7)
         self.declare_parameter("robot_filter", "")
+        self.declare_parameter("spawn_overrides", "")
         self.declare_parameter("models_dir", os.environ.get("EXP6_MODELS", str(Path.cwd() / "models")))
         self.declare_parameter("logs_dir", os.environ.get("EXP6_LOGS", str(Path.cwd() / "logs")))
 
@@ -303,14 +304,37 @@ class M1Bringup(Node):
             time.sleep(period)
         self.get_logger().info(f"{robot['id']}: leg hold published to {topic}")
 
+    def _startup_arm_positions(self) -> list[float] | None:
+        description = Path(get_package_share_directory("a1_vx300_description"))
+        pose_path = description / "config" / "startup_pose.json"
+        if not pose_path.is_file():
+            return None
+        pose = json.loads(pose_path.read_text(encoding="utf-8"))
+        order = ["waist", "shoulder", "elbow", "wrist_angle", "wrist_rotate",
+                 "gripper"]
+        if any(name not in pose for name in order):
+            return None
+        return [float(pose[name]) for name in order]
+
     def hold_all(self, robot: dict, leg_positions: list[float],
                  arm_positions: list[float], gripper_positions: list[float],
-                 duration_s: float, rate_hz: float = 50.0) -> None:
-        """Publish every hold target together so no controller starts at zero."""
+                 duration_s: float, rate_hz: float = 50.0,
+                 arm_ramp_s: float = 0.0) -> None:
+        """Publish every hold target together so no controller starts at zero.
+
+        ``arm_ramp_s`` > 0 interpolates the arm from the spawn pose to the
+        target instead of commanding the target in one step.
+        """
         messages = []
         arm_topic = f"/{robot['id']}/arm_position_controller/commands"
         arm_msg = Float64MultiArray()
-        arm_msg.data = [float(value) for value in arm_positions]
+        target = [float(value) for value in arm_positions]
+        ramp_from = None
+        if arm_ramp_s > 0.0:
+            startup = self._startup_arm_positions()
+            if startup is not None and len(startup) == len(target):
+                ramp_from = startup
+        arm_msg.data = list(target)
         messages.append((
             self.create_publisher(Float64MultiArray, arm_topic, 10), arm_msg))
         gripper_topic = f"/{robot['id']}/gripper_position_controller/commands"
@@ -338,7 +362,14 @@ class M1Bringup(Node):
             leg_pub.publish(trajectory)
         deadline = time.monotonic() + duration_s
         period = 1.0 / max(rate_hz, 0.1)
+        start_time = time.monotonic()
         while time.monotonic() < deadline:
+            if ramp_from is not None:
+                frac = min(1.0, (time.monotonic() - start_time) / arm_ramp_s)
+                arm_msg.data = [
+                    origin + (goal - origin) * frac
+                    for origin, goal in zip(ramp_from, target)
+                ]
             for publisher, message in messages:
                 publisher.publish(message)
             time.sleep(period)
@@ -359,17 +390,25 @@ class M1Bringup(Node):
         return [float(pose[name]) for name in order]
 
     def _spawn_layout(self, layout: dict, config: dict) -> None:
+        wanted = {str(item) for item in (config.get("layout_floors") or [])}
+        floors = [
+            floor for floor in (layout.get("floors") or [])
+            if not wanted or floor["id"] in wanted
+        ]
+        if wanted and len(floors) != len(wanted):
+            missing = wanted - {floor["id"] for floor in floors}
+            raise RuntimeError(f"layout_floors not in layout: {sorted(missing)}")
         floor_collision = config.get("floor_collision") or {}
         if floor_collision.get("enabled", False):
             center = floor_collision["center_xy"]
             top_offset = float(floor_collision.get("top_offset_m", 0.0))
             model = self.models_dir / floor_collision["model"] / "model.sdf"
-            for floor in layout.get("floors") or []:
+            for floor in floors:
                 self.spawn(
                     f"floor_collision_{floor['id'].lower()}", model,
                     [float(center[0]), float(center[1]),
                      float(floor["surface_z"]) - top_offset, 0.0])
-        for floor in layout.get("floors") or []:
+        for floor in floors:
             for table in floor.get("tables") or []:
                 self.spawn(table["id"], self.models_dir / "exp6_table" / "model.sdf",
                            table["pose"])
@@ -411,10 +450,27 @@ class M1Bringup(Node):
         self.get_logger().info(
             f"{robot['id']}: robot_state_publisher pid={process.pid}")
 
+    def _spawn_overrides(self) -> dict[str, list[float]]:
+        raw = str(self.get_parameter("spawn_overrides").value or "")
+        overrides: dict[str, list[float]] = {}
+        for item in raw.split(";"):
+            item = item.strip()
+            if not item:
+                continue
+            if ":" not in item:
+                raise ValueError(f"spawn_overrides entry needs 'robot:x,y,z,yaw': {item}")
+            robot_id, values = item.split(":", 1)
+            parts = [float(value) for value in values.replace(",", " ").split()]
+            if len(parts) != 4:
+                raise ValueError(f"spawn_overrides entry needs 4 values: {item}")
+            overrides[robot_id.strip()] = parts
+        return overrides
+
     def _spawn_robots(self, robots: list[dict], config: dict, profile: str,
                       layout: dict) -> None:
         description = Path(get_package_share_directory("a1_vx300_description"))
         generator = description / "scripts" / "build_robot.py"
+        overrides = self._spawn_overrides()
         locomotion_path = self.bringup_path.parent / "locomotion.yaml"
         arm_mass_scale = 1.0
         if locomotion_path.is_file():
@@ -422,12 +478,24 @@ class M1Bringup(Node):
                 locomotion_path.read_text(encoding="utf-8"))
             arm_mass_scale = float(
                 (locomotion_cfg.get("arm") or {}).get("mass_scale", 1.0))
+        if "arm_mass_scale" in config:
+            arm_mass_scale = float(config["arm_mass_scale"])
         model_dir = self.logs_dir / self.run_id / "models"
         model_dir.mkdir(parents=True, exist_ok=True)
+        startup_pose = str(config.get("startup_pose", "")).strip()
+        startup_path = None
+        if startup_pose:
+            candidate = Path(startup_pose)
+            if not candidate.is_absolute():
+                candidate = Path(get_package_share_directory(
+                    "a1_vx300_description")) / "config" / startup_pose
+            if not candidate.is_file():
+                raise RuntimeError(f"startup_pose not found: {candidate}")
+            startup_path = candidate
         for robot in robots:
             entity = robot["entity"]
             sdf = model_dir / f"{entity}.sdf"
-            subprocess.run([
+            command = [
                 sys.executable, str(generator),
                 "--entity", entity,
                 "--namespace", robot["namespace"],
@@ -436,9 +504,17 @@ class M1Bringup(Node):
                 "--profile", profile,
                 "--arm-mass-scale", str(arm_mass_scale),
                 "--leg-interface", "effort",
-            ], check=True)
+            ]
+            if startup_path is not None:
+                command += ["--startup-pose", str(startup_path)]
+            subprocess.run(command, check=True)
             self.start_robot_state_publisher(robot, sdf.with_suffix(".urdf"))
-            self.spawn(entity, sdf, robot["spawn"], namespace=robot["namespace"])
+            spawn_pose = overrides.get(robot["id"], robot["spawn"])
+            if robot["id"] in overrides:
+                self.get_logger().info(
+                    f"{robot['id']}: spawn override {spawn_pose} "
+                    f"(robots.yaml {robot['spawn']})")
+            self.spawn(entity, sdf, spawn_pose, namespace=robot["namespace"])
 
     def run(self) -> int:
         profile = str(self.get_parameter("profile").value)
@@ -499,7 +575,8 @@ class M1Bringup(Node):
             for robot in robots:
                 self.hold_all(
                     robot, leg_positions, hold["positions"],
-                    gripper_positions, hold["duration_s"])
+                    gripper_positions, hold["duration_s"],
+                    arm_ramp_s=float(hold.get("ramp_seconds", 0.0)))
             # Health gate after the arm is folded; do not insert it before the
             # first arm command or the robot can drift during bring-up.
             self.wait_clock_advance()
