@@ -59,6 +59,7 @@ def _launch_setup(context, *_args, **_kwargs):
                 "run_id": run_id,
                 "start_delay_s": 0.0,
                 "controller_timeout_s": 180.0,
+                "robot_mass_kg": float(bringup.get("robot_mass_kg", 0.0)),
             }],
         ))
     return nodes

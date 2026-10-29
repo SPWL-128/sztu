@@ -1,0 +1,15 @@
+# Goal
+string task_id
+string target_color
+bool place
+float32 timeout_s
+---
+# Result
+bool success
+string error_code
+string detail
+string cube_id
+---
+# Feedback
+string state
+string detail

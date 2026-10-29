@@ -51,13 +51,20 @@ ARM_LINKS = {
 PAYLOAD_COLLISION_LINKS = ARM_LINKS | {
     "d435_camera_link", "mid360_base_link", "livox_frame", "livox_imu_frame",
 }
+# M4 restores collision on the arm structure so the arm cannot pass through
+# the table.  The gripper/finger links stay collision-free: the 8 cm cube is
+# wider than the 7.2 cm finger opening, and the grasp uses a runtime attach.
+ARM_STRUCTURE_COLLISION_LINKS = {
+    "arm_base_link", "shoulder_link", "upper_arm_link", "forearm_link",
+    "wrist_link",
+}
 
 ARM_MOUNT_XYZ = "0.02 0 0.057"
 # Eye-in-hand: centred on the tool flange, above the gripper axis so the
 # fingers do not occlude the view.  The lens looks along the tool +x.
 CAMERA_MOUNT_PARENT = "ee_arm_link"
 CAMERA_MOUNT_XYZ = "0.0 0.0 0.05"
-LIDAR_MOUNT_XYZ = "-0.10 0 0.20"
+LIDAR_MOUNT_XYZ = "-0.10 0 0.11"
 
 A1_MESH_PREFIX = "package://a1_description/meshes/"
 EXP6_A1_MESH = "package://a1_vx300_description/vendor/a1/meshes/"
@@ -248,7 +255,7 @@ def _add_livox(root: ET.Element, frame_prefix: str, namespace: str) -> None:
     ET.SubElement(geometry, "box", {"size": "0.065 0.065 0.060"})
 
     _add_fixed_joint(root, "mid360_mount_joint", "base", "mid360_base_link",
-                     LIDAR_MOUNT_XYZ, "0 0.785 0")
+                     LIDAR_MOUNT_XYZ, "0 0 0")
     _add_fixed_joint(root, "mid360_scan_joint", "mid360_base_link",
                      "livox_frame", "-0.012 0 0.047")
     livox_link = ET.SubElement(root, "link", {"name": "livox_frame"})
@@ -367,6 +374,20 @@ def _add_ros2_control(root: ET.Element, controllers_path: Path,
     ET.SubElement(ros, "namespace").text = namespace
 
 
+def _add_attach_plugin(root: ET.Element, namespace: str) -> None:
+    gazebo = ET.SubElement(root, "gazebo")
+    plugin = ET.SubElement(gazebo, "plugin", {
+        "name": "exp6_attach",
+        "filename": "libexp6_attach_plugin.so",
+    })
+    ros = ET.SubElement(plugin, "ros")
+    ET.SubElement(ros, "namespace").text = namespace
+    # gz sdf -p lumps the fixed-joint chain (ee_arm/gripper_bar/fingers) into
+    # gripper_link, so that is the link that exists in the generated SDF.
+    ET.SubElement(plugin, "parent_link").text = "gripper_link"
+    ET.SubElement(plugin, "target_link").text = "body"
+
+
 def _add_truth_odom(root: ET.Element, namespace: str) -> None:
     for plugin_name, topic in (
             ("ground_truth_odom", "odom_ground_truth"),
@@ -446,9 +467,18 @@ def main() -> int:
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--arm-mass-scale", type=float, default=1.0)
     parser.add_argument("--startup-pose", type=Path, default=STARTUP_POSE)
-    parser.add_argument("--profile", choices=["a1_only", "m1", "m2_2", "m2_2_gait", "m3"], default="m1")
+    parser.add_argument(
+        "--profile",
+        choices=["a1_only", "m1", "m2_2", "m2_2_gait", "m3", "m4"],
+        default="m1")
     parser.add_argument(
         "--leg-interface", choices=["effort", "position"], default="effort")
+    parser.add_argument(
+        "--with-attach", action="store_true",
+        help="load the runtime fixed-joint attach plugin (M4 grasp)")
+    parser.add_argument(
+        "--with-arm-collision", action="store_true",
+        help="keep collision on the arm structure links (M4 table clearance)")
     args = parser.parse_args()
 
     if not A1_URDF.is_file() or not VX_URDF.is_file():
@@ -477,12 +507,18 @@ def main() -> int:
     _add_base_imu(root, args.frame_prefix, namespace)
     _add_foot_contacts(root)
     _add_truth_odom(root, "/" + args.namespace.strip("/"))
+    if args.with_attach and args.profile != "a1_only":
+        _add_attach_plugin(root, namespace)
     if args.profile != "a1_only":
         _scale_arm_mass(root, args.arm_mass_scale)
     # M1/M2 gait tuning: the arm and sensor payload contribute mass/visuals but
     # their collision volumes are not needed on the flat-floor walking path.
+    # M4 keeps the arm structure collision so the table is a physical obstacle.
+    stripped_links = PAYLOAD_COLLISION_LINKS
+    if args.with_arm_collision:
+        stripped_links = stripped_links - ARM_STRUCTURE_COLLISION_LINKS
     for link in root.findall("link"):
-        if link.get("name") not in PAYLOAD_COLLISION_LINKS:
+        if link.get("name") not in stripped_links:
             continue
         for collision in list(link.findall("collision")):
             link.remove(collision)

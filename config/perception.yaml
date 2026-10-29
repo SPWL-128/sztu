@@ -39,7 +39,8 @@ color_backend:
     s: [90, 255]
     v: [40, 255]
   min_area_px: 120
-  max_area_ratio: 0.05             # 超过整幅比例的块视为背景
+  # 近距抓取时方块可占画面 6-10%；M3 远距块面积远小于此值。
+  max_area_ratio: 0.30             # 超过整幅比例的块视为背景
 
 depth:
   min: 0.20

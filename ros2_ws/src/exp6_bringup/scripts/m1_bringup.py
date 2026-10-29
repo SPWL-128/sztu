@@ -97,6 +97,7 @@ class M1Bringup(Node):
         self.rsp_processes: list[subprocess.Popen] = []
         self.entities: list[str] = []
         self.active_controllers: list[str] = []
+        self.startup_pose_path: Path | None = None
 
     def _client(self, srv_type, name: str, timeout: float):
         if name not in self._service_clients:
@@ -306,7 +307,7 @@ class M1Bringup(Node):
 
     def _startup_arm_positions(self) -> list[float] | None:
         description = Path(get_package_share_directory("a1_vx300_description"))
-        pose_path = description / "config" / "startup_pose.json"
+        pose_path = self.startup_pose_path or (description / "config" / "startup_pose.json")
         if not pose_path.is_file():
             return None
         pose = json.loads(pose_path.read_text(encoding="utf-8"))
@@ -492,6 +493,7 @@ class M1Bringup(Node):
             if not candidate.is_file():
                 raise RuntimeError(f"startup_pose not found: {candidate}")
             startup_path = candidate
+        self.startup_pose_path = startup_path
         for robot in robots:
             entity = robot["entity"]
             sdf = model_dir / f"{entity}.sdf"
@@ -507,6 +509,10 @@ class M1Bringup(Node):
             ]
             if startup_path is not None:
                 command += ["--startup-pose", str(startup_path)]
+            if bool(config.get("attach_plugin", False)):
+                command += ["--with-attach"]
+            if bool(config.get("arm_collision", False)):
+                command += ["--with-arm-collision"]
             subprocess.run(command, check=True)
             self.start_robot_state_publisher(robot, sdf.with_suffix(".urdf"))
             spawn_pose = overrides.get(robot["id"], robot["spawn"])

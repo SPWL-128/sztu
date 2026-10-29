@@ -1,0 +1,5 @@
+# 释放当前吸附的目标模型。
+string target_model
+---
+bool success
+string message

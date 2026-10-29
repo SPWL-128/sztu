@@ -43,10 +43,10 @@
         </surface>
       </collision>
       <visual name="wall_0_visual">
-        <pose>0 0.23 0.22</pose>
+        <pose>0 0.23 0.11</pose>
         <geometry>
           <box>
-            <size>0.48 0.02 0.42</size>
+            <size>0.48 0.02 0.2</size>
           </box>
         </geometry>
         <material>
@@ -56,10 +56,10 @@
         </material>
       </visual>
       <collision name="wall_0_collision">
-        <pose>0 0.23 0.22</pose>
+        <pose>0 0.23 0.11</pose>
         <geometry>
           <box>
-            <size>0.48 0.02 0.42</size>
+            <size>0.48 0.02 0.2</size>
           </box>
         </geometry>
         <surface>
@@ -72,10 +72,10 @@
         </surface>
       </collision>
       <visual name="wall_1_visual">
-        <pose>0 -0.23 0.22</pose>
+        <pose>0 -0.23 0.11</pose>
         <geometry>
           <box>
-            <size>0.48 0.02 0.42</size>
+            <size>0.48 0.02 0.2</size>
           </box>
         </geometry>
         <material>
@@ -85,10 +85,10 @@
         </material>
       </visual>
       <collision name="wall_1_collision">
-        <pose>0 -0.23 0.22</pose>
+        <pose>0 -0.23 0.11</pose>
         <geometry>
           <box>
-            <size>0.48 0.02 0.42</size>
+            <size>0.48 0.02 0.2</size>
           </box>
         </geometry>
         <surface>
@@ -101,10 +101,10 @@
         </surface>
       </collision>
       <visual name="wall_2_visual">
-        <pose>0.23 0 0.22</pose>
+        <pose>0.23 0 0.11</pose>
         <geometry>
           <box>
-            <size>0.02 0.44 0.42</size>
+            <size>0.02 0.44 0.2</size>
           </box>
         </geometry>
         <material>
@@ -114,10 +114,10 @@
         </material>
       </visual>
       <collision name="wall_2_collision">
-        <pose>0.23 0 0.22</pose>
+        <pose>0.23 0 0.11</pose>
         <geometry>
           <box>
-            <size>0.02 0.44 0.42</size>
+            <size>0.02 0.44 0.2</size>
           </box>
         </geometry>
         <surface>
@@ -130,10 +130,10 @@
         </surface>
       </collision>
       <visual name="wall_3_visual">
-        <pose>-0.23 0 0.22</pose>
+        <pose>-0.23 0 0.11</pose>
         <geometry>
           <box>
-            <size>0.02 0.44 0.42</size>
+            <size>0.02 0.44 0.2</size>
           </box>
         </geometry>
         <material>
@@ -143,10 +143,10 @@
         </material>
       </visual>
       <collision name="wall_3_collision">
-        <pose>-0.23 0 0.22</pose>
+        <pose>-0.23 0 0.11</pose>
         <geometry>
           <box>
-            <size>0.02 0.44 0.42</size>
+            <size>0.02 0.44 0.2</size>
           </box>
         </geometry>
         <surface>

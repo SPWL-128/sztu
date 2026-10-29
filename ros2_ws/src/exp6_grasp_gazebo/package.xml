@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>exp6_grasp_gazebo</name>
+  <version>0.1.0</version>
+  <description>Runtime fixed-joint attach plugin for M4 ViperX grasping</description>
+  <maintainer email="exp6@example.com">exp6</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <depend>exp6_interfaces</depend>
+  <depend>gazebo_dev</depend>
+  <depend>gazebo_ros</depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+    <gazebo_ros gazebo_model_path="" plugin_path="lib"/>
+  </export>
+</package>

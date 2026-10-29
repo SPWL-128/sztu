@@ -101,31 +101,43 @@ def cube_face(points_base: np.ndarray, tolerance: float = 0.004,
         points = points_base[::stride]
         count = points.shape[0]
     rng = np.random.default_rng(seed)
-    best_count = 0
-    best_mask = None
-    for _ in range(iterations):
-        sample = points[rng.choice(count, 3, replace=False)]
-        normal = np.cross(sample[1] - sample[0], sample[2] - sample[0])
-        norm = float(np.linalg.norm(normal))
-        if norm < 1e-9:
+    remaining = points
+    original_count = count
+    # The near grasp view sees a large horizontal top face; the first RANSAC
+    # plane can be the table/top.  Remove horizontal planes and retry for the
+    # vertical cube face instead of failing the whole pose.
+    for attempt in range(3):
+        count = remaining.shape[0]
+        if count < 40:
+            return None
+        best_count = 0
+        best_mask = None
+        for _ in range(iterations):
+            sample = remaining[rng.choice(count, 3, replace=False)]
+            normal = np.cross(sample[1] - sample[0], sample[2] - sample[0])
+            norm = float(np.linalg.norm(normal))
+            if norm < 1e-9:
+                continue
+            normal /= norm
+            distances = np.abs((remaining - sample[0]) @ normal)
+            inliers = distances < tolerance
+            inlier_count = int(inliers.sum())
+            if inlier_count > best_count:
+                best_count = inlier_count
+                best_mask = inliers
+        ratio = 0.35 if attempt == 0 else 0.18
+        if best_mask is None or best_count < max(30, int(ratio * original_count)):
+            return None
+        inlier_points = remaining[best_mask]
+        centroid = inlier_points.mean(axis=0)
+        _, _, vh = np.linalg.svd(inlier_points - centroid)
+        normal = vh[2] / max(float(np.linalg.norm(vh[2])), 1e-12)
+        if abs(float(normal[2])) > 0.6:
+            remaining = remaining[~best_mask]
             continue
-        normal /= norm
-        distances = np.abs((points - sample[0]) @ normal)
-        inliers = distances < tolerance
-        inlier_count = int(inliers.sum())
-        if inlier_count > best_count:
-            best_count = inlier_count
-            best_mask = inliers
-    if best_mask is None or best_count < max(40, int(0.35 * count)):
-        return None
-    inlier_points = points[best_mask]
-    centroid = inlier_points.mean(axis=0)
-    _, _, vh = np.linalg.svd(inlier_points - centroid)
-    normal = vh[2] / max(float(np.linalg.norm(vh[2])), 1e-12)
-    if abs(float(normal[2])) > 0.6:
-        return None  # horizontal patch (table), not a cube face
-    yaw = normalize_quarter_turn(math.atan2(float(normal[1]), float(normal[0])))
-    return yaw, normal, centroid
+        yaw = normalize_quarter_turn(math.atan2(float(normal[1]), float(normal[0])))
+        return yaw, normal, centroid
+    return None
 
 
 def estimate_block_pose(color: str, confidence: float, corners: np.ndarray,

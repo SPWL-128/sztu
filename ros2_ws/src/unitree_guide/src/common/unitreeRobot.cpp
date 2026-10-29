@@ -2,6 +2,7 @@
  Copyright (c) 2020-2023, Unitree Robotics.Co.Ltd. All rights reserved.
 ***********************************************************************/
 #include "common/unitreeRobot.h"
+#include <cstdlib>
 #include <iostream>
 
 Vec3 QuadrupedRobot::getX(LowlevelState &state){
@@ -133,7 +134,15 @@ A1Robot::A1Robot(){
     // Match the composed A1 + ViperX (0.01x) + D435i + MID-360 model:
     // 13.741 kg A1 + 0.0355 arm + 0.339 sensors = 14.1155 kg.  The old 14.0 kg
     // was 0.8% low for the payload model and left no vertical-force margin.
+    // M4 overrides this through EXP6_ROBOT_MASS when the arm mass scale changes.
     _mass = 14.1155;
+    const char* mass_env = std::getenv("EXP6_ROBOT_MASS");
+    if(mass_env != nullptr){
+        double mass = std::atof(mass_env);
+        if(mass > 1.0){
+            _mass = mass;
+        }
+    }
     _pcb << 0.0, 0.0, 0.0;
     _Ib = Vec3(0.132, 0.3475, 0.3775).asDiagonal();
 #endif  // COMPILE_WITH_SIMULATION

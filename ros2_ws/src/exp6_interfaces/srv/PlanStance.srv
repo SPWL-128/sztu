@@ -1,0 +1,12 @@
+# 由方块位姿反算抓取站位（map 系）。
+string block_id
+geometry_msgs/Pose block_map
+geometry_msgs/Pose base_map
+string floor
+---
+bool success
+string error_code
+geometry_msgs/PoseStamped stance_map
+float32 standoff_m
+float32 clearance_m
+bool reachable

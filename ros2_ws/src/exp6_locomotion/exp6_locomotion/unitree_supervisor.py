@@ -47,6 +47,7 @@ class UnitreeSupervisor(Node):
         self.declare_parameter("run_id", "")
         self.declare_parameter("start_delay_s", 0.0)
         self.declare_parameter("controller_timeout_s", 180.0)
+        self.declare_parameter("robot_mass_kg", 0.0)
         self.declare_parameter("guide_state_topic", "unitree_guide/state")
         self.declare_parameter("guide_timeout_s", 1.0)
         self.declare_parameter("guide_min_height_m", 0.25)
@@ -66,6 +67,8 @@ class UnitreeSupervisor(Node):
             self.get_parameter("controller_timeout_s").value)
         self.start_delay_s = float(
             self.get_parameter("start_delay_s").value)
+        self.robot_mass_kg = float(
+            self.get_parameter("robot_mass_kg").value)
         self.guide_timeout_s = float(
             self.get_parameter("guide_timeout_s").value)
         self.guide_min_height = float(
@@ -144,8 +147,12 @@ class UnitreeSupervisor(Node):
             "-p", f"robot_name:={self.robot_name}",
         ]
         log = self.log_file.open("ab")
+        env = None
+        if self.robot_mass_kg > 0.0:
+            env = dict(os.environ)
+            env["EXP6_ROBOT_MASS"] = f"{self.robot_mass_kg:.4f}"
         self.proc = subprocess.Popen(
-            command, stdout=log, stderr=log, start_new_session=True)
+            command, stdout=log, stderr=log, start_new_session=True, env=env)
         time.sleep(0.5)
         if self.proc.poll() is not None:
             self.state = "FAULT"

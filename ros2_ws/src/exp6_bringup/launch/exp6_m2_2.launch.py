@@ -56,7 +56,8 @@ def _launch_setup(context, *_args, **_kwargs):
     namespace = robot["namespace"]
     surface_z = float(floor["surface_z"])
 
-    bringup_cfg = _load(root / "config" / "bringup.yaml")["m2_2"]
+    bringup_cfg = _load(root / "config" / "bringup.yaml")[
+        LaunchConfiguration("profile").perform(context) or "m2_2"]
     loc_cfg = _load(root / "config" / "localization.yaml")
     nav_cfg = _load(root / "config" / "navigation.yaml")
     fastlio_cfg = _load(root / "config" / "fastlio.yaml")["/**"]["ros__parameters"]
@@ -300,10 +301,11 @@ def _launch_setup(context, *_args, **_kwargs):
             / "launch" / "exp6_m1.launch.py")),
         launch_arguments={
             "gui": LaunchConfiguration("gui"),
-            "profile": "m2_2",
+            "profile": LaunchConfiguration("profile"),
             "robot_filter": robot_id,
             "run_id": run_id,
             "seed": LaunchConfiguration("seed"),
+            "spawn_overrides": LaunchConfiguration("spawn_overrides"),
         }.items(),
     )
 
@@ -384,6 +386,27 @@ def _launch_setup(context, *_args, **_kwargs):
     sensor_nodes = [fastlio_node, open3d_node]
     if bootstrap_node is not None:
         sensor_nodes.append(bootstrap_node)
+    if LaunchConfiguration("with_perception").perform(context).lower() in (
+            "true", "1", "yes"):
+        config_dir = Path(os.environ.get("EXP6_CONFIG", root / "config"))
+        nodes.append(Node(
+            package="exp6_perception",
+            executable="perception_node",
+            name="perception",
+            namespace=f"/{robot_id}",
+            output="screen",
+            parameters=[{
+                "use_sim_time": True,
+                "config_file": str(config_dir / "perception.yaml"),
+                "robot_id": robot_id,
+                "namespace": f"/{robot_id}",
+                "run_id": run_id,
+                "case": os.environ.get("EXP6_CASE", "m4_grasp"),
+                "test_id": os.environ.get("EXP6_TEST_ID", ""),
+                "detector_backend": LaunchConfiguration("perception_backend"),
+                "logs_dir": str(Path(os.environ.get("EXP6_LOGS", root / "logs"))),
+            }],
+        ))
     # FAST-LIO must not initialize while the robot is still dropping/raising
     # its arm: the IMU init would integrate that transient and the odometry
     # diverges.  Start the sensor/localization stack after the bring-up settle;
@@ -418,5 +441,17 @@ def generate_launch_description() -> LaunchDescription:
         DeclareLaunchArgument(
             "max_tracking_correction_m", default_value="config"),
         DeclareLaunchArgument("stack_start_delay_s", default_value="25.0"),
+        DeclareLaunchArgument(
+            "profile", default_value="m2_2",
+            description="bringup.yaml profile (M4 uses m4)"),
+        DeclareLaunchArgument(
+            "with_perception", default_value="false",
+            description="start exp6_perception in the same graph"),
+        DeclareLaunchArgument(
+            "perception_backend", default_value="",
+            description="detector backend override: yolo_obb | color_obb"),
+        DeclareLaunchArgument(
+            "spawn_overrides", default_value="",
+            description="robot:x,y,z,yaw spawn override"),
         OpaqueFunction(function=_launch_setup),
     ])

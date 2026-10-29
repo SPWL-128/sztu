@@ -19,7 +19,9 @@ TABLE = {
 
 BIN = {
     "outer": (0.48, 0.48),
-    "height": 0.42,
+    # M5 demo: shallow open bin (0.48 x 0.48 x 0.22) so the ViperX can reach
+    # the drop point near the bin centre; still visually an open container.
+    "height": 0.20,
     "wall": 0.02,
     "bottom": 0.02,
 }
@@ -139,7 +141,8 @@ def gen_bin(out: Path, color: str) -> None:
     )):
         _box(link, f"wall_{i}_visual", size, pose, color)
         _box(link, f"wall_{i}_collision", size, pose, mu=1.0, kind="collision")
-    _write(root, out / name, name, f"exp6 open-top bin 0.48x0.48x0.42 m ({color})")
+    _write(root, out / name, name,
+           f"exp6 open-top shallow bin 0.48x0.48x0.22 m ({color})")
 
 
 def gen_cube(out: Path, color: str) -> None:

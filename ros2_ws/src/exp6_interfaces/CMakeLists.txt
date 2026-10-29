@@ -8,9 +8,16 @@ find_package(std_msgs REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   "action/NavigateTo.action"
+  "action/Grasp.action"
+  "action/Place.action"
+  "action/ExecuteTask.action"
   "msg/BlockDetection.msg"
   "msg/BlockDetectionArray.msg"
   "srv/DetectBlocks.srv"
+  "srv/Attach.srv"
+  "srv/Detach.srv"
+  "srv/SetArmPose.srv"
+  "srv/PlanStance.srv"
   DEPENDENCIES geometry_msgs std_msgs
 )
 

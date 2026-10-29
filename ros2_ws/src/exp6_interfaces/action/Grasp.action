@@ -1,0 +1,15 @@
+# Goal
+string block_id
+geometry_msgs/Pose block_base
+float32 approach_height
+bool attach
+---
+# Result
+bool success
+string error_code
+bool attached
+float32 lift_height_m
+---
+# Feedback
+string state
+float32 progress

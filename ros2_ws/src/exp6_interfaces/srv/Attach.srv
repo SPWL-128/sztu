@@ -1,0 +1,8 @@
+# 运行时吸附：把目标模型的 link 固定到本机 parent_link。
+string target_model
+string parent_link
+string target_link
+float32 max_distance
+---
+bool success
+string message

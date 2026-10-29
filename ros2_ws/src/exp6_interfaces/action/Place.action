@@ -1,0 +1,11 @@
+# Goal
+string target_model
+float32 drop_height_above_rim
+---
+# Result
+bool success
+string error_code
+bool detached
+---
+# Feedback
+string state
