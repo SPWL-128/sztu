@@ -98,9 +98,10 @@ F1 证据 `evidence/m2_1_nav/20261028-1331/`（PASS 35/35）。
 ## 8. M4（完成）
 
 - 水平抓取站位 0.57 m；二次站位用 42° 近距观察姿态识别；吸附式夹持；抬升 0.12 m；
+- 精对准全程折叠臂，到位停稳后才抬臂；mission 联锁 `locomotion/status`/姿态（FAULT、roll>0.30、pitch>0.40、z<0.22、height_guard → estop + abort）；
 - 二次识别必须成功（失败 `REVALIDATE_FAILED`），抓取只用二次站位 6D；
 - 对中门限 `grasp.align_tolerance_m=0.02`：下降后用实际关节 FK + tool_offset 与二次 6D 比较，超差 `GRASP_MISALIGNED`，不 attach；
-- 证据 `evidence/m4_grasp/20261029-2000/summary.json`（run `m5-fix-1`；align 误差 0.04 mm；attach/lift 成功）。
+- 证据 `evidence/m4_grasp/20261029-2000/summary.json`（run `m5-fix-1`）与 `20261029-2026/summary.json`（run `m5-visual-2`；align 0.04 mm；无 FAULT）。
 
 ## 9. M5（完成）
 

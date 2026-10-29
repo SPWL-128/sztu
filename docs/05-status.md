@@ -12,11 +12,15 @@
 - M5：观察点识别 → 二次站位 → **二次站位重新识别 6D** → 抓取/吸附 → 抬臂搬运 → 浅筐放置。
 - 修复：二次站位识别失败的静默回退导致夹取偏移；现在二次识别必须成功，失败 `REVALIDATE_FAILED`；抓取只用二次站位 6D。
 - 最近验证 run `m5-fix-1`：`mission success=True`；`grasp.revalidate` 有、无 fallback；`grasp.align` 误差 **0.04 mm**；方块落筐 `inside_bin=true`、静止。
+- 摔倒修复 run `m5-visual-2`：精对准全程折叠臂，停稳后抬 42° 近距姿态；`grasp.revalidate` 成功、无 fallback；`grasp.align` 0.04 mm；`locomotion` 无 FAULT；方块入筐。
+- mission 增加运控联锁：`locomotion/status` FAULT/LOST、roll>0.30、pitch>0.40、est_z<0.22、height_guard → `cmd_vel_estop` + abort。
+- 近距 waist 按相机 x=0.25 计算（此前用臂基座 0.02，红块偏到画面右下导致识别失败）。
 
 **证据**
 
-- `evidence/m5_pick_place/20261029-2000/summary.json`（run `m5-fix-1`，含 mission/bin_truth/logs）
-- `evidence/m4_grasp/20261029-2000/summary.json`（同 run）
+- `evidence/m5_pick_place/20261029-2026/summary.json`（run `m5-visual-2`，摔倒修复）
+- `evidence/m4_grasp/20261029-2026/summary.json`（同 run）
+- `evidence/m5_pick_place/20261029-2000/summary.json`（run `m5-fix-1`，夹取偏移修复）
 - 早先首次闭环：`evidence/m5_pick_place/20261029-1910/`
 
 **关键参数**
