@@ -347,6 +347,25 @@ class GraspServer(Node):
             return self._fail(goal_handle, "GRASP_DESCENT_FAILED", reason,
                               Grasp.Result)
 
+        # Alignment gate: the actual gripper grasp centre (from joint FK) must
+        # match the second-point 6D pose; never let attach mask a misalignment.
+        actual = self.arm.arm_positions()
+        if actual is None:
+            return self._fail(goal_handle, "GRASP_NO_JOINT_STATES",
+                              "arm joint states unavailable", Grasp.Result)
+        tool_pose = forward(actual, tool_offset)
+        align_error = math.dist(tool_pose.tool, block)
+        align_tol = float(grasp_cfg.get("align_tolerance_m", 0.02))
+        self.logger.event(
+            "grasp.align", critical=False, entity_id=goal.block_id,
+            data={"error_m": align_error, "tolerance_m": align_tol,
+                  "tool": list(tool_pose.tool), "block": list(block)})
+        if align_error > align_tol:
+            return self._fail(
+                goal_handle, "GRASP_MISALIGNED",
+                f"tool-cube error {align_error:.3f} m > {align_tol:.3f} m",
+                Grasp.Result)
+
         self._set_state("CLOSE")
         self.arm.set_gripper(gripper_closed, wait_s=0.8)
         if self._check_cancel(goal_handle):

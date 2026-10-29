@@ -1,0 +1,42 @@
+{
+  "milestone": "M4/M5",
+  "result": "PASS",
+  "run_id": "m5-fix-1",
+  "date": "2026-10-29",
+  "scope": "单块红方块闭环；修复二次识别回退导致的夹取偏移",
+  "metrics": {
+    "mission_success": true,
+    "revalidate_source": "second_stance_detect",
+    "revalidate_fallback": false,
+    "revalidated_block_base": [0.5868, -0.0361, 0.4565],
+    "revalidated_yaw": -0.2059,
+    "grasp_align_error_m": 0.0000398,
+    "grasp_align_tolerance_m": 0.02,
+    "grasp_attached": true,
+    "lift_height_m": 0.12,
+    "cube_local_xy_m": [-0.0474, -0.0968],
+    "cube_z_m": 0.1205,
+    "cube_inside_bin": true,
+    "cube_at_rest": true,
+    "states": ["NAV_OBSERVE", "OBSERVE", "SELECT", "NAV_STANCE",
+               "REVALIDATE", "GRASP", "RETREAT", "NAV_BIN", "PLACE",
+               "VERIFY"]
+  },
+  "thresholds": {
+    "align_tolerance_m": 0.02,
+    "lift_min_m": 0.08,
+    "cube_inside_xy": "|x|+0.04<=0.22 and |y|+0.04<=0.22",
+    "cube_z_range_m": [0.08, 0.30],
+    "at_rest_speed_mps": 0.01
+  },
+  "artifacts": [
+    "evidence/m4_grasp/20261029-2000/summary.json",
+    "evidence/m4_grasp/20261029-2000/mission.json",
+    "evidence/m4_grasp/20261029-2000/bin_truth.json",
+    "evidence/m4_grasp/20261029-2000/logs/",
+    "evidence/m5_pick_place/20261029-2000/summary.json",
+    "evidence/m5_pick_place/20261029-2000/mission.json",
+    "evidence/m5_pick_place/20261029-2000/bin_truth.json",
+    "evidence/m5_pick_place/20261029-2000/logs/"
+  ]
+}

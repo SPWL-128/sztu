@@ -13,9 +13,9 @@ navigation:
 arm:
   # [waist, shoulder, elbow, wrist_angle, wrist_rotate, gripper]
   observe_pose: [0.0, -0.40, 0.40, 0.0, 0.0, 0.0]
-  # 近距观察：在 0.60 m 站立位用 M3 水平姿态，相机平视方块，
-  # 相机在 base 前方 0.37 m、高 0.53 m；肘部世界高约 0.88 m，位于桌沿外。
-  near_observe_pose: [0.0, -0.40, 0.40, 0.0, 0.0, 0.0]
+  # 二次站位专用近距观察：相机 base (0.25,0,0.66)，离 0.57 m 处方块中心约
+  # 0.36 m、前表面约 0.32 m，避开 0.20 m 近裁剪；肘部世界高约 0.87 m。
+  near_observe_pose: [0.0, -0.4917, -0.3399, 1.5662, 0.0, 0.0]
   # M2.2 已验证的折叠行走姿态。
   travel_pose: [0.0, -1.10, 1.50, -0.40, 0.0, 0.0]
   gripper_open: [0.048, -0.048]
@@ -36,6 +36,8 @@ grasp:
   tool_offset_m: 0.035           # m，工具法兰到夹持中心（标定后冻结）
   gripper_yaw_offset: 0.0        # rad，wrist_rotate 方向标定
   attach_max_distance: 0.30      # m，腕部 link 到方块中心的固有距离约 0.22
+  # 吸附前对中门限：二次识别的方块中心 vs 实际夹持中心，超过即失败。
+  align_tolerance_m: 0.02
 
 place:
   # 浅筐（0.48x0.48x0.22）筐沿世界高约 0.2705 m；竖直放置点在 base 系

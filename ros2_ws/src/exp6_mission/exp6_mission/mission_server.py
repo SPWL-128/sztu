@@ -332,38 +332,6 @@ class MissionServer(Node):
         raise MissionError("FINE_ALIGN_TIMEOUT",
                            f"target ({x:.2f},{y:.2f},{yaw:.2f})")
 
-    def _visual_approach(self, color: str, block_base, block_yaw):
-        """Level-camera visual approach: creep forward until x <= 0.60."""
-        self._set_state("VISUAL_APPROACH",
-                        detail=f"x={block_base[0]:.3f}")
-        deadline = time.monotonic() + 12.0
-        last = block_base
-        last_yaw = block_yaw
-        misses = 0
-        while time.monotonic() < deadline:
-            self._check_cancel()
-            self._publish_twist(0.08, 0.0, 0.0)
-            time.sleep(0.20)
-            response = self._detect(color)
-            detection = self._select_block(response, color)
-            if detection is None:
-                misses += 1
-                if misses >= 4:
-                    break
-                continue
-            misses = 0
-            last = (float(detection.pose.position.x),
-                    float(detection.pose.position.y),
-                    float(detection.pose.position.z))
-            last_yaw = _yaw_of(detection.pose)
-            if last[0] <= 0.57:
-                break
-        self._publish_twist(0.0, 0.0, 0.0)
-        time.sleep(0.5)
-        self.get_logger().info(
-            f"visual approach final block x={last[0]:.3f} y={last[1]:.3f}")
-        return last, last_yaw
-
     def _publish_twist(self, vx: float, vy: float, wz: float) -> None:
         message = Twist()
         message.linear.x = float(vx)
@@ -459,7 +427,6 @@ class MissionServer(Node):
                 f"empty for {color}; waist offset {offset:+.2f}")
         if detection is None:
             raise MissionError("PERCEPTION_FAILED", f"no {color} block")
-        observed_block_id = detection.block_id
         block_base = (float(detection.pose.position.x),
                       float(detection.pose.position.y),
                       float(detection.pose.position.z))
@@ -536,43 +503,46 @@ class MissionServer(Node):
         self._fine_align(stance_x, stance_y, stance_yaw,
                          tolerance_xy=0.06, tolerance_yaw=0.05)
 
-        # 4. Revalidate once from the level pose; fall back to the static pose.
+        # 4. Revalidate once from the dedicated close-range pose.  The grasp
+        # MUST use this second-point 6D pose; there is no fallback.
         self._set_state("REVALIDATE")
         base_pose = self._lookup_map_base()
         expected_base = self._transform_map_to_base(block_map, base_pose)
-        expected_yaw = _wrap(block_map_yaw - base_pose[3])
         bearing = math.atan2(expected_base[1], expected_base[0] - 0.02)
         near_pose = list(self.arm_cfg["near_observe_pose"])
         near_pose[0] = bearing
         self._set_arm_pose(
             near_pose, self.arm_cfg.get("gripper_open", [0.048, -0.048]), 2.5)
-        response = self._detect(color)
-        detection = self._select_block(response, color)
-        if detection is not None:
-            block_base = (float(detection.pose.position.x),
-                          float(detection.pose.position.y),
-                          float(detection.pose.position.z))
-            block_yaw = _yaw_of(detection.pose)
-            block_id = detection.block_id
-            self.get_logger().info(
-                f"revalidated {block_id} at {block_base} yaw {block_yaw:.3f}")
-        else:
-            block_base = expected_base
-            block_yaw = expected_yaw
-            block_id = observed_block_id
-            self._event("grasp.revalidate_fallback", level="WARN",
-                        data={"block_base": list(block_base),
-                              "yaw": block_yaw})
-            self.get_logger().warn(
-                "close-range detection empty; using static 6D pose fallback")
+        detection = None
+        for _attempt in range(2):
+            self._check_cancel()
+            response = self._detect(color)
+            detection = self._select_block(response, color)
+            if detection is not None:
+                break
+            time.sleep(0.2)
+        if detection is None:
+            self._event("grasp.revalidate_failed", level="ERROR",
+                        critical=True, error_code="REVALIDATE_FAILED",
+                        data={"color": color, "bearing": bearing})
+            raise MissionError(
+                "REVALIDATE_FAILED",
+                f"no {color} block at the second stance")
+        block_base = (float(detection.pose.position.x),
+                      float(detection.pose.position.y),
+                      float(detection.pose.position.z))
+        block_yaw = _yaw_of(detection.pose)
+        block_id = detection.block_id
+        self._event("grasp.revalidate", critical=False,
+                    entity_id=block_id,
+                    data={"block_base": list(block_base),
+                          "yaw": block_yaw})
+        self.get_logger().info(
+            f"revalidated {block_id} at {block_base} yaw {block_yaw:.3f}")
         if block_base[0] < 0.45 or block_base[0] > 0.59:
-            if block_base[0] > 0.59:
-                block_base, block_yaw = self._visual_approach(
-                    color, block_base, block_yaw)
-            if block_base[0] < 0.45 or block_base[0] > 0.59:
-                raise MissionError(
-                    "GRASP_OUT_OF_WORKSPACE",
-                    f"block x={block_base[0]:.3f} outside [0.45, 0.59]")
+            raise MissionError(
+                "GRASP_OUT_OF_WORKSPACE",
+                f"block x={block_base[0]:.3f} outside [0.45, 0.59]")
 
         # 5. Grasp (camera not needed during the approach).
         self._set_state("GRASP")
