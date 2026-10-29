@@ -1,0 +1,1 @@
+{"schema_version": 2, "event_id": "m5-visual-2-exp6_locomotion-0001", "node_seq": 1, "run_id": "m5-visual-2", "sim_time": 4.5, "wall_time": "2026-10-29T20:25:24.886+08:00", "robot_id": "robot1", "node": "exp6_locomotion", "task_id": "", "event": "locomotion.ready", "level": "INFO", "critical": true, "source": "system", "data": {"controller": "unitree_guide", "state": "READY"}}

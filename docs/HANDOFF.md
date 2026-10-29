@@ -17,9 +17,10 @@
 | M1–M4 | **完成**（demo 口径；证据见下） |
 | M5 单块闭环 | **PASS**：`mission success=True`，`NAV_OBSERVE→OBSERVE→SELECT→NAV_STANCE→REVALIDATE→GRASP→RETREAT→NAV_BIN→PLACE→VERIFY` |
 | 夹取偏移修复 | **PASS**：`grasp.revalidate` 使用二次站位检测；`grasp.align` 误差 **0.04 mm**（门限 20 mm），无 fallback |
-| 方块入筐（真值） | **PASS**：筐内局部 `(-0.047, -0.097)`，`inside_xy/inside_z/at_rest/inside_bin=true` |
-| 最近证据 | `evidence/m4_grasp/20261029-2000/`、`evidence/m5_pick_place/20261029-2000/`（run `m5-fix-1`） |
-| 早先证据 | `evidence/m4_grasp/20261029-1910/`、`evidence/m5_pick_place/20261029-1910/`（首次闭环） |
+| 摔倒修复 | **PASS**：精对准全程折叠臂；到位停稳后才抬臂；mission 订阅 `locomotion/status` + `unitree_guide/state`，FAULT/倾角/高度超限立即 `cmd_vel_estop` 并 abort |
+| 方块入筐（真值） | **PASS**：筐内局部 `(-0.047, -0.167)`，`inside_xy/inside_z/at_rest/inside_bin=true` |
+| 最近证据 | `evidence/m4_grasp/20261029-2026/`、`evidence/m5_pick_place/20261029-2026/`（run `m5-visual-2`） |
+| 早先证据 | `evidence/m4_grasp/20261029-2000/`、`evidence/m5_pick_place/20261029-2000/`（run `m5-fix-1`） |
 
 ## 2. 冻结参数
 
@@ -28,6 +29,9 @@
 - 定位初值：`config/open3d_loc.yaml: max_initial_correction_m=0.80`。
 - 抓取：水平工具（`tool_pitch=0`），站位 0.57（[0.55,0.58]），`tool_offset=0.035`，`lift_height=0.12`，`attach_max_distance=0.30`。
 - **二次站位近距观察**：`arm.near_observe_pose=[0,-0.4917,-0.3399,1.5662,0,0]`（相机 base (0.25,0,0.66)，离方块中心约 0.36 m，避开 0.20 m 近裁剪；肘部世界高约 0.87 m）。
+- **精对准顺序**：到二次站位全程**折叠臂**；到站停稳后才抬臂到 42° 近距姿态；抓取前不再移动。
+- **近距 waist**：按相机位置 `x=0.25` 计算方位角（不是臂基座 0.02），红块才在画面中心。
+- **运控联锁**：mission 订阅 `locomotion/status` 与 `unitree_guide/state`；FAULT/LOST、roll>0.30、pitch>0.40、est_z<0.22、height_guard 任一触发即 `cmd_vel_estop` 并 abort。
 - **二次识别**：停稳后 `detect_once(color)`，最多重试 1 次；失败即 `REVALIDATE_FAILED`，不抓取。
 - **对中门限**：`grasp.align_tolerance_m=0.02`；下降后用实际关节 FK + `tool_offset` 与二次识别方块中心比较，超差 `GRASP_MISALIGNED`。
 - 搬运：`grasp/carry` = 观察姿态 + 保持当前 `wrist_rotate`，不折臂。
@@ -61,6 +65,7 @@ python3 tools/check_bin.py --cube cube_red_f1_a1 --bin bin_red_f1
 
 - 手臂 kinematic，近距相机 0.2 m 裁剪；二次站位用 42° 近距姿态规避。
 - 定位初值门限已放到 0.80；筐前偶发 `LOCALIZATION_LOST`，可重发任务。
+- 抬臂精对准曾导致 A1 翻倒（`m5-visual-1`，tilt 30°）；已改为折叠臂精对准 + 停稳抬臂 + mission 联锁，`m5-visual-2` 无 FAULT。
 - 浅筐规格为用户允许的 demo 改动；M2 bin 导航地图仍是旧筐点，fine align 不受影响。
 - 三块/叠放、F2/F3 严格 9/9 不再作为要求。
 
@@ -84,4 +89,4 @@ python3 tools/check_bin.py --cube cube_red_f1_a1 --bin bin_red_f1
 - 配置：`config/mission.yaml`、`config/bringup.yaml: m4`、`config/open3d_loc.yaml`
 - 模型：`scripts/build_robot.py`、`tools/gen_furniture_models.py`
 - 工具：`tools/mission_driver.py`、`tools/grasp_probe.py`、`tools/check_bin.py`
-- 证据：`evidence/m4_grasp/20261029-2000/`、`evidence/m5_pick_place/20261029-2000/`
+- 证据：`evidence/m4_grasp/20261029-2026/`、`evidence/m5_pick_place/20261029-2026/`

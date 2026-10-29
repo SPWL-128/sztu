@@ -12,6 +12,7 @@ never needs the camera to keep seeing the block.
 
 from __future__ import annotations
 
+import json
 import math
 import os
 import threading
@@ -81,6 +82,9 @@ class MissionServer(Node):
         self.declare_parameter("seed", 7)
         self.declare_parameter("place_enabled", True)
         self.declare_parameter("fine_align_timeout_s", 60.0)
+        self.declare_parameter("max_roll_rad", 0.30)
+        self.declare_parameter("max_pitch_rad", 0.40)
+        self.declare_parameter("min_base_height_m", 0.22)
 
         root = Path(os.environ.get("EXP6_ROOT", Path.cwd()))
         self.config = _yaml(Path(str(self.get_parameter("config_file").value)))
@@ -122,6 +126,7 @@ class MissionServer(Node):
             Trigger, "grasp/carry", callback_group=group)
 
         self.cmd_pub = self.create_publisher(Twist, "cmd_vel_fine", 10)
+        self.estop_pub = self.create_publisher(Twist, "cmd_vel_estop", 10)
         self.state_pub = self.create_publisher(String, "mission/state", 10)
         self.create_service(Trigger, "mission/cancel", self._on_cancel,
                             callback_group=group)
@@ -137,12 +142,20 @@ class MissionServer(Node):
         self._goal_handle = None
         self._task_id = ""
         self._last_feedback = 0.0
+        self._loco: dict = {}
+        self._guide: dict = {}
 
         self.create_subscription(
             PoseStamped, "localization_3d", self._on_loc, 10,
             callback_group=group)
         self.create_subscription(
             String, "localization/status", self._on_loc_status, 10,
+            callback_group=group)
+        self.create_subscription(
+            String, "locomotion/status", self._on_loco, 10,
+            callback_group=group)
+        self.create_subscription(
+            String, "unitree_guide/state", self._on_guide, 10,
             callback_group=group)
 
         self.action_server = ActionServer(
@@ -173,6 +186,52 @@ class MissionServer(Node):
     def _on_loc_status(self, message: String) -> None:
         with self._lock:
             self._loc_status = message.data.strip().upper()
+
+    def _on_loco(self, message: String) -> None:
+        try:
+            data = json.loads(message.data)
+        except json.JSONDecodeError:
+            return
+        with self._lock:
+            self._loco = data
+
+    def _on_guide(self, message: String) -> None:
+        try:
+            data = json.loads(message.data)
+        except json.JSONDecodeError:
+            return
+        with self._lock:
+            self._guide = data
+
+    def _estop(self) -> None:
+        self.estop_pub.publish(Twist())
+        self._publish_twist(0.0, 0.0, 0.0)
+
+    def _check_locomotion(self) -> None:
+        with self._lock:
+            loco = dict(self._loco)
+            guide = dict(self._guide)
+        state = str(loco.get("state", "")).upper()
+        if state in ("FAULT", "LOST"):
+            self._estop()
+            raise MissionError(
+                "LOCO_FAULT",
+                f"locomotion state={state} reason={loco.get('reason', '')}")
+        if guide:
+            roll = abs(float(guide.get("roll", 0.0)))
+            pitch = abs(float(guide.get("pitch", 0.0)))
+            height = float(guide.get("est_z", 0.0))
+            max_roll = float(self.get_parameter("max_roll_rad").value)
+            max_pitch = float(self.get_parameter("max_pitch_rad").value)
+            min_height = float(
+                self.get_parameter("min_base_height_m").value)
+            if (roll > max_roll or pitch > max_pitch
+                    or height < min_height or bool(guide.get("height_guard"))):
+                self._estop()
+                raise MissionError(
+                    "LOCO_FAULT",
+                    f"attitude roll={roll:.2f} pitch={pitch:.2f} "
+                    f"z={height:.2f}")
 
     def _on_cancel(self, _request, response):
         self._cancel = True
@@ -237,6 +296,7 @@ class MissionServer(Node):
         deadline = time.monotonic() + timeout
         while not result_future.done():
             self._check_cancel()
+            self._check_locomotion()
             if time.monotonic() > deadline:
                 handle.cancel_goal_async()
                 raise MissionError("ACTION_TIMEOUT", name)
@@ -278,6 +338,7 @@ class MissionServer(Node):
         deadline = time.monotonic() + 5.0
         while time.monotonic() < deadline:
             self._check_cancel()
+            self._check_locomotion()
             with self._lock:
                 age = time.monotonic() - self._loc_stamp
                 status = self._loc_status
@@ -302,6 +363,7 @@ class MissionServer(Node):
         settled = 0.0
         while time.monotonic() < deadline:
             self._check_cancel()
+            self._check_locomotion()
             cx, cy, cyaw = self._loc_ready()
             ex = x - cx
             ey = y - cy
@@ -348,6 +410,7 @@ class MissionServer(Node):
             self.pose_client, request, "grasp/set_arm_pose", 20.0)
         if not response.success:
             raise MissionError("ARM_POSE_FAILED", response.message)
+        self._check_locomotion()
 
     def _detect(self, color: str):
         request = DetectBlocks.Request()
@@ -494,12 +557,8 @@ class MissionServer(Node):
         pre_pose.pose.orientation.z = math.sin(stance_yaw / 2.0)
         pre_pose.pose.orientation.w = math.cos(stance_yaw / 2.0)
         self._nav_to(pre_pose, self._task_id, "stance-approach")
-        # The last 0.35 m into the table is done with the arm already raised to
-        # the level observation pose, so the camera sees the block and the
-        # kinematic arm stays above the tabletop.
-        self._set_arm_pose(
-            self.arm_cfg["observe_pose"],
-            self.arm_cfg.get("gripper_open", [0.048, -0.048]), 2.0)
+        # Fine alignment is done with the arm FOLDED (the M2-verified walking
+        # pose).  The arm is raised only after the dog is parked at the stance.
         self._fine_align(stance_x, stance_y, stance_yaw,
                          tolerance_xy=0.06, tolerance_yaw=0.05)
 
@@ -508,7 +567,7 @@ class MissionServer(Node):
         self._set_state("REVALIDATE")
         base_pose = self._lookup_map_base()
         expected_base = self._transform_map_to_base(block_map, base_pose)
-        bearing = math.atan2(expected_base[1], expected_base[0] - 0.02)
+        bearing = math.atan2(expected_base[1], expected_base[0] - 0.25)
         near_pose = list(self.arm_cfg["near_observe_pose"])
         near_pose[0] = bearing
         self._set_arm_pose(

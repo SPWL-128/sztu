@@ -95,19 +95,19 @@ F1 证据 `evidence/m2_1_nav/20261028-1331/`（PASS 35/35）。
 - 门限与 `config/perception.yaml` 的 `stable`/`depth` 参数一致，任何一项不过即 FAIL；
 - 数据集与权重来源写入 `weights/train_report.json`；不得复用其他实验权重。
 
-## 8. M4
+## 8. M4（完成）
 
-- 抓取站位/接近/对准/下降/夹取/提升；
-- 放置/叠放；
-- 方块物理状态与容器内验证；
-- 夹持/释放状态。
+- 水平抓取站位 0.57 m；二次站位用 42° 近距观察姿态识别；吸附式夹持；抬升 0.12 m；
+- 二次识别必须成功（失败 `REVALIDATE_FAILED`），抓取只用二次站位 6D；
+- 对中门限 `grasp.align_tolerance_m=0.02`：下降后用实际关节 FK + tool_offset 与二次 6D 比较，超差 `GRASP_MISALIGNED`，不 attach；
+- 证据 `evidence/m4_grasp/20261029-2000/summary.json`（run `m5-fix-1`；align 误差 0.04 mm；attach/lift 成功）。
 
-## 9. M5
+## 9. M5（完成）
 
-- 观察 → 抓取 → 容器 → 投放；
-- 失败重试/取消/超时；
-- 任务状态可观测；
-- 真值只做验收。
+- 观察点识别 → 二次站位 → 二次识别 → 水平抓取/吸附 → 抬臂搬运 → 浅筐放置；
+- `mission success=True`；方块真值入筐并静止；无回退；
+- 证据 `evidence/m5_pick_place/20261029-2000/summary.json`；`tools/check_bin.py` 输出 `inside_bin=true`；
+- 按用户 2026-10-29 口径，M5 完成即 M1–M5 完成；严格 F2/F3、9/9、叠放不再作为要求。
 
 ## 10. M6
 

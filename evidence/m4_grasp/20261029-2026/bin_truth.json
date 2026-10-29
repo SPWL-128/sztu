@@ -1,0 +1,26 @@
+{
+  "cube": "cube_red_f1_a1",
+  "bin": "bin_red_f1",
+  "cube_world": [
+    3.31526164904846,
+    -4.648248622076321,
+    0.12049999999958314
+  ],
+  "bin_world": [
+    3.4,
+    -4.8,
+    0.0605
+  ],
+  "bin_yaw_rad": -2.35618,
+  "cube_local_xy_m": [
+    -0.04738778889541043,
+    -0.16722280432801512
+  ],
+  "interior_half_m": 0.22,
+  "cube_half_m": 0.04,
+  "inside_xy": true,
+  "inside_z": true,
+  "speed_mps": 0.0,
+  "at_rest": true,
+  "inside_bin": true
+}

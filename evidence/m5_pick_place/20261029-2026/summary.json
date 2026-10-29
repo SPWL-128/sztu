@@ -1,0 +1,48 @@
+{
+  "milestone": "M4/M5",
+  "result": "PASS",
+  "run_id": "m5-visual-2",
+  "date": "2026-10-29",
+  "scope": "摔倒修复复测：折叠臂精对准 + 停稳抬臂 + 相机方位修正 + mission 运控联锁",
+  "metrics": {
+    "mission_success": true,
+    "locomotion_fault": false,
+    "fine_align_arm": "folded",
+    "revalidate_arm": "near_observe_42deg",
+    "revalidate_source": "second_stance_detect",
+    "revalidate_fallback": false,
+    "revalidated_block_base": [0.5832, -0.0261, 0.4553],
+    "grasp_align_error_m": 0.0000409,
+    "grasp_align_tolerance_m": 0.02,
+    "grasp_attached": true,
+    "lift_height_m": 0.12,
+    "cube_local_xy_m": [-0.0474, -0.1672],
+    "cube_inside_bin": true,
+    "cube_at_rest": true,
+    "states": ["NAV_OBSERVE", "OBSERVE", "SELECT", "NAV_STANCE",
+               "REVALIDATE", "GRASP", "RETREAT", "NAV_BIN", "PLACE",
+               "VERIFY"]
+  },
+  "changes": {
+    "fine_align": "折叠臂执行；到位后再抬臂",
+    "near_pose_bearing": "按相机 x=0.25 计算 waist",
+    "loco_interlock": "locomotion FAULT / roll>0.30 / pitch>0.40 / z<0.22 / height_guard -> cmd_vel_estop + abort",
+    "no_visual_approach": true
+  },
+  "thresholds": {
+    "align_tolerance_m": 0.02,
+    "lift_min_m": 0.08,
+    "inside_xy": "|x|+0.04<=0.22 and |y|+0.04<=0.22",
+    "at_rest_speed_mps": 0.01
+  },
+  "artifacts": [
+    "evidence/m4_grasp/20261029-2026/summary.json",
+    "evidence/m4_grasp/20261029-2026/mission.json",
+    "evidence/m4_grasp/20261029-2026/bin_truth.json",
+    "evidence/m4_grasp/20261029-2026/logs/",
+    "evidence/m5_pick_place/20261029-2026/summary.json",
+    "evidence/m5_pick_place/20261029-2026/mission.json",
+    "evidence/m5_pick_place/20261029-2026/bin_truth.json",
+    "evidence/m5_pick_place/20261029-2026/logs/"
+  ]
+}
