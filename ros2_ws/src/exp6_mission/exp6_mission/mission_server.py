@@ -527,12 +527,10 @@ class MissionServer(Node):
                           "standoff": float(stance.standoff_m),
                           "clearance": float(stance.clearance_m)})
 
-        # 3. Fold, navigate to a reachable pre-stance, then fine-align into
-        # the grasp stance (nav3d inflates the table by 0.45 m).
+        # 3. Keep the arm at the observation pose while navigating/fine-aligning
+        # to the stance (user request: do not fold on the way to the second
+        # point).  This avoids the fold->raise sweep at the table edge.
         self._set_state("NAV_STANCE")
-        self._set_arm_pose(
-            self.arm_cfg["travel_pose"],
-            self.arm_cfg.get("gripper_open", [0.048, -0.048]), 2.0)
         stance_x = float(stance_pose.pose.position.x)
         stance_y = float(stance_pose.pose.position.y)
         stance_yaw = _yaw_of(stance_pose.pose)
@@ -570,20 +568,28 @@ class MissionServer(Node):
         bearing = math.atan2(expected_base[1], expected_base[0] - 0.25)
         near_pose = list(self.arm_cfg["near_observe_pose"])
         near_pose[0] = bearing
-        self._set_arm_pose(
-            near_pose, self.arm_cfg.get("gripper_open", [0.048, -0.048]), 2.5)
+        offsets = [0.0]
+        for delta in (0.15, 0.30):
+            offsets.extend((-delta, delta))
         detection = None
-        for _attempt in range(2):
+        used_bearing = bearing
+        for offset in offsets:
             self._check_cancel()
+            near_pose[0] = bearing + offset
+            self._set_arm_pose(
+                near_pose, self.arm_cfg.get("gripper_open", [0.048, -0.048]),
+                2.5)
             response = self._detect(color)
             detection = self._select_block(response, color)
             if detection is not None:
+                used_bearing = bearing + offset
                 break
             time.sleep(0.2)
         if detection is None:
             self._event("grasp.revalidate_failed", level="ERROR",
                         critical=True, error_code="REVALIDATE_FAILED",
-                        data={"color": color, "bearing": bearing})
+                        data={"color": color, "bearing": bearing,
+                              "scan": offsets})
             raise MissionError(
                 "REVALIDATE_FAILED",
                 f"no {color} block at the second stance")
@@ -595,13 +601,13 @@ class MissionServer(Node):
         self._event("grasp.revalidate", critical=False,
                     entity_id=block_id,
                     data={"block_base": list(block_base),
-                          "yaw": block_yaw})
+                          "yaw": block_yaw, "bearing": used_bearing})
         self.get_logger().info(
             f"revalidated {block_id} at {block_base} yaw {block_yaw:.3f}")
-        if block_base[0] < 0.45 or block_base[0] > 0.59:
+        if block_base[0] < 0.45 or block_base[0] > 0.61:
             raise MissionError(
                 "GRASP_OUT_OF_WORKSPACE",
-                f"block x={block_base[0]:.3f} outside [0.45, 0.59]")
+                f"block x={block_base[0]:.3f} outside [0.45, 0.61]")
 
         # 5. Grasp (camera not needed during the approach).
         self._set_state("GRASP")

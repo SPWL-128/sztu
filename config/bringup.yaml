@@ -266,11 +266,11 @@ m4:
     ramp_seconds: 0.0
   # 折叠姿态出生：M2.2 已验证的行走姿态。
   startup_pose: startup_pose.json
-  # M3 验证过 0.25x 时机械臂静态稳定；带载放置需要这个刚度。
-  # 行走段也沿用该值（用户 2026-10-28：demo 优先，跑不通优先改质量）。
-  arm_mass_scale: 0.25
-  # A1 13.741 + 传感器 0.339 + 臂 3.55*0.25 = 14.9675 kg；与 BalanceCtrl 同步。
-  robot_mass_kg: 14.9675
+  # 0.01x 是 M2.2 验证过的行走质量；0.25x 在带载抬升时多次触发倾覆，
+  # 用户 2026-10-29 选择回到 0.01x（对中门限 0.02 m 覆盖 3 mm 抖动）。
+  arm_mass_scale: 0.01
+  # A1 13.741 + 传感器 0.339 + 臂 3.55*0.01 = 14.1155 kg；与 BalanceCtrl 同步。
+  robot_mass_kg: 14.1155
   # 运行时吸附插件（exp6_grasp_gazebo）；只对带臂 profile 生效。
   attach_plugin: true
   # 手臂是 position/kinematic 控制，collision 既挡不住桌子，也会挡住

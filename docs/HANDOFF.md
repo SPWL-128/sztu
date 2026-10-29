@@ -19,15 +19,19 @@
 | 夹取偏移修复 | **PASS**：`grasp.revalidate` 使用二次站位检测；`grasp.align` 误差 **0.04 mm**（门限 20 mm），无 fallback |
 | 摔倒修复 | **PASS**：精对准全程折叠臂；到位停稳后才抬臂；mission 订阅 `locomotion/status` + `unitree_guide/state`，FAULT/倾角/高度超限立即 `cmd_vel_estop` 并 abort |
 | 方块入筐（真值） | **PASS**：筐内局部 `(-0.047, -0.167)`，`inside_xy/inside_z/at_rest/inside_bin=true` |
-| 最近证据 | `evidence/m4_grasp/20261029-2026/`、`evidence/m5_pick_place/20261029-2026/`（run `m5-visual-2`） |
-| 早先证据 | `evidence/m4_grasp/20261029-2000/`、`evidence/m5_pick_place/20261029-2000/`（run `m5-fix-1`） |
+| 最近证据 | `evidence/m4_grasp/20261029-2113/`、`evidence/m5_pick_place/20261029-2113/`（run `m5-visual-6`：0.01x + 三段抬升 + 扫描 + 折叠搬运） |
+| 早先证据 | `evidence/m4_grasp/20261029-2026/`、`evidence/m5_pick_place/20261029-2026/`（run `m5-visual-2`） |
 
 ## 2. 冻结参数
 
 - `config/bringup.yaml: m4`：`arm_mass_scale: 0.25`、`robot_mass_kg: 14.9675`、`attach_plugin: true`、`arm_collision: false`、`layout_floors: [F1]`。
 - MID-360：`build_robot.py: LIDAR_MOUNT_XYZ="-0.10 0 0.11"`、`rpy=(0,0,0)`。
 - 定位初值：`config/open3d_loc.yaml: max_initial_correction_m=0.80`。
-- 抓取：水平工具（`tool_pitch=0`），站位 0.57（[0.55,0.58]），`tool_offset=0.035`，`lift_height=0.12`，`attach_max_distance=0.30`。
+- 抓取：水平工具（`tool_pitch=0`），站位 0.57（[0.55,0.58]），`tool_offset=0.035`，`lift_height=0.12`（**分 3 段**），`attach_max_distance=0.30`。
+- 臂质量：m4 `arm_mass_scale=0.01`、`robot_mass_kg=14.1155`（0.25x 带载抬升多次倾覆）。
+- 二次识别：近距 waist 扫描 `0, ±0.15, ±0.30 rad`，扫到即用该 6D；扫不到 `REVALIDATE_FAILED`。
+- 搬运：`grasp/carry` 用**折叠臂**（travel pose + 当前 wrist_rotate）；到筐前由 place 展开。
+- mission 抓取 x 上限 0.61（2R 0.606，留 4 mm）。
 - **二次站位近距观察**：`arm.near_observe_pose=[0,-0.4917,-0.3399,1.5662,0,0]`（相机 base (0.25,0,0.66)，离方块中心约 0.36 m，避开 0.20 m 近裁剪；肘部世界高约 0.87 m）。
 - **精对准顺序**：到二次站位全程**折叠臂**；到站停稳后才抬臂到 42° 近距姿态；抓取前不再移动。
 - **近距 waist**：按相机位置 `x=0.25` 计算方位角（不是臂基座 0.02），红块才在画面中心。
@@ -63,7 +67,8 @@ python3 tools/check_bin.py --cube cube_red_f1_a1 --bin bin_red_f1
 
 ## 5. 已知限制（不阻塞）
 
-- 手臂 kinematic，近距相机 0.2 m 裁剪；二次站位用 42° 近距姿态规避。
+- 臂是固定关节 `arm_mount_joint`（`base → arm_base_link`），刚性连接，不会在挂载处松动/相对运动。
+- 手臂 kinematic，近距相机 0.2 m 裁剪；二次站位用 42° 近距姿态 + waist 扫描规避。
 - 定位初值门限已放到 0.80；筐前偶发 `LOCALIZATION_LOST`，可重发任务。
 - 抬臂精对准曾导致 A1 翻倒（`m5-visual-1`，tilt 30°）；已改为折叠臂精对准 + 停稳抬臂 + mission 联锁，`m5-visual-2` 无 FAULT。
 - 浅筐规格为用户允许的 demo 改动；M2 bin 导航地图仍是旧筐点，fine align 不受影响。

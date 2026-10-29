@@ -1,0 +1,43 @@
+{
+  "milestone": "M4/M5",
+  "result": "PASS",
+  "run_id": "m5-visual-6",
+  "date": "2026-10-29",
+  "scope": "0.01x 臂质量 + 三段抬升 + 不折臂扫描 + 折叠臂搬运",
+  "metrics": {
+    "mission_success": true,
+    "locomotion_fault": false,
+    "arm_mass_scale": 0.01,
+    "robot_mass_kg": 14.1155,
+    "revalidate_scan_rad": [-0.30, -0.15, 0.0, 0.15, 0.30],
+    "revalidate_bearing_used": null,
+    "revalidated_block_base": [0.5963, -0.0155, 0.4592],
+    "grasp_align_error_m": 0.000141,
+    "grasp_align_tolerance_m": 0.02,
+    "grasp_attached": true,
+    "lift_height_m": 0.12,
+    "lift_segments": 3,
+    "carry_pose": "folded",
+    "cube_local_xy_m": [0.0709, -0.1378],
+    "cube_inside_bin": true,
+    "cube_at_rest": true,
+    "states": ["NAV_OBSERVE", "OBSERVE", "SELECT", "NAV_STANCE",
+               "REVALIDATE", "GRASP", "RETREAT", "NAV_BIN", "PLACE",
+               "VERIFY"]
+  },
+  "notes": [
+    "近距 waist 扫描 ±0.30 rad 兜住二次站位方位偏差",
+    "抬升分 3 段，避免 attach 后整机动态倾覆",
+    "搬运改为折叠臂，到筐前由 place 展开"
+  ],
+  "artifacts": [
+    "evidence/m4_grasp/20261029-2113/summary.json",
+    "evidence/m4_grasp/20261029-2113/mission.json",
+    "evidence/m4_grasp/20261029-2113/bin_truth.json",
+    "evidence/m4_grasp/20261029-2113/logs/",
+    "evidence/m5_pick_place/20261029-2113/summary.json",
+    "evidence/m5_pick_place/20261029-2113/mission.json",
+    "evidence/m5_pick_place/20261029-2113/bin_truth.json",
+    "evidence/m5_pick_place/20261029-2113/logs/"
+  ]
+}

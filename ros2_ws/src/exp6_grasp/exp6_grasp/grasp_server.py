@@ -227,13 +227,13 @@ class GraspServer(Node):
         return response
 
     def _on_carry(self, _request, response):
-        """Raised carry pose: observation pose with the current tool roll."""
+        """Folded carry pose: keep the arm tucked while walking to the bin."""
         current = self.arm.arm6_positions()
         if current is None:
             response.success = False
             response.message = "arm joint states unavailable"
             return response
-        carry = list(self.config["arm"]["observe_pose"])
+        carry = list(self.config["arm"]["travel_pose"])
         carry[4] = float(current[4])
         gripper = list(self.config["arm"]["gripper_closed"])
         ok, reason = self.arm.move_joints(
@@ -396,11 +396,19 @@ class GraspServer(Node):
 
         self._set_state("LIFT")
         lift_point = (block[0], block[1], block[2] + lift_height)
-        points = self.arm.interpolate_line(block, lift_point, step=0.004)
-        ok, reason = self.arm.move_tool_path(
-            points, pitch, yaw, tool_offset, yaw_offset, gripper_closed,
-            step_duration=0.12, seed=q_grasp,
-            cancel_check=lambda: self._check_cancel(goal_handle))
+        segments = 3
+        ok, reason = True, ""
+        for index in range(segments):
+            target_z = block[2] + lift_height * (index + 1) / segments
+            points = self.arm.interpolate_line(
+                (block[0], block[1], target_z - lift_height / segments),
+                (block[0], block[1], target_z), step=0.004)
+            ok, reason = self.arm.move_tool_path(
+                points, pitch, yaw, tool_offset, yaw_offset, gripper_closed,
+                step_duration=0.12, seed=q_grasp,
+                cancel_check=lambda: self._check_cancel(goal_handle))
+            if not ok:
+                break
         if not ok:
             return self._fail(goal_handle, "GRASP_LIFT_FAILED", reason,
                               Grasp.Result, attached=attached)
