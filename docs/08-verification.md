@@ -97,11 +97,13 @@ F1 证据 `evidence/m2_1_nav/20261028-1331/`（PASS 35/35）。
 
 ## 8. M4（完成）
 
-- 水平抓取站位 0.57 m；二次站位用 42° 近距观察姿态识别；吸附式夹持；抬升 0.12 m；
-- 精对准全程折叠臂，到位停稳后才抬臂；mission 联锁 `locomotion/status`/姿态（FAULT、roll>0.30、pitch>0.40、z<0.22、height_guard → estop + abort）；
-- 二次识别必须成功（失败 `REVALIDATE_FAILED`），抓取只用二次站位 6D；
+- 水平抓取站位 0.57 m；二次站位用 42° 近距观察姿态 + waist 扫描（`0, ±0.15, ±0.30 rad`）识别；吸附式夹持；抬升 0.12 m 分 3 段；
+- 精对准全程保持观察姿态（不折臂），到位停稳后收 42°；mission 联锁 `locomotion/status`/姿态（FAULT、roll>0.30、pitch>0.40、z<0.22、height_guard → estop + abort）；
+- 搬运时机械臂折叠，到筐前由 place 展开；
+- 臂质量 0.01×（`robot_mass_kg=14.1155`）；
+- 二次识别必须成功（扫描失败 `REVALIDATE_FAILED`），抓取只用二次站位 6D；
 - 对中门限 `grasp.align_tolerance_m=0.02`：下降后用实际关节 FK + tool_offset 与二次 6D 比较，超差 `GRASP_MISALIGNED`，不 attach；
-- 证据 `evidence/m4_grasp/20261029-2000/summary.json`（run `m5-fix-1`）与 `20261029-2026/summary.json`（run `m5-visual-2`；align 0.04 mm；无 FAULT）。
+- 证据 `evidence/m4_grasp/20261029-2113/summary.json`（run `m5-visual-6`；align 0.14 mm；无 FAULT；方块入筐）。
 
 ## 9. M5（完成）
 

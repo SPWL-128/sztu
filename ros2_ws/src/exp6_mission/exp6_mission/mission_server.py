@@ -625,10 +625,21 @@ class MissionServer(Node):
             raise MissionError("GRASP_FAILED",
                                f"{outcome.error_code} attached={outcome.attached}")
 
-        # 6. Raised carry: observation pose with the tool roll held, so the
-        # loaded wrist does not need a large rotation and the arm never folds
-        # next to the table.
+        # 6. Back away from the table with the arm still in the high lift pose,
+        # THEN fold.  Folding directly over the table sweeps the fingers
+        # through the tabletop.
         self._set_state("RETREAT")
+        retreat = float(self.grasp_cfg.get("retreat_distance_m", 0.35))
+        base_pose = self._lookup_map_base()
+        expected_block = self._transform_map_to_base(block_base, base_pose)
+        norm = math.hypot(expected_block[0], expected_block[1])
+        if norm > 1e-6:
+            back_x = base_pose[0] - retreat * expected_block[0] / norm
+            back_y = base_pose[1] - retreat * expected_block[1] / norm
+        else:
+            back_x, back_y = base_pose[0], base_pose[1]
+        self._fine_align(back_x, back_y, base_pose[3],
+                         tolerance_xy=0.05, tolerance_yaw=0.05)
         try:
             response = self._call_service(
                 self.carry_client, Trigger.Request(), "grasp/carry", 30.0)

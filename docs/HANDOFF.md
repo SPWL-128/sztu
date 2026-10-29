@@ -19,8 +19,8 @@
 | 夹取偏移修复 | **PASS**：`grasp.revalidate` 使用二次站位检测；`grasp.align` 误差 **0.04 mm**（门限 20 mm），无 fallback |
 | 摔倒修复 | **PASS**：精对准全程折叠臂；到位停稳后才抬臂；mission 订阅 `locomotion/status` + `unitree_guide/state`，FAULT/倾角/高度超限立即 `cmd_vel_estop` 并 abort |
 | 方块入筐（真值） | **PASS**：筐内局部 `(-0.047, -0.167)`，`inside_xy/inside_z/at_rest/inside_bin=true` |
-| 最近证据 | `evidence/m4_grasp/20261029-2113/`、`evidence/m5_pick_place/20261029-2113/`（run `m5-visual-6`：0.01x + 三段抬升 + 扫描 + 折叠搬运） |
-| 早先证据 | `evidence/m4_grasp/20261029-2026/`、`evidence/m5_pick_place/20261029-2026/`（run `m5-visual-2`） |
+| 最近证据 | `evidence/m4_grasp/20261029-2119/`、`evidence/m5_pick_place/20261029-2119/`（run `m5-visual-7`：抓取后高位姿后退 0.35 m 再收臂） |
+| 早先证据 | `evidence/m4_grasp/20261029-2113/`、`evidence/m5_pick_place/20261029-2113/`（run `m5-visual-6`） |
 
 ## 2. 冻结参数
 
@@ -30,7 +30,7 @@
 - 抓取：水平工具（`tool_pitch=0`），站位 0.57（[0.55,0.58]），`tool_offset=0.035`，`lift_height=0.12`（**分 3 段**），`attach_max_distance=0.30`。
 - 臂质量：m4 `arm_mass_scale=0.01`、`robot_mass_kg=14.1155`（0.25x 带载抬升多次倾覆）。
 - 二次识别：近距 waist 扫描 `0, ±0.15, ±0.30 rad`，扫到即用该 6D；扫不到 `REVALIDATE_FAILED`。
-- 搬运：`grasp/carry` 用**折叠臂**（travel pose + 当前 wrist_rotate）；到筐前由 place 展开。
+- 搬运：抓取后**保持高位姿**，先后退 0.35 m，再 `grasp/carry` 折叠；到筐前由 place 展开。直接收臂会扫过桌沿。
 - mission 抓取 x 上限 0.61（2R 0.606，留 4 mm）。
 - **二次站位近距观察**：`arm.near_observe_pose=[0,-0.4917,-0.3399,1.5662,0,0]`（相机 base (0.25,0,0.66)，离方块中心约 0.36 m，避开 0.20 m 近裁剪；肘部世界高约 0.87 m）。
 - **精对准顺序**：到二次站位全程**折叠臂**；到站停稳后才抬臂到 42° 近距姿态；抓取前不再移动。
