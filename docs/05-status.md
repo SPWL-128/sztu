@@ -11,17 +11,17 @@
 - M4：水平抓取 + 运行期吸附 + 抬升 0.12 m；`grasp.align` 对中门限 0.02 m。
 - M5：观察点识别 → 二次站位 → **二次站位重新识别 6D** → 抓取/吸附 → 抬臂搬运 → 浅筐放置。
 - 修复：二次站位识别失败的静默回退导致夹取偏移；现在二次识别必须成功，失败 `REVALIDATE_FAILED`；抓取只用二次站位 6D。
-- 最近成功 run `m5-visual-6`：0.01× 臂质量 + 抬升 3 段 + 二次识别 waist 扫描 + **折叠臂搬运**；`mission success=True`；`grasp.align` 0.14 mm；方块入筐静止。
-- 早先 `m5-visual-2`：0.25× + 折叠精对准/停稳抬臂，验证摔倒修复。
+- 最近成功 run `m5-visual-7`：抓取后**保持高位姿后退 0.35 m，再收臂折叠**；`mission success=True`；方块入筐静止。
+- 早先 `m5-visual-6`：0.01× 臂质量 + 抬升 3 段 + 二次扫描 + 折叠搬运。
 - 臂固定：`arm_mount_joint` 固定关节（`base → arm_base_link`），刚性连接。
 - 二次识别失败后不再回退；扫描 `0, ±0.15, ±0.30 rad`，扫不到 `REVALIDATE_FAILED`。
 - 抓取 x 上限 0.61（2R 0.606）。
 
 **证据**
 
-- `evidence/m5_pick_place/20261029-2113/summary.json`（run `m5-visual-6`，最终闭环）
-- `evidence/m4_grasp/20261029-2113/summary.json`（同 run）
-- `evidence/m5_pick_place/20261029-2026/summary.json`（run `m5-visual-2`，摔倒修复）
+- `evidence/m5_pick_place/20261029-2119/summary.json`（run `m5-visual-7`，最终闭环）
+- `evidence/m4_grasp/20261029-2119/summary.json`（同 run）
+- `evidence/m5_pick_place/20261029-2113/summary.json`（run `m5-visual-6`）
 - 早先闭环：`evidence/m5_pick_place/20261029-1910/`
 
 **关键参数**
