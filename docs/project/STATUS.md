@@ -72,8 +72,8 @@ python3 tools/mission_driver.py --robot robot1 --color red --timeout 240 \
 
 ## 下一步
 
-1. 将 v0.1.0 重构提交合并到 `dev`，通知用户按 `验收步骤.md` 测试。
-2. 用户验收后合并到 `main`，打 `v0.1.0` tag。
+1. 用户按 `验收步骤.md` 在 `dev` 测试。
+2. 验收通过后合并到 `main`，打 `v0.1.0` tag。
 3. 后续版本由用户给出需求，在 `docs/versions/vX.Y.Z/` 建讨论与计划。
 
 旧里程碑资料已归档到 `docs/archive/`，不再作为当前约束。
