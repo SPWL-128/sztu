@@ -1,4 +1,4 @@
-# 一个方块检测结果（M3 视觉接口）
+# 一个方块检测结果（视觉接口）
 string block_id          # 例：cube_red_f1_a1；无对应实体时为空
 string color             # red / green / blue
 float32 confidence       # 0..1

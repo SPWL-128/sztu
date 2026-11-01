@@ -1,4 +1,4 @@
-# exp6 导航地图生成参数（M2.1 / ADR-0013）
+# exp6 导航地图生成参数
 #
 # 主图从 Gazebo 物理实际使用的 Building_collision.stl 生成：在每层室内布置虚拟
 # 激光原点，沿水平/斜向环做可见面 raycast，只保留第一次命中面；地板按 overlay
@@ -6,8 +6,8 @@
 schema_version: 1
 
 building:
-  collision_mesh: models/Building/Building_collision.stl
-  # world include 位姿 × model link 位姿（models/Building/model.sdf: link_0 有 -0.1 m z）
+  collision_mesh: assets/models/Building/Building_collision.stl
+  # world include 位姿 × model link 位姿（assets/models/Building/model.sdf: link_0 有 -0.1 m z）
   include_pose: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
   link_pose: [-2.0e-6, -1.0e-6, -0.1, 0.0, 0.0, 0.0]
 
@@ -26,7 +26,7 @@ floors:
     z_max: 4.4800
 
 overlay:
-  # 地板覆盖层几何来自 models/exp6_floor_collision/model.sdf；
+  # 地板覆盖层几何来自 assets/models/exp6_floor_collision/model.sdf；
   # 中心来自 config/bringup.yaml floor_collision.center_xy。
   model: exp6_floor_collision
   bringup: config/bringup.yaml

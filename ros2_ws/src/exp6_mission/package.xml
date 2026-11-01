@@ -3,7 +3,7 @@
 <package format="3">
   <name>exp6_mission</name>
   <version>0.1.0</version>
-  <description>M5 single-robot pick-and-place mission</description>
+  <description>single-robot pick-and-place mission</description>
   <maintainer email="exp6@example.com">exp6</maintainer>
   <license>MIT</license>
   <exec_depend>rclpy</exec_depend>

@@ -14,7 +14,6 @@ A1 `trunk` link to `base`, removes the dummy `base` link, strips Gazebo tags,
 and adds the arm/camera/LiDAR/ros2_control content. The original files are kept
 for provenance and regeneration.
 
-The A1 CHAMP joint/link names and the A1 CHAMP gait reference come from
-https://github.com/chvmp/robots (`configs/a1_config`, BSD-3-Clause). Only the
-numeric gait values are used; the joint/link maps already in
-`exp6_locomotion/config/` match A1.
+`a1/` is vendored for model provenance only. exp6 does not use CHAMP gait
+references; joint/link composition is implemented in
+`a1_vx300_description/scripts/build_robot.py`.

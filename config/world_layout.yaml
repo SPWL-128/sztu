@@ -1,15 +1,15 @@
-# exp6 世界布局（M1 冻结版）
-# 位姿来源：maps/free_space_report.json（PCD 朝上法线楼面峰值 + 自由区候选）
+# exp6 世界布局（冻结版）
+# 位姿来源：assets/maps/free_space_report.json（PCD 朝上法线楼面峰值 + 自由区候选）
 # 约定：
 #   - 家具 pose = [x, y, z, yaw]，z = 可站立楼面；桌子局部 +y 指向桌后，
 #     机器人站在局部 -y 侧；observation = table + R(yaw)·(0, -distance)。
-#   - 方块 pose = 立方体中心；z = 楼面 + 0.75(桌面) + 0.04(半高)。
+#   - 方块 pose = 立方体中心；z = 楼面 + 0.75(桌面) + 0.02(半边长)。
 #   - 筐 standoff = 从筐外壁算起的机器人中心距离；stance = bin + R(yaw)·(0, -(0.24+standoff))。
 schema_version: 1
 
 layout_meta:
   frozen_at: "2026-10-25"
-  source_report: maps/free_space_report.json
+  source_report: assets/maps/free_space_report.json
   surface_z_source: pcd_up_normal_peak
   coordinate_conventions:
     furniture_pose: "[x, y, z, yaw]; z = walkable floor surface"
@@ -56,7 +56,7 @@ floors:
       pose: [1.2, 1.2, 1.5651, 0.7854]
     tables:
       - id: table_f2_a
-        # M2.3: moved 0.4 m south.  At the old y=-4.4 the north wall/table
+        # 布局调整：moved 0.4 m south.  At the old y=-4.4 the north wall/table
         # corridor was 0.89 m and the 0.5 g planning grid could not give a
         # 0.15 m footprint clearance with the 0.56 m dog.  At y=-4.8 the
         # 0.1 m grid has a cell with >0.2 m footprint clearance on both sides.

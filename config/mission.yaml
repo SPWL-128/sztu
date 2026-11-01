@@ -1,9 +1,9 @@
-# 单机任务参数（初值来自经验，M4/M5 实测后冻结）
+# 单机任务参数（单块搬运实测后冻结）
 schema_version: 1
 
 navigation:
   # 实际导航门限以 config/navigation.yaml 为准（终点 0.40 m / yaw 3.15）。
-  # 这里保留任务层的名义值，M4/M5 到站后再用 cmd_vel_fine 精对准。
+  # 这里保留任务层的名义值，到站后再用 cmd_vel_fine 精对准。
   position_tolerance: 0.40       # m
   yaw_tolerance: 3.15            # rad
   observation_distance: 1.20     # m，桌中心到观察点
@@ -16,7 +16,7 @@ arm:
   # 二次站位专用近距观察：相机 base (0.25,0,0.66)，离 0.57 m 处方块中心约
   # 0.36 m、前表面约 0.32 m，避开 0.20 m 近裁剪；肘部世界高约 0.87 m。
   near_observe_pose: [0.0, -0.4917, -0.3399, 1.5662, 0.0, 0.0]
-  # M2.2 已验证的折叠行走姿态。
+  # 已验证的折叠行走姿态。
   travel_pose: [0.0, -1.10, 1.50, -0.40, 0.0, 0.0]
   gripper_open: [0.057, -0.057]
   # 4 cm 方块：指部实际内表面在 link_y ±0.0135；闭合 0.030 净宽约 3.3 cm。

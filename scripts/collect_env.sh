@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 采集硬件与环境基线（M0/M6 决策用）。只读，不启动仿真。
+# 采集硬件与环境基线。只读，不启动仿真。
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

@@ -1,9 +1,0 @@
-[ERROR] Function setProcessScheduler failed.
-The control interface for ROS Gazebo simulation
-robot_name: robot1
-[INFO] [1793128262.284942468] [robot1.ioros_node]: Gazebo ground-truth recording subscriptions: disabled
-Switched from fixed stand to trotting
-Switched from trotting to fixed stand
-Switched from fixed stand to trotting
-Switched from trotting to fixed stand
-Switched from fixed stand to trotting

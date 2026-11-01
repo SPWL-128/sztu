@@ -69,7 +69,7 @@ def _launch_setup(context, *_args, **_kwargs):
     locomotion_cfg = _load(root / "config" / "locomotion.yaml")
 
     floor_id = str(robot["floor"])
-    default_map = root / "maps" / f"exp6_nav_{floor_id}.pcd"
+    default_map = root / "assets" / "maps" / f"exp6_nav_{floor_id}.pcd"
     if not default_map.exists():
         default_map = root / nav_cfg["map"]["pcd_path"]
     map_override = LaunchConfiguration("map_pcd").perform(context)
@@ -397,7 +397,7 @@ def _launch_setup(context, *_args, **_kwargs):
 
 def generate_launch_description() -> LaunchDescription:
     root = Path(os.environ.get("EXP6_ROOT", Path.cwd()))
-    worlds_dir = Path(os.environ.get("EXP6_WORLDS", root / "worlds"))
+    worlds_dir = Path(os.environ.get("EXP6_WORLDS", root / "assets" / "worlds"))
     return LaunchDescription([
         DeclareLaunchArgument("gui", default_value="false"),
         DeclareLaunchArgument("robot", default_value="robot1"),

@@ -1,4 +1,0 @@
-[no-cheats] PASS: no forbidden control-path patterns
-/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
-  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
-nav targets validation: PASS (0 failed) -> /home/spwl/week3/exp6/evidence/m2_nav/20261028-1352/raw/nav_target_validation.json

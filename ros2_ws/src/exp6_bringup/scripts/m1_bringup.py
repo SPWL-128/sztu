@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M1 bring-up supervisor: spawn layout + three namespaced robots, hold pose."""
+"""Bring-up supervisor: spawn layout + namespaced robots, hold pose."""
 
 from __future__ import annotations
 
@@ -72,7 +72,7 @@ class M1Bringup(Node):
         self.declare_parameter("seed", 7)
         self.declare_parameter("robot_filter", "")
         self.declare_parameter("spawn_overrides", "")
-        self.declare_parameter("models_dir", os.environ.get("EXP6_MODELS", str(Path.cwd() / "models")))
+        self.declare_parameter("models_dir", os.environ.get("EXP6_MODELS", str(Path(os.environ.get("EXP6_ROOT", Path.cwd())) / "assets" / "models")))
         self.declare_parameter("logs_dir", os.environ.get("EXP6_LOGS", str(Path.cwd() / "logs")))
 
         self.layout_path = Path(self.get_parameter("layout").value)

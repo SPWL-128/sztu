@@ -12,7 +12,7 @@ cd "$ROOT"
 FAIL=0
 SELF_EXCLUDE=(--exclude='check_no_cheats.sh' --exclude='*.md' --exclude='*.pyc')
 ACTIVE_RUNTIME=(
-  config worlds models
+  config assets/worlds assets/models
   ros2_ws/src/exp6_bringup
   ros2_ws/src/exp6_navigation
   ros2_ws/src/exp6_locomotion

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M3 perception node: D435i RGB-D -> cube 6D poses in <robot>/base.
+"""Perception node: D435i RGB-D -> cube 6D poses in <robot>/base.
 
 Pipeline per frame: detector (YOLO-OBB or colour fallback) -> OBB -> median
 depth inside the eroded box -> back-projected face + half-cube offset -> yaw

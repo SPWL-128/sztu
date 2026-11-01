@@ -17,22 +17,22 @@ __pycache__/
 
 # ---------- 仿真抓帧 / 截图 ----------
 captures/
-notes/frames/
 
 # ---------- YOLO 数据集 ----------
 # 图片和标签体积大、可由脚本重建；data.yaml 与生成脚本入库
-datasets/**/images/
-datasets/**/labels/
+assets/datasets/**/images/
+assets/datasets/**/labels/
+assets/datasets/**/raw/
+assets/datasets/**/*.cache
+
+# ---------- 证据中的 raw 日志 ----------
+evidence/**/logs/
 
 # ---------- 临时文件 ----------
 *.tmp
 *.swp
 
-# ---------- PoC 生成物（可由 launch 重新生成） ----------
-poc/champ_ws/generated/
-
 # ---------- 数据集中间产物 / 预训练下载 ----------
-datasets/**/raw/
 /yolov8*.pt
 
 # ---------- 第三方依赖 ----------

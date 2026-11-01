@@ -1,0 +1,93 @@
+schema_version: 1
+floor_id: F3
+file: assets/maps/exp6_nav_F3.pcd
+frame_id: map
+units: m
+source_mesh: assets/models/Building/Building_collision.stl
+mesh_sha256: b4f995b773657044a97a697121939e6ffd48b7138e9a53d463214dfa69f6166d
+mesh_include_pose:
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+mesh_link_pose:
+- -2.0e-06
+- -1.0e-06
+- -0.1
+- 0.0
+- 0.0
+- 0.0
+z_band:
+- 3.0295
+- 4.48
+surface_z: 3.0795
+overlay:
+  center_xy:
+  - 1.455
+  - -0.39
+  size_xy:
+  - 18.4
+  - 17.9
+  top_z: 3.0795
+  thickness_m: 0.01
+raycast:
+  backend: vtk
+  origin_spacing_m: 0.5
+  origin_height_m: 0.3
+  azimuth_count: 24
+  elevations_deg:
+  - -45.0
+  - -20.0
+  - 0.0
+  - 20.0
+  - 45.0
+  - 65.0
+  min_range_m: 0.1
+  max_range_m: 25.0
+  origins: 1070
+  rays: 155150
+  hits_in_band: 103358
+  hits_out_of_band: 43525
+  origins_with_wall_hit: 1070
+  wall_hit_coverage: 1.0
+  shell_voxel_m: 0.03
+points:
+  shell_total: 195275
+  injected: 6504
+  total: 201779
+coverage:
+  interior_origin_cells: 1070
+  wall_hit_coverage: 1.0
+  floor_cells_expected: 120520
+  floor_cells_covered: 120520
+  floor_coverage: 1.0
+generated_at: '2026-10-27T18:13:48+08:00'
+git_commit: 23d7a74
+usage: M2.1 nav3d planning and open3d_loc localization map
+shell_file: assets/maps/exp6_nav_F3_shell.pcd
+furniture:
+- id: table_f3_a
+  type: table
+  model: assets/models/exp6_table/model.sdf
+  pose:
+  - 6.0
+  - -4.6
+  - 3.0795
+  - 3.1416
+  map_offset_xy:
+  - 0.0
+  - 0.0
+- id: bin_blue_f3
+  type: bin
+  model: assets/models/exp6_bin_blue/model.sdf
+  pose:
+  - 8.2
+  - -6.4
+  - 3.0795
+  - 0.7854
+  map_offset_xy:
+  - 0.0
+  - 0.0
+furniture_fill_step_m: 0.02

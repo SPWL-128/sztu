@@ -17,7 +17,7 @@ class YoloObbDetector(Detector):
         from ultralytics import YOLO  # heavy import, keep it lazy
 
         model_cfg = config.get("model") or {}
-        model_path = Path(model_cfg.get("path", "weights/exp6_yolo_obb.pt"))
+        model_path = Path(model_cfg.get("path", "assets/weights/exp6_yolo_obb.pt"))
         if not model_path.is_absolute():
             model_path = root / model_path
         if not model_path.is_file():
