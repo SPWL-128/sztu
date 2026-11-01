@@ -91,7 +91,7 @@ class NavigateServer(Node):
         self.declare_parameter("base_frame", "base")
         self.declare_parameter("run_id", os.environ.get("EXP6_RUN_ID", ""))
         self.declare_parameter("test_id", os.environ.get("EXP6_TEST_ID", ""))
-        self.declare_parameter("case", os.environ.get("EXP6_CASE", "m2_nav"))
+        self.declare_parameter("case", os.environ.get("EXP6_CASE", "demo"))
         self.declare_parameter("seed", 7)
         self.declare_parameter("logs_dir", os.environ.get("EXP6_LOGS", "logs"))
 

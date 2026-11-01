@@ -34,7 +34,7 @@ def main() -> int:
     parser.add_argument("--robot", default="robot1")
     parser.add_argument("--color", default="red")
     parser.add_argument("--no-place", action="store_true")
-    parser.add_argument("--timeout", type=float, default=1800.0)
+    parser.add_argument("--timeout", type=float, default=240.0)
     parser.add_argument("--task-id", default="")
     parser.add_argument("--out", type=Path, default=Path("logs/mission_driver.json"))
     args = parser.parse_args()

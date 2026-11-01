@@ -48,10 +48,12 @@ class UnitreeSupervisor(Node):
         self.declare_parameter("start_delay_s", 0.0)
         self.declare_parameter("controller_timeout_s", 180.0)
         self.declare_parameter("robot_mass_kg", 0.0)
+        self.declare_parameter("gait_backend", "trot")
+        self.declare_parameter("rl_policy", "plane")
         self.declare_parameter("guide_state_topic", "unitree_guide/state")
         self.declare_parameter("guide_timeout_s", 1.0)
         self.declare_parameter("guide_min_height_m", 0.25)
-        self.declare_parameter("guide_max_tilt_deg", 10.0)
+        self.declare_parameter("guide_max_tilt_deg", 20.0)
         self.declare_parameter("guide_fault_height_m", 0.20)
         self.declare_parameter("guide_fault_tilt_deg", 30.0)
 
@@ -69,6 +71,16 @@ class UnitreeSupervisor(Node):
             self.get_parameter("start_delay_s").value)
         self.robot_mass_kg = float(
             self.get_parameter("robot_mass_kg").value)
+        self.gait_backend = str(
+            self.get_parameter("gait_backend").value).strip().lower()
+        if self.gait_backend not in ("trot", "rl"):
+            self.get_logger().warn(
+                f"unknown gait_backend={self.gait_backend}; using trot")
+            self.gait_backend = "trot"
+        self.rl_policy = str(
+            self.get_parameter("rl_policy").value).strip().lower()
+        if self.rl_policy not in ("plane", "stair"):
+            self.rl_policy = "plane"
         self.guide_timeout_s = float(
             self.get_parameter("guide_timeout_s").value)
         self.guide_min_height = float(
@@ -145,11 +157,19 @@ class UnitreeSupervisor(Node):
             "--ros-args",
             "-r", f"__ns:={self.namespace}",
             "-p", f"robot_name:={self.robot_name}",
+            "-p", f"rl_policy:={self.rl_policy}",
+            "-p", "rl_command_source:=cmd_vel",
+            "-p", f"rl_enabled:={str(self.gait_backend == 'rl').lower()}",
         ]
         log = self.log_file.open("ab")
-        env = None
+        env = dict(os.environ)
+        if self.gait_backend == "rl":
+            env["EXP6_RL_GAIT"] = "1"
+            env["EXP6_NS"] = self.namespace
+        else:
+            env.pop("EXP6_RL_GAIT", None)
+            env.pop("EXP6_NS", None)
         if self.robot_mass_kg > 0.0:
-            env = dict(os.environ)
             env["EXP6_ROBOT_MASS"] = f"{self.robot_mass_kg:.4f}"
         self.proc = subprocess.Popen(
             command, stdout=log, stderr=log, start_new_session=True, env=env)
@@ -193,7 +213,7 @@ class UnitreeSupervisor(Node):
             return (False,
                     f"guide_fault guard={guard} z={est_z:.3f} tilt={tilt:.3f}",
                     True)
-        if fsm not in ("fixed stand", "trotting"):
+        if fsm not in ("fixed stand", "trotting", "rl"):
             return False, f"guide_fsm={fsm}", False
         if est_z < self.guide_min_height:
             return False, f"guide_z={est_z:.3f}", False
@@ -270,6 +290,8 @@ class UnitreeSupervisor(Node):
                 "ready": self.ready,
                 "state": self.state,
                 "controller": "unitree_guide",
+                "gait": self.gait_backend,
+                "rl_policy": self.rl_policy if self.gait_backend == "rl" else "",
                 "robot_id": self.robot_id,
                 "reason": self.reason,
             })

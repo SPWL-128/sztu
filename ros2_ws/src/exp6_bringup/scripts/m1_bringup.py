@@ -28,6 +28,7 @@ from geometry_msgs.msg import Pose
 from rclpy.node import Node
 from rclpy.parameter import Parameter
 from std_msgs.msg import Float64MultiArray
+from unitree_legged_msgs.msg import MotorCmd
 from std_srvs.srv import Empty
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 import yaml
@@ -64,10 +65,10 @@ class M1Bringup(Node):
         self.declare_parameter("layout", str(config_dir / "world_layout.yaml"))
         self.declare_parameter("robots", str(config_dir / "robots.yaml"))
         self.declare_parameter("bringup_config", str(config_dir / "bringup.yaml"))
-        self.declare_parameter("profile", "m1")
+        self.declare_parameter("profile", "demo")
         self.declare_parameter("run_id", os.environ.get("EXP6_RUN_ID", ""))
         self.declare_parameter("test_id", os.environ.get("EXP6_TEST_ID", ""))
-        self.declare_parameter("case", os.environ.get("EXP6_CASE", "m1_world"))
+        self.declare_parameter("case", os.environ.get("EXP6_CASE", "demo"))
         self.declare_parameter("seed", 7)
         self.declare_parameter("robot_filter", "")
         self.declare_parameter("spawn_overrides", "")
@@ -345,22 +346,26 @@ class M1Bringup(Node):
             self.create_publisher(Float64MultiArray, gripper_topic, 10),
             gripper_msg))
         if leg_positions:
-            leg_topic = (
-                f"/{robot['id']}/leg_joint_trajectory_controller/"
-                "joint_trajectory")
-            leg_pub = self.create_publisher(JointTrajectory, leg_topic, 10)
-            trajectory = JointTrajectory()
-            trajectory.joint_names = [
-                "FL_hip_joint", "FL_thigh_joint", "FL_calf_joint",
-                "FR_hip_joint", "FR_thigh_joint", "FR_calf_joint",
-                "RL_hip_joint", "RL_thigh_joint", "RL_calf_joint",
-                "RR_hip_joint", "RR_thigh_joint", "RR_calf_joint",
+            order = [
+                "FL_hip", "FL_thigh", "FL_calf",
+                "FR_hip", "FR_thigh", "FR_calf",
+                "RL_hip", "RL_thigh", "RL_calf",
+                "RR_hip", "RR_thigh", "RR_calf",
             ]
-            point = JointTrajectoryPoint()
-            point.positions = [float(value) for value in leg_positions]
-            point.time_from_start.sec = 1
-            trajectory.points = [point]
-            leg_pub.publish(trajectory)
+            gains = {"hip": (180.0, 8.0), "thigh": (180.0, 8.0),
+                     "calf": (300.0, 15.0)}
+            for index, name in enumerate(order):
+                joint = name.split("_")[1]
+                motor = MotorCmd()
+                motor.mode = 10
+                motor.q = float(leg_positions[index])
+                motor.dq = 0.0
+                motor.kp = gains[joint][0]
+                motor.kd = gains[joint][1]
+                motor.tau = 0.0
+                topic = f"/{robot['id']}/{name}_controller/command"
+                messages.append((
+                    self.create_publisher(MotorCmd, topic, 10), motor))
         deadline = time.monotonic() + duration_s
         period = 1.0 / max(rate_hz, 0.1)
         start_time = time.monotonic()
@@ -379,9 +384,9 @@ class M1Bringup(Node):
 
     def _leg_hold_positions(self) -> list[float]:
         description = Path(get_package_share_directory("a1_vx300_description"))
-        pose = json.loads(
-            (description / "config" / "startup_pose.json").read_text(
-                encoding="utf-8"))
+        pose_path = self.startup_pose_path or (
+            description / "config" / "startup_pose.json")
+        pose = json.loads(pose_path.read_text(encoding="utf-8"))
         order = [
             "FL_hip_joint", "FL_thigh_joint", "FL_calf_joint",
             "FR_hip_joint", "FR_thigh_joint", "FR_calf_joint",
@@ -513,6 +518,10 @@ class M1Bringup(Node):
                 command += ["--with-attach"]
             if bool(config.get("arm_collision", False)):
                 command += ["--with-arm-collision"]
+            if bool(config.get("arm_virtualized", False)):
+                command += ["--virtualize-arm"]
+            if bool(config.get("match_bare_a1", False)):
+                command += ["--match-bare-a1"]
             subprocess.run(command, check=True)
             self.start_robot_state_publisher(robot, sdf.with_suffix(".urdf"))
             spawn_pose = overrides.get(robot["id"], robot["spawn"])
@@ -563,7 +572,7 @@ class M1Bringup(Node):
             # already starts in the same pose, so this only primes the command
             # controllers; it does not hold the robot up.
             hold = config["arm_hold"]
-            leg_positions = []
+            leg_positions = self._leg_hold_positions()
             gripper_positions = list(
                 hold.get("gripper_positions", [0.030, -0.030]))
             for robot in robots:
@@ -595,7 +604,7 @@ class M1Bringup(Node):
                       "unpause_service": unpause},
             )
             self.get_logger().info(
-                f"M1_READY run_id={self.run_id} entities={len(self.entities)} "
+                f"BRINGUP_READY run_id={self.run_id} entities={len(self.entities)} "
                 f"controllers={len(self.active_controllers)}")
             return 0
         except Exception as exc:  # noqa: BLE001 - keep the process alive for logs

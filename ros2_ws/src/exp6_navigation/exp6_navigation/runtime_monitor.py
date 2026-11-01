@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Startup gate for the M2 navigation stack.
+"""Startup gate for the demo navigation stack.
 
 The monitor never reads Gazebo truth.  It enables WBC locomotion only after
 FAST-LIO/localization/WBC topics and the map -> base TF are healthy, and it
-emits the M2_READY log token consumed by the acceptance script.
+emits the DEMO_READY log token consumed by the demo runbook.
 """
 
 from __future__ import annotations
@@ -54,10 +54,10 @@ class RuntimeMonitor(Node):
         self.declare_parameter("odom_timeout_s", 0.5)
         self.declare_parameter("wbc_timeout_s", 5.0)
         self.declare_parameter("ready_timeout_s", 180.0)
-        self.declare_parameter("ready_token", "M2_READY")
+        self.declare_parameter("ready_token", "DEMO_READY")
         self.declare_parameter("run_id", os.environ.get("EXP6_RUN_ID", ""))
         self.declare_parameter("test_id", os.environ.get("EXP6_TEST_ID", ""))
-        self.declare_parameter("case", os.environ.get("EXP6_CASE", "m2_nav"))
+        self.declare_parameter("case", os.environ.get("EXP6_CASE", "demo"))
         self.declare_parameter("seed", 7)
         self.declare_parameter("logs_dir", os.environ.get("EXP6_LOGS", "logs"))
 
@@ -296,12 +296,12 @@ class RuntimeMonitor(Node):
             self.logger.event(
                 "localization.status", level="WARN", critical=True,
                 data={"state": "lost", **detail})
-            self.get_logger().warning("M2_NOT_READY localization/wbc/tf lost")
+            self.get_logger().warning("DEMO_NOT_READY localization/wbc/tf lost")
 
         # Heading hold consumes this gate.  Do not include the 5 s stationary
         # stability term: it is a startup condition and would stop the robot
         # during a normal walk.  DEGRADED is allowed to keep moving; LOST or a
-        # stale status stops CHAMP immediately.
+        # stale status stops locomotion immediately.
         self._publish_locomotion(
             bool(detail["localization_motion"])
             and bool(detail["tf"])
@@ -313,13 +313,13 @@ class RuntimeMonitor(Node):
                 self.last_status_log = now
                 missing = [key for key, value in detail.items() if value is False]
                 self.get_logger().error(
-                    f"M2_READY timeout; missing={','.join(missing)} "
+                    f"DEMO_READY timeout; missing={','.join(missing)} "
                     f"confidence={self.confidence}")
         elif not self.ready and now - self.last_status_log > 5.0:
             self.last_status_log = now
             missing = [key for key, value in detail.items() if value is False]
             self.get_logger().info(
-                f"waiting for M2 readiness: {','.join(missing)}")
+                f"waiting for demo readiness: {','.join(missing)}")
 
 
 def main(args=None) -> None:

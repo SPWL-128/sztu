@@ -36,8 +36,8 @@ open3d_global_localization:
     # composed arm/sensor model settles ~0.39 m from the spawn prior; 0.30 m
     # rejected the correct ICP lock and left a 0.40 m constant localization
     # bias on the first target.  Keep 0.50 m only for initialization.
-    # MID-360 level mount (M4): settle offset can reach ~0.6 m; 0.50 rejected
-    # the correct lock and left a 0.6 m bias.  Use 0.80 for init only.
+    # RL-light startup can settle up to ~0.9 m from the spawn prior.  Keep a
+    # bounded init gate, but large enough for ICP to reach the true lock.
     max_initial_correction_m: 0.80
     # M2.3 open3d prior gate: reject tracking ICP that moves > this from the
     # odom-propagated prior; prevents the 131 m false lock seen in F2.
@@ -70,7 +70,7 @@ open3d_global_localization:
     tracking_correspondence_multiplier: 2.0
     # M2.3 A/B (full arm): true gave ~0.23 m target bias; false gave 0.085 m
     # at f2_open_north. Keep false; re-run M2.1 A/B on all floors.
-    use_imu_yaw: false
+    use_imu_yaw: true
     imu_topic: imu/data
     imu_timeout_s: 0.5
     imu_yaw_offset_rad: 0.0

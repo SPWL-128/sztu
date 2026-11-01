@@ -131,11 +131,9 @@ A1Robot::A1Robot(){
 #endif  // COMPILE_WITH_REAL_ROBOT
 
 #ifdef COMPILE_WITH_SIMULATION
-    // Match the composed A1 + ViperX (0.01x) + D435i + MID-360 model:
-    // 13.741 kg A1 + 0.0355 arm + 0.339 sensors = 14.1155 kg.  The old 14.0 kg
-    // was 0.8% low for the payload model and left no vertical-force margin.
-    // M4 overrides this through EXP6_ROBOT_MASS when the arm mass scale changes.
-    _mass = 14.1155;
+    // Match the 12.778 kg exp4.2 bare-A1 legs, keep real sensor mass:
+    // 12.778 A1 + 0.339 sensors + 0.0355 arm = 13.1525 kg.
+    _mass = 13.1525;
     const char* mass_env = std::getenv("EXP6_ROBOT_MASS");
     if(mass_env != nullptr){
         double mass = std::atof(mass_env);

@@ -1,8 +1,34 @@
 # 05 当前进度
 
-> 权威状态见 `docs/HANDOFF.md`。按用户 2026-10-29 口径：**M5 单块搬运闭环完成 = M5 及之前目标完成**；旧严格门限/多余子目标已删除。
+> 权威状态见 `docs/HANDOFF.md`。2026-11-01 的最新结论优先；下方 2026-10-29 为历史。
 
-## 2026-10-29（M4/M5 完成）
+## 2026-11-01（RL + 1000 Hz 复跑 PASS）
+
+**平台**：Unitree A1 + ViperX-300 + D435i + MID-360；A1 使用 exp4.2 的 RL 步态
+（`State_RL`）；Gazebo Classic + ROS 2 Humble；物理 0.001 s / 1000 Hz。
+
+**结论**
+
+- `demo-imu-yaw`：单块红方块从 F1 桌面搬到红筐，`mission success=true`，
+  `inside_bin=true`，方块相对筐中心 `(-0.112,-0.154) m`，耗时 **167 s**。
+- 启动位移根因：exp6 世界原为 0.002 s / 500 Hz，exp4.2 裸机为 0.001 s / 1000 Hz；
+  球足在 500 Hz 下滑/滚，静止也会漂 0.3–1.6 m、转 18–73°。对齐 1000 Hz 后
+  启动真值偏移 **0.142 m / 1.85°**，定位误差 **0.08 m / 0.5°**。
+- 定位 yaw 根因：`open3d_loc` 原 `use_imu_yaw=false`，长距离 RL 行走后 ICP yaw
+  滑到 -45°，实际 +82°。开启 base-IMU yaw 融合后最终 `dyaw=-0.04 rad`。
+- 站位 0.64 → **0.59 m**（净空 0.109 m），方块 x=0.648；抓取目标为**前表面中心**
+  （x=0.608），工作空间检查也改为抓取点。
+- 臂：`arm_mass_scale=0.01`、`arm_virtualized=false`（gravity=true）、collision=false；
+  腿质量匹配裸机 12.778 kg，整机名义 13.1525 kg。
+- 单次任务约 160–180 s；测试用 `timeout 240`，`mission_driver.py` 默认 `--timeout 240`。
+
+**证据**
+
+- `evidence/m5_pick_place/20261101-170900/`（run `demo-imu-yaw`）
+- 关键文件：`mission.json`、`exp6_mission.jsonl`、`exp6_grasp.jsonl`、
+  `truth_vs_loc.csv`、`summary.json`
+
+## 2026-10-29（M4/M5 历史）
 
 **平台**：Unitree A1 + ViperX-300 + D435i + MID-360；A1 原生非 RL；Gazebo Classic + ROS 2 Humble。
 

@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Plan a grasp stance from a detected block pose (ADR-0007)."""
+"""Plan a grasp stance from a detected block pose (ADR-0007).
+
+The demo stance is on the block-front normal: ``stance = block - d * normal``
+with the robot yaw equal to ``normal``.  That gives a head-on grasp instead of
+an approach angle sampled around the dog->block bearing.  The old bearing
+sampling is kept as a fallback when the normal candidates have no clearance.
+"""
 
 from __future__ import annotations
 
@@ -33,18 +39,22 @@ class StancePlanner(Node):
         self.declare_parameter("config_file", "")
         self.declare_parameter("map_path", "")
         self.declare_parameter("floor_z", 0.0605)
-        self.declare_parameter("footprint_radius", 0.28)
-        self.declare_parameter("stance_clearance", 0.20)
-        self.declare_parameter("exclude_block_radius", 0.50)
+        self.declare_parameter("footprint_radius", 0.26)
+        self.declare_parameter("stance_clearance", 0.05)
+        self.declare_parameter("exclude_block_radius", 0.10)
+        # Keep the dog body height only; tabletop points sit above 0.7 m and
+        # would otherwise dominate the nearest-obstacle query.
+        self.declare_parameter("map_max_height", 0.55)
+        self.declare_parameter("preferred_yaw", 0.0)
 
         root = Path(os.environ.get("EXP6_ROOT", Path.cwd()))
         config = _yaml(Path(str(self.get_parameter("config_file").value)))
         grasp_point = config.get("grasp_point") or {}
-        self.nominal = float(grasp_point.get("standoff_nominal", 0.36))
-        self.minimum = float(grasp_point.get("standoff_min", 0.30))
-        self.maximum = float(grasp_point.get("standoff_max", 0.48))
-        self.reach_margin = float(grasp_point.get("reach_margin", 0.06))
-        self.max_reach = float((config.get("grasp") or {}).get("max_reach", 0.54))
+        self.nominal = float(grasp_point.get("standoff_nominal", 0.59))
+        self.minimum = float(grasp_point.get("standoff_min", 0.57))
+        self.maximum = float(grasp_point.get("standoff_max", 0.60))
+        self.reach_margin = float(grasp_point.get("reach_margin", 0.05))
+        self.max_reach = float((config.get("grasp") or {}).get("max_reach", 0.65))
         self.samples = int(grasp_point.get("approach_samples", 9))
         self.standoff_samples = int(grasp_point.get("standoff_samples", 3))
         self.max_yaw_delta = float(
@@ -54,20 +64,24 @@ class StancePlanner(Node):
             self.get_parameter("stance_clearance").value)
         self.exclude_radius = float(
             self.get_parameter("exclude_block_radius").value)
+        self.default_preferred_yaw = float(
+            self.get_parameter("preferred_yaw").value)
 
         map_path = str(self.get_parameter("map_path").value)
         if not map_path:
             map_path = str(root / "maps" / "exp6_nav_F1.pcd")
         floor_z = float(self.get_parameter("floor_z").value)
-        self.map = MapClearance(Path(map_path), floor_z)
+        self.map = MapClearance(
+            Path(map_path), floor_z,
+            max_height=float(self.get_parameter("map_max_height").value))
         self.create_service(PlanStance, "grasp/plan_stance", self._on_plan)
         self.get_logger().info(
             f"stance_planner ready map={map_path} "
-            f"standoff=[{self.minimum},{self.maximum}] "
-            f"nominal={self.nominal}")
+            f"standoff=[{self.minimum},{self.maximum}] nominal={self.nominal} "
+            f"footprint={self.footprint:.2f} clearance={self.clearance_min:.2f}")
 
     def _candidate(self, block, base, angle: float, standoff: float,
-                   tree):
+                   tree, angle_delta: float | None = None):
         block_x = float(block.position.x)
         block_y = float(block.position.y)
         stance_x = block_x - standoff * math.cos(angle)
@@ -76,6 +90,10 @@ class StancePlanner(Node):
             return None
         nearest = float(tree.query([stance_x, stance_y])[0])
         footprint_clearance = nearest - self.footprint
+        if angle_delta is None:
+            angle_delta = abs(_wrap(angle - math.atan2(
+                block_y - float(base.position.y),
+                block_x - float(base.position.x))))
         return {
             "x": stance_x,
             "y": stance_y,
@@ -83,28 +101,32 @@ class StancePlanner(Node):
             "yaw": _wrap(angle),
             "standoff": standoff,
             "clearance": footprint_clearance,
-            "angle_delta": abs(_wrap(angle - math.atan2(
-                block_y - float(base.position.y),
-                block_x - float(base.position.x)))),
+            "angle_delta": angle_delta,
         }
 
-    def _on_plan(self, request, response):
-        response.success = False
-        block = request.block_map
-        base = request.base_map
-        dx = float(block.position.x) - float(base.position.x)
-        dy = float(block.position.y) - float(base.position.y)
-        distance = math.hypot(dx, dy)
-        if distance < 0.10:
-            response.error_code = "STANCE_BLOCK_TOO_CLOSE"
-            return response
-        approach = math.atan2(dy, dx)
-
+    def _normal_candidates(self, block, base, normal: float, tree):
+        standoffs = {self.minimum, self.nominal, self.maximum}
+        if self.standoff_samples > 1:
+            span = self.maximum - self.minimum
+            for index in range(self.standoff_samples):
+                standoffs.add(self.minimum + index * span
+                              / (self.standoff_samples - 1))
         reach_limit = self.max_reach - self.reach_margin
-        if self.nominal > reach_limit:
-            response.error_code = "STANCE_UNREACHABLE"
-            return response
+        candidates = []
+        for standoff in sorted(standoffs):
+            if standoff > reach_limit:
+                continue
+            candidate = self._candidate(
+                block, base, normal, standoff, tree, angle_delta=0.0)
+            if candidate is None:
+                continue
+            if candidate["clearance"] < self.clearance_min:
+                continue
+            candidates.append(candidate)
+        return candidates
 
+    def _bearing_candidates(self, block, base, approach: float, tree):
+        reach_limit = self.max_reach - self.reach_margin
         standoffs = [
             self.nominal + (index - (self.standoff_samples - 1) / 2.0)
             * ((self.maximum - self.minimum)
@@ -123,41 +145,72 @@ class StancePlanner(Node):
                 * (2.0 * index / (self.samples - 1) - 1.0)
                 for index in range(self.samples)
             ]
-
         candidates = []
-        rejected_clearance = None
-        tree = self.map.filtered(
-            (float(block.position.x), float(block.position.y)),
-            self.exclude_radius)
         for angle in angles:
             for standoff in standoffs:
                 if standoff > reach_limit:
                     continue
-                candidate = self._candidate(block, base, angle, standoff, tree)
+                candidate = self._candidate(
+                    block, base, angle, standoff, tree)
                 if candidate is None:
                     continue
-                rejected_clearance = candidate["clearance"] \
-                    if rejected_clearance is None else max(
-                        rejected_clearance, candidate["clearance"])
                 if candidate["clearance"] < self.clearance_min:
                     continue
                 candidates.append(candidate)
-        if not candidates:
-            if rejected_clearance is not None:
-                self.get_logger().warn(
-                    f"no stance: best footprint clearance "
-                    f"{rejected_clearance:.3f} < {self.clearance_min}")
+        return candidates
+
+    def _score(self, item):
+        return (
+            abs(item["standoff"] - self.nominal)
+            + 0.25 * item["angle_delta"]
+            - 0.05 * min(item["clearance"], 1.0)
+        )
+
+    def _on_plan(self, request, response):
+        response.success = False
+        block = request.block_map
+        base = request.base_map
+        dx = float(block.position.x) - float(base.position.x)
+        dy = float(block.position.y) - float(base.position.y)
+        distance = math.hypot(dx, dy)
+        if distance < 0.10:
+            response.error_code = "STANCE_BLOCK_TOO_CLOSE"
+            return response
+        approach = math.atan2(dy, dx)
+
+        reach_limit = self.max_reach - self.reach_margin
+        if self.nominal > reach_limit:
             response.error_code = "STANCE_UNREACHABLE"
             return response
 
-        def score(item):
-            return (
-                abs(item["standoff"] - self.nominal)
-                + 0.25 * item["angle_delta"]
-                - 0.05 * min(item["clearance"], 1.0)
-            )
+        tree = self.map.filtered(
+            (float(block.position.x), float(block.position.y)),
+            self.exclude_radius)
+        if tree is None:
+            response.error_code = "STANCE_UNREACHABLE"
+            return response
 
-        best = min(candidates, key=score)
+        use_preferred = bool(getattr(request, "use_preferred_yaw", False))
+        preferred = float(getattr(request, "preferred_yaw",
+                                  self.default_preferred_yaw))
+        normal = _wrap(preferred if use_preferred else approach)
+        candidates = []
+        fallback = False
+        if use_preferred:
+            candidates = self._normal_candidates(block, base, normal, tree)
+            if not candidates:
+                fallback = True
+        if not candidates:
+            candidates = self._bearing_candidates(block, base, approach, tree)
+        if not candidates:
+            self.get_logger().warn(
+                f"no stance for {request.block_id}: normal={normal:.3f} "
+                f"preferred={use_preferred} footprint={self.footprint:.2f} "
+                f"clearance_min={self.clearance_min:.2f}")
+            response.error_code = "STANCE_UNREACHABLE"
+            return response
+
+        best = min(candidates, key=self._score)
         pose = PoseStamped()
         pose.header.stamp = self.get_clock().now().to_msg()
         pose.header.frame_id = "map"
@@ -172,8 +225,9 @@ class StancePlanner(Node):
         response.reachable = True
         response.success = True
         self.get_logger().info(
-            f"stance for {request.block_id}: xy=({best['x']:.3f},"
-            f"{best['y']:.3f}) yaw={best['yaw']:.3f} "
+            f"stance for {request.block_id}: preferred={use_preferred} "
+            f"fallback={fallback} normal={normal:.3f} "
+            f"xy=({best['x']:.3f},{best['y']:.3f}) yaw={best['yaw']:.3f} "
             f"standoff={best['standoff']:.3f} "
             f"clearance={best['clearance']:.3f}")
         return response

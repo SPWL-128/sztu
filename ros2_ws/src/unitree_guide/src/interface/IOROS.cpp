@@ -180,9 +180,13 @@ void IOROS::initRecv(){
                 return;
             }
             // nav3d/twist_mux stopped publishing: do not keep the last speed.
+            // In RL mode the policy itself zeroes its command after 0.5 s; do
+            // not drop back to FixedStand on a short command gap.
             _cmdVelSeen = false;
             cmdPanel->setTwist(0.0f, 0.0f, 0.0f);
-            cmdPanel->setFixedStand();
+            if(!cmdPanel->isRlMode()){
+                cmdPanel->setFixedStand();
+            }
         });
 }
 

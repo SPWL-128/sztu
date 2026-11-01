@@ -60,6 +60,17 @@ ARM_STRUCTURE_COLLISION_LINKS = {
 }
 
 ARM_MOUNT_XYZ = "0.02 0 0.057"
+
+# exp4.2 bare-A1 training URDF link masses.  The RL policy has no mass
+# adaptation, so the demo plant must match these values.
+BARE_A1_LEG_MASS = {
+    "hip": 0.595,
+    "thigh": 0.888,
+    "calf": 0.151,
+    "foot": 0.06,
+}
+SENSOR_VIRTUAL_MASS = 0.001
+
 # Eye-in-hand: centred on the tool flange, above the gripper axis so the
 # fingers do not occlude the view.  The lens looks along the tool +x.
 CAMERA_MOUNT_PARENT = "ee_arm_link"
@@ -405,6 +416,42 @@ def _add_truth_odom(root: ET.Element, namespace: str) -> None:
         ET.SubElement(plugin, "rpy_offset").text = "0 0 0"
 
 
+def _set_link_mass(link: ET.Element, target_mass: float) -> None:
+    inertial = link.find("inertial")
+    if inertial is None:
+        return
+    mass = inertial.find("mass")
+    if mass is None:
+        return
+    current = float(mass.get("value", "0"))
+    if current <= 0.0:
+        return
+    scale = target_mass / current
+    mass.set("value", str(target_mass))
+    inertia = inertial.find("inertia")
+    if inertia is not None:
+        for key in ("ixx", "ixy", "ixz", "iyy", "iyz", "izz"):
+            inertia.set(key, str(float(inertia.get(key, "0")) * scale))
+
+
+def _match_bare_a1_mass(root: ET.Element) -> None:
+    """Match the exp4.2 bare-A1 leg mass the RL policy was trained on.
+
+    exp6's vendored A1 legs are ~0.96 kg heavier than the training URDF.  The
+    sensors keep their real mass (0.339 kg): shrinking them to 0.001 kg made
+    the MID-360 link physically unstable and FAST-LIO lost all points.
+    """
+    for link in root.findall("link"):
+        name = link.get("name", "")
+        for leg in ("FL", "FR", "RL", "RR"):
+            prefix = leg + "_"
+            if name.startswith(prefix):
+                kind = name[len(prefix):]
+                if kind in BARE_A1_LEG_MASS:
+                    _set_link_mass(link, BARE_A1_LEG_MASS[kind])
+                break
+
+
 def _scale_arm_mass(root: ET.Element, scale: float) -> None:
     if abs(scale - 1.0) < 1e-9:
         return
@@ -421,6 +468,26 @@ def _scale_arm_mass(root: ET.Element, scale: float) -> None:
         if inertia is not None:
             for key in ("ixx", "ixy", "ixz", "iyy", "iyz", "izz"):
                 inertia.set(key, str(float(inertia.get(key, "0")) * scale))
+
+
+def _virtualize_arm(root: ET.Element) -> None:
+    """Disable arm gravity/self-collision; joints stay position-controlled.
+
+    The arm is a pure kinematic payload for the demo: its links must not load
+    the balance QP or the contact solver.  Keeping the inertial (0.01x mass)
+    avoids the small end-effector jitter seen with a zero mass in M3-2.
+    """
+    existing = {
+        node.get("reference")
+        for node in root.findall("gazebo")
+        if node.get("reference")
+    }
+    for name in sorted(ARM_LINKS):
+        if name in existing:
+            continue
+        gazebo = ET.SubElement(root, "gazebo", {"reference": name})
+        ET.SubElement(gazebo, "gravity").text = "false"
+        ET.SubElement(gazebo, "selfCollide").text = "false"
 
 
 def _write_controllers(out: Path, namespace: str,
@@ -469,8 +536,8 @@ def main() -> int:
     parser.add_argument("--startup-pose", type=Path, default=STARTUP_POSE)
     parser.add_argument(
         "--profile",
-        choices=["a1_only", "m1", "m2_2", "m2_2_gait", "m3", "m4"],
-        default="m1")
+        choices=["a1_only", "demo"],
+        default="demo")
     parser.add_argument(
         "--leg-interface", choices=["effort", "position"], default="effort")
     parser.add_argument(
@@ -479,6 +546,12 @@ def main() -> int:
     parser.add_argument(
         "--with-arm-collision", action="store_true",
         help="keep collision on the arm structure links (M4 table clearance)")
+    parser.add_argument(
+        "--virtualize-arm", action="store_true",
+        help="disable arm gravity/self-collision for bare-A1 walking dynamics")
+    parser.add_argument(
+        "--match-bare-a1", action="store_true",
+        help="match exp4.2 bare-A1 link masses and virtualize sensor mass")
     args = parser.parse_args()
 
     if not A1_URDF.is_file() or not VX_URDF.is_file():
@@ -498,19 +571,17 @@ def main() -> int:
     if args.profile != "a1_only":
         _add_d435i(root, args.frame_prefix, namespace)
         _add_livox(root, args.frame_prefix, namespace)
-    if args.profile == "m2_2_gait":
-        for link in root.findall("link"):
-            if link.get("name") in {"d435_camera_link", "mid360_base_link",
-                                    "livox_frame", "livox_imu_frame"}:
-                for sensor in list(link.findall("sensor")):
-                    link.remove(sensor)
     _add_base_imu(root, args.frame_prefix, namespace)
+    if args.match_bare_a1:
+        _match_bare_a1_mass(root)
     _add_foot_contacts(root)
     _add_truth_odom(root, "/" + args.namespace.strip("/"))
     if args.with_attach and args.profile != "a1_only":
         _add_attach_plugin(root, namespace)
     if args.profile != "a1_only":
         _scale_arm_mass(root, args.arm_mass_scale)
+        if args.virtualize_arm:
+            _virtualize_arm(root)
     # M1/M2 gait tuning: the arm and sensor payload contribute mass/visuals but
     # their collision volumes are not needed on the flat-floor walking path.
     # M4 keeps the arm structure collision so the table is a physical obstacle.

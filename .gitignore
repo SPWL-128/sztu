@@ -34,3 +34,6 @@ poc/champ_ws/generated/
 # ---------- 数据集中间产物 / 预训练下载 ----------
 datasets/**/raw/
 /yolov8*.pt
+
+# ---------- 第三方依赖 ----------
+.deps/

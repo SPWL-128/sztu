@@ -106,12 +106,19 @@ F1 证据 `evidence/m2_1_nav/20261028-1331/`（PASS 35/35）。
 - 对中门限 `grasp.align_tolerance_m=0.02`：下降后用实际关节 FK + tool_offset 与二次 6D 比较，超差 `GRASP_MISALIGNED`，不 attach；
 - 证据 `evidence/m4_grasp/20261029-2113/summary.json`（run `m5-visual-6`；align 0.14 mm；无 FAULT；方块入筐）。
 
-## 9. M5（完成）
+## 9. M5（2026-11-01 复跑 PASS）
 
-- 观察点识别 → 二次站位 → 二次识别 → 水平抓取/吸附 → 抬臂搬运 → 浅筐放置；
-- `mission success=True`；方块真值入筐并静止；无回退；
-- 证据 `evidence/m5_pick_place/20261029-2000/summary.json`；`tools/check_bin.py` 输出 `inside_bin=true`；
-- 按用户 2026-10-29 口径，M5 完成即 M1–M5 完成；严格 F2/F3、9/9、叠放不再作为要求。
+- 运行 `demo-imu-yaw`：观察点识别 → 二次站位 → 二次识别 → 前表面抓取/吸附 →
+  抬升 → 后退 → 筐前放置 → 真值 VERIFY；
+- `mission success=true`，`place.verified inside_bin=true`，方块相对筐中心
+  `(-0.112,-0.154) m`，耗时 **167 s**；
+- 启动位移真值偏移 **0.142 m / 1.85°**，定位 0.08 m / 0.5°；根因是 exp6 世界
+  物理 0.002 s/500 Hz，对齐 exp4.2 的 0.001 s/1000 Hz 后解决；
+- `use_imu_yaw=true`；最终 `dx=-0.08, dy=-0.07, dyaw=-0.04`；此前 ICP yaw
+  在长距离 RL 行走后滑 127°；
+- 站位 0.59 m（净空 0.109 m），抓取点 x=0.608（方块前表面中心，前移 0.04 m）；
+- 证据 `evidence/m5_pick_place/20261101-170900/summary.json`；
+- 历史 2026-10-29 证据 `evidence/m5_pick_place/20261029-2119/` 仍保留，但参数已过期。
 
 ## 10. M6
 

@@ -107,7 +107,7 @@ bash /home/spwl/week3/exp6/scripts/acceptance/m2_2_locomotion.sh
 
 ## 9. 诊断
 
-- 控制频率：`/clock` 1000 Hz（`config/gazebo.yaml`），`controller_manager` 1000 Hz；`gazebo_ros2_control` 会报 “desired 0.001 s faster than sim period 0.002 s”，实际按 500 Hz 物理更新；
+- 物理：world `max_step_size=0.001 s` / `real_time_update_rate=1000 Hz`（与 exp4.2 裸机一致）；`controller_manager` 1000 Hz；不应再出现 “desired 0.001 s faster than sim period 0.002 s”；
 - 控制器状态：`/robotN/unitree_guide/state`（10 Hz JSON：`fsm/est_z/roll/pitch/yaw/height_guard`）；
 - 就绪：`/robotN/locomotion/ready`、`/robotN/locomotion/status` 由 `unitree_supervisor` 根据 state 门控；
 - 关节实际力矩：`/robotN/joint_states` 的 `effort`（`joint_state_broadcaster`）；`UnitreeJointController` 不读 YAML `pid`；
@@ -124,7 +124,22 @@ bash /home/spwl/week3/exp6/scripts/acceptance/m2_2_locomotion.sh
 - `junior_ctrl` 未启动：检查 `unitree_supervisor` 的 `controllers` 列表与 profile 是否一致；
 - 定位失败：检查 LiDAR/IMU 时间戳、初始位姿、地图。
 
-## 10. 相关
+## 10. M5 demo（2026-11-01 PASS）
+
+```bash
+source /home/spwl/week3/exp6/scripts/env.sh
+ros2 launch exp6_bringup exp6_demo.launch.py gui:=false nav:=true \
+  with_mission:=true backend:=color_obb robot_filter:=robot1 run_id:=m5-check
+# 看到 DEMO_READY 后
+timeout 240 python3 tools/mission_driver.py --robot robot1 --color red \
+  --timeout 220 --out logs/m5-check/mission.json
+```
+
+- 单次任务约 160–180 s；**用 240 s 超时**，不要等 10 min；
+- 验收看 `place.verified inside_bin=true` / `task.result success=true`，不要只看日志；
+- 启动/定位/站位根因与参数见 `docs/HANDOFF.md` 顶部 2026-11-01 节。
+
+## 11. 相关
 
 - `docs/HANDOFF.md`
 - `docs/03-roadmap.md`

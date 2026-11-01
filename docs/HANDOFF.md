@@ -1,6 +1,59 @@
-# HANDOFF — A1 + ViperX-300（2026-10-29，M5 完成）
+# HANDOFF — A1 + ViperX-300（2026-11-01，M5 复跑 PASS）
 
-> 新会话先读本文件。按用户 2026-10-29 口径：**M5 单机搬运闭环跑通即 M5 及之前目标全部完成**；旧文档里的严格门限/多余子目标视为伪需求，已从 roadmap/verification 删除。
+> 新会话先读本文件。2026-11-01 的最新结论优先于下方 2026-10-29 的历史记录。
+
+## 2026-11-01 当前结论（先读）
+
+**平台**：Unitree A1 + ViperX-300 + D435i + MID-360；A1 使用 exp4.2 的 RL 步态
+（`State_RL`，`policy_act_inference_plane.pt`）；Gazebo Classic + ROS 2 Humble；
+物理 **0.001 s / 1000 Hz**。
+
+| 项 | 状态 |
+|---|---|
+| M5 单块搬运 | **PASS** `run=demo-imu-yaw`：`mission success=true`，`inside_bin=true`，耗时 **167 s** |
+| 方块入筐真值 | 方块相对筐中心 **(-0.112, -0.154) m**；`inside_xy/inside_z/at_rest/inside_bin=true` |
+| 启动位移 | 真值相对 spawn **0.142 m / 1.85°**；定位误差 0.08 m / 0.5°（此前 0.3–1.6 m / 18–73°） |
+| 定位 yaw | 开启 `use_imu_yaw=true`；最终 `dx=-0.08, dy=-0.07, dyaw=-0.04`（此前 yaw 滑 127°） |
+| 抓取 | 方块 base x=0.648，**前表面抓取点 x=0.608**；lift 0.04 m，attach=true |
+| 证据 | `evidence/m5_pick_place/20261101-170900/` |
+| 历史证据 | `evidence/m5_pick_place/20261029-2119/`（2026-10-29，旧参数） |
+
+**本次根因**
+
+1. **启动位移**：exp6 世界是 `0.002 s / 500 Hz`，exp4.2 裸机是 `0.001 s / 1000 Hz`。
+   球足在 500 Hz 下滚动/滑移，FixedStand 静止也会漂 0.3–1.6 m、转 18–73°。
+   对齐 1000 Hz 后启动稳定；不是靠重定位解决。
+2. **定位 yaw 滑移**：`config/open3d_loc.yaml` 原来 `use_imu_yaw:false`，长距离 RL
+   行走后 ICP yaw 锁到 -45°，实际 +82°。开启 base-IMU yaw 融合后解决；IMU 是传感器，
+   不是 Gazebo 真值。
+3. **站位过远**：0.64 m 实际停到 0.683 m，超过臂工作空间；收到 **0.59 m**
+   （净空 0.109 m），方块 x=0.648。
+4. **抓取工作空间检查**：原来检查方块几何中心；现在检查**前表面抓取点**
+   （沿接近方向前移 0.04 m），与用户要求一致。
+
+**当前参数**
+
+- 臂：`arm_mass_scale=0.01`、`arm_virtualized=false`（gravity=true）、collision=false。
+- 腿质量匹配 exp4.2 裸机 12.778 kg；整机名义 13.1525 kg（含真实传感器/小臂）。
+- 定位：`max_initial_correction_m=0.80`、init fitness 0.50、tracking 0.40、consecutive 2、
+  `use_imu_yaw=true`。
+- 站位：`standoff_nominal=0.59`、`[0.57, 0.60]`。
+- 测试：单次任务约 160–180 s；`mission_driver.py` 默认 `--timeout 240`，外层
+  `timeout 240`，不要等 10 min。
+
+**复现**
+
+```bash
+source /home/spwl/week3/exp6/scripts/env.sh
+ros2 launch exp6_bringup exp6_demo.launch.py gui:=false nav:=true \
+  with_mission:=true backend:=color_obb robot_filter:=robot1 run_id:=m5-check
+# 看到 DEMO_READY 后
+timeout 240 python3 tools/mission_driver.py --robot robot1 --color red \
+  --timeout 220 --out logs/m5-check/mission.json
+```
+
+**下一步**：同一配置复跑 3/3；再决定是否补 F2/F3、M6 三机；不要把 2026-10-29 的
+旧 `m4`/0.25× 臂参数当作当前冻结值。
 
 ## 0. 用户口径（2026-10-29）
 
@@ -22,7 +75,7 @@
 | 最近证据 | `evidence/m4_grasp/20261029-2119/`、`evidence/m5_pick_place/20261029-2119/`（run `m5-visual-7`：抓取后高位姿后退 0.35 m 再收臂） |
 | 早先证据 | `evidence/m4_grasp/20261029-2113/`、`evidence/m5_pick_place/20261029-2113/`（run `m5-visual-6`） |
 
-## 2. 冻结参数
+## 2. 历史冻结参数（2026-10-29，仅存档）
 
 - `config/bringup.yaml: m4`：`arm_mass_scale: 0.25`、`robot_mass_kg: 14.9675`、`attach_plugin: true`、`arm_collision: false`、`layout_floors: [F1]`。
 - MID-360：`build_robot.py: LIDAR_MOUNT_XYZ="-0.10 0 0.11"`、`rpy=(0,0,0)`。
@@ -51,15 +104,17 @@
 - 感知：building F1 用 `backend:=color_obb`；`geometry.cube_face` 水平面→竖直面重试。
 - 手臂为 position/kinematic：collision 无法阻挡穿桌且会挡 MID-360，保持剥离 collision，靠抬臂轨迹避桌。
 
-## 4. 复现
+## 4. 历史复现（2026-10-29）
+
+当前复现命令见顶部 **2026-11-01 当前结论**；下面保留旧命令仅作历史记录。
 
 ```bash
 source /home/spwl/week3/exp6/scripts/env.sh
 cd /home/spwl/week3/exp6/ros2_ws && colcon build --symlink-install && source install/setup.bash
-ros2 launch exp6_bringup exp6_m4.launch.py gui:=false nav:=true with_mission:=true \
+ros2 launch exp6_bringup exp6_demo.launch.py gui:=false nav:=true with_mission:=true \
   backend:=color_obb run_id:=m5-repro
-# 等 M2_READY 后
-cd /home/spwl/week3/exp6 && python3 tools/mission_driver.py --robot robot1 --color red
+# 等 DEMO_READY 后
+cd /home/spwl/week3/exp6 && timeout 240 python3 tools/mission_driver.py --robot robot1 --color red --timeout 220
 python3 tools/check_bin.py --cube cube_red_f1_a1 --bin bin_red_f1
 ```
 
@@ -90,7 +145,7 @@ python3 tools/check_bin.py --cube cube_red_f1_a1 --bin bin_red_f1
 ## 8. 关键文件
 
 - 抓取：`ros2_ws/src/exp6_grasp/`；插件：`ros2_ws/src/exp6_grasp_gazebo/`；任务：`ros2_ws/src/exp6_mission/`
-- 启动：`ros2_ws/src/exp6_bringup/launch/exp6_m4.launch.py`
+- 启动：`ros2_ws/src/exp6_bringup/launch/exp6_demo.launch.py`（历史 `exp6_m4.launch.py` 已不再引用）
 - 配置：`config/mission.yaml`、`config/bringup.yaml: m4`、`config/open3d_loc.yaml`
 - 模型：`scripts/build_robot.py`、`tools/gen_furniture_models.py`
 - 工具：`tools/mission_driver.py`、`tools/grasp_probe.py`、`tools/check_bin.py`

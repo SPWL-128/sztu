@@ -37,19 +37,21 @@ class InitialPoseBootstrap(Node):
         self.declare_parameter("map_frame", "map")
         self.declare_parameter("spawn_x", 0.0)
         self.declare_parameter("spawn_y", 0.0)
+        self.declare_parameter("spawn_yaw", 0.0)
         self.declare_parameter("base_z", 0.0)
         self.declare_parameter("settle_seconds", 8.0)
         self.declare_parameter("stable_seconds", 2.0)
         self.declare_parameter("yaw_std_deg", 0.5)
         self.declare_parameter("run_id", os.environ.get("EXP6_RUN_ID", ""))
         self.declare_parameter("test_id", os.environ.get("EXP6_TEST_ID", ""))
-        self.declare_parameter("case", os.environ.get("EXP6_CASE", "m2_nav"))
+        self.declare_parameter("case", os.environ.get("EXP6_CASE", "demo"))
         self.declare_parameter("seed", 7)
         self.declare_parameter("logs_dir", os.environ.get("EXP6_LOGS", "logs"))
 
         self.map_frame = str(self.get_parameter("map_frame").value)
         self.spawn_x = float(self.get_parameter("spawn_x").value)
         self.spawn_y = float(self.get_parameter("spawn_y").value)
+        self.spawn_yaw = float(self.get_parameter("spawn_yaw").value)
         self.base_z = float(self.get_parameter("base_z").value)
         self.settle_seconds = float(self.get_parameter("settle_seconds").value)
         self.stable_seconds = float(self.get_parameter("stable_seconds").value)
@@ -124,9 +126,11 @@ class InitialPoseBootstrap(Node):
             data={
                 "state": "initial_pose_injected",
                 "yaw_deg": round(math.degrees(mean), 2),
+                "spawn": [self.spawn_x, self.spawn_y],
+                "imu_yaw_deg": round(math.degrees(mean), 2),
                 "yaw_std_deg": round(std_deg, 3),
                 "samples": len(self.samples),
-                "source": "base_imu",
+                "source": "spawn_xy+base_imu_yaw",
             })
         self.get_logger().info(
             f"injected initial pose: spawn=({self.spawn_x:.3f},"

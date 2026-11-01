@@ -1,10 +1,8 @@
-"""M4/M5 demo launch.
+"""exp6 demo launch.
 
-``nav:=true``  reuses the verified M2 stack (FAST-LIO + open3d + nav3d +
-navigate_server) with the m4 bringup profile, then adds perception, grasp,
-stance planning and the mission node.
-``nav:=false`` starts only Gazebo + robot + perception + grasp for the
-stationary grasp test.
+``nav:=true`` starts Gazebo + bringup + FAST-LIO/open3d/nav3d + perception,
+then the grasp, stance and mission nodes.  ``nav:=false`` starts only Gazebo +
+robot + perception + grasp for a stationary grasp test.
 """
 
 from __future__ import annotations
@@ -40,7 +38,7 @@ def _perception_node(config_dir: Path, robot: str, run_id: str):
             "robot_id": robot,
             "namespace": f"/{robot}",
             "run_id": run_id,
-            "case": os.environ.get("EXP6_CASE", "m4_grasp"),
+            "case": os.environ.get("EXP6_CASE", "demo"),
             "test_id": os.environ.get("EXP6_TEST_ID", ""),
             "detector_backend": LaunchConfiguration("backend"),
             "logs_dir": os.environ.get("EXP6_LOGS",
@@ -60,19 +58,25 @@ def _setup(context, *_args, **_kwargs):
         "true", "1", "yes")
     with_mission = LaunchConfiguration("with_mission").perform(context).lower() in (
         "true", "1", "yes")
+    mission_cfg = _load(config_dir / "mission.yaml")
+    grasp_point = mission_cfg.get("grasp_point") or {}
 
     if nav:
         stack = IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
-                str(share / "launch" / "exp6_m2_2.launch.py")),
+                str(share / "launch" / "exp6_nav_stack.launch.py")),
             launch_arguments={
                 "gui": LaunchConfiguration("gui"),
                 "robot": robot,
                 "run_id": run_id,
-                "profile": "m4",
+                "profile": "demo",
+                "gait": LaunchConfiguration("gait"),
+                "rl_policy": LaunchConfiguration("rl_policy"),
+                "ready_token": "DEMO_READY",
                 "with_perception": "true",
                 "perception_backend": LaunchConfiguration("backend"),
                 "spawn_overrides": LaunchConfiguration("spawn_overrides"),
+                "world": LaunchConfiguration("world"),
             }.items(),
         )
     else:
@@ -82,8 +86,10 @@ def _setup(context, *_args, **_kwargs):
             launch_arguments={
                 "gui": LaunchConfiguration("gui"),
                 "robot_filter": robot,
-                "profile": "m4",
+                "profile": "demo",
                 "run_id": run_id,
+                "gait": LaunchConfiguration("gait"),
+                "rl_policy": LaunchConfiguration("rl_policy"),
                 "spawn_overrides": LaunchConfiguration("spawn_overrides"),
                 "world": LaunchConfiguration("world"),
             }.items(),
@@ -105,7 +111,7 @@ def _setup(context, *_args, **_kwargs):
             "robot_id": robot,
             "logs_dir": os.environ.get("EXP6_LOGS", str(root / "logs")),
             "run_id": run_id,
-            "case": os.environ.get("EXP6_CASE", "m4_grasp"),
+            "case": os.environ.get("EXP6_CASE", "demo"),
             "test_id": os.environ.get("EXP6_TEST_ID", ""),
             "seed": LaunchConfiguration("seed"),
         }],
@@ -124,6 +130,14 @@ def _setup(context, *_args, **_kwargs):
                 "config_file": str(config_dir / "mission.yaml"),
                 "map_path": LaunchConfiguration("map_pcd"),
                 "floor_z": 0.0605,
+                "footprint_radius": float(
+                    grasp_point.get("footprint_radius", 0.26)),
+                "stance_clearance": float(
+                    grasp_point.get("stance_clearance", 0.05)),
+                "exclude_block_radius": float(
+                    grasp_point.get("exclude_block_radius", 0.10)),
+                "map_max_height": float(
+                    grasp_point.get("map_max_height", 0.55)),
             }],
         )
         actions.append(planner)
@@ -139,10 +153,11 @@ def _setup(context, *_args, **_kwargs):
                 "use_sim_time": True,
                 "config_file": str(config_dir / "mission.yaml"),
                 "nav_targets": str(config_dir / "nav_targets.yaml"),
+                "world_layout": str(config_dir / "world_layout.yaml"),
                 "robot_id": robot,
                 "logs_dir": os.environ.get("EXP6_LOGS", str(root / "logs")),
                 "run_id": run_id,
-                "case": os.environ.get("EXP6_CASE", "m5_pick_place"),
+                "case": os.environ.get("EXP6_CASE", "demo"),
                 "test_id": os.environ.get("EXP6_TEST_ID", ""),
                 "seed": LaunchConfiguration("seed"),
             }],
@@ -162,6 +177,12 @@ def generate_launch_description() -> LaunchDescription:
         DeclareLaunchArgument("seed", default_value="7"),
         DeclareLaunchArgument("nav", default_value="true"),
         DeclareLaunchArgument("with_mission", default_value="false"),
+        DeclareLaunchArgument(
+            "gait", default_value="config",
+            description="gait override: config | trot | rl"),
+        DeclareLaunchArgument(
+            "rl_policy", default_value="config",
+            description="RL policy override: config | plane | stair"),
         DeclareLaunchArgument(
             "backend", default_value="",
             description="perception backend override: yolo_obb | color_obb"),

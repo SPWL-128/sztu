@@ -2,7 +2,9 @@
  Copyright (c) 2020-2023, Unitree Robotics.Co.Ltd. All rights reserved.
 ***********************************************************************/
 #include "FSM/FSM.h"
+#include "FSM/State_RL_test.h"
 #include "common/mathTools.h"
+#include <cstdlib>
 #include <iostream>
 #include <sstream>
 #include <unistd.h>
@@ -18,6 +20,7 @@ FSM::FSM(CtrlComponents *ctrlComp)
     _stateList.balanceTest = new State_BalanceTest(_ctrlComp);
     _stateList.swingTest = new State_SwingTest(_ctrlComp);
     _stateList.stepTest = new State_StepTest(_ctrlComp);
+    _stateList.rl = new State_RL(_ctrlComp);
 #ifdef COMPILE_WITH_MOVE_BASE
     _stateList.moveBase = new State_move_base(_ctrlComp);
 #endif  // COMPILE_WITH_MOVE_BASE
@@ -26,6 +29,21 @@ FSM::FSM(CtrlComponents *ctrlComp)
 
 FSM::~FSM(){
     _stateList.deletePtr();
+}
+
+void FSMStateList::deletePtr(){
+    delete invalid;
+    delete passive;
+    delete fixedStand;
+    delete freeStand;
+    delete trotting;
+    delete balanceTest;
+    delete swingTest;
+    delete stepTest;
+    delete rl;
+#ifdef COMPILE_WITH_MOVE_BASE
+    delete moveBase;
+#endif  // COMPILE_WITH_MOVE_BASE
 }
 
 void FSM::initialize(){
@@ -37,9 +55,11 @@ void FSM::initialize(){
     // Start in FixedStand so the estimator and joint loop settle.  A nonzero
     // /robotN/cmd_vel raises UserCommand::L2_Y, which State_move_base handles;
     // the next transition enters the non-RL Trotting state.
-    _currentState = _ctrlComp->ctrlPlatform == CtrlPlatform::GAZEBO
-        ? static_cast<FSMState*>(_stateList.fixedStand)
-        : static_cast<FSMState*>(_stateList.passive);
+    if (_ctrlComp->ctrlPlatform == CtrlPlatform::GAZEBO) {
+        _currentState = static_cast<FSMState*>(_stateList.fixedStand);
+    } else {
+        _currentState = static_cast<FSMState*>(_stateList.passive);
+    }
     _currentState -> enter();
     _currentState -> run();
     _nextState = _currentState;
@@ -164,8 +184,8 @@ FSMState* FSM::getNextState(FSMStateName stateName){
         break;
 #endif  // COMPILE_WITH_MOVE_BASE
     case FSMStateName::RL:
-        std::cerr << "[FSM] RL state is not built in exp6; falling back to MOVE_BASE/TROTTING" << std::endl;
-        return _stateList.trotting;
+        return _stateList.rl;
+        break;
     default:
         std::cerr << "[FSM] Unknown state requested, falling back to PASSIVE" << std::endl;
         return _stateList.passive;

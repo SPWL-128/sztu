@@ -5,6 +5,7 @@ Use of this source code is governed by the MPL-2.0 license, see LICENSE.
 
 #include "joint_controller.h"
 #include <pluginlib/class_list_macros.hpp>
+#include <cstdlib>
 
 // #define rqtTune // use rqt or not
 

@@ -3,6 +3,7 @@
 ***********************************************************************/
 #include <iostream>
 #include <cmath>
+#include <cstdlib>
 #include "FSM/State_FixedStand.h"
 
 State_FixedStand::State_FixedStand(CtrlComponents *ctrlComp)
@@ -22,8 +23,11 @@ void State_FixedStand::enter(){
         _lowCmd->setZeroTau(i);
     }
     for(int i=0; i<12; i++){
-        _lowCmd->motorCmd[i].q = _lowState->motorState[i].q;
-        _startPos[i] = _lowState->motorState[i].q;
+        // The bring-up leg hold already keeps the SDF pose; do not ramp from a
+        // possibly-zero joint feedback snapshot, which would drag the legs
+        // from straight to the stance and push the robot across the floor.
+        _lowCmd->motorCmd[i].q = _targetPos[i];
+        _startPos[i] = _targetPos[i];
 #ifdef COMPILE_WITH_REAL_ROBOT
         _startPos_real[i] = _ctrlComp->ioInterFreeDog->low_state.motorState_free_dog[i].q;
 #endif

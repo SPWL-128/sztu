@@ -1,9 +1,8 @@
-"""M2 single-robot 3D navigation launch.
+"""Demo single-robot 3D navigation stack.
 
-One Gazebo instance + one robot (selected by ``robot``).  All coordinates and
-tunables come from config/*.yaml; this file only maps namespaces and topics.
-The robot-specific parameter dicts are built inside an OpaqueFunction so the
-``robot`` launch argument can select robot1/2/3 at launch time.
+One Gazebo instance + one robot.  All coordinates and tunables come from
+config/*.yaml; this file only maps namespaces, topics and the demo readiness
+token.  It is included by exp6_demo.launch.py.
 """
 
 from __future__ import annotations
@@ -48,7 +47,7 @@ def _launch_setup(context, *_args, **_kwargs):
     robot, floor = _robot_context(root, robot_id)
     run_id = LaunchConfiguration("run_id").perform(context)
     if not run_id:
-        run_id = datetime.now().strftime("%Y%m%d-%H%M%S") + "-m2"
+        run_id = datetime.now().strftime("%Y%m%d-%H%M%S") + "-demo"
     stack_start_delay = float(
         LaunchConfiguration("stack_start_delay_s").perform(context))
 
@@ -57,7 +56,7 @@ def _launch_setup(context, *_args, **_kwargs):
     surface_z = float(floor["surface_z"])
 
     bringup_cfg = _load(root / "config" / "bringup.yaml")[
-        LaunchConfiguration("profile").perform(context) or "m2_2"]
+        LaunchConfiguration("profile").perform(context) or "demo"]
     loc_cfg = _load(root / "config" / "localization.yaml")
     nav_cfg = _load(root / "config" / "navigation.yaml")
     fastlio_cfg = _load(root / "config" / "fastlio.yaml")["/**"]["ros__parameters"]
@@ -112,32 +111,6 @@ def _launch_setup(context, *_args, **_kwargs):
         "assume_odom_child_is_base").perform(context).lower()
     if assume_child in ("true", "false"):
         open3d["assume_odom_child_is_base"] = assume_child == "true"
-
-    # M2.3 bounded A/B knobs.  The default "config" keeps
-    # config/open3d_loc.yaml; any other value overrides one variable per run.
-    def _float_override(arg_name: str, key: str) -> None:
-        raw = LaunchConfiguration(arg_name).perform(context)
-        if raw and raw.lower() != "config":
-            open3d[key] = float(raw)
-
-    def _int_override(arg_name: str, key: str) -> None:
-        raw = LaunchConfiguration(arg_name).perform(context)
-        if raw and raw.lower() != "config":
-            open3d[key] = int(raw)
-
-    def _bool_override(arg_name: str, key: str) -> None:
-        raw = LaunchConfiguration(arg_name).perform(context).lower()
-        if raw in ("true", "false"):
-            open3d[key] = raw == "true"
-
-    _int_override("tracking_icp_method", "tracking_icp_method")
-    _bool_override("planar_mode", "planar_mode")
-    _float_override("submap_update_distance", "submap_update_distance")
-    _float_override(
-        "tracking_correspondence_multiplier",
-        "tracking_correspondence_multiplier")
-    _float_override("tracking_fitness_threshold", "tracking_fitness_threshold")
-    _float_override("max_tracking_correction_m", "max_tracking_correction_m")
 
     nav3d = copy.deepcopy(nav3d_cfg)
     nav3d.update({
@@ -237,7 +210,7 @@ def _launch_setup(context, *_args, **_kwargs):
         "state_topic": "navigation/state",
         "run_id": run_id,
         "test_id": os.environ.get("EXP6_TEST_ID", ""),
-        "case": os.environ.get("EXP6_CASE", "m2_nav"),
+        "case": os.environ.get("EXP6_CASE", "demo"),
         "seed": LaunchConfiguration("seed"),
         "logs_dir": str(Path(os.environ.get("EXP6_LOGS", root / "logs"))),
     }
@@ -266,9 +239,10 @@ def _launch_setup(context, *_args, **_kwargs):
             nav_cfg["skill"]["localization_timeout_s"]),
         "ready_timeout_s": float(
             bringup_cfg["localization_ready_timeout_s"]),
+        "ready_token": LaunchConfiguration("ready_token").perform(context),
         "run_id": run_id,
         "test_id": os.environ.get("EXP6_TEST_ID", ""),
-        "case": os.environ.get("EXP6_CASE", "m2_nav"),
+        "case": os.environ.get("EXP6_CASE", "demo"),
         "seed": LaunchConfiguration("seed"),
         "logs_dir": str(Path(os.environ.get("EXP6_LOGS", root / "logs"))),
     }
@@ -284,13 +258,14 @@ def _launch_setup(context, *_args, **_kwargs):
         "use_sim_time": True,
         "spawn_x": float(spawn[0]),
         "spawn_y": float(spawn[1]),
+        "spawn_yaw": float(spawn[3]),
         "base_z": surface_z + base_height,
         "settle_seconds": float(loc_bootstrap["settle_seconds"]),
         "stable_seconds": float(loc_bootstrap["stable_seconds"]),
         "yaw_std_deg": float(loc_bootstrap["yaw_std_deg"]),
         "run_id": run_id,
         "test_id": os.environ.get("EXP6_TEST_ID", ""),
-        "case": os.environ.get("EXP6_CASE", "m2_nav"),
+        "case": os.environ.get("EXP6_CASE", "demo"),
         "seed": LaunchConfiguration("seed"),
         "logs_dir": str(Path(os.environ.get("EXP6_LOGS", root / "logs"))),
     }
@@ -306,6 +281,9 @@ def _launch_setup(context, *_args, **_kwargs):
             "run_id": run_id,
             "seed": LaunchConfiguration("seed"),
             "spawn_overrides": LaunchConfiguration("spawn_overrides"),
+            "gait": LaunchConfiguration("gait"),
+            "rl_policy": LaunchConfiguration("rl_policy"),
+            "world": LaunchConfiguration("world"),
         }.items(),
     )
 
@@ -401,7 +379,7 @@ def _launch_setup(context, *_args, **_kwargs):
                 "robot_id": robot_id,
                 "namespace": f"/{robot_id}",
                 "run_id": run_id,
-                "case": os.environ.get("EXP6_CASE", "m4_grasp"),
+                "case": os.environ.get("EXP6_CASE", "demo"),
                 "test_id": os.environ.get("EXP6_TEST_ID", ""),
                 "detector_backend": LaunchConfiguration("perception_backend"),
                 "logs_dir": str(Path(os.environ.get("EXP6_LOGS", root / "logs"))),
@@ -409,8 +387,7 @@ def _launch_setup(context, *_args, **_kwargs):
         ))
     # FAST-LIO must not initialize while the robot is still dropping/raising
     # its arm: the IMU init would integrate that transient and the odometry
-    # diverges.  Start the sensor/localization stack after the bring-up settle;
-    # M2_READY remains the real readiness gate.
+    # diverges.  Start the sensor/localization stack after the bring-up settle.
     return [
         m1_launch,
         *nodes,
@@ -419,6 +396,8 @@ def _launch_setup(context, *_args, **_kwargs):
 
 
 def generate_launch_description() -> LaunchDescription:
+    root = Path(os.environ.get("EXP6_ROOT", Path.cwd()))
+    worlds_dir = Path(os.environ.get("EXP6_WORLDS", root / "worlds"))
     return LaunchDescription([
         DeclareLaunchArgument("gui", default_value="false"),
         DeclareLaunchArgument("robot", default_value="robot1"),
@@ -428,22 +407,22 @@ def generate_launch_description() -> LaunchDescription:
         DeclareLaunchArgument("seed", default_value="7"),
         DeclareLaunchArgument("map_pcd", default_value=""),
         DeclareLaunchArgument(
+            "world", default_value=str(worlds_dir / "exp6_building.world")),
+        DeclareLaunchArgument(
             "assume_odom_child_is_base", default_value="config"),
-        DeclareLaunchArgument(
-            "tracking_icp_method", default_value="config"),
-        DeclareLaunchArgument("planar_mode", default_value="config"),
-        DeclareLaunchArgument(
-            "submap_update_distance", default_value="config"),
-        DeclareLaunchArgument(
-            "tracking_correspondence_multiplier", default_value="config"),
-        DeclareLaunchArgument(
-            "tracking_fitness_threshold", default_value="config"),
-        DeclareLaunchArgument(
-            "max_tracking_correction_m", default_value="config"),
         DeclareLaunchArgument("stack_start_delay_s", default_value="25.0"),
         DeclareLaunchArgument(
-            "profile", default_value="m2_2",
-            description="bringup.yaml profile (M4 uses m4)"),
+            "profile", default_value="demo",
+            description="bringup.yaml profile (demo uses demo)"),
+        DeclareLaunchArgument(
+            "ready_token", default_value="DEMO_READY",
+            description="readiness token printed by runtime_monitor"),
+        DeclareLaunchArgument(
+            "gait", default_value="config",
+            description="gait override: config | trot | rl"),
+        DeclareLaunchArgument(
+            "rl_policy", default_value="config",
+            description="RL policy override: config | plane | stair"),
         DeclareLaunchArgument(
             "with_perception", default_value="false",
             description="start exp6_perception in the same graph"),

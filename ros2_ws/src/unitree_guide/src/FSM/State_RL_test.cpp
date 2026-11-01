@@ -5,21 +5,31 @@
 #include <ament_index_cpp/get_package_share_directory.hpp>
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <filesystem>
 #include <stdexcept>
+#include <string>
+#include <vector>
 
 State_RL::State_RL(CtrlComponents *ctrlComp)
     : FSMState(ctrlComp, FSMStateName::RL, "RL") {
-    node_ = rclcpp::Node::make_shared("state_rl");
+    rclcpp::NodeOptions options;
+    const char *ns = std::getenv("EXP6_NS");
+    if (ns != nullptr && ns[0] != '\0') {
+        options.arguments(std::vector<std::string>{
+            "--ros-args", "-r", std::string("__ns:=") + ns});
+    }
+    node_ = rclcpp::Node::make_shared("state_rl", options);
     policyName = node_->declare_parameter<std::string>("rl_policy", "stair");
     commandSource = node_->declare_parameter<std::string>("rl_command_source", "hybrid");
+    rlEnabled = node_->declare_parameter<bool>("rl_enabled", true);
     maxVx = node_->declare_parameter<double>("rl_max_vx", 0.5);
     maxVy = node_->declare_parameter<double>("rl_max_vy", 0.3);
     maxYaw = node_->declare_parameter<double>("rl_max_yaw", 1.0);
     commandPublisher = node_->create_publisher<geometry_msgs::msg::TwistStamped>(
-        "/unitree_guide/rl_command", 10);
+        "unitree_guide/rl_command", 10);
     statusPublisher = node_->create_publisher<std_msgs::msg::String>(
-        "/unitree_guide/rl_status", rclcpp::QoS(1).transient_local());
+        "unitree_guide/rl_status", rclcpp::QoS(1).transient_local());
 
     try {
         if (commandSource != "keyboard" && commandSource != "cmd_vel" && commandSource != "hybrid")
@@ -30,7 +40,7 @@ State_RL::State_RL(CtrlComponents *ctrlComp)
         }
         if (commandSource == "cmd_vel" || commandSource == "hybrid") {
             Sub_ = node_->create_subscription<geometry_msgs::msg::Twist>(
-                "/cmd_vel", 1, [this](geometry_msgs::msg::Twist::SharedPtr msg) {
+                "cmd_vel", 1, [this](geometry_msgs::msg::Twist::SharedPtr msg) {
                     if (!active) return;
                     if (!std::isfinite(msg->linear.x) || !std::isfinite(msg->linear.y) ||
                         !std::isfinite(msg->angular.z)) {
@@ -105,10 +115,14 @@ void State_RL::enter() {
         motor.tau = 0;
         motor.Kp = 80;
         motor.Kd = 1;
+        transitionStartQ[i] = _lowState->motorState[i].q;
     }
     _ctrlComp->setAllStance();
     resetHistory();
     previousControlTime = nextInferenceTime = controlTime();
+    transitionStartUs = controlTime();
+    transitioning = true;
+    standing = false;
     active = true;
     publishStatus("active: " + policyName + ", input=" + commandSource);
     RCLCPP_INFO(node_->get_logger(),
@@ -207,6 +221,27 @@ void State_RL::run() {
         nextInferenceTime = now;
     }
     previousControlTime = now;
+    if (transitioning) {
+        const double elapsed = (now - transitionStartUs) * 1.0e-6;
+        const double alpha = std::min(1.0, std::max(0.0, elapsed));
+        const auto defaults = defaultPositions.accessor<float, 1>();
+        for (int i = 0; i < 12; ++i) {
+            const float target = defaults[reindex[i]];
+            auto &motor = _lowCmd->motorCmd[i];
+            motor.q = transitionStartQ[i]
+                + static_cast<float>(alpha) * (target - transitionStartQ[i]);
+            motor.dq = 0;
+            motor.tau = 0;
+        }
+        if (alpha >= 1.0) {
+            transitioning = false;
+            resetHistory();
+            nextInferenceTime = now;
+            RCLCPP_INFO(node_->get_logger(), "RL transition complete");
+        } else {
+            return;
+        }
+    }
     if (now < nextInferenceTime) return;
     nextInferenceTime = now + inferencePeriodUs;
     try {
@@ -250,6 +285,7 @@ void State_RL::exit() {
 }
 
 FSMStateName State_RL::checkChange() {
+    if (!rlEnabled) return FSMStateName::FIXEDSTAND;
     if (_lowState->userCmd == UserCommand::L2_B) return FSMStateName::PASSIVE;
     if (failed || _lowState->userCmd == UserCommand::L2_A) return FSMStateName::FIXEDSTAND;
     return FSMStateName::RL;

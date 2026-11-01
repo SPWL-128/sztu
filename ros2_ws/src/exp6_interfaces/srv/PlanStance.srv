@@ -3,6 +3,9 @@ string block_id
 geometry_msgs/Pose block_map
 geometry_msgs/Pose base_map
 string floor
+# Stance direction in map frame: the robot yaw that faces the block front.
+float32 preferred_yaw
+bool use_preferred_yaw
 ---
 bool success
 string error_code

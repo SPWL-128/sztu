@@ -179,7 +179,7 @@ bool State_Trotting::checkStepOrNot(){
         (fabs(_posError(1)) > 0.08) ||
         (fabs(_velError(0)) > 0.05) ||
         (fabs(_velError(1)) > 0.05) ||
-        (fabs(_dYawCmd) > 0.20) ){
+        (fabs(_dYawCmd) > 0.12) ){
         return true;
     }else{
         return false;

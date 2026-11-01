@@ -37,206 +37,10 @@ a1_only:
   expected_base_height_m: 0.338
   standing_z_tolerance_m: 0.03
   tilt_tolerance_deg: 5.0
-
-m1:
-  profile: minimal
-  service_timeout_s: 180.0
-  controller_timeout_s: 180.0
-  entity_timeout_s: 10.0
-  settle_seconds: 2.0
-  spawn_height_m: 0.34
-  controllers:
-    - joint_state_broadcaster
-    - FL_hip_controller
-    - FL_thigh_controller
-    - FL_calf_controller
-    - FR_hip_controller
-    - FR_thigh_controller
-    - FR_calf_controller
-    - RL_hip_controller
-    - RL_thigh_controller
-    - RL_calf_controller
-    - RR_hip_controller
-    - RR_thigh_controller
-    - RR_calf_controller
-    - arm_position_controller
-    - gripper_position_controller
-  arm_hold:
-    # Folded ViperX-300 pose: low CoM, arm over the trunk.  M4 deploys the arm
-    # before manipulation; this pose is only for M1/M2 walking.
-    positions: [0.0, -1.10, 1.50, -0.40, 0.0, 0.0]
-    gripper_positions: [0.030, -0.030]
-    rate_hz: 2.0
-    duration_s: 5.0
-  unpause_services:
-    - /unpause_physics
-    - /gazebo/unpause_physics
-  floor_collision:
-    # 可见+碰撞地板覆盖层：顶面 = 布局 surface_z
-    enabled: true
-    model: exp6_floor_collision
-    center_xy: [1.455, -0.39]
-    top_offset_m: 0.0
-  # M1 实测后再冻结；A1 native controller standing pose.
-  expected_base_height_m: 0.338
-  standing_z_tolerance_m: 0.03
-  tilt_tolerance_deg: 5.0
-  drift_tolerance_m: 0.05
-  furniture_drift_tolerance_m: 0.01
-  cube_height_tolerance_m: 0.01
-
-m2_2:
-  profile: m2_2
-  service_timeout_s: 240.0
-  controller_timeout_s: 180.0
-  entity_timeout_s: 30.0
-  settle_seconds: 3.0
-  spawn_height_m: 0.34
-  controllers:
-    - joint_state_broadcaster
-    - FL_hip_controller
-    - FL_thigh_controller
-    - FL_calf_controller
-    - FR_hip_controller
-    - FR_thigh_controller
-    - FR_calf_controller
-    - RL_hip_controller
-    - RL_thigh_controller
-    - RL_calf_controller
-    - RR_hip_controller
-    - RR_thigh_controller
-    - RR_calf_controller
-    - arm_position_controller
-    - gripper_position_controller
-  arm_hold:
-    positions: [0.0, -1.10, 1.50, -0.40, 0.0, 0.0]
-    gripper_positions: [0.030, -0.030]
-    rate_hz: 2.0
-    duration_s: 5.0
-  unpause_services:
-    - /unpause_physics
-    - /gazebo/unpause_physics
-  floor_collision:
-    enabled: true
-    model: exp6_floor_collision
-    center_xy: [1.455, -0.39]
-    top_offset_m: 0.0
-  sensors:
-    livox: true
-    livox_imu: true
-    base_imu: true
-    camera: true
-    nav_laser: false
-  expected_base_height_m: 0.338
-  sensor_ready_timeout_s: 60.0
-  localization_ready_timeout_s: 180.0
-  wbc_ready_timeout_s: 60.0
-  localization:
-    confidence_min: 0.40
-    stable_seconds: 5.0
-    # Not consumed; actual arrival/floor thresholds are in navigation.yaml.
-    position_tolerance_m: 0.15
-    yaw_tolerance_deg: 10.0
-  navigation:
-    # Not consumed; actual values are in navigation.yaml.
-    goal_timeout_s: 360.0
-    arrival_position_tolerance_m: 0.20
-    arrival_yaw_tolerance_rad: 0.20
-
-m2_2_gait:
-  profile: m2_2_gait
-  service_timeout_s: 240.0
-  controller_timeout_s: 180.0
-  entity_timeout_s: 30.0
-  settle_seconds: 3.0
-  spawn_height_m: 0.34
-  controllers:
-    - joint_state_broadcaster
-    - FL_hip_controller
-    - FL_thigh_controller
-    - FL_calf_controller
-    - FR_hip_controller
-    - FR_thigh_controller
-    - FR_calf_controller
-    - RL_hip_controller
-    - RL_thigh_controller
-    - RL_calf_controller
-    - RR_hip_controller
-    - RR_thigh_controller
-    - RR_calf_controller
-    - arm_position_controller
-    - gripper_position_controller
-  arm_hold:
-    positions: [0.0, -1.10, 1.50, -0.40, 0.0, 0.0]
-    gripper_positions: [0.030, -0.030]
-    rate_hz: 2.0
-    duration_s: 5.0
-  unpause_services:
-    - /unpause_physics
-    - /gazebo/unpause_physics
-  floor_collision:
-    enabled: true
-    model: exp6_floor_collision
-    center_xy: [1.455, -0.39]
-    top_offset_m: 0.0
-  expected_base_height_m: 0.338
-  sensor_ready_timeout_s: 60.0
-
-m3:
-  # M3 视觉场景：flat world + 只 spawn F1 家具；机械臂在启动时平滑展开到
-  # “识别姿态”（相机前伸 0.24 m、世界高约 0.90 m、光轴水平）。
-  # 站姿由 exp6_m3.launch.py 的 stance 参数（config/perception.yaml: scene.stance）
-  # 通过 spawn_overrides 覆盖，不改 robots.yaml。
-  profile: m3
-  service_timeout_s: 240.0
-  controller_timeout_s: 180.0
-  entity_timeout_s: 30.0
-  settle_seconds: 3.0
-  spawn_height_m: 0.34
-  controllers:
-    - joint_state_broadcaster
-    - FL_hip_controller
-    - FL_thigh_controller
-    - FL_calf_controller
-    - FR_hip_controller
-    - FR_thigh_controller
-    - FR_calf_controller
-    - RL_hip_controller
-    - RL_thigh_controller
-    - RL_calf_controller
-    - RR_hip_controller
-    - RR_thigh_controller
-    - RR_calf_controller
-    - arm_position_controller
-    - gripper_position_controller
-  arm_hold:
-    # [waist, shoulder, elbow, wrist_angle, wrist_rotate, gripper]
-    positions: [0.0, -0.40, 0.40, 0.0, 0.0, 0.0]
-    gripper_positions: [0.030, -0.030]
-    rate_hz: 30.0
-    ramp_seconds: 0.0
-    duration_s: 1.0
-  # 出生即识别姿态：避免启动时动态展开臂把机体向前推（实测滑移 0.2-0.4 m）。
-  startup_pose: startup_pose_m3.json
-  # 静态站立场景：用 0.25× 臂质量抑制位置控制的末端抖动（0.01× 惯性太小）。
-  # M2 步态仍用 locomotion.yaml 的 0.01×，不受影响。
-  arm_mass_scale: 0.25
-  layout_floors: [F1]
-  unpause_services:
-    - /unpause_physics
-    - /gazebo/unpause_physics
-  floor_collision:
-    enabled: true
-    model: exp6_floor_collision
-    center_xy: [1.455, -0.39]
-    top_offset_m: 0.0
-  expected_base_height_m: 0.338
-  sensor_ready_timeout_s: 60.0
-
-m4:
+demo:
   # M4/M5 演示场景：building world 的 F1 + 完整导航栈 + 感知 + 抓取/任务节点。
   # 手臂在出生和导航时保持 M2 已验证的折叠姿态；到站后由 grasp_server 展开。
-  profile: m4
+  profile: demo
   service_timeout_s: 240.0
   controller_timeout_s: 180.0
   entity_timeout_s: 30.0
@@ -269,8 +73,16 @@ m4:
   # 0.01x 是 M2.2 验证过的行走质量；0.25x 在带载抬升时多次触发倾覆，
   # 用户 2026-10-29 选择回到 0.01x（对中门限 0.02 m 覆盖 3 mm 抖动）。
   arm_mass_scale: 0.01
-  # A1 13.741 + 传感器 0.339 + 臂 3.55*0.01 = 14.1155 kg；与 BalanceCtrl 同步。
-  robot_mass_kg: 14.1155
+  # 臂仍为 0.01x 质量、无碰撞；只保留重力。gravity=false 会让位置控制器
+  # 在极低质量下高频修正，通过固定关节传到躯干，启动时整机颤动/漂移。
+  arm_virtualized: false
+  # Match the 12.778 kg exp4.2 bare-A1 leg mass the RL policy was trained on.
+  match_bare_a1: true
+  # 12.778 A1 + 0.339 sensors + 0.0355 arm = 13.1525 kg；与 BalanceCtrl 同步。
+  robot_mass_kg: 13.1525
+  # demo 默认用 A1 RL 步态（plane，平地图），可切 stair 或 trot。
+  gait_backend: rl
+  rl_policy: plane
   # 运行时吸附插件（exp6_grasp_gazebo）；只对带臂 profile 生效。
   attach_plugin: true
   # 手臂是 position/kinematic 控制，collision 既挡不住桌子，也会挡住

@@ -9,6 +9,7 @@
 #include <pthread.h>
 #include <mutex>
 #include <cmath>
+#include <cstdlib>
 
 #ifdef COMPILE_WITH_REAL_ROBOT
     #ifdef ROBOT_TYPE_A1
@@ -39,8 +40,12 @@ struct UserValue{
 
 class CmdPanel{
 public:
-    CmdPanel(){}
+    CmdPanel(){
+        const char *rl = std::getenv("EXP6_RL_GAIT");
+        rlMode = rl != nullptr && rl[0] != '\0' && rl[0] != '0';
+    }
     virtual ~CmdPanel(){}
+    bool isRlMode() const {return rlMode;}
     UserCommand getUserCmd(){std::lock_guard<std::mutex> lock(inputMutex); return userCmd;}
     UserValue getUserValue(){std::lock_guard<std::mutex> lock(inputMutex); return userValue;}
     void getUserInput(UserCommand &cmd, UserValue &value){
@@ -53,7 +58,7 @@ public:
     void setTwist(float vx, float vy, float wz){
         std::lock_guard<std::mutex> lock(inputMutex);
         if (std::abs(vx) + std::abs(vy) + std::abs(wz) > 0.01) {
-            userCmd = UserCommand::START;
+            userCmd = rlMode ? UserCommand::RL : UserCommand::START;
             userValue.ly = vx / 0.8f;
             userValue.lx = -vy / 0.6f;
             userValue.rx = -wz / 1.0f;
@@ -83,6 +88,7 @@ protected:
     std::mutex inputMutex;
     UserCommand userCmd = UserCommand::NONE;
     UserValue userValue;
+    bool rlMode = false;
     // In hybrid RL mode, a motion key takes control from /cmd_vel.  SPACE
     // clears this flag and returns control to the program.
     bool keyboardOverride = false;

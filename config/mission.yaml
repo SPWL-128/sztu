@@ -25,19 +25,24 @@ arm:
 grasp:
   grasp_standoff: 0.57           # m，方块中心到 base 中心；水平抓取
   approach_height: 0.10          # m，水平接近距离（pitch=0 时沿接近方向后退）
-  lift_height: 0.12              # m，抬升（先越过桌面再后退）
+  lift_height: 0.04              # m，抬升（站位后移后 2R 仍可达）
   pregrasp_align_tolerance: 0.015  # m，平面对准容差
   descend_speed: 0.03            # m/s
   gripper_open: [0.048, -0.048]
   gripper_closed: [0.041, -0.041]
   attach_after_close: true
-  max_reach: 0.65                # m，水平抓取的实际可达范围
+  max_reach: 0.70                # m，水平抓取的实际可达范围
   tool_pitch: 0.0                # rad，工具轴水平；相机平视方块
   tool_offset_m: 0.035           # m，工具法兰到夹持中心（标定后冻结）
   gripper_yaw_offset: 0.0        # rad，wrist_rotate 方向标定
   attach_max_distance: 0.30      # m，腕部 link 到方块中心的固有距离约 0.22
   # 吸附前对中门限：二次识别的方块中心 vs 实际夹持中心，超过即失败。
   align_tolerance_m: 0.02
+  # 抓取后沿当前 base -x 直线后退（不是导航点），再折臂。
+  retreat_distance_m: 0.35       # m
+  back_speed: 0.20               # m/s（RL 低速区约 0.1，用 0.2 才稳定起步）
+  # demo 默认保持高位姿搬运；折叠臂会让方块靠近身体，行走中更易丢。
+  carry_after_retreat: false
 
 place:
   # 浅筐（0.48x0.48x0.22）筐沿世界高约 0.2705 m；竖直放置点在 base 系
@@ -52,12 +57,16 @@ place:
 
 fine_align:
   linear_tolerance: 0.06         # m
-  yaw_tolerance: 0.05            # rad
-  max_linear_speed: 0.06         # m/s
-  max_yaw_rate: 0.20             # rad/s
+  yaw_tolerance: 0.06            # rad
+  max_linear_speed: 0.15         # m/s（RL 0.10 能用，0.15 更快且仍稳）
+  max_yaw_rate: 0.35             # rad/s
+  # Trot lifts its feet above 0.12 rad/s; the RL policy has its own low-speed
+  # dead zone.  Never send a slower command while outside the tolerance.
+  min_linear_speed: 0.12         # m/s
+  min_yaw_rate: 0.30             # rad/s
+  segment_angle: 0.80            # rad per settled turn segment
+  segment_settle_s: 0.8          # s stopped between segments
   timeout_s: 60.0
-
-retreat_distance: 0.40           # m，抓取后先直线后退再折臂
 
 selection:
   require_detection: true        # 必须先检测到目标颜色
@@ -65,15 +74,18 @@ selection:
   stable_frames: 3
   max_detection_attempts: 3
 
-# 抓取站位计算（ADR-0007）：输入是检测到的方块 6D 位姿，输出是狗的导航点
+# 抓取站位计算（ADR-0007）：输入是检测到的方块 6D 位姿，输出是狗的导航点。
+# 优先沿“站位→方块”的法线正对站位（preferred_yaw），不再围绕接近方向 ±60° 采样。
 grasp_point:
-  standoff_nominal: 0.57         # m，水平抓取站位（抬升 0.12 m 仍可达）
-  standoff_min: 0.55             # m，再近相机会进近裁剪
-  standoff_max: 0.58             # m，更远抬升会超出臂展
+  standoff_nominal: 0.59         # m，桌沿外约 0.29 m；0.64 实测超出抓取上限
+  standoff_min: 0.57             # m
+  standoff_max: 0.60             # m，更大抬升会超出 2R
   reach_margin: 0.05             # m，从 grasp.max_reach 中预留
-  footprint_radius: 0.28         # m，站位处底盘足迹半径
-  stance_clearance: 0.10         # m，站位到家具/墙的最小净空（M2 口径 0.12）
-  max_approach_yaw_delta: 1.047  # rad（60°），围绕"狗→方块"方向采样
+  footprint_radius: 0.26         # m，站位处底盘足迹半径
+  stance_clearance: 0.05         # m，demo 口径；站位到桌腿/墙的最小净空
+  exclude_block_radius: 0.10     # m，只排除方块本体，保留桌沿/桌腿
+  map_max_height: 0.55           # m，净空查询只看到狗身高度，排除桌面
+  max_approach_yaw_delta: 1.047  # rad（60°），仅 fallback 用
   approach_samples: 9
   standoff_samples: 3
   revalidate_position_tolerance: 0.02  # m，到站后复检；超过则重算站位

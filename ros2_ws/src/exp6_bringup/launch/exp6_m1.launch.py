@@ -1,4 +1,4 @@
-"""M1 launch: Gazebo Classic (paused) + layout/robot bringup + A1 controller."""
+"""Demo bringup launch: Gazebo Classic (paused) + layout/robot bringup + A1 controller."""
 
 from __future__ import annotations
 
@@ -24,12 +24,18 @@ def _launch_setup(context, *_args, **_kwargs):
     root = Path(os.environ.get("EXP6_ROOT", Path.cwd()))
     config_dir = Path(os.environ.get("EXP6_CONFIG", root / "config"))
     logs_dir = Path(os.environ.get("EXP6_LOGS", root / "logs"))
-    profile = LaunchConfiguration("profile").perform(context) or "m1"
+    profile = LaunchConfiguration("profile").perform(context) or "demo"
     run_id = LaunchConfiguration("run_id").perform(context)
     robots = yaml.safe_load(
         (config_dir / "robots.yaml").read_text(encoding="utf-8"))["robots"]
     bringup = yaml.safe_load(
         (config_dir / "bringup.yaml").read_text(encoding="utf-8"))[profile]
+    gait = LaunchConfiguration("gait").perform(context).strip().lower()
+    if gait in ("trot", "rl"):
+        bringup["gait_backend"] = gait
+    policy = LaunchConfiguration("rl_policy").perform(context).strip().lower()
+    if policy in ("plane", "stair"):
+        bringup["rl_policy"] = policy
     selected = {
         item.strip()
         for item in LaunchConfiguration("robot_filter").perform(context).split(",")
@@ -60,6 +66,8 @@ def _launch_setup(context, *_args, **_kwargs):
                 "start_delay_s": 0.0,
                 "controller_timeout_s": 180.0,
                 "robot_mass_kg": float(bringup.get("robot_mass_kg", 0.0)),
+                "gait_backend": str(bringup.get("gait_backend", "trot")),
+                "rl_policy": str(bringup.get("rl_policy", "plane")),
             }],
         ))
     return nodes
@@ -102,7 +110,7 @@ def generate_launch_description() -> LaunchDescription:
             "profile": LaunchConfiguration("profile"),
             "run_id": LaunchConfiguration("run_id"),
             "test_id": os.environ.get("EXP6_TEST_ID", ""),
-            "case": os.environ.get("EXP6_CASE", "m1_world"),
+            "case": os.environ.get("EXP6_CASE", "demo"),
             "seed": LaunchConfiguration("seed"),
             "robot_filter": LaunchConfiguration("robot_filter"),
             "spawn_overrides": LaunchConfiguration("spawn_overrides"),
@@ -113,7 +121,13 @@ def generate_launch_description() -> LaunchDescription:
 
     return LaunchDescription([
         DeclareLaunchArgument("gui", default_value="false"),
-        DeclareLaunchArgument("profile", default_value="m1"),
+        DeclareLaunchArgument("profile", default_value="demo"),
+        DeclareLaunchArgument(
+            "gait", default_value="config",
+            description="gait override: config | trot | rl"),
+        DeclareLaunchArgument(
+            "rl_policy", default_value="config",
+            description="RL policy override: config | plane | stair"),
         DeclareLaunchArgument("run_id", default_value=os.environ.get("EXP6_RUN_ID", "")),
         DeclareLaunchArgument("seed", default_value="7"),
         DeclareLaunchArgument("robot_filter", default_value=""),

@@ -16,7 +16,7 @@ from rclpy.action import ActionServer, CancelResponse, GoalResponse
 from rclpy.callback_groups import ReentrantCallbackGroup
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.node import Node
-from std_msgs.msg import String
+from std_msgs.msg import Bool, String
 from std_srvs.srv import Trigger
 
 from exp6_common import EventLogger, make_run_id
@@ -78,7 +78,7 @@ class GraspServer(Node):
         self.declare_parameter("robot_id", "robot1")
         self.declare_parameter("logs_dir", os.environ.get("EXP6_LOGS", "logs"))
         self.declare_parameter("run_id", os.environ.get("EXP6_RUN_ID", ""))
-        self.declare_parameter("case", os.environ.get("EXP6_CASE", "m4_grasp"))
+        self.declare_parameter("case", os.environ.get("EXP6_CASE", "demo"))
         self.declare_parameter("test_id", os.environ.get("EXP6_TEST_ID", ""))
         self.declare_parameter("seed", 7)
 
@@ -104,6 +104,10 @@ class GraspServer(Node):
         self.ee_pub = self.create_publisher(PoseStamped, "grasp/ee_target", 10)
         self.state = "IDLE"
         self.attached_model = ""
+        self.attached = False
+        self.create_subscription(
+            Bool, "grasp/attached", self._on_attached, 10,
+            callback_group=group)
 
         self.attach_client = self.create_client(
             Attach, f"/{self.robot_id}/grasp/attach")
@@ -194,6 +198,9 @@ class GraspServer(Node):
         return result
 
     # ------------------------------------------------------------- set arm pose
+    def _on_attached(self, message: Bool) -> None:
+        self.attached = bool(message.data)
+
     def _on_set_arm_pose(self, request, response):
         positions = list(request.positions)
         if len(positions) != 6:
@@ -228,6 +235,11 @@ class GraspServer(Node):
 
     def _on_carry(self, _request, response):
         """Folded carry pose: keep the arm tucked while walking to the bin."""
+        if self.attached_model and not self.attached:
+            response.success = False
+            response.message = "GRASP_LOST: payload is no longer attached"
+            self._set_state("CARRY_FAILED")
+            return response
         current = self.arm.arm6_positions()
         if current is None:
             response.success = False
@@ -263,14 +275,6 @@ class GraspServer(Node):
         if not all(math.isfinite(value) for value in block):
             return self._fail(goal_handle, "GRASP_INVALID_TARGET",
                               "block pose is not finite", Grasp.Result)
-        if block[0] < 0.15 or block[0] > 0.62:
-            return self._fail(goal_handle, "GRASP_OUT_OF_WORKSPACE",
-                              f"block x={block[0]:.3f} outside [0.15, 0.62]",
-                              Grasp.Result)
-        if abs(block[1]) > 0.20:
-            return self._fail(goal_handle, "GRASP_OUT_OF_WORKSPACE",
-                              f"block y={block[1]:.3f} outside +/-0.20",
-                              Grasp.Result)
 
         cfg = self.config
         grasp_cfg = cfg["grasp"]
@@ -294,9 +298,24 @@ class GraspServer(Node):
                               "block is on the arm base", Grasp.Result)
         unit_x = dx / radial
         unit_y = dy / radial
-        pre = (block[0] - approach * unit_x,
-               block[1] - approach * unit_y,
-               block[2])
+        # Grasp the front-surface centre, not the cube centre: the tool centre
+        # sits on the face the camera first sees, 4 cm closer to the robot.
+        grasp_point = (block[0] - 0.04 * unit_x,
+                       block[1] - 0.04 * unit_y,
+                       block[2])
+        if grasp_point[0] < 0.15 or grasp_point[0] > 0.67:
+            return self._fail(
+                goal_handle, "GRASP_OUT_OF_WORKSPACE",
+                f"grasp x={grasp_point[0]:.3f} outside [0.15, 0.67]",
+                Grasp.Result)
+        if abs(grasp_point[1]) > 0.25:
+            return self._fail(
+                goal_handle, "GRASP_OUT_OF_WORKSPACE",
+                f"grasp y={grasp_point[1]:.3f} outside +/-0.25",
+                Grasp.Result)
+        pre = (grasp_point[0] - approach * unit_x,
+               grasp_point[1] - approach * unit_y,
+               grasp_point[2])
         seed = self.arm.arm_positions()
         q_pre = inverse(pre, pitch, yaw, tool_offset=tool_offset,
                         yaw_offset=yaw_offset, seed=seed)
@@ -304,21 +323,25 @@ class GraspServer(Node):
             return self._fail(
                 goal_handle, "GRASP_UNREACHABLE",
                 f"no IK for pre-grasp {pre}", Grasp.Result)
-        q_grasp = inverse(block, pitch, yaw, tool_offset=tool_offset,
+        q_grasp = inverse(grasp_point, pitch, yaw, tool_offset=tool_offset,
                           yaw_offset=yaw_offset, seed=q_pre)
         if q_grasp is None:
             return self._fail(
                 goal_handle, "GRASP_UNREACHABLE",
-                f"no IK for grasp {block}", Grasp.Result)
+                f"no IK for grasp {grasp_point}", Grasp.Result)
         self.logger.event(
             "grasp.ik", critical=True,
             entity_id=goal.block_id,
-            data={"block_base": list(block), "pre_grasp": list(pre),
+            data={"block_base": list(block),
+                  "block_center": list(block),
+                  "grasp_point": list(grasp_point),
+                  "pre_grasp": list(pre),
                   "q_pre": list(q_pre), "q_grasp": list(q_grasp),
                   "pitch": pitch, "yaw": yaw,
                   "tool_offset": tool_offset})
         self.get_logger().info(
-            f"grasp {goal.block_id} block={block} yaw={yaw:.3f} "
+            f"grasp {goal.block_id} center={block} "
+            f"front={grasp_point} yaw={yaw:.3f} "
             f"q_pre={[round(v, 3) for v in q_pre]}")
 
         self._set_state("OPEN")
@@ -338,7 +361,7 @@ class GraspServer(Node):
                               f"pre-grasp: {reason}", Grasp.Result)
 
         self._set_state("DESCEND")
-        points = self.arm.interpolate_line(pre, block, step=0.004)
+        points = self.arm.interpolate_line(pre, grasp_point, step=0.004)
         ok, reason = self.arm.move_tool_path(
             points, pitch, yaw, tool_offset, yaw_offset, gripper_open,
             step_duration=0.12, seed=q_pre,
@@ -354,12 +377,14 @@ class GraspServer(Node):
             return self._fail(goal_handle, "GRASP_NO_JOINT_STATES",
                               "arm joint states unavailable", Grasp.Result)
         tool_pose = forward(actual, tool_offset)
-        align_error = math.dist(tool_pose.tool, block)
+        align_error = math.dist(tool_pose.tool, grasp_point)
         align_tol = float(grasp_cfg.get("align_tolerance_m", 0.02))
         self.logger.event(
             "grasp.align", critical=False, entity_id=goal.block_id,
             data={"error_m": align_error, "tolerance_m": align_tol,
-                  "tool": list(tool_pose.tool), "block": list(block)})
+                  "tool": list(tool_pose.tool),
+                  "grasp_point": list(grasp_point),
+                  "block_center": list(block)})
         if align_error > align_tol:
             return self._fail(
                 goal_handle, "GRASP_MISALIGNED",
@@ -389,20 +414,23 @@ class GraspServer(Node):
                                   response.message, Grasp.Result)
             attached = True
             self.attached_model = goal.block_id
+            self.attached = True
             self.logger.event(
                 "grasp.attach", critical=True, entity_id=goal.block_id,
                 data={"model": goal.block_id})
             self.get_logger().info(f"attached {goal.block_id}")
 
         self._set_state("LIFT")
-        lift_point = (block[0], block[1], block[2] + lift_height)
+        lift_point = (grasp_point[0], grasp_point[1],
+                      grasp_point[2] + lift_height)
         segments = 3
         ok, reason = True, ""
         for index in range(segments):
-            target_z = block[2] + lift_height * (index + 1) / segments
+            target_z = grasp_point[2] + lift_height * (index + 1) / segments
             points = self.arm.interpolate_line(
-                (block[0], block[1], target_z - lift_height / segments),
-                (block[0], block[1], target_z), step=0.004)
+                (grasp_point[0], grasp_point[1],
+                 target_z - lift_height / segments),
+                (grasp_point[0], grasp_point[1], target_z), step=0.004)
             ok, reason = self.arm.move_tool_path(
                 points, pitch, yaw, tool_offset, yaw_offset, gripper_closed,
                 step_duration=0.12, seed=q_grasp,
@@ -414,7 +442,11 @@ class GraspServer(Node):
                               Grasp.Result, attached=attached)
         self.logger.event(
             "grasp.lift", critical=True, entity_id=goal.block_id,
-            data={"height": lift_height})
+            data={"height": lift_height, "attached": bool(self.attached)})
+        if attached and not self.attached:
+            return self._fail(goal_handle, "GRASP_LOST",
+                              "payload detached during lift", Grasp.Result,
+                              attached=True)
         self._set_state("GRASPED", block_id=goal.block_id)
 
         result.success = True
@@ -468,6 +500,9 @@ class GraspServer(Node):
                               Place.Result)
 
         self._set_state("DETACH")
+        if self.attached_model and not self.attached:
+            return self._fail(goal_handle, "GRASP_LOST",
+                              "payload lost before place", Place.Result)
         request = Detach.Request()
         request.target_model = goal.target_model
         response = self._call_service(self.detach_client, request, 8.0)
@@ -479,6 +514,7 @@ class GraspServer(Node):
                               response.message, Place.Result)
         result.detached = True
         self.attached_model = ""
+        self.attached = False
         self.logger.event(
             "grasp.detach", critical=True, entity_id=goal.target_model,
             data={"model": goal.target_model})

@@ -36,6 +36,11 @@ private:
     bool policyReady = false;
     bool active = false;
     bool failed = false;
+    bool rlEnabled = true;
+    bool transitioning = false;
+    bool standing = false;
+    long long transitionStartUs = 0;
+    float transitionStartQ[12] = {0.0f};
     long long nextInferenceTime = 0;
     long long previousControlTime = 0;
     double maxVx = 0.5;

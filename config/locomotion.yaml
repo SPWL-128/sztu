@@ -11,9 +11,9 @@ unitree:
   max_linear_x: 0.20
   max_linear_y: 0.10
   max_angular_z: 0.30
-  # 与当前组合模型一致：A1 13.741 + 臂 0.0355 + 传感器 0.339 = 14.1155 kg。
+  # 与当前组合模型一致：A1 12.778 + 传感器 0.339 + 臂 0.0355 = 13.1525 kg。
   # BalanceCtrl 目前直接使用这个值；改 mass_scale 时必须同步。
-  balance_mass_kg: 14.1155
+  balance_mass_kg: 13.1525
 
 arm:
   # 导航时保持低重心收拢臂姿；M4/M5 抓取前由 arm IK 展开。

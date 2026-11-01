@@ -1,0 +1,57 @@
+{
+  "run_id": "demo-imu-yaw",
+  "date": "2026-11-01",
+  "platform": "Unitree A1 + ViperX-300 + D435i + MID-360; Gazebo Classic + ROS 2 Humble",
+  "task": "single red cube F1: observe -> stance -> revalidate -> front-face grasp -> retreat -> bin -> place -> verify",
+  "mission_success": true,
+  "error_code": "",
+  "detail": "ok",
+  "elapsed_s": 167.3,
+  "inside_bin": true,
+  "cube_world": [3.3705573603792565, -4.612154313518465, 0.12049294429840829],
+  "bin_world": [3.4, -4.8, 0.0605],
+  "cube_local_xy_m": [-0.11201009494491818, -0.15364442582790477],
+  "final_localization_error": {
+    "dx_m": -0.081,
+    "dy_m": -0.071,
+    "dyaw_rad": -0.042
+  },
+  "max_xy_error_m_during_run": 0.3306,
+  "startup_truth_offset": {
+    "dx_m": -0.1284,
+    "dy_m": -0.0623,
+    "distance_m": 0.142,
+    "dyaw_deg": 1.85,
+    "loc_error_m": 0.08,
+    "loc_dyaw_deg": 0.5
+  },
+  "root_causes_fixed": [
+    "world physics was 0.002 s / 500 Hz; exp4.2 bare A1 uses 0.001 s / 1000 Hz. Spherical feet slipped/rolled at 500 Hz, producing 0.3-1.6 m startup translation and 18-73 deg yaw. Matching 1000 Hz reduced startup to 0.142 m / 1.85 deg.",
+    "open3d_loc had use_imu_yaw=false, so ICP yaw slid during long RL walking (truth +82 deg vs localization -45 deg at the bin). Enabling base-IMU yaw fusion fixed heading; final dyaw -0.04 rad.",
+    "stance standoff 0.64 m put the block at x=0.683 m, outside the arm workspace. Standoff 0.59 m gives clearance 0.109 m and block x=0.648 m.",
+    "grasp workspace check used the cube geometric center; the grasp target is the front-face center (0.04 m toward the robot). Check now uses the actual grasp point (0.608 m)."
+  ],
+  "parameters": {
+    "physics": {"max_step_size_s": 0.001, "real_time_update_rate_hz": 1000},
+    "localization": {"use_imu_yaw": true, "max_initial_correction_m": 0.80,
+                     "initialization_fitness_threshold": 0.50,
+                     "tracking_fitness_threshold": 0.40,
+                     "required_initial_successes": 2},
+    "stance": {"standoff_nominal_m": 0.59, "standoff_min_m": 0.57,
+               "standoff_max_m": 0.60, "clearance_m": 0.109},
+    "grasp": {"target": "front_face_center", "front_face_offset_m": 0.04,
+              "block_base_x_m": 0.6484, "grasp_point_x_m": 0.6084,
+              "lift_height_m": 0.04, "attached": true},
+    "arm": {"mass_scale": 0.01, "virtualized": false, "gravity": true,
+            "collision": false},
+    "mass": {"legs_matched_to_exp4_2": true, "total_nominal_kg": 13.1525,
+             "bare_a1_kg": 12.778}
+  },
+  "evidence_files": [
+    "mission.json", "exp6_mission.jsonl", "exp6_grasp.jsonl",
+    "initial_pose_bootstrap.jsonl", "truth_vs_loc.csv",
+    "demo-imu-yaw-launch.log", "open3d_loc.yaml", "mission.yaml",
+    "bringup.yaml", "localization.yaml", "locomotion.yaml",
+    "exp6_building.world"
+  ]
+}

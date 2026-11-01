@@ -21,6 +21,8 @@
     #include "FSM/State_move_base.h"
 #endif  // COMPILE_WITH_MOVE_BASE
 
+class State_RL;
+
 struct FSMStateList{
     FSMState *invalid;
     State_Passive *passive;
@@ -30,23 +32,12 @@ struct FSMStateList{
     State_BalanceTest *balanceTest;
     State_SwingTest *swingTest;
     State_StepTest *stepTest;
+    State_RL *rl;
 #ifdef COMPILE_WITH_MOVE_BASE
     State_move_base *moveBase;
 #endif  // COMPILE_WITH_MOVE_BASE
 
-    void deletePtr(){
-        delete invalid;
-        delete passive;
-        delete fixedStand;
-        delete freeStand;
-        delete trotting;
-        delete balanceTest;
-        delete swingTest;
-        delete stepTest;
-#ifdef COMPILE_WITH_MOVE_BASE
-        delete moveBase;
-#endif  // COMPILE_WITH_MOVE_BASE
-    }
+    void deletePtr();
 };
 
 class FSM{
