@@ -15,7 +15,7 @@ setup(
     zip_safe=True,
     maintainer="exp6",
     maintainer_email="exp6@example.com",
-    description="exp6 navigation skill and M2 runtime monitor.",
+    description="exp6 navigation skill and runtime monitor.",
     license="Apache-2.0",
     tests_require=["pytest"],
     entry_points={

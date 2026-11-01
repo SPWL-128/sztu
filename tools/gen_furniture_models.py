@@ -19,7 +19,7 @@ TABLE = {
 
 BIN = {
     "outer": (0.48, 0.48),
-    # M5 demo: shallow open bin (0.48 x 0.48 x 0.22) so the ViperX can reach
+    # Demo: shallow open bin (0.48 x 0.48 x 0.22) so the ViperX can reach
     # the drop point near the bin centre; still visually an open container.
     "height": 0.20,
     "wall": 0.02,
@@ -169,7 +169,7 @@ def gen_cube(out: Path, color: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", type=Path, default=ROOT / "models")
+    parser.add_argument("--out", type=Path, default=ROOT / "assets" / "models")
     args = parser.parse_args()
     gen_table(args.out)
     for color in ("red", "green", "blue"):

@@ -1,5 +1,5 @@
-# M2.2/M2：A1 native unitree_guide 非 RL 运控配置（exp6 层）。
-# 平地行走使用 FixedStand/Trotting；RL 不参与 M1/M2。
+# A1 unitree_guide 运控配置（exp6 层）。
+# demo 默认 RL plane；trot 可回退。
 schema_version: 2
 
 controller: unitree_guide
@@ -15,19 +15,19 @@ unitree:
   balance_mass_kg: 13.1525
 
 arm:
-  # 导航时保持低重心收拢臂姿；M4/M5 抓取前由 arm IK 展开。
+  # 导航时保持低重心收拢臂姿；抓取前由 arm IK 展开。
   navigation_arm_pose: [0.0, -1.10, 1.50, -0.40, 0.0, 0.0]
   hold_topic: arm_position_controller/commands
   gripper_hold: [0.030, -0.030]
   hold_rate_hz: 20.0
   deploy_on_manipulation: true
   # ViperX-300 URDF 质量约 3.55 kg；0.75 kg 是负载不是臂重。
-  # A1 native controller 的平衡模型按约 14.2 kg 整定；这里把臂质量缩放到
-  # 0.01 倍（约 0.036 kg），以提高行走稳定性。提高该系数后必须重跑 M1/M2.2。
+  # RL 策略按裸 A1（12.778 kg 腿质量）训练；这里把臂质量缩放到
+  # 0.01 倍（约 0.036 kg），以提高行走稳定性。提高该系数后必须重跑步态验收。
   mass_scale: 0.01
   real_mass_kg: 3.55
 
-# M2.2 验收阈值（只用 Gazebo 真值/实体状态判定）。
+# 步态验收阈值（只用 Gazebo 真值/实体状态判定）。
 acceptance:
   stand_seconds: 30.0
   stand_max_roll_deg: 5.0

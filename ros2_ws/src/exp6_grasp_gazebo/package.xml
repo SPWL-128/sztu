@@ -3,7 +3,7 @@
 <package format="3">
   <name>exp6_grasp_gazebo</name>
   <version>0.1.0</version>
-  <description>Runtime fixed-joint attach plugin for M4 ViperX grasping</description>
+  <description>Runtime fixed-joint attach plugin for ViperX grasping</description>
   <maintainer email="exp6@example.com">exp6</maintainer>
   <license>MIT</license>
   <buildtool_depend>ament_cmake</buildtool_depend>

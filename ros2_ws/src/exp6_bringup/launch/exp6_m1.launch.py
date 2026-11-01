@@ -76,8 +76,8 @@ def _launch_setup(context, *_args, **_kwargs):
 def generate_launch_description() -> LaunchDescription:
     root = Path(os.environ.get("EXP6_ROOT", Path.cwd()))
     config_dir = Path(os.environ.get("EXP6_CONFIG", root / "config"))
-    models_dir = Path(os.environ.get("EXP6_MODELS", root / "models"))
-    worlds_dir = Path(os.environ.get("EXP6_WORLDS", root / "worlds"))
+    models_dir = Path(os.environ.get("EXP6_MODELS", root / "assets" / "models"))
+    worlds_dir = Path(os.environ.get("EXP6_WORLDS", root / "assets" / "worlds"))
     logs_dir = Path(os.environ.get("EXP6_LOGS", root / "logs"))
     gazebo_share = Path(get_package_share_directory("gazebo_ros"))
 

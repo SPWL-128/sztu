@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""M2 navigation skill: exp6_interfaces/NavigateTo on top of nav3d.
+"""Navigation skill: exp6_interfaces/NavigateTo on top of nav3d.
 
 The continuous pose comes from the localization TF chain
 ``map -> <ns>/camera_init -> <ns>/body -> <ns>/base`` (open3d global
 localization + FAST-LIO odometry + static URDF transform).  Gazebo ground
 truth is never used here; it is only read by acceptance tooling.
 
-M2.1 frame contract: goals are expressed in ``map`` and ``map == Gazebo
+Frame contract: goals are expressed in ``map`` and ``map == Gazebo
 world`` (the collision-consistent map is generated in world coordinates).
 There is no world<->map offset layer.
 """
@@ -718,7 +718,7 @@ class NavigateServer(Node):
         if (self._nav_status == GoalStatus.STATUS_ABORTED
                 and self.nav3d_partial):
             # nav3d planned a nearby reachable goal instead of the exact
-            # request.  M2 accepts it if the localization final pose is still
+            # request.  The skill accepts it if the localization final pose is still
             # inside the same 0.30 m endpoint envelope and on the right floor.
             distance = _distance(final_pose, target)
             floor_error = abs(final_pose.pose.position.z - self.expected_base_z)

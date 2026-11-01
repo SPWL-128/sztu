@@ -1,9 +1,9 @@
-# 感知参数（M3）
-# 权重文件在 weights/；备用颜色后端不需要权重。
+# 感知参数
+# 权重文件在 assets/weights/；备用颜色后端不需要权重。
 schema_version: 2
 
 model:
-  path: weights/exp6_yolo_obb.pt
+  path: assets/weights/exp6_yolo_obb.pt
   family: yolov8n-obb              # 基线；训练与推理 imgsz 必须一致
   device: cpu
   imgsz: 512
@@ -39,7 +39,7 @@ color_backend:
     s: [90, 255]
     v: [40, 255]
   min_area_px: 120
-  # 近距抓取时方块可占画面 6-10%；M3 远距块面积远小于此值。
+  # 近距抓取时方块可占画面 6-10%；远距块面积远小于此值。
   max_area_ratio: 0.30             # 超过整幅比例的块视为背景
 
 depth:
@@ -58,7 +58,7 @@ stable:
   max_yaw_std_deg: 5.0
 
 output:
-  frame_id: base                   # robotN/base（M4 机械臂直接用）
+  frame_id: base                   # robotN/base（机械臂直接用）
   alternate_frames: [map]          # TF 存在时才额外发布 pose_6d_map
   publish_debug_image: true
 
@@ -73,17 +73,4 @@ runtime:
   target_color: ""                 # 非空时 pose_6d 只发布该颜色
 
 scene:
-  # M3 调试场景：flat world + F1 家具，robot1 站在桌前固定站位。
-  robot: robot1
-  floor: F1
-  world: worlds/exp6_flat.world
-  # 目标"有效站位" [x, y, z, yaw]：机械臂展开后的相机设计点。
-  # 站位按"最坏启动滑移 0.53 m 时三个方块仍不出画"反推：相机到方块 0.68–1.04 m。
-  stance: [-0.93, -6.60, 0.4005, 3.1416]
-  # 实际 spawn：bringup 的启动瞬态会让狗前滑 0.17–0.53 m 并顺时针偏 4–11°
-  # （见 docs/07-issues.md M3-1）；这里按典型值补偿：x +0.31 m、yaw +0.12 rad。
-  spawn: [-0.62, -6.60, 0.4005, 3.2616]
-  spawn_settle_xy: [0.31, 0.0]
-  arm_pose: [0.0, -0.40, 0.40, 0.0, 0.0, 0.0]   # 与 bringup.yaml: m3.arm_hold 一致
   cube_ids: [cube_red_f1_a1, cube_green_f1_a1, cube_blue_f1_a1]
-  target_table: table_f1_a

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Capture a synthetic YOLO-OBB dataset for the three exp6 cubes.
 
-Run it against a live ``exp6_m3.launch.py`` scene (one stance per invocation).
+Run it against a live perception scene (one stance per invocation).
 For every arm pose it publishes the pose, waits, then stores RGB frames plus
 OBB labels derived from the Gazebo ground truth.  Ground truth is used **for
 labelling only**; the runtime perception node never reads it.
@@ -9,7 +9,7 @@ labelling only**; the runtime perception node never reads it.
 Usage::
 
     python3 tools/capture_perception_dataset.py \
-        --stance s1 --out datasets/exp6_cubes \
+        --stance s1 --out assets/datasets/exp6_cubes \
         --arm-poses "0,-0.4,0.4,0,0,0;0,-0.45,0.45,0,0,0" \
         --frames 10 --split train
 """
@@ -141,7 +141,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--robot", default="robot1")
     parser.add_argument("--stance", default="s1")
-    parser.add_argument("--out", default="datasets/exp6_cubes")
+    parser.add_argument("--out", default="assets/datasets/exp6_cubes")
     parser.add_argument("--arm-poses", required=True,
                         help="semicolon separated 'a,b,c,d,e,f' joint targets")
     parser.add_argument("--frames", type=int, default=10,

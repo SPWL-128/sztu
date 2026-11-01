@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M4 grasp probe: set arm pose, detect one cube, execute a grasp, sample truth.
+"""Grasp probe: set arm pose, detect one cube, execute a grasp, sample truth.
 
 Truth is used only for this development probe; the mission and grasp executor
 never consume Gazebo entity state.

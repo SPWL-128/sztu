@@ -51,7 +51,7 @@ ARM_LINKS = {
 PAYLOAD_COLLISION_LINKS = ARM_LINKS | {
     "d435_camera_link", "mid360_base_link", "livox_frame", "livox_imu_frame",
 }
-# M4 restores collision on the arm structure so the arm cannot pass through
+# The arm structure keeps collision so the arm cannot pass through
 # the table.  The gripper/finger links stay collision-free: the runtime attach
 # holds the cube, and finger collision is not used for the ViperX gripper.
 ARM_STRUCTURE_COLLISION_LINKS = {
@@ -475,7 +475,7 @@ def _virtualize_arm(root: ET.Element) -> None:
 
     The arm is a pure kinematic payload for the demo: its links must not load
     the balance QP or the contact solver.  Keeping the inertial (0.01x mass)
-    avoids the small end-effector jitter seen with a zero mass in M3-2.
+    avoids the small end-effector jitter seen with a zero mass.
     """
     existing = {
         node.get("reference")
@@ -542,10 +542,10 @@ def main() -> int:
         "--leg-interface", choices=["effort", "position"], default="effort")
     parser.add_argument(
         "--with-attach", action="store_true",
-        help="load the runtime fixed-joint attach plugin (M4 grasp)")
+        help="load the runtime fixed-joint attach plugin")
     parser.add_argument(
         "--with-arm-collision", action="store_true",
-        help="keep collision on the arm structure links (M4 table clearance)")
+        help="keep collision on the arm structure links (table clearance)")
     parser.add_argument(
         "--virtualize-arm", action="store_true",
         help="disable arm gravity/self-collision for bare-A1 walking dynamics")
@@ -582,9 +582,9 @@ def main() -> int:
         _scale_arm_mass(root, args.arm_mass_scale)
         if args.virtualize_arm:
             _virtualize_arm(root)
-    # M1/M2 gait tuning: the arm and sensor payload contribute mass/visuals but
+    # Gait tuning: the arm and sensor payload contribute mass/visuals but
     # their collision volumes are not needed on the flat-floor walking path.
-    # M4 keeps the arm structure collision so the table is a physical obstacle.
+    # The arm structure keeps collision so the table is a physical obstacle.
     stripped_links = PAYLOAD_COLLISION_LINKS
     if args.with_arm_collision:
         stripped_links = stripped_links - ARM_STRUCTURE_COLLISION_LINKS

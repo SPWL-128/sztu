@@ -1,0 +1,30 @@
+{
+  "model": "assets/weights/exp6_yolo_obb.pt",
+  "weight_sha256": "666b89f77685e53ecc44c5a2303b659e9df619b98028d6d9fec7adf9b8078e7f",
+  "base": "yolov8n-obb.pt",
+  "dataset": "/home/spwl/week3/exp6/assets/datasets/exp6_cubes/data.yaml",
+  "dataset_stats": {
+    "images": 310,
+    "labels": 310,
+    "per_class": {
+      "0": 310,
+      "1": 310,
+      "2": 310
+    },
+    "smallest_side_px": null
+  },
+  "epochs": 40,
+  "imgsz": 512,
+  "batch": 16,
+  "device": "cpu",
+  "metrics": {
+    "metrics/precision(B)": 0.9957488165780061,
+    "metrics/recall(B)": 1.0,
+    "metrics/mAP50(B)": 0.995,
+    "metrics/mAP50-95(B)": 0.9079987589888158,
+    "fitness": 0.9166988830899342
+  },
+  "cpu_latency_ms": 14.912651997292414,
+  "git_commit": "139ce9a",
+  "run_dir": "/home/spwl/week3/exp6/logs/yolo/m3-20261028-192643"
+}

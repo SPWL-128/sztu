@@ -3,7 +3,7 @@
 <package format="3">
   <name>exp6_navigation</name>
   <version>0.1.0</version>
-  <description>exp6 navigation skill and M2 runtime monitor.</description>
+  <description>exp6 navigation skill and runtime monitor.</description>
   <maintainer email="exp6@example.com">exp6</maintainer>
   <license>Apache-2.0</license>
 

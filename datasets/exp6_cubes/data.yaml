@@ -1,7 +1,0 @@
-path: /home/spwl/week3/exp6/datasets/exp6_cubes
-train: images/train
-val: images/val
-names:
-  0: cube_red
-  1: cube_green
-  2: cube_blue

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Second-stage grasp stance from a detected cube pose (M3 hand-off to M4).
+"""Second-stage grasp stance from a detected cube pose (perception hand-off to grasp).
 
 Consumes the perception output (cube pose in the robot base frame) plus the
 current base pose and returns the base pose the robot should move to so the
 cube sits inside the ViperX-300 workspace.  Pure geometry, no ground truth, no
-motion: M4 owns execution and the map/clearance check from ADR-0007.
+motion: grasp owns execution and the map/clearance check from ADR-0007.
 
 Usage::
 

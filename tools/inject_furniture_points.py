@@ -105,11 +105,11 @@ def _git_commit() -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--layout", default=str(ROOT / "config/world_layout.yaml"))
-    parser.add_argument("--pcd", default=str(ROOT / "maps/exp6_prior.pcd"))
+    parser.add_argument("--pcd", default=str(ROOT / "assets/maps/exp6_prior.pcd"))
     parser.add_argument(
-        "--out", default=str(ROOT / "maps/exp6_prior_with_furniture.pcd"))
+        "--out", default=str(ROOT / "assets/maps/exp6_prior_with_furniture.pcd"))
     parser.add_argument("--metadata", default="")
-    parser.add_argument("--model-dir", default=str(ROOT / "models"))
+    parser.add_argument("--model-dir", default=str(ROOT / "assets/models"))
     parser.add_argument("--fill-step", type=float, default=0.02)
     parser.add_argument(
         "--floor", default="",
@@ -202,7 +202,7 @@ def main() -> int:
         "generated_at": datetime.now(timezone.utc).astimezone().isoformat(
             timespec="seconds"),
         "git_commit": _git_commit(),
-        "usage": "M2 nav3d planning and open3d_loc localization map",
+        "usage": "nav3d planning and open3d_loc localization map",
     }
     metadata_path.write_text(
         yaml.safe_dump(metadata, sort_keys=False, allow_unicode=True),

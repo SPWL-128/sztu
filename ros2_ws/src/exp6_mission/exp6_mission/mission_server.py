@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M5 single-robot pick-and-place mission.
+"""Single-robot pick-and-place mission.
 
 State flow (contract names in config/event_contracts.yaml):
   NAV_OBSERVE -> OBSERVE -> SELECT -> PLAN_STANCE -> NAV_STANCE

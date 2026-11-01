@@ -1,4 +1,4 @@
-# open3d_loc M2.1 runtime parameters.
+# open3d_loc runtime parameters.
 # Launch overrides map_path, frames, topics and initial_pose per robot.
 schema_version: 1
 
@@ -17,11 +17,11 @@ open3d_global_localization:
     localization_interval: 1.0
 
     # Fine point-to-point tracking keeps the rectangular-room XY/yaw bias below
-    # the M2.1 gate; coarse point-to-plane let the scan slide ~0.14 m.
+    # the localization gate; coarse point-to-plane let the scan slide ~0.14 m.
     voxel_size_coarse: 0.10
     voxel_size_fine: 0.05
     initialization_fitness_threshold: 0.50
-    # M2.3: 0.50 在桌/墙旁拒帧丢锁；0.40 + prior gate + 2 s holdover 为当前折中，待验证。
+    # 定位调试：0.50 在桌/墙旁拒帧丢锁；0.40 + prior gate + 2 s holdover 为当前折中，待验证。
     tracking_fitness_threshold: 0.40
     required_initial_successes: 2
     # The robot settles ~0.18 m away from the spawn prior during bring-up, so
@@ -39,23 +39,23 @@ open3d_global_localization:
     # RL-light startup can settle up to ~0.9 m from the spawn prior.  Keep a
     # bounded init gate, but large enough for ICP to reach the true lock.
     max_initial_correction_m: 0.80
-    # M2.3 open3d prior gate: reject tracking ICP that moves > this from the
+    # open3d prior gate: reject tracking ICP that moves > this from the
     # odom-propagated prior; prevents the 131 m false lock seen in F2.
     max_tracking_correction_m: 0.20
     # Short holdover: publish the last accepted map_from_odom + current odom
     # while tracking ICP is rejected; after this, report LOST.
     max_hold_s: 2.0
-    # M2.3 stationary hold: when the odom has not moved since the last ICP
+    # Stationary hold: when the odom has not moved since the last ICP
     # pass, freeze the accepted map->base pose (compensating odom drift)
     # instead of re-fitting the static scan.  Without this, the ICP slides
-    # 2-4 cm/s against a symmetric wall/table and the M2.1 static max drifts
+    # 2-4 cm/s against a symmetric wall/table and the static max drifts
     # from ~0.13 to >0.20 m.  Not a control input; truth is still separate.
     stationary_hold_enabled: true
     stationary_hold_linear_m: 0.03
     stationary_hold_yaw_rad: 0.03
     status_publish_hz: 2.0
     odom_timeout_s: 1.0
-    # M2.3 recovery: after the holdover, re-run multi-scale ICP against the
+    # Recovery: after the holdover, re-run multi-scale ICP against the
     # full floor map.  The wider correction bound prevents the old "reject
     # forever" self-lock while still blocking the 131 m false lock.
     recovery_enabled: true
@@ -64,19 +64,19 @@ open3d_global_localization:
     recovery_successes: 2
     tracking_icp_method: 0
     evaluation_distance_multiplier: 2.0
-    # M2.3 first candidate: restore the default correspondence radius together
+    # First candidate: restore the default correspondence radius together
     # with a local submap; tune with the bounded F2 sweep if the XY bias stays
-    # above the M2.1 gate.
+    # above the localization gate.
     tracking_correspondence_multiplier: 2.0
-    # M2.3 A/B (full arm): true gave ~0.23 m target bias; false gave 0.085 m
-    # at f2_open_north. Keep false; re-run M2.1 A/B on all floors.
+    # A/B (full arm): true gave ~0.23 m target bias; false gave 0.085 m
+    # at f2_open_north. Keep false; re-run localization A/B on all floors.
     use_imu_yaw: true
     imu_topic: imu/data
     imu_timeout_s: 0.5
     imu_yaw_offset_rad: 0.0
 
     crop_extent: [60.0, 60.0, 40.0]
-    # M2.3: local submap refresh restored.  The node keeps the previous cache
+    # Local submap refresh restored.  The node keeps the previous cache
     # when a new crop is too sparse (B9 fallback) instead of failing tracking.
     submap_update_distance: 3.5
     maximum_source_points: 80000

@@ -9,7 +9,7 @@ import yaml
 
 DEFAULTS: dict[str, Any] = {
     "model": {
-        "path": "weights/exp6_yolo_obb.pt",
+        "path": "assets/weights/exp6_yolo_obb.pt",
         "family": "yolov8n-obb",
         "device": "cpu",
         "imgsz": 512,

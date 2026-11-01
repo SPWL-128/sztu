@@ -1,4 +1,4 @@
-# 单帧检测（M4 抓取前调用）
+# 单帧检测（抓取前调用）
 string color_filter      # 空 = 全部颜色
 ---
 bool success

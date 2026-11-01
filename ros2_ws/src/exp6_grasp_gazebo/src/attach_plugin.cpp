@@ -1,4 +1,4 @@
-// Runtime attach plugin for M4: lock a cube link to the ViperX gripper.
+// Runtime attach plugin: lock a cube link to the ViperX gripper.
 //
 // The joint creation sequence follows the proven Gazebo Classic
 // gazebo_ros_link_attacher pattern: create a revolute joint on the robot model,

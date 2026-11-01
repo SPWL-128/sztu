@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build exp6 collision-consistent navigation maps (M2.1 / ADR-0013).
+"""Build exp6 collision-consistent navigation maps.
 
 The map is generated from the same collision mesh Gazebo uses:
 
-1. load ``models/Building/Building_collision.stl`` and apply the world include
+1. load ``assets/models/Building/Building_collision.stl`` and apply the world include
    pose and the model link pose (``model.sdf`` has a -0.1 m z offset);
 2. place virtual lidar origins on a grid inside each floor, keep only origins
    that have a ceiling above and clearance from walls;
@@ -15,10 +15,10 @@ The map is generated from the same collision mesh Gazebo uses:
 
 Outputs (per floor):
 
-* ``maps/exp6_nav_<floor>_shell.pcd``  - shell only (layout validation)
-* ``maps/exp6_nav_<floor>.pcd``        - shell + furniture (runtime map)
+* ``assets/maps/exp6_nav_<floor>_shell.pcd``  - shell only (layout validation)
+* ``assets/maps/exp6_nav_<floor>.pcd``        - shell + furniture (runtime map)
 * matching ``.yaml`` metadata
-* ``maps/exp6_nav_shell_all.pcd``      - merged shell for layout validation
+* ``assets/maps/exp6_nav_shell_all.pcd``      - merged shell for layout validation
 
 Coordinates are Gazebo world coordinates, which is the ``map`` frame.
 """
@@ -87,7 +87,7 @@ def _load_mesh(path: Path, include_pose: list[float],
 
 def _overlay_geometry(config: dict) -> tuple[float, float, float, float]:
     model_name = str(config["overlay"]["model"])
-    model_sdf = ROOT / "models" / model_name / "model.sdf"
+    model_sdf = ROOT / "assets/models" / model_name / "model.sdf"
     tree = ET.parse(model_sdf)
     size = None
     for box in tree.getroot().iter("box"):
@@ -379,7 +379,7 @@ def _build_floor(floor_id: str, floor: dict, config: dict, args) -> dict:
         "generated_at": datetime.now(timezone.utc).astimezone().isoformat(
             timespec="seconds"),
         "git_commit": _git_commit(),
-        "usage": "M2.1 layout/nav-target validation map (shell only)",
+        "usage": layout/nav-target validation map (shell only),
     }
     shell_meta_path = shell_path.with_suffix(".yaml")
     shell_meta_path.write_text(
@@ -419,7 +419,7 @@ def _build_floor(floor_id: str, floor: dict, config: dict, args) -> dict:
         merged["furniture"] = final_metadata.get("injected_objects", [])
         merged["furniture_fill_step_m"] = float(
             final_metadata.get("fill_step_m", config["furniture"]["fill_step"]))
-        merged["usage"] = "M2.1 nav3d planning and open3d_loc localization map"
+        merged["usage"] = "nav3d planning and open3d_loc localization map"
         injection_meta.write_text(
             yaml.safe_dump(merged, sort_keys=False, allow_unicode=True),
             encoding="utf-8")
@@ -431,7 +431,7 @@ def _build_floor(floor_id: str, floor: dict, config: dict, args) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default=str(ROOT / "config/map_build.yaml"))
-    parser.add_argument("--out-dir", default=str(ROOT / "maps"))
+    parser.add_argument("--out-dir", default=str(ROOT / "assets/maps"))
     parser.add_argument("--floor", default="all",
                         help="F1|F2|F3|all")
     parser.add_argument("--backend", default="vtk", choices=["vtk"])
