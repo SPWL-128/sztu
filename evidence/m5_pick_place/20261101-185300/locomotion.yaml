@@ -1,0 +1,53 @@
+# M2.2/M2：A1 native unitree_guide 非 RL 运控配置（exp6 层）。
+# 平地行走使用 FixedStand/Trotting；RL 不参与 M1/M2。
+schema_version: 2
+
+controller: unitree_guide
+
+unitree:
+  # nav3d 的 controller.max_speed 由这里覆盖；A1 控制器内部还会限幅。
+  # 0.25 m/s 是当前带臂/传感器模型的验证速度；0.30 仍不作为导航默认。
+  max_linear_x: 0.30
+  max_linear_y: 0.10
+  max_angular_z: 0.30
+  # 与当前组合模型一致：A1 12.778 + 传感器 0.339 + 臂 0.0355 = 13.1525 kg。
+  # BalanceCtrl 目前直接使用这个值；改 mass_scale 时必须同步。
+  balance_mass_kg: 13.1525
+
+arm:
+  # 导航时保持低重心收拢臂姿；M4/M5 抓取前由 arm IK 展开。
+  navigation_arm_pose: [0.0, -1.10, 1.50, -0.40, 0.0, 0.0]
+  hold_topic: arm_position_controller/commands
+  gripper_hold: [0.030, -0.030]
+  hold_rate_hz: 20.0
+  deploy_on_manipulation: true
+  # ViperX-300 URDF 质量约 3.55 kg；0.75 kg 是负载不是臂重。
+  # A1 native controller 的平衡模型按约 14.2 kg 整定；这里把臂质量缩放到
+  # 0.01 倍（约 0.036 kg），以提高行走稳定性。提高该系数后必须重跑 M1/M2.2。
+  mass_scale: 0.01
+  real_mass_kg: 3.55
+
+# M2.2 验收阈值（只用 Gazebo 真值/实体状态判定）。
+acceptance:
+  stand_seconds: 30.0
+  stand_max_roll_deg: 5.0
+  stand_max_pitch_deg: 5.0
+  stand_max_yaw_drift_deg: 2.0
+  stand_min_base_height_m: 0.28
+  demo_walk_seconds: 10.0
+  demo_walk_max_lateral_error_m: 0.15
+  demo_walk_max_roll_deg: 12.0
+  demo_walk_max_pitch_deg: 12.0
+  walk_min_base_height_m: 0.25
+  walk_max_dz_m: 0.08
+  walk_min_forward_speed_mps: 0.10
+  walk_max_calf_abs_rad: 2.5
+  turn_rate_radps: 0.20
+  turn_seconds: 5.0
+  turn_min_yaw_change_rad: 0.50
+  max_fall_roll_deg: 30.0
+  max_attitude_guard_events: 0
+  max_height_guard_events: 0
+  max_localization_xy_error_m: 0.15
+  nav_max_xy_error_m: 0.40
+  nav_min_clearance_m: 0.12

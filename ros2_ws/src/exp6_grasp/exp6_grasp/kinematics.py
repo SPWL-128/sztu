@@ -25,6 +25,9 @@ UPPER_LENGTH = math.hypot(*UPPER_OFFSET)
 UPPER_ANGLE = math.atan2(UPPER_OFFSET[1], UPPER_OFFSET[0])
 FOREARM_LENGTH = 0.30
 TOOL_LENGTH = 0.069744 + 0.042825
+# URDF: ee_arm_link -> fingers_link (0.025875) -> ee_gripper_link (0.0385).
+# The configurable tool_offset is this flange-to-gripper-centre distance.
+GRIPPER_CENTER_OFFSET = 0.025875 + 0.0385
 CAMERA_OFFSET_Z = 0.05
 
 LIMITS = {

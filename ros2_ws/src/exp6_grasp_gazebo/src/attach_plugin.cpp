@@ -7,6 +7,9 @@
 // between two free models is not used because older ODE builds crash on it.
 
 #include <gazebo/common/Plugin.hh>
+#include <gazebo/physics/Collision.hh>
+#include <gazebo/physics/Contact.hh>
+#include <gazebo/physics/ContactManager.hh>
 #include <gazebo/physics/Joint.hh>
 #include <gazebo/physics/Link.hh>
 #include <gazebo/physics/Model.hh>
@@ -35,6 +38,10 @@ public:
     model_ = model;
     world_ = model->GetWorld();
     physics_ = world_->Physics();
+    contacts_ = physics_->GetContactManager();
+    if (contacts_) {
+      contacts_->SetNeverDropContacts(true);
+    }
 
     parent_link_name_ = "fingers_link";
     if (sdf->HasElement("parent_link")) {
@@ -77,6 +84,36 @@ public:
   }
 
 private:
+  bool HasFingerTargetContact(
+    const std::string & finger, const std::string & target_model,
+    const std::string & target_link) const
+  {
+    if (!contacts_) {
+      return false;
+    }
+    const std::string target_scope =
+      target_model + "::" + target_link + "::";
+    const auto count = contacts_->GetContactCount();
+    for (unsigned int i = 0; i < count; ++i) {
+      const auto * contact = contacts_->GetContact(i);
+      if (!contact || !contact->collision1 || !contact->collision2) {
+        continue;
+      }
+      const std::string a = contact->collision1->GetScopedName();
+      const std::string b = contact->collision2->GetScopedName();
+      const bool finger_hit =
+        a.find(finger) != std::string::npos ||
+        b.find(finger) != std::string::npos;
+      const bool target_hit =
+        a.find(target_scope) != std::string::npos ||
+        b.find(target_scope) != std::string::npos;
+      if (finger_hit && target_hit) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   void Attach(
     const std::shared_ptr<exp6_interfaces::srv::Attach::Request> request,
     std::shared_ptr<exp6_interfaces::srv::Attach::Response> response)
@@ -109,6 +146,19 @@ private:
       response->message = "target too far from gripper: " +
         std::to_string(distance) + " m";
       return;
+    }
+
+    if (request->require_contact) {
+      const bool left = HasFingerTargetContact(
+        "left_finger_link", target_name, link_name);
+      const bool right = HasFingerTargetContact(
+        "right_finger_link", target_name, link_name);
+      if (!left || !right) {
+        response->message = "bilateral finger contact missing: left=" +
+          std::string(left ? "1" : "0") + " right=" +
+          std::string(right ? "1" : "0");
+        return;
+      }
     }
 
     if (active_joint_ && active_model_ == target_name) {
@@ -185,6 +235,7 @@ private:
   gazebo::physics::ModelPtr model_;
   gazebo::physics::WorldPtr world_;
   gazebo::physics::PhysicsEnginePtr physics_;
+  gazebo::physics::ContactManager *contacts_{nullptr};
   gazebo::physics::LinkPtr parent_link_;
   gazebo::physics::JointPtr active_joint_;
   std::vector<gazebo::physics::JointPtr> joints_;

@@ -99,7 +99,7 @@ DetectBlocks:  req  string color_filter
 约定：
 
 - 位姿是方块**中心**，`roll/pitch = 0`（桌面放置假设），`yaw` 归一到 `[-45°, 45°)`（立方体 90° 对称）；
-- `size` 为 0.08 m 立方体；
+- `size` 为 0.04 m 立方体；
 - 稳定门：连续 `stable.frames` 帧位置标准差 ≤ `max_position_std`、yaw 标准差 ≤ `max_yaw_std_deg` 才发布（`config/perception.yaml`）；
 - `pose_6d`/`detections` 只发布稳定结果，`detect_once` 返回**单帧原始结果**（供 M4 按需触发）。
 

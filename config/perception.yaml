@@ -49,7 +49,7 @@ depth:
   aggregator: median
 
 geometry:
-  cube_size_m: 0.08
+  cube_size_m: 0.04
   face_offset_fraction: 0.5        # 沿视线从可见正面回推半个边长
 
 stable:

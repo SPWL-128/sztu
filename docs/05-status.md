@@ -9,22 +9,26 @@
 
 **结论**
 
-- `demo-imu-yaw`：单块红方块从 F1 桌面搬到红筐，`mission success=true`，
-  `inside_bin=true`，方块相对筐中心 `(-0.112,-0.154) m`，耗时 **167 s**。
+- `demo-fast30`：4 cm 红方块从 F1 桌面搬到红筐，`mission success=true`，
+  `inside_bin=true`，方块相对筐中心 `(-0.149,-0.163) m`，耗时 **150 s**。
 - 启动位移根因：exp6 世界原为 0.002 s / 500 Hz，exp4.2 裸机为 0.001 s / 1000 Hz；
   球足在 500 Hz 下滑/滚，静止也会漂 0.3–1.6 m、转 18–73°。对齐 1000 Hz 后
   启动真值偏移 **0.142 m / 1.85°**，定位误差 **0.08 m / 0.5°**。
 - 定位 yaw 根因：`open3d_loc` 原 `use_imu_yaw=false`，长距离 RL 行走后 ICP yaw
-  滑到 -45°，实际 +82°。开启 base-IMU yaw 融合后最终 `dyaw=-0.04 rad`。
-- 站位 0.64 → **0.59 m**（净空 0.109 m），方块 x=0.648；抓取目标为**前表面中心**
-  （x=0.608），工作空间检查也改为抓取点。
-- 臂：`arm_mass_scale=0.01`、`arm_virtualized=false`（gravity=true）、collision=false；
-  腿质量匹配裸机 12.778 kg，整机名义 13.1525 kg。
-- 单次任务约 160–180 s；测试用 `timeout 240`，`mission_driver.py` 默认 `--timeout 240`。
+  滑到 -45°，实际 +82°。开启 base-IMU yaw 融合后最终 `dyaw≈0.05 rad`。
+- 夹爪 TCP：`tool_offset_m` 0.035 → **0.064375**（`ee_arm_link -> ee_gripper_link`）；
+  `grasp.align` 用独立 `GRIPPER_CENTER_OFFSET`，前表面抓取点对中误差 **3e-5 m**。
+- 方块 8 cm → **4 cm**（用户授权 demo 改动）；同步模型、感知 `cube_size_m`、
+  三层 cube z、抓取半边长 0.02 m。
+- 站位 0.59 m、fine-align 0.03 m；夹爪开 `[0.057,-0.057]`、合 `[0.030,-0.030]`；
+  使用运行时距离吸附（指部接触判据在 ViperX 指部模型上会先推走方块，不启用）。
+- 速度 `max_linear_x=0.30 m/s`；0.25/0.30 均完整 PASS。
+- 单次任务约 150–180 s；测试用 `timeout 240`，`mission_driver.py` 默认 `--timeout 240`。
 
 **证据**
 
-- `evidence/m5_pick_place/20261101-170900/`（run `demo-imu-yaw`）
+- `evidence/m5_pick_place/20261101-185300/`（run `demo-fast30`）
+- 历史 8 cm/0.20 版：`evidence/m5_pick_place/20261101-170900/`
 - 关键文件：`mission.json`、`exp6_mission.jsonl`、`exp6_grasp.jsonl`、
   `truth_vs_loc.csv`、`summary.json`
 

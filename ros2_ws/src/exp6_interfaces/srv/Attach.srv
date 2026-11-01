@@ -3,6 +3,7 @@ string target_model
 string parent_link
 string target_link
 float32 max_distance
+bool require_contact
 ---
 bool success
 string message

@@ -41,9 +41,9 @@ floors:
           height_offset: 0.0
         grasp_standoff: 0.38   # 名义值/接近方向先验；导航站位由检测位姿计算
         cubes:
-          - {id: cube_red_f1_a1, color: red, pose: [-2.2, -6.8, 0.8505, 1.5708]}
-          - {id: cube_green_f1_a1, color: green, pose: [-2.2, -6.6, 0.8505, 1.5708]}
-          - {id: cube_blue_f1_a1, color: blue, pose: [-2.2, -6.4, 0.8505, 1.5708]}
+          - {id: cube_red_f1_a1, color: red, pose: [-2.2, -6.8, 0.8305, 1.5708]}
+          - {id: cube_green_f1_a1, color: green, pose: [-2.2, -6.6, 0.8305, 1.5708]}
+          - {id: cube_blue_f1_a1, color: blue, pose: [-2.2, -6.4, 0.8305, 1.5708]}
 
   - id: F2
     name: "二层"
@@ -66,9 +66,9 @@ floors:
           height_offset: 0.0
         grasp_standoff: 0.38   # 名义值/接近方向先验；导航站位由检测位姿计算
         cubes:
-          - {id: cube_red_f2_a1, color: red, pose: [1.4, -5.0, 2.3551, 1.5708]}
-          - {id: cube_green_f2_a1, color: green, pose: [1.4, -4.8, 2.3551, 1.5708]}
-          - {id: cube_blue_f2_a1, color: blue, pose: [1.4, -4.6, 2.3551, 1.5708]}
+          - {id: cube_red_f2_a1, color: red, pose: [1.4, -5.0, 2.3351, 1.5708]}
+          - {id: cube_green_f2_a1, color: green, pose: [1.4, -4.8, 2.3351, 1.5708]}
+          - {id: cube_blue_f2_a1, color: blue, pose: [1.4, -4.6, 2.3351, 1.5708]}
 
   - id: F3
     name: "三层"
@@ -89,6 +89,6 @@ floors:
           height_offset: 0.0
         grasp_standoff: 0.38   # 名义值/接近方向先验；导航站位由检测位姿计算
         cubes:
-          - {id: cube_red_f3_a1, color: red, pose: [6.2, -4.6, 3.8695, 3.1416]}
-          - {id: cube_green_f3_a1, color: green, pose: [6.0, -4.6, 3.8695, 3.1416]}
-          - {id: cube_blue_f3_a1, color: blue, pose: [5.8, -4.6, 3.8695, 3.1416]}
+          - {id: cube_red_f3_a1, color: red, pose: [6.2, -4.6, 3.8495, 3.1416]}
+          - {id: cube_green_f3_a1, color: green, pose: [6.0, -4.6, 3.8495, 3.1416]}
+          - {id: cube_blue_f3_a1, color: blue, pose: [5.8, -4.6, 3.8495, 3.1416]}

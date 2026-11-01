@@ -52,8 +52,8 @@ PAYLOAD_COLLISION_LINKS = ARM_LINKS | {
     "d435_camera_link", "mid360_base_link", "livox_frame", "livox_imu_frame",
 }
 # M4 restores collision on the arm structure so the arm cannot pass through
-# the table.  The gripper/finger links stay collision-free: the 8 cm cube is
-# wider than the 7.2 cm finger opening, and the grasp uses a runtime attach.
+# the table.  The gripper/finger links stay collision-free: the runtime attach
+# holds the cube, and finger collision is not used for the ViperX gripper.
 ARM_STRUCTURE_COLLISION_LINKS = {
     "arm_base_link", "shoulder_link", "upper_arm_link", "forearm_link",
     "wrist_link",

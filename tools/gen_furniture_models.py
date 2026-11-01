@@ -26,7 +26,7 @@ BIN = {
     "bottom": 0.02,
 }
 
-CUBE_SIZE = 0.08
+CUBE_SIZE = 0.04
 CUBE_MASS = 0.10
 
 COLORS = {
@@ -163,7 +163,8 @@ def gen_cube(out: Path, color: str) -> None:
     size = (CUBE_SIZE, CUBE_SIZE, CUBE_SIZE)
     _box(link, "visual", size, (0, 0, 0), color)
     _box(link, "collision", size, (0, 0, 0), mu=3.0, kind="collision")
-    _write(root, out / name, name, f"exp6 cube 0.08 m 0.10 kg ({color})")
+    _write(root, out / name, name,
+           f"exp6 cube {CUBE_SIZE:g} m {CUBE_MASS:g} kg ({color})")
 
 
 def main() -> int:

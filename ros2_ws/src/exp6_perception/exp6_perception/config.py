@@ -22,7 +22,7 @@ DEFAULTS: dict[str, Any] = {
         "cube_red": "red", "cube_green": "green", "cube_blue": "blue"}},
     "depth": {"min": 0.20, "max": 5.00, "roi_erode_px": 3,
               "aggregator": "median"},
-    "geometry": {"cube_size_m": 0.08, "face_offset_fraction": 0.5},
+    "geometry": {"cube_size_m": 0.04, "face_offset_fraction": 0.5},
     "stable": {"frames": 3, "max_position_std": 0.015,
                "max_yaw_std_deg": 5.0},
     "output": {"frame_id": "base", "alternate_frames": [],

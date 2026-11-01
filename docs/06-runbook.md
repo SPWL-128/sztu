@@ -135,7 +135,8 @@ timeout 240 python3 tools/mission_driver.py --robot robot1 --color red \
   --timeout 220 --out logs/m5-check/mission.json
 ```
 
-- 单次任务约 160–180 s；**用 240 s 超时**，不要等 10 min；
+- 单次任务约 150–180 s；**用 240 s 超时**，不要等 10 min；
+- 当前验证速度 `max_linear_x=0.30 m/s`（0.25/0.30 均 PASS）；抓取/精对准保持低速；
 - 验收看 `place.verified inside_bin=true` / `task.result success=true`，不要只看日志；
 - 启动/定位/站位根因与参数见 `docs/HANDOFF.md` 顶部 2026-11-01 节。
 

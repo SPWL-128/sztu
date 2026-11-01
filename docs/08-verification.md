@@ -108,17 +108,20 @@ F1 证据 `evidence/m2_1_nav/20261028-1331/`（PASS 35/35）。
 
 ## 9. M5（2026-11-01 复跑 PASS）
 
-- 运行 `demo-imu-yaw`：观察点识别 → 二次站位 → 二次识别 → 前表面抓取/吸附 →
-  抬升 → 后退 → 筐前放置 → 真值 VERIFY；
+- 运行 `demo-fast30`：4 cm 红方块，观察点识别 → 二次站位 → 二次识别 →
+  前表面抓取/吸附 → 抬升 → 后退 → 筐前放置 → 真值 VERIFY；
 - `mission success=true`，`place.verified inside_bin=true`，方块相对筐中心
-  `(-0.112,-0.154) m`，耗时 **167 s**；
+  `(-0.149,-0.163) m`，耗时 **150 s**；导航 `max_linear_x=0.30 m/s`；
 - 启动位移真值偏移 **0.142 m / 1.85°**，定位 0.08 m / 0.5°；根因是 exp6 世界
   物理 0.002 s/500 Hz，对齐 exp4.2 的 0.001 s/1000 Hz 后解决；
-- `use_imu_yaw=true`；最终 `dx=-0.08, dy=-0.07, dyaw=-0.04`；此前 ICP yaw
+- `use_imu_yaw=true`；最终 `dx=-0.08, dy=-0.07, dyaw≈+0.05`；此前 ICP yaw
   在长距离 RL 行走后滑 127°；
-- 站位 0.59 m（净空 0.109 m），抓取点 x=0.608（方块前表面中心，前移 0.04 m）；
-- 证据 `evidence/m5_pick_place/20261101-170900/summary.json`；
-- 历史 2026-10-29 证据 `evidence/m5_pick_place/20261029-2119/` 仍保留，但参数已过期。
+- 夹爪 TCP `tool_offset_m=0.064375`（`ee_arm_link -> ee_gripper_link`），
+  `grasp.align=3e-5 m`；4 cm 方块前表面抓取点半边长 0.02 m；
+- 方块 8 cm → 4 cm 是用户明确授权的 demo 改动；同步模型、感知和三层 cube z；
+- 证据 `evidence/m5_pick_place/20261101-185300/summary.json`；
+- 历史 8 cm/0.20 证据 `evidence/m5_pick_place/20261101-170900/`，旧 2026-10-29
+  证据仍保留但参数已过期。
 
 ## 10. M6
 

@@ -24,20 +24,22 @@ from exp6_interfaces.action import Grasp, Place
 from exp6_interfaces.srv import Attach, Detach, SetArmPose
 
 from .arm_client import ArmClient, ARM_JOINTS
-from .kinematics import LIMITS, forward, inverse
+from .kinematics import (
+    GRIPPER_CENTER_OFFSET, LIMITS, forward, inverse)
 
 DEFAULTS = {
     "arm": {
         "observe_pose": [0.0, -0.40, 0.40, 0.0, 0.0, 0.0],
         "near_observe_pose": [0.0, -0.8525, 0.0011, 1.5315, 0.0, 0.0],
         "travel_pose": [0.0, -1.10, 1.50, -0.40, 0.0, 0.0],
-        "gripper_open": [0.048, -0.048],
-        "gripper_closed": [0.041, -0.041],
+        "gripper_open": [0.057, -0.057],
+        "gripper_closed": [0.030, -0.030],
     },
     "grasp": {
         "approach_height": 0.10,
         "lift_height": 0.12,
-        "tool_offset_m": 0.035,
+        "tool_offset_m": 0.064375,
+        "cube_half_size_m": 0.02,
         "tool_pitch": 1.5708,
         "gripper_yaw_offset": 0.0,
         "attach_max_distance": 0.20,
@@ -285,6 +287,7 @@ class GraspServer(Node):
             else float(grasp_cfg["approach_height"])
         lift_height = float(grasp_cfg["lift_height"])
         yaw = _yaw(goal.block_base)
+        cube_half = float(grasp_cfg.get("cube_half_size_m", 0.03))
         gripper_open = list(cfg["arm"]["gripper_open"])
         gripper_closed = list(cfg["arm"]["gripper_closed"])
 
@@ -299,14 +302,14 @@ class GraspServer(Node):
         unit_x = dx / radial
         unit_y = dy / radial
         # Grasp the front-surface centre, not the cube centre: the tool centre
-        # sits on the face the camera first sees, 4 cm closer to the robot.
-        grasp_point = (block[0] - 0.04 * unit_x,
-                       block[1] - 0.04 * unit_y,
+        # sits on the outer face the camera first sees, cube_half closer.
+        grasp_point = (block[0] - cube_half * unit_x,
+                       block[1] - cube_half * unit_y,
                        block[2])
-        if grasp_point[0] < 0.15 or grasp_point[0] > 0.67:
+        if grasp_point[0] < 0.15 or grasp_point[0] > 0.70:
             return self._fail(
                 goal_handle, "GRASP_OUT_OF_WORKSPACE",
-                f"grasp x={grasp_point[0]:.3f} outside [0.15, 0.67]",
+                f"grasp x={grasp_point[0]:.3f} outside [0.15, 0.70]",
                 Grasp.Result)
         if abs(grasp_point[1]) > 0.25:
             return self._fail(
@@ -376,7 +379,10 @@ class GraspServer(Node):
         if actual is None:
             return self._fail(goal_handle, "GRASP_NO_JOINT_STATES",
                               "arm joint states unavailable", Grasp.Result)
-        tool_pose = forward(actual, tool_offset)
+        # Independent check: use the URDF-defined gripper centre, not the
+        # configurable offset used by inverse(), so a bad tool_offset cannot
+        # make a cube-centre grasp look aligned.
+        tool_pose = forward(actual, GRIPPER_CENTER_OFFSET)
         align_error = math.dist(tool_pose.tool, grasp_point)
         align_tol = float(grasp_cfg.get("align_tolerance_m", 0.02))
         self.logger.event(
@@ -405,7 +411,15 @@ class GraspServer(Node):
             request.parent_link = "fingers_link"
             request.target_link = "body"
             request.max_distance = float(grasp_cfg["attach_max_distance"])
-            response = self._call_service(self.attach_client, request, 8.0)
+            request.require_contact = False
+            response = None
+            for _ in range(10):
+                response = self._call_service(self.attach_client, request, 8.0)
+                if response is not None and response.success:
+                    break
+                if response is not None and "bilateral" not in response.message:
+                    break
+                time.sleep(0.1)
             if response is None:
                 return self._fail(goal_handle, "GRASP_PLUGIN_MISSING",
                                   "attach service unavailable", Grasp.Result)

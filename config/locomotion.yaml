@@ -6,9 +6,8 @@ controller: unitree_guide
 
 unitree:
   # nav3d 的 controller.max_speed 由这里覆盖；A1 控制器内部还会限幅。
-  # 0.20 m/s 是带臂 0.01x + D435i + MID-360 在平地上的实测稳定速度；
-  # 0.30 m/s 仍能站立但不再前进，不作为导航速度。
-  max_linear_x: 0.20
+  # 0.30 m/s 已用完整搬运闭环验证（0.25/0.30 PASS）；0.35 未验证。
+  max_linear_x: 0.30
   max_linear_y: 0.10
   max_angular_z: 0.30
   # 与当前组合模型一致：A1 12.778 + 传感器 0.339 + 臂 0.0355 = 13.1525 kg。

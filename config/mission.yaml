@@ -18,9 +18,9 @@ arm:
   near_observe_pose: [0.0, -0.4917, -0.3399, 1.5662, 0.0, 0.0]
   # M2.2 已验证的折叠行走姿态。
   travel_pose: [0.0, -1.10, 1.50, -0.40, 0.0, 0.0]
-  gripper_open: [0.048, -0.048]
-  # 8 cm 方块 + 吸附：闭合只做视觉贴边，必须在 URDF 下限 0.021 以内。
-  gripper_closed: [0.041, -0.041]
+  gripper_open: [0.057, -0.057]
+  # 4 cm 方块：指部实际内表面在 link_y ±0.0135；闭合 0.030 净宽约 3.3 cm。
+  gripper_closed: [0.030, -0.030]
 
 grasp:
   grasp_standoff: 0.57           # m，方块中心到 base 中心；水平抓取
@@ -28,12 +28,13 @@ grasp:
   lift_height: 0.04              # m，抬升（站位后移后 2R 仍可达）
   pregrasp_align_tolerance: 0.015  # m，平面对准容差
   descend_speed: 0.03            # m/s
-  gripper_open: [0.048, -0.048]
-  gripper_closed: [0.041, -0.041]
+  gripper_open: [0.057, -0.057]
+  gripper_closed: [0.030, -0.030]
+  cube_half_size_m: 0.02         # 4 cm 方块；工具中心对前表面外表面中心
   attach_after_close: true
   max_reach: 0.70                # m，水平抓取的实际可达范围
   tool_pitch: 0.0                # rad，工具轴水平；相机平视方块
-  tool_offset_m: 0.035           # m，工具法兰到夹持中心（标定后冻结）
+  tool_offset_m: 0.064375        # m，工具法兰(ee_arm)到 ee_gripper_link；URDF: 0.025875 + 0.0385
   gripper_yaw_offset: 0.0        # rad，wrist_rotate 方向标定
   attach_max_distance: 0.30      # m，腕部 link 到方块中心的固有距离约 0.22
   # 吸附前对中门限：二次识别的方块中心 vs 实际夹持中心，超过即失败。

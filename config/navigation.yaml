@@ -92,8 +92,8 @@ controller:
   partial_goal_tolerance: 0.40
   control_dt: 0.1
   # Overridden by locomotion.yaml:unitree.max_linear_x at launch time; kept in
-  # sync here for documentation. 0.20 m/s is the measured stable walk speed.
-  max_speed: 0.20
+  # sync here for documentation. 0.30 m/s is the current validated walk speed.
+  max_speed: 0.30
   max_yaw_rate: 0.30
   goal_tolerance: 0.10
   motion_model: diff_drive

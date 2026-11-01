@@ -10,13 +10,14 @@
 
 | 项 | 状态 |
 |---|---|
-| M5 单块搬运 | **PASS** `run=demo-imu-yaw`：`mission success=true`，`inside_bin=true`，耗时 **167 s** |
-| 方块入筐真值 | 方块相对筐中心 **(-0.112, -0.154) m**；`inside_xy/inside_z/at_rest/inside_bin=true` |
+| M5 单块搬运 | **PASS** `run=demo-fast30`：`mission success=true`，`inside_bin=true`，耗时 **150 s**；4 cm 红方块 |
+| 方块入筐真值 | 方块相对筐中心 **(-0.149, -0.163) m**；`inside_xy/inside_z/at_rest/inside_bin=true` |
 | 启动位移 | 真值相对 spawn **0.142 m / 1.85°**；定位误差 0.08 m / 0.5°（此前 0.3–1.6 m / 18–73°） |
-| 定位 yaw | 开启 `use_imu_yaw=true`；最终 `dx=-0.08, dy=-0.07, dyaw=-0.04`（此前 yaw 滑 127°） |
-| 抓取 | 方块 base x=0.648，**前表面抓取点 x=0.608**；lift 0.04 m，attach=true |
-| 证据 | `evidence/m5_pick_place/20261101-170900/` |
-| 历史证据 | `evidence/m5_pick_place/20261029-2119/`（2026-10-29，旧参数） |
+| 定位 yaw | 开启 `use_imu_yaw=true`；最终 `dx=-0.08, dy=-0.07, dyaw=+0.05`（此前 yaw 滑 127°） |
+| 抓取 | 4 cm 方块 base x=0.514，**前表面抓取点 x=0.494**；`grasp.align=3e-5 m`，attach=true |
+| 速度 | `max_linear_x=0.30 m/s`；0.25/0.30 均完整 PASS |
+| 证据 | `evidence/m5_pick_place/20261101-185300/` |
+| 历史证据 | `evidence/m5_pick_place/20261101-170900/`（8 cm/0.20 版）、`20261029-2119/`（旧参数） |
 
 **本次根因**
 
@@ -27,18 +28,27 @@
    行走后 ICP yaw 锁到 -45°，实际 +82°。开启 base-IMU yaw 融合后解决；IMU 是传感器，
    不是 Gazebo 真值。
 3. **站位过远**：0.64 m 实际停到 0.683 m，超过臂工作空间；收到 **0.59 m**
-   （净空 0.109 m），方块 x=0.648。
-4. **抓取工作空间检查**：原来检查方块几何中心；现在检查**前表面抓取点**
-   （沿接近方向前移 0.04 m），与用户要求一致。
+   （净空 0.109 m）；站位 fine-align 收敛到 0.03 m。
+4. **夹爪 TCP 偏移**：`tool_offset_m` 原为 0.035，代码只到
+   `TOOL_LENGTH+0.035`；URDF 的 `ee_gripper_link` 在 `TOOL_LENGTH+0.064375`，
+   所以夹爪中心实际落在方块中心附近。现改为 **0.064375**，`grasp.align`
+   使用独立 `GRIPPER_CENTER_OFFSET` 校验，不再被同一错误偏移掩盖。
+5. **方块尺寸**：用户明确授权把 8 cm 改为 **4 cm**（夹爪最大开度限制）；
+   同步方块模型、三层 cube z、感知 `cube_size_m` 和抓取半边长 0.02 m。
+6. **接触判据**：恢复指部 collision + 双指接触在 ViperX 指部模型上会先推走方块，
+   不作为当前 demo 判据；使用运行时距离吸附，夹爪开 0.057 / 合 0.030。
 
 **当前参数**
 
 - 臂：`arm_mass_scale=0.01`、`arm_virtualized=false`（gravity=true）、collision=false。
 - 腿质量匹配 exp4.2 裸机 12.778 kg；整机名义 13.1525 kg（含真实传感器/小臂）。
+- 方块：4 cm、0.10 kg；感知 `cube_size_m=0.04`；抓取半边长 0.02 m。
+- 夹爪：开 `[0.057,-0.057]`、合 `[0.030,-0.030]`；TCP `tool_offset_m=0.064375`。
 - 定位：`max_initial_correction_m=0.80`、init fitness 0.50、tracking 0.40、consecutive 2、
   `use_imu_yaw=true`。
-- 站位：`standoff_nominal=0.59`、`[0.57, 0.60]`。
-- 测试：单次任务约 160–180 s；`mission_driver.py` 默认 `--timeout 240`，外层
+- 站位：`standoff_nominal=0.59`、`[0.57, 0.60]`；fine-align 0.03 m。
+- 速度：`max_linear_x=0.30 m/s`（0.25/0.30 均 PASS）。
+- 测试：单次任务约 150–180 s；`mission_driver.py` 默认 `--timeout 240`，外层
   `timeout 240`，不要等 10 min。
 
 **复现**
@@ -53,7 +63,8 @@ timeout 240 python3 tools/mission_driver.py --robot robot1 --color red \
 ```
 
 **下一步**：同一配置复跑 3/3；再决定是否补 F2/F3、M6 三机；不要把 2026-10-29 的
-旧 `m4`/0.25× 臂参数当作当前冻结值。
+旧 `m4`/0.25× 臂参数当作当前冻结值。4 cm 方块是用户明确授权的 demo 改动，
+世界/任务边界其余不变。
 
 ## 0. 用户口径（2026-10-29）
 

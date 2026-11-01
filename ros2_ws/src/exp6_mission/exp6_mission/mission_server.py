@@ -838,7 +838,7 @@ class MissionServer(Node):
         # 0.35 m never combines a large turn with translation.
         self._rotate_to_yaw_segmented(stance_yaw)
         self._fine_align(stance_x, stance_y, stance_yaw,
-                         tolerance_xy=0.08, tolerance_yaw=0.04)
+                         tolerance_xy=0.03, tolerance_yaw=0.04)
         self._start_yaw_hold(stance_yaw)
 
         # 4. Revalidate once from the dedicated close-range pose.  The grasp
@@ -878,22 +878,9 @@ class MissionServer(Node):
                       float(detection.pose.position.y),
                       float(detection.pose.position.z))
         block_yaw = _yaw_of(detection.pose)
-        # Close-range depth has 0.1-0.2 m lateral error, which would rotate the
-        # wrist by ~0.4 rad to chase it.  Fuse the second detection with the
-        # frozen block prior; the prior is the world/task definition, not the
-        # first observation pose.
-        if prior is not None:
-            prior_base = self._transform_map_to_base(prior, base_pose)
-            correction = math.hypot(
-                block_base[0] - prior_base[0],
-                block_base[1] - prior_base[1])
-            if correction > 0.10:
-                self._event("grasp.prior_correction", data={
-                    "detected_block_base": list(block_base),
-                    "prior_base": [prior_base[0], prior_base[1],
-                                   block_base[2]],
-                    "correction_m": correction})
-                block_base = (prior_base[0], prior_base[1], block_base[2])
+        # The second-point 6D is the grasp source of truth.  Do NOT fuse the
+        # map prior here: with a 8-10 cm localization x bias it overshoots and
+        # pushes the cube before the fingers close (seen in demo-fix2/fix3).
         block_id = detection.block_id
         self._event("grasp.revalidate", critical=False,
                     entity_id=block_id,
@@ -901,10 +888,10 @@ class MissionServer(Node):
                           "yaw": block_yaw, "bearing": used_bearing})
         self.get_logger().info(
             f"revalidated {block_id} at {block_base} yaw {block_yaw:.3f}")
-        if block_base[0] < 0.45 or block_base[0] > 0.67:
+        if block_base[0] < 0.45 or block_base[0] > 0.72:
             raise MissionError(
                 "GRASP_OUT_OF_WORKSPACE",
-                f"block x={block_base[0]:.3f} outside [0.45, 0.67]")
+                f"block x={block_base[0]:.3f} outside [0.45, 0.72]")
 
         # 5. Grasp (camera not needed during the approach).
         self._set_state("GRASP")

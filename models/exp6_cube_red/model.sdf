@@ -6,9 +6,9 @@
       <inertial>
         <mass>0.1</mass>
         <inertia>
-          <ixx>0.000106666667</ixx>
-          <iyy>0.000106666667</iyy>
-          <izz>0.000106666667</izz>
+          <ixx>2.66666667e-05</ixx>
+          <iyy>2.66666667e-05</iyy>
+          <izz>2.66666667e-05</izz>
           <ixy>0</ixy>
           <ixz>0</ixz>
           <iyz>0</iyz>
@@ -18,7 +18,7 @@
         <pose>0 0 0</pose>
         <geometry>
           <box>
-            <size>0.08 0.08 0.08</size>
+            <size>0.04 0.04 0.04</size>
           </box>
         </geometry>
         <material>
@@ -31,7 +31,7 @@
         <pose>0 0 0</pose>
         <geometry>
           <box>
-            <size>0.08 0.08 0.08</size>
+            <size>0.04 0.04 0.04</size>
           </box>
         </geometry>
         <surface>
