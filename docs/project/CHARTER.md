@@ -4,7 +4,7 @@
 
 exp6 是三层建筑中的多机器人任务仿真：每层一台四足 + 机械臂，完成导航、6D 识别、抓取、搬运、放置和叠放。
 
-当前交付基线是 **F1 单机单块搬运 demo**；多机、跨层和自主建图属于后续版本能力，不在 v0.1.0 范围。
+当前交付基线是 **F1 单机单块搬运 demo**；多机、跨层和自主建图属于后续版本能力，不在当前版本范围。
 
 ## 2. 当前平台
 
@@ -22,11 +22,12 @@ exp6 是三层建筑中的多机器人任务仿真：每层一台四足 + 机械
 
 ## 3. 目标
 
-### 当前版本 v0.1.0
+### 当前版本 v0.1.1
 
-- 保持单块搬运 demo 功能正常。
-- 完成工作空间重构：资产集中到 `assets/`、文档四分类、Git 版本流程。
-- 清理过期文档、证据、日志和旧平台残留。
+- 保持单块搬运 demo 功能不变。
+- 增加 Docker 容器化部署，能在无宿主机 ROS/Gazebo 的 x86_64 环境复现。
+- 增加云端发布规则：`main` 只推 `exp6-main`，默认不推送。
+- 提供简短 GitHub README。
 
 ### 后续能力（由用户版本需求定义）
 
@@ -54,14 +55,19 @@ exp6 是三层建筑中的多机器人任务仿真：每层一台四足 + 机械
 
 ## 5. 成功标准
 
-### v0.1.0
+### v0.1.1
 
 - 17 个 ROS 2 包构建成功。
-- 单块搬运 demo 复跑通过：`mission success=true`、`inside_bin=true`、约 150–180 s。
-- 资产全部从 `assets/` 加载，无 missing map/model/weights。
-- 活动文档不再把旧里程碑作为当前约束；不再引用已删除入口。
-- `scripts/check_isolation.sh`、`scripts/check_no_cheats.sh` 通过。
-- `dev` 提交经用户验收后合并 `main`，打 `v0.1.0` tag。
+- 容器 `check` PASS；容器完整 demo 通过：深度帧非空、`mission success=true`、`inside_bin=true`。
+- 主机构建与 `scripts/check_isolation.sh`、`scripts/check_no_cheats.sh` 通过。
+- 活动代码/配置/资产无功能性改动。
+- v0.1.1 证据归档到 `evidence/v0.1.1/`。
+- `dev` 合并 `main`，打 `v0.1.1` tag，按用户授权推送 `origin/exp6-main`。
+- 推送后默认不再推送云端。
+
+### v0.1.0（已验收 2026-11-02）
+
+- 工作空间重构完成；demo 复跑通过；`v0.1.0` tag 已打。
 
 ### 后续版本
 
@@ -83,4 +89,4 @@ exp6 是三层建筑中的多机器人任务仿真：每层一台四足 + 机械
 - `docs/project/VERIFICATION.md`
 - `docs/project/WORLD_MAP.md`
 - `docs/project/ASSETS.md`
-- `docs/versions/v0.1.0/plan.md`
+- `docs/versions/v0.1.1/plan.md`

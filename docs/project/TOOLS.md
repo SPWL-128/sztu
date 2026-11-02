@@ -22,6 +22,8 @@
 | `tools/replay_events.py` | 回放事件 |
 | `tools/loc_compare.py` | 定位误差对照 |
 | `tools/entity_state_snapshot.py` | 真值快照（仅验收/诊断） |
+| `tools/check_camera_frame.py` | 订阅一帧深度/彩色图，检查非空、有限值；容器无头渲染验收 |
+| `tools/summarize_run.py` | 汇总 mission/check_bin/camera_frame 为 `summary.json` |
 
 ## 2. scripts/
 
@@ -33,6 +35,10 @@
 | `scripts/collect_env.sh` | 采集硬件/环境基线 |
 | `scripts/stop_all.sh` | 停止本项目进程 |
 | `scripts/start_bg.sh` | 后台启动并记录 pgid |
+| `scripts/install_libtorch_cpu.sh` | 下载/校验/安装 LibTorch 2.3.0 CPU；支持 `--archive` 离线 |
+| `scripts/docker/entrypoint.sh` | 容器入口：source ROS/env，分发 `shell`/`check`/`demo`/`demo-gpu` |
+| `scripts/docker/check_env.sh` | 容器内预检：ROS 包、Gazebo、Open3D、LibTorch、资产、Python |
+| `scripts/docker/run_demo.sh` | 容器无头启动 + DEMO_READY + 深度帧 + mission + check_bin |
 | `scripts/dev/collect_perception_dataset.sh` | **已归档**：引用已删除 launch，待后续版本重写 |
 
 ## 3. 已删除/归档
@@ -55,3 +61,4 @@
 - `docs/project/VERIFICATION.md`
 - `docs/project/OBSERVABILITY.md`
 - `docs/project/ASSETS.md`
+- `docs/project/DOCKER.md`

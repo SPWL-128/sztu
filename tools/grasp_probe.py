@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import time
 from pathlib import Path
 
@@ -156,7 +157,9 @@ def main() -> int:
     parser.add_argument("--robot", default="robot1")
     parser.add_argument(
         "--config", type=Path,
-        default=Path("/home/spwl/week3/exp6/config/mission.yaml"))
+        default=Path(os.environ.get(
+            "EXP6_CONFIG", Path(__file__).resolve().parents[1] / "config"))
+        / "mission.yaml")
     parser.add_argument("--color", default="red")
     parser.add_argument("--mode", choices=["grasp", "detect", "gripper"],
                         default="grasp")

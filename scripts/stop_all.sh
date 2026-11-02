@@ -12,6 +12,7 @@ PGIDS=()
 kill_group() {
   local sig="$1" pid="$2"
   [ -n "$pid" ] || return 0
+  [ "$pid" = "1" ] && return 0
   kill -0 "$pid" 2>/dev/null || return 0
   kill -"$sig" -- "-$pid" 2>/dev/null || kill -"$sig" "$pid" 2>/dev/null || true
 }
@@ -19,6 +20,7 @@ kill_group() {
 kill_pid() {
   local sig="$1" pid="$2"
   [ -n "$pid" ] || return 0
+  [ "$pid" = "1" ] && return 0
   [ "$pid" = "$SELF" ] && return 0
   [ "$pid" = "$PARENT" ] && return 0
   kill -0 "$pid" 2>/dev/null || return 0
