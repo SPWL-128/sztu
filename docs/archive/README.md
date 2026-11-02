@@ -8,6 +8,7 @@
 
 | 路径 | 内容 |
 |---|---|
+| `v0.1.0/implementation.md` | v0.1.0 实施记录（已验收） |
 | `history/2026-10-milestones.md` | 旧里程碑结果摘要、旧标签含义 |
 | `history/evidence-index.md` | 旧证据保留/删除清单与原因 |
 | `legacy/` | 旧 HANDOFF、旧 config、旧脚本 |

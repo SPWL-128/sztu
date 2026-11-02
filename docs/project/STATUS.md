@@ -1,12 +1,12 @@
 # STATUS — 当前版本状态
 
-版本：`v0.1.0`（工作空间重构，待用户验收）  
-分支：`dev`（待用户验收；验收后合并 `main`）  
-更新：2026-11-01
+版本：`v0.1.0`（工作空间重构，已验收 2026-11-02）  
+分支：`main`（已验收）；`dev` 与 `main` 同步  
+更新：2026-11-02
 
 ## 当前结论
 
-- **v0.1.0 重构后 demo PASS**：run `demo-v010`，4 cm 红方块从 F1 桌面搬到红筐，`mission success=true`、`inside_bin=true`，耗时 **152.4 s**，`grasp.align=2.79e-5 m`。
+- **v0.1.0 已验收**：run `demo-v010`，4 cm 红方块从 F1 桌面搬到红筐，`mission success=true`、`inside_bin=true`，耗时 **152.4 s**，`grasp.align=2.79e-5 m`。
 - 证据：`evidence/v0.1.0/demo-pick-place/20261101-2000/`。
 - 17 个 ROS 2 包构建成功；`scripts/check_isolation.sh`、`scripts/check_no_cheats.sh` 均 PASS。
 - 当前 v0.1.0 只保证 **demo 功能不回退**，不新增导航、感知、抓取或任务能力。
@@ -72,8 +72,8 @@ python3 tools/mission_driver.py --robot robot1 --color red --timeout 240 \
 
 ## 下一步
 
-1. 用户按 `验收步骤.md` 在 `dev` 测试。
-2. 验收通过后合并到 `main`，打 `v0.1.0` tag。
-3. 后续版本由用户给出需求，在 `docs/versions/vX.Y.Z/` 建讨论与计划。
+1. v0.1.1：Docker 容器化部署、云端 `exp6-main` 发布规则，不改变 demo 功能。
+2. v0.1.1 完成并自检通过后合并 `main`，打 `v0.1.1` tag，按用户授权推送 `exp6-main`。
+3. 此后除非用户明确要求，不再推送云端；后续版本由用户给出需求，在 `docs/versions/vX.Y.Z/` 建讨论与计划。
 
 旧里程碑资料已归档到 `docs/archive/`，不再作为当前约束。

@@ -2,7 +2,7 @@
 
 三层建筑中的多机器人任务仿真：每层一台四足 + 机械臂，完成导航、6D 识别、抓取、搬运、放置和叠放。
 
-当前版本：**v0.1.0**（工作空间重构，待用户验收）。当前交付基线是 **F1 单机单块搬运 demo**。
+当前版本：**v0.1.0**（工作空间重构，已验收 2026-11-02）。当前交付基线是 **F1 单机单块搬运 demo**。
 
 ## 平台
 
@@ -74,7 +74,7 @@ exp6/
 - **先读**：`docs/project/STATUS.md`
 - 项目：`docs/project/`
 - 当前版本：`docs/versions/v0.1.0/plan.md`
-- 实施记录：`docs/implementation/v0.1.0.md`
+- 实施记录：`docs/implementation/`（当前无；v0.1.0 已归档到 `docs/archive/v0.1.0/`）
 - 历史：`docs/archive/`
 - 文档索引：`docs/README.md`
 

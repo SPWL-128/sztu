@@ -11,4 +11,5 @@
   - 把最终验证结果补全；
   - 将文件移到 `docs/archive/vX.Y.Z/implementation.md`；
   - 新版本再创建新的 `vX.Y.Z.md`。
+- 当前 `docs/implementation/` 为空；v0.1.0 记录已归档到 `docs/archive/v0.1.0/implementation.md`，v0.1.1 执行时创建 `v0.1.1.md`。
 - 如果实施过程中发现需求矛盾，先记录在文件顶部，并停下来和用户核对；不要自行改需求。

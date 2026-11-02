@@ -33,7 +33,7 @@
 | 文档 | 内容 |
 |---|---|
 | `implementation/README.md` | 当前版本执行记录规则 |
-| `implementation/v0.1.0.md` | 本版本任务、命令、结果、偏差 |
+| `archive/v0.1.0/implementation.md` | v0.1.0 执行记录（已归档） |
 
 ## 归档（仅历史参考，非权威）
 

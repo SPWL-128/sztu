@@ -4,7 +4,7 @@
 
 ## 0. 当前版本与平台
 
-- 当前版本：`v0.1.0`（工作空间重构，待用户验收）。
+- 当前版本：`v0.1.0`（工作空间重构，已验收 2026-11-02）；v0.1.1 开发中（Docker 容器化）。
 - 平台：Unitree A1 + ViperX-300 + D435i + MID-360；Gazebo Classic + ROS 2 Humble；物理 0.001 s / 1000 Hz。
 - 步态：**RL plane 正式基线**（`State_RL`），后续继续使用；`trot` 只作为回退。
 - 当前 demo：F1 单机单块搬运；0.30 m/s、4 cm 方块、0.22 m 浅筐。
@@ -154,6 +154,6 @@ python3 tools/check_bin.py --cube cube_red_f1_a1 --bin bin_red_f1
 
 ## 11. 当前下一步
 
-1. 完成 v0.1.0 重构并推 `dev`，通知用户按 `验收步骤.md` 测试。
-2. 用户验收后合并 `main`，打 `v0.1.0` tag。
-3. 后续版本由用户给出需求；先在 `docs/versions/vX.Y.Z/discussion.md` 讨论，再写 `plan.md`。
+1. v0.1.1：Docker 容器化部署、云端发布规则；不改变 demo 功能。
+2. v0.1.1 完成并自检通过后合并 `main`，打 `v0.1.1` tag，按用户授权推送 `exp6-main`。
+3. 此后除非用户明确要求，不再推送云端；后续版本由用户给出需求，先在 `docs/versions/vX.Y.Z/discussion.md` 讨论，再写 `plan.md`。
