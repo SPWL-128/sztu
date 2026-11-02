@@ -1,0 +1,56 @@
+{
+  "result": "FAIL",
+  "run_id": "docker-v011",
+  "date": "2026-11-02T05:52:27+00:00",
+  "platform": "Docker container; ROS 2 Humble + Gazebo Classic 11",
+  "git_commit": "baf58bb",
+  "branch": "UNKNOWN",
+  "tag": "v0.1.1",
+  "image": "exp6:humble-v0.1.1",
+  "mission_success": false,
+  "inside_bin": false,
+  "elapsed_s": 157.11,
+  "metrics": {
+    "mission_success": false,
+    "inside_bin": false,
+    "camera_valid": true,
+    "camera_max": 4.288751125335693,
+    "camera_nonzero_ratio": 1.0,
+    "camera_finite_ratio": 1.0,
+    "elapsed_s": 157.11,
+    "cube_local_xy_m": [
+      -0.010376861167660706,
+      -0.34002204551360216
+    ],
+    "cube_world": [
+      3.1669020645610795,
+      -4.552233934573235,
+      0.08049837944613888
+    ],
+    "bin_world": [
+      3.4,
+      -4.8,
+      0.0605
+    ],
+    "speed_mps": 0.0,
+    "mission_error_code": "PLACE_OUTSIDE_BIN",
+    "mission_detail": "truth inside_bin=false: {'cube_world': [3.1669020645610795, -4.552233934573235, 0.08049837944613888], 'bin_world': [3.4, -4.8, 0.0605], 'cube_local_xy_m': [-0.010376861167660706, -0.34002204551360216], 'inside_xy': False, 'inside_z': True, 'speed_mps': 0.0, 'at_rest': True, 'inside_bin': False}"
+  },
+  "thresholds": {
+    "mission_success": true,
+    "inside_bin": true,
+    "camera_valid": true,
+    "camera_max_gt_0": true,
+    "mission_timeout_s": 360
+  },
+  "evidence_files": [
+    "mission.json",
+    "check_bin.json",
+    "camera_frame.json",
+    "README.md",
+    "params/"
+  ],
+  "notes": [
+    "container docker compose demo"
+  ]
+}

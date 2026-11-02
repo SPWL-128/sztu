@@ -37,3 +37,6 @@ evidence/**/logs/
 
 # ---------- 第三方依赖 ----------
 .deps/
+
+# ---------- Docker 本地覆盖 ----------
+docker-compose.override.yml

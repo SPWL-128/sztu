@@ -31,6 +31,13 @@ if [ -f "$EXP6_WS/install/setup.bash" ]; then
   source "$EXP6_WS/install/setup.bash"
 fi
 
+# junior_ctrl has an RPATH to .deps/libtorch; keeping that directory in
+# LD_LIBRARY_PATH makes OpenCV/Ultralytics load conflicting runtime libraries.
+if [ -n "${LD_LIBRARY_PATH:-}" ]; then
+  LD_LIBRARY_PATH="$(printf '%s' "$LD_LIBRARY_PATH" | tr ':' '\n' | grep -v '/\.deps/libtorch-' | paste -sd: -)"
+  export LD_LIBRARY_PATH
+fi
+
 # exp6 独占的通信与仿真隔离参数。
 export ROS_DOMAIN_ID="${EXP6_ROS_DOMAIN_ID:-92}"
 export ROS_LOCALHOST_ONLY=1

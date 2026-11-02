@@ -10,13 +10,15 @@
 4. 用户确认计划后，在 `docs/implementation/vX.Y.Z.md` 记录执行过程。
 5. 版本完成后更新 `VERSION`、`CHANGELOG.md`、项目文档和证据，合并到 `dev` 交给用户验收。
 6. 用户验收后合并到 `main` 并打 annotated tag `vX.Y.Z`；实施方案移到 `docs/archive/vX.Y.Z/`。
+7. 云端推送是独立动作：默认不推送；只有用户明确要求时，才把本地 `main` 推到 `origin/exp6-main`，并同步版本 tag。禁止推送 `dev`/feature 分支。
 
 ## 命名
 
 - 版本号遵循 SemVer：`vMAJOR.MINOR.PATCH`。
-- 当前基线：`v0.1.0`。
+- 当前基线：`v0.1.1`。
 - 新功能/新能力由用户指定版本号；修复可走 patch 版本。
 - 不再使用 `M0`、`M1` 等里程碑编号作为当前版本号。
+- 云端分支固定为 `exp6-main`，不要为每个版本新建云端分支。
 
 ## 规则
 

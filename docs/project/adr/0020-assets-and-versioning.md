@@ -39,7 +39,7 @@
 - `feat/*`、`fix/*`、`docs/*`、`refactor/*`：AI 自管的小分支。
 - 流程：从 `dev` 开小分支 → 逻辑提交 → 版本完成后合并到 `dev` → 通知用户测试 → 用户验收后合并到 `main` → 打 annotated tag `vX.Y.Z`。
 - 验收不通过留在 `dev` 修，不打 tag。
-- 当前无 remote；文中的“推”指本地分支合并。若未来添加 remote，只按用户要求 push。
+- 当前 remote 为 `origin = https://github.com/SPWL-128/sztu.git`；云端只推 `main` 到 `exp6-main`，默认不推送。详见 ADR-0021。
 
 ### 4. 版本生命周期
 

@@ -4,7 +4,9 @@
 
 ## 0. 当前版本与平台
 
-- 当前版本：`v0.1.0`（工作空间重构，已验收 2026-11-02）；v0.1.1 开发中（Docker 容器化）。
+- 当前版本：`v0.1.1`（Docker 容器化与云端发布流程，开发中）。
+- 上一版本：`v0.1.0`（工作空间重构，已验收 2026-11-02）。
+- 云端：`origin = https://github.com/SPWL-128/sztu.git`；只把本地 `main` 推到 `exp6-main`，默认不推送。
 - 平台：Unitree A1 + ViperX-300 + D435i + MID-360；Gazebo Classic + ROS 2 Humble；物理 0.001 s / 1000 Hz。
 - 步态：**RL plane 正式基线**（`State_RL`），后续继续使用；`trot` 只作为回退。
 - 当前 demo：F1 单机单块搬运；0.30 m/s、4 cm 方块、0.22 m 浅筐。
@@ -24,7 +26,7 @@
 6. `docs/project/OBSERVABILITY.md`
 7. `docs/project/RUNBOOK.md`
 8. `docs/project/ISSUES.md`
-9. `docs/project/ASSETS.md`、`ROS2_WS.md`、`TOOLS.md`
+9. `docs/project/ASSETS.md`、`ROS2_WS.md`、`TOOLS.md`、`DOCKER.md`、`RELEASE.md`
 10. 当前版本 `docs/versions/vX.Y.Z/plan.md`
 11. 当前实施记录 `docs/implementation/vX.Y.Z.md`
 
@@ -55,11 +57,22 @@
 3. 版本完成后合并到 `dev`，通知用户测试。
 4. 用户验收后合并到 `main`，打 annotated tag `vX.Y.Z`。
 5. 验收不通过就留在 `dev` 修，不打 tag。
+6. 云端推送是独立动作：默认不推送；只有用户明确要求时，才把本地 `main` 推到 `origin/exp6-main`，并同步版本 tag。
+
+### 云端仓库
+
+- `origin`：`https://github.com/SPWL-128/sztu.git`（公开“课设集”仓库，默认分支 `master`）。
+- 本项目云端分支固定为 `exp6-main`；它只承载本地 `main` 的内容，不承载 `dev` 或 feature 分支。
+- 推送范围：`git push origin main:exp6-main` + 对应 annotated tag；不推 `dev`、不推其他分支。
+- 默认策略：**除非用户明确说明“推云端/推送”，否则不执行任何 `git push`**。v0.1.1 是用户明确授权的“完成即推送”例外。
+- 推送前必须检查：工作区干净、`main` 是待发布提交、tag 已打、历史对象无 GitHub 限制风险、认证可用。
+- 禁止 force push、禁止改写已推送历史；推送后发现验收问题，按新 patch 版本修复。
+- 云端默认分支 `master` 保持不动；短 README 在 `exp6-main` 分支页显示。
 
 ### 禁止
 
 - 不提交 `logs/`、`ros2_ws/build|install|log`、`__pycache__`、`.deps`、数据集 images/labels、大体积 raw 证据。
-- 不 force push；当前无 remote，文中的“推”指本地分支合并。
+- 不 force push；不推 `dev`/feature 分支；不擅自推云端。
 - 不直接改 `main` 开发；不提前打未验收的 tag。
 
 ## 4. 版本与文档
@@ -82,6 +95,7 @@
 5. 完成后更新 `VERSION`、`CHANGELOG.md`、`docs/project/STATUS.md`、`ISSUES.md`、`VERIFICATION.md`、`ASSETS.md`。
 6. 证据进 `evidence/vX.Y.Z/`；清理上一版本过期状态；实施方案移到 `docs/archive/vX.Y.Z/`。
 7. 合并 `dev`，用户验收后合并 `main` + tag。
+8. 只有用户明确要求时，才把 `main` 推到 `origin/exp6-main` 并同步版本 tag。
 
 ### 清理规则
 
@@ -118,12 +132,17 @@
 source scripts/env.sh
 cd ros2_ws && colcon build --symlink-install && source install/setup.bash
 
-# demo
+# Docker（推荐）
+docker compose build
+docker compose run --rm exp6 check
+docker compose run --rm exp6 demo
+
+# 宿主机 demo
 ros2 launch exp6_bringup exp6_demo.launch.py \
   gui:=false nav:=true with_mission:=true \
-  backend:=color_obb robot:=robot1 run_id:=demo-v010
+  backend:=color_obb robot:=robot1 run_id:=demo-v011
 python3 tools/mission_driver.py --robot robot1 --color red \
-  --timeout 240 --out logs/demo-v010/mission.json
+  --timeout 240 --out logs/demo-v011/mission.json
 python3 tools/check_bin.py --cube cube_red_f1_a1 --bin bin_red_f1
 ```
 
@@ -135,7 +154,7 @@ python3 tools/check_bin.py --cube cube_red_f1_a1 --bin bin_red_f1
 - 证据结构：`evidence/v<version>/<case>/<timestamp>/`。
 - `summary.json` 至少包含 `result`、`metrics`、`thresholds`、`git_commit`。
 - 失败运行也保留；只提交关键证据，raw 日志放 `logs/`。
-- 当前 v0.1.0 验收门见 `docs/project/VERIFICATION.md`。
+- 当前 v0.1.1 验收门见 `docs/project/VERIFICATION.md`。
 
 ## 9. 可观测性
 
@@ -150,10 +169,11 @@ python3 tools/check_bin.py --cube cube_red_f1_a1 --bin bin_red_f1
 - 不恢复旧 CHAMP/旧 PoC/旧 WBC/旧平台。
 - 不把旧里程碑门限当作当前验收门。
 - 不提交构建产物、日志、数据集图片/标签。
+- 不推 `dev`/feature 分支；不 force push；不擅自推云端。
 - 不在未确认需求/矛盾时自行开工。
 
 ## 11. 当前下一步
 
 1. v0.1.1：Docker 容器化部署、云端发布规则；不改变 demo 功能。
 2. v0.1.1 完成并自检通过后合并 `main`，打 `v0.1.1` tag，按用户授权推送 `exp6-main`。
-3. 此后除非用户明确要求，不再推送云端；后续版本由用户给出需求，先在 `docs/versions/vX.Y.Z/discussion.md` 讨论，再写 `plan.md`。
+3. 推送完成后，除非用户明确要求，不再推送云端；后续版本由用户给出需求，先在 `docs/versions/vX.Y.Z/discussion.md` 讨论，再写 `plan.md`。

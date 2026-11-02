@@ -1,10 +1,25 @@
 # 运行手册
 
+## 0. Docker（推荐）
+
+容器化是 v0.1.1 起的推荐入口，不依赖宿主机 ROS/Gazebo：
+
+```bash
+docker compose build
+docker compose run --rm exp6 check
+docker compose run --rm exp6 demo
+```
+
+- 默认 CPU/xvfb 无头；GPU/X11 见 `docs/project/DOCKER.md`。
+- 日志：`logs/<run_id>/launch.log`；证据：`evidence/v0.1.1/docker-demo/<timestamp>/`。
+- 所有命令都在容器内执行；不要从宿主机直接连容器 ROS 图。
+
 ## 1. 环境与构建
 
 ```bash
-source /home/spwl/week3/exp6/scripts/env.sh
-cd /home/spwl/week3/exp6/ros2_ws
+cd /path/to/exp6
+source scripts/env.sh
+cd ros2_ws
 colcon build --symlink-install
 source install/setup.bash
 ```
@@ -19,7 +34,7 @@ source install/setup.bash
 ## 2. 停止与清场
 
 ```bash
-cd /home/spwl/week3/exp6
+cd /path/to/exp6
 source scripts/env.sh
 bash scripts/stop_all.sh
 rm -f /dev/shm/fastrtps_* /dev/shm/sem.fastrtps_*
@@ -32,23 +47,23 @@ rm -f /dev/shm/fastrtps_* /dev/shm/sem.fastrtps_*
 终端 A：
 
 ```bash
-cd /home/spwl/week3/exp6
+cd /path/to/exp6
 source scripts/env.sh
 bash scripts/stop_all.sh
 rm -f /dev/shm/fastrtps_* /dev/shm/sem.fastrtps_*
 ros2 launch exp6_bringup exp6_demo.launch.py \
   gui:=false nav:=true with_mission:=true \
-  backend:=color_obb robot:=robot1 run_id:=demo-v010
+  backend:=color_obb robot:=robot1 run_id:=demo-v011
 ```
 
 看到 `DEMO_READY` 后终端 B：
 
 ```bash
-cd /home/spwl/week3/exp6
+cd /path/to/exp6
 source scripts/env.sh
 python3 tools/mission_driver.py \
   --robot robot1 --color red --timeout 240 \
-  --out logs/demo-v010/mission.json
+  --out logs/demo-v011/mission.json
 python3 tools/check_bin.py --cube cube_red_f1_a1 --bin bin_red_f1
 ```
 
@@ -102,5 +117,7 @@ python3 tools/train_yolo_obb.py \
 - `docs/project/STATUS.md`
 - `docs/project/VERIFICATION.md`
 - `docs/project/ASSETS.md`
+- `docs/project/DOCKER.md`
+- `docs/project/RELEASE.md`
 - `docs/project/ISSUES.md`
 - `验收步骤.md`
