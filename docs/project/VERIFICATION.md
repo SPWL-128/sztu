@@ -10,47 +10,66 @@
 - 失败运行也保留，不得删除或篡改；
 - 旧里程碑的门限已归档，不再作为当前验收门。
 
-## 2. 当前 v0.1.0 验收门
+## 2. 当前 v0.1.1 验收门
 
-### 2.1 构建
+### 2.1 无功能改动与构建
 
 ```bash
 source scripts/env.sh
 cd ros2_ws
-colcon build --symlink-install
-```
-
-通过：17 个包构建成功，无错误。
-
-### 2.2 demo 闭环
-
-```bash
-# 终端 A 启动
-ros2 launch exp6_bringup exp6_demo.launch.py \
-  gui:=false nav:=true with_mission:=true \
-  backend:=color_obb robot:=robot1 run_id:=demo-v010
-
-# 终端 B（看到 DEMO_READY 后）
-python3 tools/mission_driver.py --robot robot1 --color red \
-  --timeout 240 --out logs/demo-v010/mission.json
-python3 tools/check_bin.py --cube cube_red_f1_a1 --bin bin_red_f1
+colcon build --symlink-install --parallel-workers 1
+cd ..
+bash scripts/check_isolation.sh
+bash scripts/check_no_cheats.sh
+git diff --name-only v0.1.0..HEAD
 ```
 
 通过：
 
-- `mission success=true`；
-- `inside_bin=true`；
-- 耗时约 150–180 s；
-- `grasp.align` ≤ 0.02 m；
-- 无 missing map/model/weights 错误；
-- 只有一个 Gazebo 实例，无旧进程残留。
+- 17 个包构建成功，无错误；
+- `git diff` 不包含 `ros2_ws/src/`、`config/`、`assets/`；
+- 两个静态检查 PASS。
 
-### 2.3 资产/文档检查
+### 2.2 容器预检
 
-- 活动代码/配置不引用根级 `maps/models/worlds/weights/datasets`；全部使用 `assets/...`；
-- 活动文档不再把旧里程碑作为当前约束；
-- 不再引用已删除的 `exp6_m3.launch.py`、`exp6_m2_2.launch.py`、`scripts/acceptance/*` 等入口；
-- `scripts/check_isolation.sh`、`scripts/check_no_cheats.sh` 通过。
+```bash
+GIT_COMMIT=$(git rev-parse --short=7 HEAD) docker compose build
+docker compose run --rm exp6 check
+```
+
+通过：
+
+- 镜像构建成功；
+- `check` 输出 `PASS`；
+- ROS 17 个包、Gazebo 11、Open3D 0.14、LibTorch 2.3.0、F1 地图/世界/权重/RL 策略齐全。
+
+### 2.3 容器完整 demo
+
+```bash
+docker compose run --rm exp6 demo
+```
+
+通过：
+
+- `DEMO_READY` 出现；
+- `camera_frame.json`：`valid=true`、`max>0`；
+- `mission.json`：`success=true`；
+- `check_bin.json`：`inside_bin=true`；
+- 无 missing map/model/weights；只有一个 Gazebo 实例；
+- `summary.json`：`result=PASS`；
+- 记录容器内 `elapsed_s` 和 RTF。CPU/xvfb 软渲染慢于宿主 152 s 不视为功能失败；mission timeout 360 s。若 CPU 模式超时，用 GPU/X11 覆盖补验并在证据中说明限制。
+
+### 2.4 云端发布
+
+- `main` 推送到 `origin/exp6-main`，`git diff main origin/exp6-main` 为空；
+- `v0.1.0`、`v0.1.1` annotated tag 已推送；
+- 云端没有 `dev`/feature 分支；
+- `https://github.com/SPWL-128/sztu/tree/exp6-main` 可访问，根 `README.md` 正确显示；
+- 推送后默认不再推送。
+
+### 2.5 v0.1.0 历史验收门
+
+v0.1.0 的宿主 demo 门（`demo-v010`，152.4 s，`inside_bin=true`）已验收，证据保留在 `evidence/v0.1.0/`；不再作为 v0.1.1 的重复门。
 
 ## 3. 证据结构
 
@@ -58,11 +77,12 @@ python3 tools/check_bin.py --cube cube_red_f1_a1 --bin bin_red_f1
 evidence/
 └── v<version>/
     └── <case>/
-        └── <YYYYmmdd-HHMM>/
+        └── <YYYYmmdd-HHMMSS>/
             ├── summary.json       # 必须：result/metrics/thresholds/git_commit
             ├── mission.json       # 任务结果
+            ├── check_bin.json     # 真值入筐
+            ├── camera_frame.json  # 深度帧非空（容器）
             ├── README.md          # 运行说明、参数快照、结论
-            ├── truth_vs_loc.csv   # 真值/定位对照（如适用）
             └── params/            # 关键配置快照
 ```
 
@@ -95,4 +115,4 @@ bash scripts/check_isolation.sh
 - `docs/project/RUNBOOK.md`
 - `docs/project/OBSERVABILITY.md`
 - `docs/project/ASSETS.md`
-- `docs/versions/v0.1.0/plan.md`
+- `docs/versions/v0.1.1/plan.md`

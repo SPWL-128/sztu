@@ -1,0 +1,13 @@
+{
+  "topic": "/robot1/camera/depth/image_raw",
+  "valid": true,
+  "encoding": "32FC1",
+  "width": 640,
+  "height": 480,
+  "step": 2560,
+  "bytes": 1228800,
+  "max": 4.288751125335693,
+  "mean": 2.3641602993011475,
+  "nonzero_ratio": 1.0,
+  "finite_ratio": 1.0
+}

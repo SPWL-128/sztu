@@ -26,9 +26,11 @@
 
 ## 2. 构建
 
+宿主机：
+
 ```bash
 source /opt/ros/humble/setup.bash
-cd /home/spwl/week3/exp6/ros2_ws
+cd /path/to/exp6/ros2_ws
 colcon build --symlink-install
 source install/setup.bash
 ```
@@ -36,17 +38,27 @@ source install/setup.bash
 或直接：
 
 ```bash
-source /home/spwl/week3/exp6/scripts/env.sh
-cd /home/spwl/week3/exp6/ros2_ws
+source scripts/env.sh
+cd ros2_ws
 colcon build --symlink-install
 ```
+
+容器：
+
+```bash
+docker compose build
+docker compose run --rm exp6 check
+```
+
+镜像内使用普通 `colcon build`（不加 `--symlink-install`），串行构建并限制 `MAKEFLAGS=-j2`，避免 OOM。
 
 ## 3. 当前平台
 
 - 旧 `go2_piper_*`、CHAMP、旧 WBC 包已删除，不再并行维护；
 - `a1_vx300_description` 生成 `a1_vx300` 的 Gazebo/ros2_control 模型；
 - 步态用 `unitree_guide` 的 RL plane（`State_RL`）；`trot` 可回退；
-- 世界/任务资产在 `assets/`，运行逻辑在 `exp6_bringup`。
+- 世界/任务资产在 `assets/`，运行逻辑在 `exp6_bringup`；
+- Docker 镜像内路径 `/workspace/exp6`，17 个包全部构建；LibTorch 由 `scripts/install_libtorch_cpu.sh` 固定。
 
 ## 4. 相关
 
@@ -54,3 +66,4 @@ colcon build --symlink-install
 - `docs/project/RUNBOOK.md`
 - `docs/project/ARCHITECTURE.md`
 - `docs/project/ASSETS.md`
+- `docs/project/DOCKER.md`

@@ -80,4 +80,6 @@ python3 tools/train_yolo_obb.py \
 - 不直接引用仓库外其他实验的资产路径；
 - 修改地图/模型/权重后，更新元数据并在版本 `plan.md` 记录；
 - 大文件已由 `.gitattributes` 标记；
+- Docker 镜像包含 `assets/` 全部内容；当前 demo 只需要 F1 地图、建筑/桌/方块/红筐模型和 YOLO 权重；
+- v0.1.1 不修改任何资产，只增加容器部署；
 - 删除派生资产前确认可重建，并在 `docs/archive/history/evidence-index.md` 记录。

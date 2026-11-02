@@ -1,0 +1,21 @@
+# Linux X11 + NVIDIA GPU override.
+# Usage:
+#   xhost +local:docker
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml run --rm exp6 demo-gpu
+# Requires nvidia-container-toolkit and a working X display.
+services:
+  exp6:
+    environment:
+      EXP6_XVFB: "0"
+      LIBGL_ALWAYS_SOFTWARE: "0"
+      GALLIUM_DRIVER: ""
+      DISPLAY: "${DISPLAY:-}"
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
