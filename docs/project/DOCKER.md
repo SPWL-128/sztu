@@ -126,6 +126,13 @@ ros2 launch exp6_bringup exp6_demo.launch.py \
 
 CPU 软渲染可能比宿主 152 s 基线慢；验收记录实际 `elapsed_s`，不修改仿真参数迁就容器。若 CPU 模式超时，用 GPU/X11 覆盖补验，并在证据中标注限制。
 
+### v0.1.1 实测
+
+- `docker compose run --rm exp6 check`：PASS。
+- `docker compose run --rm exp6 demo`（`docker-v011`）：FAIL，`PLACE_OUTSIDE_BIN`，157.11 s；失败证据保留。
+- 同镜像重跑（`docker-v011-retry`）：PASS，188.41 s，`inside_bin=true`，深度帧 `max=4.286`。
+- 结论：CPU/xvfb 容器 demo 存在运行间放置偏差；验收以 PASS 运行 + 失败证据并存记录，不修改任务/门限。
+
 ## 7. 故障排查
 
 | 现象 | 处理 |

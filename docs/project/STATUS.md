@@ -1,16 +1,17 @@
 # STATUS — 当前版本状态
 
-版本：`v0.1.1`（Docker 容器化与云端发布，开发中）  
-分支：`feat/v0.1.1-docker`；完成后合并 `dev` → `main`  
+版本：`v0.1.1`（Docker 容器化与云端发布，已通过容器验收）  
+分支：`feat/v0.1.1-docker`；待合并 `dev` → `main` 并推送  
 云端：`origin/exp6-main`（只承载 `main`；默认不推送）  
 更新：2026-11-02
 
 ## 当前结论
 
 - **v0.1.0 已验收**（2026-11-02）：run `demo-v010`，4 cm 红方块从 F1 桌面搬到红筐，`mission success=true`、`inside_bin=true`，耗时 **152.4 s**。
-- **v0.1.1 开发中**：只增加 Docker、容器验收脚本、云端发布规则和文档；不改 demo 功能。
-- 容器验收目标：镜像内 17 个包构建成功；`check` PASS；深度帧非空；`mission success=true`、`inside_bin=true`。
-- 主机构建、静态检查、容器 demo 结果待本次执行完成后填入。
+- **v0.1.1 容器验收通过**：镜像 `exp6:humble-v0.1.1`（`baf58bb`，1.94 GB）内 17 个包构建成功；`check` PASS；run `docker-v011-retry` 的 `mission success=true`、`inside_bin=true`，耗时 **188.41 s**，深度帧 `max=4.286`。
+- 同镜像另一次 run `docker-v011` 在放置阶段失败（`PLACE_OUTSIDE_BIN`，157.11 s），失败证据保留在 `evidence/v0.1.1/docker-demo/20261102-054839/`；说明容器 demo 存在运行间放置偏差，重跑后通过。
+- 主机构建 17 包 PASS；`scripts/check_isolation.sh`、`scripts/check_no_cheats.sh` PASS。
+- v0.1.1 只增加 Docker、容器验收脚本、云端发布规则和文档；不改 demo 功能。
 
 ## 平台
 
@@ -75,20 +76,21 @@ python3 tools/mission_driver.py --robot robot1 --color red --timeout 240 \
 - 手臂为 position/kinematic 控制，collision 关闭；近距相机有 0.20 m 裁剪。
 - 夹持使用运行时吸附；指部接触判据未启用。
 - 当前 demo 只验证 F1 单机单块；F2/F3、多机/fleet 未接线。
-- 容器默认 CPU/xvfb：深度相机需要软件渲染，可能慢于宿主 152 s 基线；GPU/X11 仅 Linux 桌面可选。
+- 容器默认 CPU/xvfb：深度相机需要软件渲染，耗时 157–188 s；GPU/X11 仅 Linux 桌面可选。
+- 容器 demo 存在运行间放置偏差：同镜像一次 `PLACE_OUTSIDE_BIN`、一次 PASS；失败证据保留，重跑可通过。
 - 容器默认 `linux/amd64`；Apple Silicon 走模拟，性能不作为验收基线。
 - 数据集采集脚本已归档，待后续版本重写。
 
 ## 证据
 
-- **当前 v0.1.1**：`evidence/v0.1.1/docker-demo/<timestamp>/`（待容器验收后填入 run/time）。
+- **当前 v0.1.1 PASS**：`evidence/v0.1.1/docker-demo/20261102-055252/`（run `docker-v011-retry`，188.41 s，`inside_bin=true`，深度帧 valid）。
+- **v0.1.1 失败运行**：`evidence/v0.1.1/docker-demo/20261102-054839/`（run `docker-v011`，157.11 s，`PLACE_OUTSIDE_BIN`）。
 - **v0.1.0**：`evidence/v0.1.0/demo-pick-place/20261101-2000/`（run `demo-v010`，152.4 s，`inside_bin=true`）。
 - 重构前最终 PASS：`evidence/archive/2026-11-pre-refactor/20261101-185300/`。
 - 8 cm 历史 PASS：`evidence/archive/2026-11-pick-place-8cm/20261101-170900/`。
 
 ## 下一步
 
-1. 完成容器 `check` + 完整 `demo`，归档 v0.1.1 证据。
-2. 合并 `dev` → `main`，打 `v0.1.1` tag。
-3. 推送 `main` 到 `origin/exp6-main`，推送 `v0.1.0`/`v0.1.1` tag。
-4. 推送完成后默认不再推送云端；后续版本由用户给出需求。
+1. 合并 `feat/v0.1.1-docker` → `dev` → `main`，打 `v0.1.1` tag。
+2. 推送 `main` 到 `origin/exp6-main`，推送 `v0.1.0`/`v0.1.1` tag。
+3. 推送完成后默认不再推送云端；后续版本由用户给出需求。

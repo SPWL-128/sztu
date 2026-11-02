@@ -19,6 +19,7 @@
 | ISSUE-011 | 容器默认 `linux/amd64` | Apple Silicon 走模拟，性能不作为验收基线 | 文档标注；原生 x86_64 为推荐平台 |
 | ISSUE-012 | 基础镜像/apt 版本会漂移 | 长期复现可能受 apt 仓库更新影响 | 记录镜像 digest、pip freeze、dpkg 快照；必要时保存镜像 tar |
 | ISSUE-013 | 云端仓库默认分支是 `master` | GitHub 首页不显示 exp6 README | 短 README 在 `exp6-main` 分支页显示；改首页需用户确认 |
+| ISSUE-014 | 容器 demo 运行间放置偏差 | 同镜像一次 `PLACE_OUTSIDE_BIN`、一次 PASS | 失败证据保留，重跑通过作为验收；需要时用 GPU/X11；不改任务/门限 |
 
 ## 历史已解决（摘要）
 

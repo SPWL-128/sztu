@@ -133,37 +133,48 @@ set -e
 echo "[demo] mission_rc=$MISSION_RC check_bin_rc=$CHECK_RC summary_rc=$SUMMARY_RC elapsed_s=$ELAPSED"
 echo "[demo] evidence: $EVIDENCE_DIR"
 
-cat >"$EVIDENCE_DIR/README.md" <<EOF
-# v0.1.1 Docker demo 证据（${RUN_ID}）
+python3 - "$EVIDENCE_DIR" <<'PY'
+import json
+import sys
+from pathlib import Path
 
-运行：\`${RUN_ID}\`  
-日期：$(date -Iseconds)  
-镜像：\`${EXP6_IMAGE:-exp6:humble-v0.1.1}\`  
-代码提交：\`${EXP6_GIT_COMMIT:-UNKNOWN}\`  
+evidence = Path(sys.argv[1])
+summary = json.loads((evidence / "summary.json").read_text(encoding="utf-8"))
+mission = json.loads((evidence / "mission.json").read_text(encoding="utf-8"))
+check = json.loads((evidence / "check_bin.json").read_text(encoding="utf-8"))
+camera = json.loads((evidence / "camera_frame.json").read_text(encoding="utf-8"))
+text = f"""# v0.1.1 Docker demo 证据（{summary.get('run_id', 'UNKNOWN')}）
+
+运行：`{summary.get('run_id', 'UNKNOWN')}`  
+日期：{summary.get('date', 'UNKNOWN')}  
+镜像：`{summary.get('image', 'UNKNOWN')}`  
+代码提交：`{summary.get('git_commit', 'UNKNOWN')}`  
 平台：Docker 容器；ROS 2 Humble + Gazebo Classic 11；CPU/xvfb 软渲染。
 
 ## 命令
 
-\`\`\`bash
-GIT_COMMIT=\$(git rev-parse --short=7 HEAD) docker compose build
+```bash
+GIT_COMMIT=$(git rev-parse --short=7 HEAD) docker compose build
 docker compose run --rm exp6 check
 docker compose run --rm exp6 demo
-\`\`\`
+```
 
 ## 结果
 
-- \`camera_frame.json\`：\`valid=true\`，深度帧非空。
-- \`mission.json\`：\`success=true\`。
-- \`check_bin.json\`：\`inside_bin=true\`。
-- \`summary.json\`：\`result=PASS\`，耗时 \`${ELAPSED} s\`。
-- 原始 launch/事件日志在 \`logs/${RUN_ID}/\`，不入库。
+- `camera_frame.json`：`valid={camera.get('valid')}`，`max={camera.get('max')}`。
+- `mission.json`：`success={mission.get('success')}`，`detail={mission.get('detail')}`。
+- `check_bin.json`：`inside_bin={check.get('inside_bin')}`，`cube_local_xy_m={check.get('cube_local_xy_m')}`。
+- `summary.json`：`result={summary.get('result')}`，耗时 `{summary.get('elapsed_s')} s`。
 
 ## 说明
 
-- CPU/xvfb 软渲染使用 llvmpipe；耗时以本证据的 \`summary.json\` 为准。
-- 参数快照在 \`params/\`。
-- 容器预检见 \`scripts/docker/check_env.sh\`。
-EOF
+- CPU/xvfb 软渲染使用 llvmpipe；耗时以本证据的 `summary.json` 为准。
+- 同镜像其他运行（含失败）保留在相邻 timestamp 目录；失败运行不作为验收通过依据。
+- 参数快照在 `params/`。
+- 容器预检见 `scripts/docker/check_env.sh`。
+"""
+(evidence / "README.md").write_text(text, encoding="utf-8")
+PY
 
 if [ "$MISSION_RC" -ne 0 ] || [ "$CHECK_RC" -ne 0 ]; then
   exit 1
