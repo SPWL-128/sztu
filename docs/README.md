@@ -1,49 +1,47 @@
 # exp6 文档索引
 
-## 先读
+文档按作用分为四类，按以下顺序阅读。
 
-- `HANDOFF.md`：**当前权威状态、失败定位、下一步**。
-
-## 项目
+## 项目（最新、长期有效）
 
 | 文档 | 内容 |
 |---|---|
-| `00-charter.md` | 目标、范围、平台、成功标准 |
-| `01-architecture.md` | 分层、数据流、命名空间 |
-| `02-interfaces.md` | 话题/服务/动作/事件契约 |
-| `03-roadmap.md` | M0–M9 路线图 |
-| `04-world-map.md` | 世界、楼层、地图、9 个导航目标 |
-| `05-status.md` | 当前进度摘要 |
-| `06-runbook.md` | 环境、构建、启动、故障 |
-| `07-issues.md` | 已知问题/风险 |
-| `08-verification.md` | 验收门与证据规则 |
-| `09-observability.md` | 事件与诊断 |
+| `project/STATUS.md` | **先读**：当前版本权威状态、平台事实、demo 证据、已知限制 |
+| `project/CHARTER.md` | 目标、范围、成功标准 |
+| `project/ARCHITECTURE.md` | 分层、数据流、命名空间、RL/trot 步态 |
+| `project/INTERFACES.md` | 话题、服务、动作、参数契约 |
+| `project/WORLD_MAP.md` | 世界、楼层、家具、地图、导航目标 |
+| `project/RUNBOOK.md` | 环境、构建、启动、停止、诊断 |
+| `project/VERIFICATION.md` | 证据规则、当前版本验收门、反作弊 |
+| `project/OBSERVABILITY.md` | 事件契约与诊断 |
+| `project/ISSUES.md` | 当前问题台账 |
+| `project/ASSETS.md` | `assets/` 资产说明与重建 |
+| `project/ROS2_WS.md` | ROS 2 包清单与构建 |
+| `project/TOOLS.md` | `scripts/`、`tools/` 工具清单 |
+| `project/adr/` | 架构决策记录 |
 
-## 平台/决策
+## 版本
 
-- `platform/README.md`：当前平台；
-- `adr/0018-platform-reset.md`：平台重置决策；
-- `adr/0001`–`0007`、`0009`、`0011`：地图、接口、任务、抓取、观测、复用等仍有效的决策。
+| 文档 | 内容 |
+|---|---|
+| `versions/README.md` | 版本生命周期与命名规则 |
+| `versions/v0.1.0/discussion.md` | 本版本讨论结论 |
+| `versions/v0.1.0/plan.md` | 本版本确认计划与验收标准 |
 
-## 资产
+## 实施方案
 
-- `assets/maps.md`；
-- `assets/models.md`；
-- `assets/worlds.md`；
-- `assets/weights.md`；
-- `assets/datasets.md`；
-- `assets/evidence.md`。
+| 文档 | 内容 |
+|---|---|
+| `implementation/README.md` | 当前版本执行记录规则 |
+| `archive/v0.1.0/implementation.md` | v0.1.0 执行记录（已归档） |
 
-## 代码
+## 归档（仅历史参考，非权威）
 
-- `tools.md`：仓库工具；
-- `ros2_ws.md`：ROS 2 工作区；
-- `packages/exp6_bringup.md`：bring-up 包。
+| 文档 | 内容 |
+|---|---|
+| `archive/README.md` | 归档范围与索引 |
+| `archive/history/2026-10-milestones.md` | 旧里程碑结果摘要 |
+| `archive/history/evidence-index.md` | 旧证据保留/删除清单 |
+| `archive/legacy/` | 旧 HANDOFF、旧 config/script |
 
-## 规则
-
-- 文档只在 `docs/`；
-- 根目录只保留 `README.md`、`AGENTS.md`、`验收步骤.md`；
-- 过期/旧平台/旧步态文档直接删除，不再归档；
-- 世界/任务文档保持；
-- 旧 Go2+Piper、CHAMP、旧 PoC 文档不再保留。
+规则：`docs/archive/` 中的内容不得作为当前约束；当前事实以 `docs/project/` 和当前版本 `plan.md` 为准。

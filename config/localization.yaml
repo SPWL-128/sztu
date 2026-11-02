@@ -7,7 +7,7 @@ body_frame: body                 # FAST-LIO 的 IMU 帧；运行时加 <ns>/ 前
 imu_frame: livox_imu_frame       # URDF 中的 MID-360 IMU 安装帧
 odom_topic: /Odometry            # 运行时加 <ns>/ 前缀
 scan_topic: /cloud_registered
-pcd_path: maps/exp6_nav_F1.pcd
+pcd_path: assets/maps/exp6_nav_F1.pcd
 
 initial_pose:
   source: spawn_pose             # spawn_pose | manual | global_search

@@ -1,0 +1,12 @@
+schema_version: 1
+file: assets/maps/exp6_prior.pcd
+source: /home/spwl/week3/exp5/reference/3D-Nav-ROS2/PCT_planner/rsc/pcd/building2_9.pcd
+points: 2000000
+fields: [x, y, z, normal_x, normal_y, normal_z]
+frame_id: map
+units: m
+viewpoint: [0, 0, 0, 1, 0, 0, 0]
+measured_walkable_z: [0.0605, 1.5651, 3.0795, 4.53]
+measured_ceiling_z: [1.424, 2.957, 4.453, 6.023]
+generated_at: "2026-10-25"
+usage: "M1 free-space/layout; M2 nav3d planning (furniture points injected in M2)"

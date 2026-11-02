@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Send one exp6 NavigateTo goal (M2 / M2.2 skill layer)."""
+"""Send one exp6 NavigateTo goal (navigation skill layer)."""
 
 from __future__ import annotations
 

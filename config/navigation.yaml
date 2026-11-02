@@ -1,4 +1,4 @@
-# 3D 导航参数（nav3d 适配层；M2 使用）
+# 3D 导航参数（nav3d 适配层）
 schema_version: 1
 
 skill:
@@ -24,8 +24,8 @@ skill:
   # Measured F1 detour far endpoints are 0.262-0.359 m across runs; the A1
   # footprint plus localization bias makes 0.30/0.35 too tight.  Freeze 0.40.
   arrival_position_tolerance_m: 0.40
-  # nav3d's trajectory poses carry identity orientation, so M2 does not enforce
-  # fine yaw; M4/M5 add the final in-place alignment.
+  # nav3d's trajectory poses carry identity orientation, so navigation does not enforce
+  # fine yaw; grasp/mission add the final in-place alignment.
   arrival_yaw_tolerance_rad: 3.15
   floor_z_tolerance_m: 0.20
   nav3d_action: nav3d/navigate_to_pose
@@ -63,17 +63,17 @@ planner:
 
 map:
   # Per-floor default from config/map_build.yaml; the launch overrides this with
-  # maps/exp6_nav_<floor>.pcd.  This value is only a fallback.
-  pcd_path: maps/exp6_nav_F1.pcd
+  # assets/maps/exp6_nav_<floor>.pcd.  This value is only a fallback.
+  pcd_path: assets/maps/exp6_nav_F1.pcd
   frame_id: map
   occupancy_grid_min_z: 0.2      # 相对本层 surface_z；launch 负责相加
   occupancy_grid_max_z: 0.9
 
 local_grid:
-  # M2.1 acceptance uses the static collision-consistent map.  The nav3d bridge
+  # Localization acceptance uses the static collision-consistent map.  The nav3d bridge
   # now keeps the local grid as an immutable snapshot, so the action worker
   # thread no longer races with the pointcloud callback; a local-grid smoke test
-  # is run separately.  Dynamic obstacle avoidance is not a M2.1 gate.
+  # is run separately.  Dynamic obstacle avoidance is not a current gate.
   enabled: false
   resolution: 0.2
   ray_clearing: true
@@ -84,11 +84,11 @@ controller:
   # The planner already uses the static collision-consistent map.  The
   # tracker's own map clamp treats the robot's current cell (e.g. next to the
   # bin) as occupied and publishes zero forever without setting goal_reached.
-  # Keep it off for M2 single-robot navigation; the planner still avoids
+  # Keep it off for single-robot navigation; the planner still avoids
   # obstacles and acceptance still checks truth clearance.
   map_command_safety: false
   # nav3d may snap the requested goal to the nearest reachable cell.  Accept
-  # the planned goal as success if it is within this M2 endpoint envelope.
+  # the planned goal as success if it is within this endpoint envelope.
   partial_goal_tolerance: 0.40
   control_dt: 0.1
   # Overridden by locomotion.yaml:unitree.max_linear_x at launch time; kept in
@@ -100,7 +100,7 @@ controller:
   command_frame: body
 
 safety:
-  # M2 uses the static injected map.  The vendored safety monitor immediately
+  # Single-robot navigation uses the static injected map.  The vendored safety monitor immediately
   # replans on this map, so disable it until the trigger is diagnosed; the
   # static map still prevents table/bin collisions.
   enabled: false

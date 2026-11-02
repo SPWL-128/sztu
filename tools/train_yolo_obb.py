@@ -7,7 +7,7 @@ provenance (dataset hash, mAP, CPU latency, git commit, weight SHA256).
 
 Usage::
 
-    python3 tools/train_yolo_obb.py --data datasets/exp6_cubes/data.yaml \
+    python3 tools/train_yolo_obb.py --data assets/datasets/exp6_cubes/data.yaml \
         --epochs 40 --imgsz 512 --batch 8 --device cpu
 """
 
@@ -72,7 +72,7 @@ def measure_latency(model_path: Path, imgsz: int, samples: int = 20) -> float:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", default="datasets/exp6_cubes/data.yaml")
+    parser.add_argument("--data", default="assets/datasets/exp6_cubes/data.yaml")
     parser.add_argument("--model", default="yolov8n-obb.pt",
                         help="pretrained checkpoint or *.yaml for from-scratch")
     parser.add_argument("--epochs", type=int, default=40)
@@ -80,8 +80,8 @@ def main() -> int:
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--workers", type=int, default=2)
-    parser.add_argument("--out", default="weights/exp6_yolo_obb.pt")
-    parser.add_argument("--report", default="weights/train_report.json")
+    parser.add_argument("--out", default="assets/weights/exp6_yolo_obb.pt")
+    parser.add_argument("--report", default="assets/weights/train_report.json")
     parser.add_argument("--name", default="")
     args = parser.parse_args()
 

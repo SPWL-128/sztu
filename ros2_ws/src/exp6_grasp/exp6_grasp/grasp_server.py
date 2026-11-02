@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M4 grasp executor: IK + streamed arm motion + runtime attach."""
+"""Grasp executor: IK + streamed arm motion + runtime attach."""
 
 from __future__ import annotations
 

@@ -69,7 +69,7 @@ class StancePlanner(Node):
 
         map_path = str(self.get_parameter("map_path").value)
         if not map_path:
-            map_path = str(root / "maps" / "exp6_nav_F1.pcd")
+            map_path = str(root / "assets" / "maps" / "exp6_nav_F1.pcd")
         floor_z = float(self.get_parameter("floor_z").value)
         self.map = MapClearance(
             Path(map_path), floor_z,

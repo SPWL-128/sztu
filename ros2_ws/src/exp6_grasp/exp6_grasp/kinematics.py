@@ -1,4 +1,4 @@
-"""ViperX-300 kinematics for the M4 top grasp.
+"""ViperX-300 kinematics for the top grasp.
 
 The chain is planar except for the waist (z) and wrist_rotate (tool roll):
 

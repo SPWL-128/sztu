@@ -14,7 +14,7 @@ setup(
     zip_safe=True,
     maintainer="exp6",
     maintainer_email="exp6@example.com",
-    description="M3 D435i cube detection and 6D pose interface",
+    description="D435i cube detection and 6D pose interface",
     license="MIT",
     tests_require=["pytest"],
     entry_points={"console_scripts": [

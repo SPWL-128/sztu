@@ -692,7 +692,7 @@ def validate_nav_targets(args: argparse.Namespace) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pcd", default=str(ROOT / "maps/exp6_prior.pcd"))
+    parser.add_argument("--pcd", default=str(ROOT / "assets/maps/exp6_prior.pcd"))
     parser.add_argument("--floor-z", nargs=3, type=float, default=[0.06, 1.42, 2.94])
     parser.add_argument("--floor-id", nargs=3, default=["F1", "F2", "F3"])
     parser.add_argument("--band", type=float, default=0.30)
@@ -704,7 +704,7 @@ def main() -> int:
     parser.add_argument("--observation-distance", type=float, default=1.20)
     parser.add_argument("--bin-standoff", type=float, default=0.40)
     parser.add_argument("--max-candidates", type=int, default=20)
-    parser.add_argument("--out-json", default=str(ROOT / "maps/free_space_report.json"))
+    parser.add_argument("--out-json", default=str(ROOT / "assets/maps/free_space_report.json"))
     parser.add_argument("--validate-layout")
     parser.add_argument(
         "--validate-nav-targets",
@@ -714,7 +714,7 @@ def main() -> int:
         "--bringup", default=str(ROOT / "config/bringup.yaml"),
         help="bringup config for spawn_height_m")
     parser.add_argument(
-        "--planning-map-dir", default=str(ROOT / "maps"),
+        "--planning-map-dir", default=str(ROOT / "assets/maps"),
         help="directory with furniture-aware per-floor planning maps")
     parser.add_argument(
         "--planning-map-template", default="exp6_nav_{floor}.pcd",

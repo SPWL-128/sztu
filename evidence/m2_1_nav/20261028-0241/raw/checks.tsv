@@ -1,8 +1,0 @@
-PASS	preflight	
-PASS	precheck:check_no_cheats	
-PASS	precheck:nav_targets	
-PASS	floor:F1:ready	
-FAIL	F1:f1_observe_table_a:result	timeout 600.0s
-FAIL	F1:f1_bin_red:accepted	goal rejected or send timeout
-FAIL	F1:f1_detour_table_a:accepted	goal rejected or send timeout
-FAIL	floor:F1:driver	exit=1

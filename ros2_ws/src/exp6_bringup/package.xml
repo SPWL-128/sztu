@@ -3,7 +3,7 @@
 <package format="3">
   <name>exp6_bringup</name>
   <version>0.1.0</version>
-  <description>exp6 M1 bringup: furniture, three namespaced A1+ViperX-300 robots, minimal controllers</description>
+  <description>exp6 bringup: furniture, namespaced A1+ViperX-300 robots, controllers</description>
   <maintainer email="exp6@example.com">exp6</maintainer>
   <license>MIT</license>
 

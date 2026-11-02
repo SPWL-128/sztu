@@ -1,4 +1,4 @@
-# M2 navigation targets: one observation, one bin stance and one detour per
+# Navigation targets: one observation, one bin stance and one detour per
 # floor.  Poses are generated from config/world_layout.yaml formulas and then
 # frozen here; tools/pick_furniture_poses.py --validate-nav-targets checks free
 # space, floor z, connectivity and the detour requirement.
@@ -6,7 +6,7 @@ schema_version: 1
 
 defaults:
   position_tolerance: 0.30
-  # nav3d does not track endpoint yaw in M2; fine alignment is M4/M5.
+  # nav3d does not track endpoint yaw; fine alignment is done by grasp/mission.
   yaw_tolerance: 3.15
 
 floors:

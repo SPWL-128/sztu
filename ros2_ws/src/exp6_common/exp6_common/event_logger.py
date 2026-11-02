@@ -1,6 +1,6 @@
 """Schema-v2 JSONL event writer with an optional async queue.
 
-M1 used the synchronous path.  M2 nodes enable ``async_write`` so control
+Early nodes used the synchronous path.  Async nodes enable ``async_write`` so control
 callbacks never block on disk I/O; critical events are still flushed before the
 caller continues, and a bounded queue records ``log.dropped`` instead of
 silently losing events.

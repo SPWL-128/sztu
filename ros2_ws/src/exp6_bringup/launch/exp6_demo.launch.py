@@ -168,7 +168,7 @@ def _setup(context, *_args, **_kwargs):
 
 def generate_launch_description() -> LaunchDescription:
     root = Path(os.environ.get("EXP6_ROOT", Path.cwd()))
-    worlds_dir = Path(os.environ.get("EXP6_WORLDS", root / "worlds"))
+    worlds_dir = Path(os.environ.get("EXP6_WORLDS", root / "assets" / "worlds"))
     return LaunchDescription([
         DeclareLaunchArgument("gui", default_value="false"),
         DeclareLaunchArgument("robot", default_value="robot1"),
@@ -187,7 +187,7 @@ def generate_launch_description() -> LaunchDescription:
             "backend", default_value="",
             description="perception backend override: yolo_obb | color_obb"),
         DeclareLaunchArgument(
-            "map_pcd", default_value=str(root / "maps" / "exp6_nav_F1.pcd")),
+            "map_pcd", default_value=str(root / "assets" / "maps" / "exp6_nav_F1.pcd")),
         DeclareLaunchArgument(
             "spawn_overrides", default_value="",
             description="robot:x,y,z,yaw spawn override"),

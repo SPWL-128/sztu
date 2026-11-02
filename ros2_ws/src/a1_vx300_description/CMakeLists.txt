@@ -6,7 +6,7 @@ find_package(ament_cmake REQUIRED)
 ament_environment_hooks(
   "${CMAKE_CURRENT_SOURCE_DIR}/env-hooks/a1_vx300_description.dsv.in")
 
-install(DIRECTORY config urdf vendor
+install(DIRECTORY config vendor
   DESTINATION share/${PROJECT_NAME})
 install(DIRECTORY scripts
   DESTINATION share/${PROJECT_NAME}

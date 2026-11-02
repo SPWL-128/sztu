@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 PATTERN='/home/spwl/week3/(exp[1-5]|exp4\.2)'
-TARGETS=(scripts config worlds models ros2_ws)
+TARGETS=(scripts config assets/worlds assets/models ros2_ws)
 EXCLUDES=(
   --exclude='vendor_manifest.yaml'
   --exclude='*.md'

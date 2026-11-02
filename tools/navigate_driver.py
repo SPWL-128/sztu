@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M2/M2.1 navigation driver: send goals, sample truth/localization, judge.
+"""Navigation driver: send goals, sample truth/localization, judge.
 
 Truth is read only for acceptance.  It is never published into the control
 chain.  The driver sends the same target `tools/nav_goal.py` sends
@@ -315,7 +315,7 @@ def main() -> int:
         raise SystemExit(f"no targets for floor {args.floor}")
     surface_z, planning_z, expected_base_z = _load_config(args)
     map_path = Path(args.map) if args.map else (
-        ROOT / "maps" / f"exp6_nav_{args.floor}.pcd")
+        ROOT / "assets/maps" / f"exp6_nav_{args.floor}.pcd")
     if not map_path.is_file():
         raise SystemExit(f"missing planning map: {map_path}")
     obstacle_xy = load_obstacle_xy(map_path, surface_z)

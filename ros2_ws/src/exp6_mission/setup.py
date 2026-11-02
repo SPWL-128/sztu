@@ -14,7 +14,7 @@ setup(
     zip_safe=True,
     maintainer="exp6",
     maintainer_email="exp6@example.com",
-    description="M5 single-robot pick-and-place mission",
+    description="single-robot pick-and-place mission",
     license="MIT",
     tests_require=["pytest"],
     entry_points={"console_scripts": [

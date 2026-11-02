@@ -14,7 +14,7 @@ setup(
     zip_safe=True,
     maintainer="exp6",
     maintainer_email="exp6@example.com",
-    description="M4 ViperX-300 grasp executor and stance planner",
+    description="ViperX-300 grasp executor and stance planner",
     license="MIT",
     tests_require=["pytest"],
     entry_points={"console_scripts": [

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""M3 perception acceptance driver.
+"""Perception acceptance driver.
 
-Runs against a live ``exp6_m3.launch.py`` scene.  It calls
+Runs against a live perception scene.  It calls
 ``/robotN/perception/detect_once`` repeatedly, compares the returned cube 6D
 poses (robot base frame) with Gazebo ground truth (**acceptance only**; ground
 truth never reaches the perception node), and writes a ``summary.json`` next to

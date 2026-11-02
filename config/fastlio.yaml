@@ -1,4 +1,4 @@
-# FAST-LIO M2 runtime parameters.
+# FAST-LIO runtime parameters.
 # Launch overrides frame_prefix and the lidar/IMU topics per robot.
 schema_version: 1
 

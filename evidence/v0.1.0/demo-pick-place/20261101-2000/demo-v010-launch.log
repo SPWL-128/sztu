@@ -1,0 +1,488 @@
+[INFO] [launch]: All log files can be found below /home/spwl/.ros/log/2026-11-01-20-00-41-192409-UT-105804
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [105806]
+[INFO] [m1_bringup-2]: process started with pid [105808]
+[INFO] [unitree_supervisor-3]: process started with pid [105810]
+[INFO] [body_to_base-4]: process started with pid [105812]
+[INFO] [nav3d_bridge_node-5]: process started with pid [105814]
+[INFO] [twist_mux-6]: process started with pid [105816]
+[INFO] [navigate_server-7]: process started with pid [105818]
+[INFO] [runtime_monitor-8]: process started with pid [105820]
+[INFO] [perception_node-9]: process started with pid [105822]
+[INFO] [grasp_server-10]: process started with pid [105824]
+[INFO] [stance_planner-11]: process started with pid [105826]
+[INFO] [mission_server-12]: process started with pid [105828]
+[twist_mux-6] [INFO] [1793534441.966171767] [robot1.twist_mux]: Topic handler 'topics.estop' subscribed to topic 'cmd_vel_estop': timeout = 0.500000s , priority = 100.
+[twist_mux-6] [INFO] [1793534441.967938160] [robot1.twist_mux]: Topic handler 'topics.fine' subscribed to topic 'cmd_vel_fine': timeout = 0.500000s , priority = 50.
+[twist_mux-6] [INFO] [1793534441.968687282] [robot1.twist_mux]: Topic handler 'topics.nav3d' subscribed to topic 'cmd_vel_nav3d': timeout = 0.500000s , priority = 10.
+[stance_planner-11] /usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+[stance_planner-11]   warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+[nav3d_bridge_node-5] [INFO] [1793534442.214932997] [robot1.nav3d_bridge_node]: map_loaded pcd_loader=builtin raw_points=201514 filtered_points=17832 occupied_voxels=17832 resolution=0.2
+[unitree_supervisor-3] [INFO] [1793534442.241135472] [robot1.unitree_supervisor]: unitree supervisor for robot1; controller_manager=/robot1/controller_manager
+[perception_node-9] [INFO] [1793534442.330557302] [robot1.perception]: perception ready: backend=color_obb output=robot1/base rate=3.0Hz
+[mission_server-12] [INFO] [1793534442.341310442] [robot1.mission_server]: mission_server ready robot=robot1 observe=f1_observe_table_a bin=f1_bin_red
+[nav3d_bridge_node-5] [INFO] [1793534442.346678882] [robot1.nav3d_bridge_node]: octomap_loaded pcd_loader=builtin raw_points=201514 filtered_points=17832 occupied_leafs=9513 resolution=0.2
+[gzserver-1] Gazebo multi-robot simulator, version 11.10.2
+[gzserver-1] Copyright (C) 2012 Open Source Robotics Foundation.
+[gzserver-1] Released under the Apache 2 License.
+[gzserver-1] http://gazebosim.org
+[gzserver-1] 
+[gzserver-1] [1;33m[Wrn] [gazebo_ros_init.cpp:178] [0m[1;33m
+[gzserver-1] #     # ####### ####### ###  #####  #######
+[gzserver-1] ##    # #     #    #     #  #     # #
+[gzserver-1] # #   # #     #    #     #  #       #
+[gzserver-1] #  #  # #     #    #     #  #       #####
+[gzserver-1] #   # # #     #    #     #  #       #
+[gzserver-1] #    ## #     #    #     #  #     # #
+[gzserver-1] #     # #######    #    ###  #####  #######
+[gzserver-1] 
+[gzserver-1] This version of Gazebo, now called Gazebo classic, reaches end-of-life
+[gzserver-1] in January 2025. Users are highly encouraged to migrate to the new Gazebo
+[gzserver-1] using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration?utm_source=gazebo_ros_pkgs&utm_medium=cli)
+[gzserver-1] 
+[gzserver-1] [0m[1;33m
+[stance_planner-11] [INFO] [1793534442.595655259] [robot1.stance_planner]: stance_planner ready map=/home/spwl/week3/exp6/assets/maps/exp6_nav_F1.pcd standoff=[0.57,0.6] nominal=0.59 footprint=0.26 clearance=0.05
+[nav3d_bridge_node-5] [INFO] [1793534442.800240078] [robot1.nav3d_bridge_node]: occupied_grid_published width=93 height=90 occupied=1008 free=5017 unknown=2345 min_z=0.2605 max_z=0.9605
+[nav3d_bridge_node-5] [INFO] [1793534442.802077636] [robot1.nav3d_bridge_node]: planning_occupied_markers_published voxels=17832 local_voxels=0
+[nav3d_bridge_node-5] [INFO] [1793534442.805315121] [robot1.nav3d_bridge_node]: octomap_binary_published bytes=11302 leafs=9513
+[nav3d_bridge_node-5] [INFO] [1793534442.814677983] [robot1.nav3d_bridge_node]: nav3d bridge ready: frame_id=map start=(0.000, 0.000, 0.000) traversability=ground planning_map=voxel_grid
+[m1_bringup-2] [INFO] [1793534443.030404068] [exp6_bringup]: paused via /pause_physics
+[gzserver-1] [1;32m[Msg] [0m[1;32mWaiting for master.[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mConnected to gazebo master @ [0m[1;32mhttp://127.0.0.1:11360[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mPublicized address: [0m[1;32m10.161.220.114[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mLoading world file [[0m[1;32m/home/spwl/week3/exp6/assets/worlds/exp6_building.world[0m[1;32m][0m[1;32m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;31m[Err] [Server.cc:403] [0m[1;31mSpecified profile [[0m[1;31mdemo[0m[1;31m] was not found.[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[INFO] [1793534443.225512717] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1793534443.226371867] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[m1_bringup-2] [INFO] [1793534443.446800275] [exp6_bringup]: spawned floor_collision_f1 (model.sdf)
+[m1_bringup-2] [INFO] [1793534443.665370826] [exp6_bringup]: spawned table_f1_a (model.sdf)
+[m1_bringup-2] [INFO] [1793534443.878008466] [exp6_bringup]: spawned cube_red_f1_a1 (model.sdf)
+[m1_bringup-2] [INFO] [1793534444.090754741] [exp6_bringup]: spawned cube_green_f1_a1 (model.sdf)
+[nav3d_bridge_node-5] [INFO] [1793534444.250663516] [robot1.nav3d_bridge_node]: occupied_grid_published width=93 height=90 occupied=1008 free=5017 unknown=2345 min_z=0.2605 max_z=0.9605
+[nav3d_bridge_node-5] [INFO] [1793534444.251802858] [robot1.nav3d_bridge_node]: planning_occupied_markers_published voxels=17832 local_voxels=0
+[nav3d_bridge_node-5] [INFO] [1793534444.254659761] [robot1.nav3d_bridge_node]: octomap_binary_published bytes=11302 leafs=9513
+[m1_bringup-2] [INFO] [1793534444.306894525] [exp6_bringup]: spawned cube_blue_f1_a1 (model.sdf)
+[m1_bringup-2] [INFO] [1793534444.525937089] [exp6_bringup]: spawned bin_red_f1 (model.sdf)
+[m1_bringup-2] wrote /home/spwl/week3/exp6/logs/demo-v010/models/a1_vx300_1.urdf and /home/spwl/week3/exp6/logs/demo-v010/models/a1_vx300_1.controllers.yaml
+[m1_bringup-2] wrote /home/spwl/week3/exp6/logs/demo-v010/models/a1_vx300_1.sdf (20 initial joint positions)
+[m1_bringup-2] [INFO] [1793534445.178716222] [exp6_bringup]: robot1: robot_state_publisher pid=106209
+[nav3d_bridge_node-5] [INFO] [1793534445.232687742] [robot1.nav3d_bridge_node]: occupied_grid_published width=93 height=90 occupied=1008 free=5017 unknown=2345 min_z=0.2605 max_z=0.9605
+[nav3d_bridge_node-5] [INFO] [1793534445.233977189] [robot1.nav3d_bridge_node]: planning_occupied_markers_published voxels=17832 local_voxels=0
+[nav3d_bridge_node-5] [INFO] [1793534445.237035704] [robot1.nav3d_bridge_node]: octomap_binary_published bytes=11302 leafs=9513
+[gzserver-1] [1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[nav3d_bridge_node-5] [INFO] [1793534446.239755614] [robot1.nav3d_bridge_node]: occupied_grid_published width=93 height=90 occupied=1008 free=5017 unknown=2345 min_z=0.2605 max_z=0.9605
+[nav3d_bridge_node-5] [INFO] [1793534446.240953067] [robot1.nav3d_bridge_node]: planning_occupied_markers_published voxels=17832 local_voxels=0
+[nav3d_bridge_node-5] [INFO] [1793534446.243809138] [robot1.nav3d_bridge_node]: octomap_binary_published bytes=11302 leafs=9513
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[INFO] [1793534446.449897817] [robot1.gazebo_ros_lidar]: MID-360 ready: 200000 raw points/s, 10.0 Hz frames, 1000 rays/batch, downsample=1, pattern=800000 directions
+[gzserver-1] [1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[m1_bringup-2] [INFO] [1793534446.463427968] [exp6_bringup]: spawned a1_vx300_1 (a1_vx300_1.sdf)
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;33m[Wrn] [Event.cc:61] [0m[1;33mWarning: Deleting a connection right after creation. [0m[1;33mMake sure to save the ConnectionPtr from a Connect call
+[gzserver-1] [0m[INFO] [1793534446.593775529] [robot1.d435_ros]: Publishing camera info to [/robot1/camera/camera_info]
+[gzserver-1] [INFO] [1793534446.594934970] [robot1.d435_ros]: Publishing depth camera info to [/robot1/camera/depth/camera_info]
+[gzserver-1] [INFO] [1793534446.595413027] [robot1.d435_ros]: Publishing pointcloud to [/robot1/camera/points]
+[gzserver-1] [INFO] [1793534446.709103083] [robot1.exp6_attach]: exp6 attach plugin ready: robot=a1_vx300_1 parent=gripper_link
+[gzserver-1] [INFO] [1793534446.722360546] [gazebo_ros2_control]: Loading gazebo_ros2_control plugin
+[gzserver-1] [INFO] [1793534446.731696285] [robot1.gazebo_ros2_control]: Starting gazebo_ros2_control plugin in namespace: /robot1
+[gzserver-1] [INFO] [1793534446.731731482] [robot1.gazebo_ros2_control]: Starting gazebo_ros2_control plugin in ros 2 node: gazebo_ros2_control
+[gzserver-1] [INFO] [1793534446.738331880] [robot1.gazebo_ros2_control]: connected to service!! robot_state_publisher
+[gzserver-1] [INFO] [1793534446.738868077] [robot1.gazebo_ros2_control]: Received urdf from param server, parsing...
+[gzserver-1] [INFO] [1793534446.738905138] [robot1.gazebo_ros2_control]: Loading parameter files /home/spwl/week3/exp6/logs/demo-v010/models/a1_vx300_1.controllers.yaml
+[gzserver-1] [INFO] [1793534446.749831616] [robot1.gazebo_ros2_control]: Loading joint: FL_hip_joint
+[gzserver-1] [INFO] [1793534446.749858928] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.749864920] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.749870190] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.749874378] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.749879557] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.749914404] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.749924132] [robot1.gazebo_ros2_control]: Loading joint: FL_thigh_joint
+[gzserver-1] [INFO] [1793534446.749930274] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.749935674] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.749940954] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.749946064] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.749951514] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.749959319] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.749964298] [robot1.gazebo_ros2_control]: Loading joint: FL_calf_joint
+[gzserver-1] [INFO] [1793534446.749968266] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.749972343] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.749976171] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.749980038] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.749984206] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.749989656] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.749994235] [robot1.gazebo_ros2_control]: Loading joint: FR_hip_joint
+[gzserver-1] [INFO] [1793534446.749998283] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.750001990] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.750005697] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.750009434] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750013181] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.750021847] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750026015] [robot1.gazebo_ros2_control]: Loading joint: FR_thigh_joint
+[gzserver-1] [INFO] [1793534446.750029772] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.750033399] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.750037427] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.750040984] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750044691] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.750049590] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750053808] [robot1.gazebo_ros2_control]: Loading joint: FR_calf_joint
+[gzserver-1] [INFO] [1793534446.750073505] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.750077764] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.750081561] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.750085859] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750089686] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.750094415] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750098693] [robot1.gazebo_ros2_control]: Loading joint: RL_hip_joint
+[gzserver-1] [INFO] [1793534446.750102491] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.750106167] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.750109854] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.750113582] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750117309] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.750126005] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750130684] [robot1.gazebo_ros2_control]: Loading joint: RL_thigh_joint
+[gzserver-1] [INFO] [1793534446.750134611] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.750138228] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.750142126] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.750146574] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750151163] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.750157134] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750162615] [robot1.gazebo_ros2_control]: Loading joint: RL_calf_joint
+[gzserver-1] [INFO] [1793534446.750167123] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.750171151] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.750175509] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.750179697] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750183925] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.750188915] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750201408] [robot1.gazebo_ros2_control]: Loading joint: RR_hip_joint
+[gzserver-1] [INFO] [1793534446.750207941] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.750211858] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.750216036] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.750219723] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750223901] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.750234150] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750238869] [robot1.gazebo_ros2_control]: Loading joint: RR_thigh_joint
+[gzserver-1] [INFO] [1793534446.750242727] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.750248417] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.750253848] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.750259318] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750264979] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.750273385] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750279877] [robot1.gazebo_ros2_control]: Loading joint: RR_calf_joint
+[gzserver-1] [INFO] [1793534446.750284726] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.750288854] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.750292712] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.750299985] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750304133] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.750308942] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1793534446.750314262] [robot1.gazebo_ros2_control]: Loading joint: waist
+[gzserver-1] [INFO] [1793534446.750318821] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.750322668] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.750326947] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.750330974] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.750335703] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.750782832] [robot1.gazebo_ros2_control]: Loading joint: shoulder
+[gzserver-1] [INFO] [1793534446.750797580] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.750812127] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.750816456] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.750820423] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.750824371] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.750900766] [robot1.gazebo_ros2_control]: Loading joint: elbow
+[gzserver-1] [INFO] [1793534446.750909051] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.750912999] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.750916946] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.750920623] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.750924360] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.751207979] [robot1.gazebo_ros2_control]: Loading joint: wrist_angle
+[gzserver-1] [INFO] [1793534446.751221615] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.751225913] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.751229960] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.751233748] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.751237485] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.751314050] [robot1.gazebo_ros2_control]: Loading joint: wrist_rotate
+[gzserver-1] [INFO] [1793534446.751320482] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.751324560] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.751328417] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.751332104] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.751335741] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.751428367] [robot1.gazebo_ros2_control]: Loading joint: gripper
+[gzserver-1] [INFO] [1793534446.751440821] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.751446632] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.751452653] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.751459947] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.751465337] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.751565908] [robot1.gazebo_ros2_control]: Loading joint: left_finger
+[gzserver-1] [INFO] [1793534446.751575687] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.751579835] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.751584293] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.751588421] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.751592258] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.751668653] [robot1.gazebo_ros2_control]: Loading joint: right_finger
+[gzserver-1] [INFO] [1793534446.751675085] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1793534446.751679043] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.751682870] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1793534446.751686577] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1793534446.751690374] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1793534446.751952402] [resource_manager]: Initialize hardware 'A1ViperXSystem' 
+[gzserver-1] [INFO] [1793534446.752100302] [resource_manager]: Successful initialization of hardware 'A1ViperXSystem'
+[gzserver-1] [INFO] [1793534446.752199100] [resource_manager]: 'configure' hardware 'A1ViperXSystem' 
+[gzserver-1] [INFO] [1793534446.752209950] [resource_manager]: Successful 'configure' of hardware 'A1ViperXSystem'
+[gzserver-1] [INFO] [1793534446.752223957] [resource_manager]: 'activate' hardware 'A1ViperXSystem' 
+[gzserver-1] [INFO] [1793534446.752230149] [resource_manager]: Successful 'activate' of hardware 'A1ViperXSystem'
+[gzserver-1] [INFO] [1793534446.752291054] [robot1.gazebo_ros2_control]: Loading controller_manager
+[gzserver-1] [INFO] [1793534446.791469225] [robot1.gazebo_ros2_control]: Loaded gazebo_ros2_control.
+[gzserver-1] [INFO] [1793534446.972795746] [robot1.controller_manager]: Loading controller 'joint_state_broadcaster'
+[gzserver-1] [INFO] [1793534446.989997916] [robot1.controller_manager]: Loading controller 'FL_hip_controller'
+[gzserver-1] [INFO] [1793534447.010642198] [robot1.controller_manager]: Loading controller 'FL_thigh_controller'
+[gzserver-1] [INFO] [1793534447.023078282] [robot1.controller_manager]: Loading controller 'FL_calf_controller'
+[gzserver-1] [INFO] [1793534447.036101600] [robot1.controller_manager]: Loading controller 'FR_hip_controller'
+[gzserver-1] [INFO] [1793534447.048929087] [robot1.controller_manager]: Loading controller 'FR_thigh_controller'
+[gzserver-1] [INFO] [1793534447.061375981] [robot1.controller_manager]: Loading controller 'FR_calf_controller'
+[gzserver-1] [INFO] [1793534447.073932764] [robot1.controller_manager]: Loading controller 'RL_hip_controller'
+[gzserver-1] [INFO] [1793534447.086000599] [robot1.controller_manager]: Loading controller 'RL_thigh_controller'
+[gzserver-1] [INFO] [1793534447.099838724] [robot1.controller_manager]: Loading controller 'RL_calf_controller'
+[gzserver-1] [INFO] [1793534447.111910255] [robot1.controller_manager]: Loading controller 'RR_hip_controller'
+[gzserver-1] [INFO] [1793534447.124136521] [robot1.controller_manager]: Loading controller 'RR_thigh_controller'
+[gzserver-1] [INFO] [1793534447.137169677] [robot1.controller_manager]: Loading controller 'RR_calf_controller'
+[gzserver-1] [INFO] [1793534447.150730336] [robot1.controller_manager]: Loading controller 'arm_position_controller'
+[gzserver-1] [INFO] [1793534447.169404239] [robot1.controller_manager]: Loading controller 'gripper_position_controller'
+[gzserver-1] [INFO] [1793534447.185032411] [robot1.controller_manager]: Configuring controller 'joint_state_broadcaster'
+[gzserver-1] [INFO] [1793534447.185230757] [robot1.joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[gzserver-1] [INFO] [1793534447.190651155] [robot1.controller_manager]: Configuring controller 'FL_hip_controller'
+[gzserver-1] [INFO] [1793534447.204712985] [robot1.controller_manager]: Configuring controller 'FL_thigh_controller'
+[gzserver-1] [INFO] [1793534447.211532237] [robot1.controller_manager]: Configuring controller 'FL_calf_controller'
+[gzserver-1] [INFO] [1793534447.219110471] [robot1.controller_manager]: Configuring controller 'FR_hip_controller'
+[gzserver-1] [INFO] [1793534447.225175613] [robot1.controller_manager]: Configuring controller 'FR_thigh_controller'
+[gzserver-1] [INFO] [1793534447.231172946] [robot1.controller_manager]: Configuring controller 'FR_calf_controller'
+[gzserver-1] [INFO] [1793534447.237328929] [robot1.controller_manager]: Configuring controller 'RL_hip_controller'
+[gzserver-1] [INFO] [1793534447.243506986] [robot1.controller_manager]: Configuring controller 'RL_thigh_controller'
+[gzserver-1] [INFO] [1793534447.249687927] [robot1.controller_manager]: Configuring controller 'RL_calf_controller'
+[gzserver-1] [INFO] [1793534447.255472606] [robot1.controller_manager]: Configuring controller 'RR_hip_controller'
+[gzserver-1] [INFO] [1793534447.260989667] [robot1.controller_manager]: Configuring controller 'RR_thigh_controller'
+[gzserver-1] [INFO] [1793534447.266367455] [robot1.controller_manager]: Configuring controller 'RR_calf_controller'
+[gzserver-1] [INFO] [1793534447.272289294] [robot1.controller_manager]: Configuring controller 'arm_position_controller'
+[gzserver-1] [INFO] [1793534447.273429989] [robot1.arm_position_controller]: configure successful
+[gzserver-1] [INFO] [1793534447.273800893] [robot1.controller_manager]: Configuring controller 'gripper_position_controller'
+[gzserver-1] [INFO] [1793534447.274576445] [robot1.gripper_position_controller]: configure successful
+[m1_bringup-2] [INFO] [1793534447.275780651] [exp6_bringup]: robot1: controllers configured
+[nav3d_bridge_node-5] [INFO] [1793534447.285353249] [robot1.nav3d_bridge_node]: occupied_grid_published width=93 height=90 occupied=1008 free=5017 unknown=2345 min_z=0.2605 max_z=0.9605
+[nav3d_bridge_node-5] [INFO] [1793534447.287236063] [robot1.nav3d_bridge_node]: planning_occupied_markers_published voxels=17832 local_voxels=0
+[nav3d_bridge_node-5] [INFO] [1793534447.290734042] [robot1.nav3d_bridge_node]: octomap_binary_published bytes=11302 leafs=9513
+[m1_bringup-2] [INFO] [1793534447.800023854] [exp6_bringup]: robot1: hold published to legs/arm/gripper
+[m1_bringup-2] [INFO] [1793534447.802428808] [exp6_bringup]: unpaused via /unpause_physics
+[gzserver-1] [INFO] [1793534447.806900345] [robot1.arm_position_controller]: activate successful
+[gzserver-1] [INFO] [1793534447.806957644] [robot1.gripper_position_controller]: activate successful
+[m1_bringup-2] [INFO] [1793534447.809006423] [exp6_bringup]: robot1: controllers active ['joint_state_broadcaster', 'FL_hip_controller', 'FL_thigh_controller', 'FL_calf_controller', 'FR_hip_controller', 'FR_thigh_controller', 'FR_calf_controller', 'RL_hip_controller', 'RL_thigh_controller', 'RL_calf_controller', 'RR_hip_controller', 'RR_thigh_controller', 'RR_calf_controller', 'arm_position_controller', 'gripper_position_controller']
+[nav3d_bridge_node-5] [INFO] [1793534448.329566760] [robot1.nav3d_bridge_node]: occupied_grid_published width=93 height=90 occupied=1008 free=5017 unknown=2345 min_z=0.2605 max_z=0.9605
+[nav3d_bridge_node-5] [INFO] [1793534448.331272417] [robot1.nav3d_bridge_node]: planning_occupied_markers_published voxels=17832 local_voxels=0
+[nav3d_bridge_node-5] [INFO] [1793534448.334799982] [robot1.nav3d_bridge_node]: octomap_binary_published bytes=11302 leafs=9513
+[unitree_supervisor-3] [INFO] [1793534448.458432505] [robot1.unitree_supervisor]: all leg/arm controllers active
+[body_to_base-4] [INFO] [1793534448.473470787] [robot1.body_to_base]: published static TF robot1/body -> robot1/base (xyz=0.1010,-0.0233,-0.1129)
+[unitree_supervisor-3] [INFO] [1793534449.606683505] [robot1.unitree_supervisor]: junior_ctrl started pid=106289; log=/home/spwl/week3/exp6/logs/demo-v010/robot1/unitree_guide.log
+[m1_bringup-2] [INFO] [1793534449.836679920] [exp6_bringup]: robot1: hold published to legs/arm/gripper
+[unitree_supervisor-3] [INFO] [1793534451.086520705] [robot1.unitree_supervisor]: locomotion ready: ok
+[m1_bringup-2] [INFO] [1793534452.852783979] [exp6_bringup]: BRINGUP_READY run_id=demo-v010 entities=7 controllers=15
+[INFO] [m1_bringup-2]: process has finished cleanly [pid 105808]
+[runtime_monitor-8] [INFO] [1793534455.044518054] [robot1.runtime_monitor]: waiting for demo readiness: localization,localization_motion,tf,initial_pose,stable
+[runtime_monitor-8] [INFO] [1793534462.298634882] [robot1.runtime_monitor]: waiting for demo readiness: localization,localization_motion,tf,initial_pose,stable
+[grasp_server-10] [INFO] [1793534462.325408272] [robot1.grasp_server]: grasp_server ready robot=robot1 config=/home/spwl/week3/exp6/config/mission.yaml
+[INFO] [fastlio_mapping-13]: process started with pid [106345]
+[INFO] [global_localization_node-14]: process started with pid [106347]
+[INFO] [initial_pose_bootstrap-15]: process started with pid [106350]
+[fastlio_mapping-13] [INFO] [1793534467.071948140] [robot1.fastlio_mapping]: p_pre->lidar_type 4
+[fastlio_mapping-13] [INFO] [1793534467.072323182] [robot1.fastlio_mapping]: Gravity-aligned initialization: enabled
+[fastlio_mapping-13] Multi thread started 
+[fastlio_mapping-13] ~~~~/home/spwl/week3/exp6/ros2_ws/src/FAST_LIO_ROS2/ doesn't exist
+[fastlio_mapping-13] [INFO] [1793534467.096519169] [robot1.fastlio_mapping]: Node init finished.
+[fastlio_mapping-13] IMU Initial Done
+[global_localization_node-14] [INFO] [1793534467.488722375] [robot1.open3d_global_localization]: Open3D localization ready: map=201514 points, odom=/robot1/Odometry, scan=/robot1/cloud_registered
+[fastlio_mapping-13] [INFO] [1793534467.599600195] [robot1.fastlio_mapping]: Initialize the map kdtree
+[global_localization_node-14] [WARN] [1793534467.988782345] [robot1.open3d_global_localization]: localization status: INITIALIZING (odom_age=0.13s)
+[global_localization_node-14] [INFO] [1793534469.530962965] [robot1.open3d_global_localization]: ICP initialization: fitness=0.765 rmse=0.044 source=37236 target=184324 cost=560.0 ms accepted
+[runtime_monitor-8] [INFO] [1793534469.903402191] [robot1.runtime_monitor]: waiting for demo readiness: localization,localization_motion,initial_pose,stable
+[global_localization_node-14] [INFO] [1793534470.529072059] [robot1.open3d_global_localization]: ICP initialization: fitness=0.829 rmse=0.041 source=37228 target=184324 cost=466.5 ms accepted
+[global_localization_node-14] [INFO] [1793534470.988781164] [robot1.open3d_global_localization]: localization status: OK
+[global_localization_node-14] [INFO] [1793534471.063080495] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.005 yaw=0.001)
+[runtime_monitor-8] [INFO] [1793534477.317884966] [robot1.runtime_monitor]: waiting for demo readiness: initial_pose,stable
+[global_localization_node-14] [INFO] [1793534478.410186256] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.005 yaw=0.000)
+[global_localization_node-14] [INFO] [1793534483.613751396] [robot1.open3d_global_localization]: Received a new initial pose; restarting ICP initialization
+[initial_pose_bootstrap-15] [INFO] [1793534483.676645783] [robot1.initial_pose_bootstrap]: injected initial pose: spawn=(0.000,-5.500,0.399) yaw=-151.61 deg std=0.00 deg
+[global_localization_node-14] [WARN] [1793534483.988876837] [robot1.open3d_global_localization]: localization status: INITIALIZING (odom_age=0.03s)
+[global_localization_node-14] [INFO] [1793534484.285634576] [robot1.open3d_global_localization]: ICP initialization: fitness=0.774 rmse=0.040 source=37250 target=184324 cost=464.5 ms accepted
+[runtime_monitor-8] [INFO] [1793534484.720273252] [robot1.runtime_monitor]: waiting for demo readiness: localization,localization_motion,stable
+[global_localization_node-14] [INFO] [1793534485.322017228] [robot1.open3d_global_localization]: ICP initialization: fitness=0.774 rmse=0.040 source=37860 target=184324 cost=431.4 ms accepted
+[global_localization_node-14] [INFO] [1793534485.488890301] [robot1.open3d_global_localization]: localization status: OK
+[global_localization_node-14] [INFO] [1793534485.913345859] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.006 yaw=0.000)
+[runtime_monitor-8] [INFO] [1793534492.135684508] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[runtime_monitor-8] [INFO] [1793534492.813609402] [robot1.runtime_monitor]: DEMO_READY robot=/robot1 confidence=0.774
+[global_localization_node-14] [INFO] [1793534493.391225497] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.002 yaw=0.000)
+[global_localization_node-14] [INFO] [1793534500.864549633] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.003 yaw=0.001)
+[mission_server-12] [INFO] [1793534500.893361804] [robot1.mission_server]: mission.state NAV_OBSERVE 
+[nav3d_bridge_node-5] [INFO] [1793534500.896765281] [robot1.nav3d_bridge_node]: start_updated x=-0.0343424 y=-5.46427 z=0.8105
+[nav3d_bridge_node-5] [INFO] [1793534503.537407565] [robot1.nav3d_bridge_node]: navigate_tracking_active poses=78 attempts=1 planned_goal=-0.9,-6.5,0.7 requested_goal=-1,-6.6,0.8105 partial=true
+[nav3d_bridge_node-5] [INFO] [1793534503.537895821] [robot1.nav3d_bridge_node]: start_updated x=-0.0365176 y=-5.46691 z=0.7
+[global_localization_node-14] [INFO] [1793534505.494321347] [robot1.open3d_global_localization]: ICP tracking: fitness=0.770 rmse=0.042 source=39504 target=184324 cost=308.3 ms accepted
+[runtime_monitor-8] [WARN] [1793534505.694226344] [robot1.runtime_monitor]: DEMO_NOT_READY localization/wbc/tf lost
+[runtime_monitor-8] [INFO] [1793534505.694764585] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[global_localization_node-14] [INFO] [1793534506.744278071] [robot1.open3d_global_localization]: ICP tracking: fitness=0.763 rmse=0.044 source=39476 target=184324 cost=463.9 ms accepted
+[global_localization_node-14] [INFO] [1793534507.760351323] [robot1.open3d_global_localization]: ICP tracking: fitness=0.775 rmse=0.045 source=38234 target=184324 cost=467.7 ms accepted
+[global_localization_node-14] [INFO] [1793534508.827234758] [robot1.open3d_global_localization]: ICP tracking: fitness=0.751 rmse=0.045 source=37313 target=184324 cost=446.0 ms accepted
+[global_localization_node-14] [INFO] [1793534509.860586166] [robot1.open3d_global_localization]: ICP tracking: fitness=0.738 rmse=0.045 source=36609 target=184324 cost=462.3 ms accepted
+[global_localization_node-14] [INFO] [1793534510.936723263] [robot1.open3d_global_localization]: ICP tracking: fitness=0.772 rmse=0.045 source=35896 target=184324 cost=449.1 ms accepted
+[global_localization_node-14] [INFO] [1793534511.950043329] [robot1.open3d_global_localization]: ICP tracking: fitness=0.787 rmse=0.045 source=35131 target=184324 cost=434.6 ms accepted
+[nav3d_bridge_node-5] [WARN] [1793534512.089622118] [robot1.nav3d_bridge_node]: tracking_goal_reached: published zero cmd_vel
+[nav3d_bridge_node-5] [WARN] [1793534512.089797491] [robot1.nav3d_bridge_node]: navigate_partial_goal_reached planned_goal=-0.9,-6.5,0.7 requested_goal=-1,-6.6,0.8105
+[global_localization_node-14] [INFO] [1793534513.010339353] [robot1.open3d_global_localization]: ICP tracking: fitness=0.724 rmse=0.044 source=33995 target=184324 cost=421.3 ms accepted
+[runtime_monitor-8] [INFO] [1793534513.316769641] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[global_localization_node-14] [INFO] [1793534514.111138873] [robot1.open3d_global_localization]: ICP tracking: fitness=0.723 rmse=0.044 source=33466 target=184324 cost=441.8 ms accepted
+[global_localization_node-14] [INFO] [1793534515.118093957] [robot1.open3d_global_localization]: ICP tracking: fitness=0.739 rmse=0.044 source=33072 target=184324 cost=445.7 ms accepted
+[global_localization_node-14] [INFO] [1793534516.137662805] [robot1.open3d_global_localization]: ICP tracking: fitness=0.754 rmse=0.044 source=33034 target=184324 cost=447.9 ms accepted
+[global_localization_node-14] [INFO] [1793534517.193912257] [robot1.open3d_global_localization]: ICP tracking: fitness=0.791 rmse=0.044 source=32581 target=184324 cost=431.2 ms accepted
+[global_localization_node-14] [INFO] [1793534517.792984182] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.011 yaw=0.028)
+[global_localization_node-14] [INFO] [1793534519.181252813] [robot1.open3d_global_localization]: ICP tracking: fitness=0.867 rmse=0.045 source=32313 target=184324 cost=347.2 ms accepted
+[runtime_monitor-8] [INFO] [1793534520.835646989] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[global_localization_node-14] [INFO] [1793534521.386059462] [robot1.open3d_global_localization]: ICP tracking: fitness=0.749 rmse=0.045 source=32420 target=184324 cost=404.6 ms accepted
+[global_localization_node-14] [INFO] [1793534522.419535848] [robot1.open3d_global_localization]: ICP tracking: fitness=0.750 rmse=0.044 source=31920 target=184324 cost=419.4 ms accepted
+[global_localization_node-14] [INFO] [1793534523.514916419] [robot1.open3d_global_localization]: ICP tracking: fitness=0.860 rmse=0.045 source=31938 target=184324 cost=433.5 ms accepted
+[global_localization_node-14] [INFO] [1793534524.397475311] [robot1.open3d_global_localization]: ICP tracking: fitness=0.836 rmse=0.043 source=32175 target=184324 cost=296.7 ms accepted
+[global_localization_node-14] [INFO] [1793534525.152795918] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.004 yaw=0.021)
+[runtime_monitor-8] [INFO] [1793534527.656224183] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[mission_server-12] [INFO] [1793534528.391319712] [robot1.mission_server]: mission.state OBSERVE 
+[runtime_monitor-8] [INFO] [1793534529.703875083] [robot1.runtime_monitor]: DEMO_READY robot=/robot1 confidence=0.836
+[perception_node-9] [INFO] [1793534530.555318319] [robot1.perception]: M3_READY blocks=3 colors=blue,green,red frame=robot1/base
+[mission_server-12] [INFO] [1793534531.050337002] [robot1.mission_server]: mission.state SELECT cube_red_f1_a1
+[stance_planner-11] [INFO] [1793534531.055935481] [robot1.stance_planner]: stance for cube_red_f1_a1: preferred=True fallback=False normal=-3.142 xy=(-1.610,-6.800) yaw=-3.142 standoff=0.590 clearance=0.109
+[mission_server-12] [INFO] [1793534531.070720574] [robot1.mission_server]: mission.state NAV_STANCE 
+[nav3d_bridge_node-5] [INFO] [1793534531.084085613] [robot1.nav3d_bridge_node]: start_updated x=-0.97082 y=-6.62452 z=0.8105
+[nav3d_bridge_node-5] [INFO] [1793534532.270221064] [robot1.nav3d_bridge_node]: navigate_tracking_active poses=41 attempts=1 planned_goal=-1.3,-6.7,0.5 requested_goal=-1.26,-6.79999,0.411043 partial=false
+[nav3d_bridge_node-5] [INFO] [1793534532.270909750] [robot1.nav3d_bridge_node]: start_updated x=-0.974295 y=-6.62999 z=0.5
+[global_localization_node-14] [INFO] [1793534532.471686842] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.002 yaw=0.002)
+[runtime_monitor-8] [WARN] [1793534533.307904167] [robot1.runtime_monitor]: DEMO_NOT_READY localization/wbc/tf lost
+[global_localization_node-14] [INFO] [1793534534.068685355] [robot1.open3d_global_localization]: ICP tracking: fitness=0.766 rmse=0.046 source=32259 target=184324 cost=536.6 ms accepted
+[nav3d_bridge_node-5] [WARN] [1793534534.078287648] [robot1.nav3d_bridge_node]: tracking_goal_reached: published zero cmd_vel
+[nav3d_bridge_node-5] [INFO] [1793534534.078379322] [robot1.nav3d_bridge_node]: navigate_goal_reached
+[global_localization_node-14] [INFO] [1793534535.015640794] [robot1.open3d_global_localization]: ICP tracking: fitness=0.727 rmse=0.045 source=31970 target=184324 cost=463.7 ms accepted
+[runtime_monitor-8] [INFO] [1793534535.511601439] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[global_localization_node-14] [INFO] [1793534536.079492410] [robot1.open3d_global_localization]: ICP tracking: fitness=0.729 rmse=0.045 source=30762 target=184324 cost=503.6 ms accepted
+[global_localization_node-14] [INFO] [1793534537.121594841] [robot1.open3d_global_localization]: ICP tracking: fitness=0.840 rmse=0.046 source=30181 target=184324 cost=488.6 ms accepted
+[global_localization_node-14] [INFO] [1793534539.132596980] [robot1.open3d_global_localization]: ICP tracking: fitness=0.755 rmse=0.044 source=30284 target=184324 cost=417.1 ms accepted
+[global_localization_node-14] [INFO] [1793534540.160699132] [robot1.open3d_global_localization]: ICP tracking: fitness=0.866 rmse=0.045 source=29797 target=184324 cost=412.8 ms accepted
+[global_localization_node-14] [INFO] [1793534540.763610373] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.019 yaw=0.013)
+[global_localization_node-14] [INFO] [1793534542.133333440] [robot1.open3d_global_localization]: ICP tracking: fitness=0.856 rmse=0.045 source=30216 target=184324 cost=341.2 ms accepted
+[global_localization_node-14] [INFO] [1793534543.243889317] [robot1.open3d_global_localization]: ICP tracking: fitness=0.859 rmse=0.045 source=29218 target=184324 cost=435.3 ms accepted
+[runtime_monitor-8] [INFO] [1793534543.511912975] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[global_localization_node-14] [INFO] [1793534544.127998735] [robot1.open3d_global_localization]: ICP tracking: fitness=0.828 rmse=0.043 source=28435 target=184324 cost=305.8 ms accepted
+[global_localization_node-14] [INFO] [1793534545.219729319] [robot1.open3d_global_localization]: ICP tracking: fitness=0.813 rmse=0.042 source=27658 target=184324 cost=386.8 ms accepted
+[global_localization_node-14] [INFO] [1793534548.021313201] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.006 yaw=0.023)
+[mission_server-12] [INFO] [1793534550.270233606] [robot1.mission_server]: mission.state REVALIDATE 
+[runtime_monitor-8] [INFO] [1793534550.978382112] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[runtime_monitor-8] [INFO] [1793534552.369724182] [robot1.runtime_monitor]: DEMO_READY robot=/robot1 confidence=0.813
+[mission_server-12] [INFO] [1793534553.016090032] [robot1.mission_server]: revalidated cube_red_f1_a1 at (0.5051480678530585, 0.04645776263745555, 0.4645251171104587) yaw -0.015
+[mission_server-12] [INFO] [1793534553.018360688] [robot1.mission_server]: mission.state GRASP 
+[grasp_server-10] [INFO] [1793534553.034497661] [robot1.grasp_server]: grasp cube_red_f1_a1 center=(0.5051480678530585, 0.04645776263745555, 0.4645251171104587) front=(0.48523914168271887, 0.044551284537931495, 0.4645251171104587) yaw=-0.015 q_pre=[0.095, -0.562, 0.579, -0.017, 0.11]
+[global_localization_node-14] [INFO] [1793534555.240810003] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.002 yaw=0.001)
+[global_localization_node-14] [INFO] [1793534562.702187276] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.005 yaw=0.000)
+[gzserver-1] [INFO] [1793534564.240758134] [robot1.exp6_attach]: attached cube_red_f1_a1::body (distance 0.124 m)
+[grasp_server-10] [INFO] [1793534564.244713103] [robot1.grasp_server]: attached cube_red_f1_a1
+[mission_server-12] [INFO] [1793534568.328177578] [robot1.mission_server]: mission.state RETREAT 
+[runtime_monitor-8] [WARN] [1793534569.860805202] [robot1.runtime_monitor]: DEMO_NOT_READY localization/wbc/tf lost
+[runtime_monitor-8] [INFO] [1793534569.861138284] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[global_localization_node-14] [INFO] [1793534570.443799035] [robot1.open3d_global_localization]: ICP tracking: fitness=0.819 rmse=0.043 source=27570 target=184324 cost=290.3 ms accepted
+[global_localization_node-14] [INFO] [1793534571.633636451] [robot1.open3d_global_localization]: ICP tracking: fitness=0.757 rmse=0.044 source=27986 target=184324 cost=391.7 ms accepted
+[global_localization_node-14] [INFO] [1793534572.737755183] [robot1.open3d_global_localization]: ICP tracking: fitness=0.822 rmse=0.042 source=28753 target=184324 cost=401.6 ms accepted
+[global_localization_node-14] [INFO] [1793534573.825184955] [robot1.open3d_global_localization]: ICP tracking: fitness=0.830 rmse=0.043 source=29016 target=184324 cost=395.6 ms accepted
+[mission_server-12] [INFO] [1793534573.951630383] [robot1.mission_server]: mission.state NAV_BIN 
+[nav3d_bridge_node-5] [INFO] [1793534573.954506516] [robot1.nav3d_bridge_node]: start_updated x=-1.20676 y=-6.79882 z=0.8105
+[global_localization_node-14] [INFO] [1793534574.458096267] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.029 yaw=0.007)
+[runtime_monitor-8] [INFO] [1793534577.407978262] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[runtime_monitor-8] [INFO] [1793534580.882997891] [robot1.runtime_monitor]: DEMO_READY robot=/robot1 confidence=0.830
+[nav3d_bridge_node-5] [INFO] [1793534581.047191048] [robot1.nav3d_bridge_node]: navigate_tracking_active poses=269 attempts=1 planned_goal=2.9,-4.3,0.7 requested_goal=2.947,-4.347,0.8105 partial=false
+[nav3d_bridge_node-5] [INFO] [1793534581.047892899] [robot1.nav3d_bridge_node]: start_updated x=-1.24376 y=-6.79664 z=0.7
+[global_localization_node-14] [INFO] [1793534582.419826339] [robot1.open3d_global_localization]: ICP tracking: fitness=0.753 rmse=0.044 source=29410 target=184324 cost=414.1 ms accepted
+[runtime_monitor-8] [WARN] [1793534582.981117801] [robot1.runtime_monitor]: DEMO_NOT_READY localization/wbc/tf lost
+[global_localization_node-14] [INFO] [1793534583.473685705] [robot1.open3d_global_localization]: ICP tracking: fitness=0.737 rmse=0.045 source=30698 target=184324 cost=440.6 ms accepted
+[global_localization_node-14] [INFO] [1793534584.476555321] [robot1.open3d_global_localization]: ICP tracking: fitness=0.740 rmse=0.045 source=30522 target=184324 cost=433.4 ms accepted
+[runtime_monitor-8] [INFO] [1793534585.193308701] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[global_localization_node-14] [INFO] [1793534585.607468822] [robot1.open3d_global_localization]: ICP tracking: fitness=0.727 rmse=0.045 source=29793 target=184324 cost=465.0 ms accepted
+[global_localization_node-14] [INFO] [1793534586.628418129] [robot1.open3d_global_localization]: ICP tracking: fitness=0.720 rmse=0.045 source=29165 target=184324 cost=453.8 ms accepted
+[global_localization_node-14] [INFO] [1793534587.657372681] [robot1.open3d_global_localization]: ICP tracking: fitness=0.706 rmse=0.045 source=28610 target=184324 cost=464.1 ms accepted
+[global_localization_node-14] [INFO] [1793534588.687162792] [robot1.open3d_global_localization]: ICP tracking: fitness=0.722 rmse=0.045 source=28669 target=184324 cost=423.6 ms accepted
+[global_localization_node-14] [INFO] [1793534589.789223872] [robot1.open3d_global_localization]: ICP tracking: fitness=0.727 rmse=0.045 source=28414 target=184324 cost=425.8 ms accepted
+[global_localization_node-14] [INFO] [1793534590.810774906] [robot1.open3d_global_localization]: ICP tracking: fitness=0.731 rmse=0.044 source=28190 target=184324 cost=420.7 ms accepted
+[global_localization_node-14] [INFO] [1793534591.896644519] [robot1.open3d_global_localization]: ICP tracking: fitness=0.721 rmse=0.045 source=28143 target=184324 cost=419.1 ms accepted
+[global_localization_node-14] [INFO] [1793534592.932256143] [robot1.open3d_global_localization]: ICP tracking: fitness=0.729 rmse=0.044 source=27924 target=184324 cost=426.3 ms accepted
+[runtime_monitor-8] [INFO] [1793534593.022688834] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[global_localization_node-14] [INFO] [1793534593.908729364] [robot1.open3d_global_localization]: ICP tracking: fitness=0.732 rmse=0.044 source=27553 target=184324 cost=312.7 ms accepted
+[global_localization_node-14] [INFO] [1793534595.009385258] [robot1.open3d_global_localization]: ICP tracking: fitness=0.733 rmse=0.044 source=27794 target=184324 cost=314.4 ms accepted
+[global_localization_node-14] [INFO] [1793534596.130085987] [robot1.open3d_global_localization]: ICP tracking: fitness=0.735 rmse=0.044 source=27760 target=184324 cost=430.2 ms accepted
+[global_localization_node-14] [INFO] [1793534597.168967495] [robot1.open3d_global_localization]: ICP tracking: fitness=0.716 rmse=0.045 source=27919 target=184324 cost=415.6 ms accepted
+[global_localization_node-14] [INFO] [1793534598.191844839] [robot1.open3d_global_localization]: ICP tracking: fitness=0.731 rmse=0.044 source=28264 target=184324 cost=407.4 ms accepted
+[global_localization_node-14] [INFO] [1793534599.246418310] [robot1.open3d_global_localization]: ICP tracking: fitness=0.732 rmse=0.044 source=28104 target=184324 cost=435.8 ms accepted
+[global_localization_node-14] [INFO] [1793534600.284352231] [robot1.open3d_global_localization]: ICP tracking: fitness=0.733 rmse=0.044 source=28460 target=184324 cost=465.5 ms accepted
+[runtime_monitor-8] [INFO] [1793534600.756628932] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[global_localization_node-14] [INFO] [1793534601.302423985] [robot1.open3d_global_localization]: ICP tracking: fitness=0.738 rmse=0.044 source=30072 target=184324 cost=468.8 ms accepted
+[global_localization_node-14] [INFO] [1793534602.348452777] [robot1.open3d_global_localization]: ICP tracking: fitness=0.793 rmse=0.045 source=31949 target=184324 cost=479.9 ms accepted
+[global_localization_node-14] [INFO] [1793534603.368916369] [robot1.open3d_global_localization]: ICP tracking: fitness=0.861 rmse=0.045 source=32844 target=184324 cost=465.3 ms accepted
+[global_localization_node-14] [INFO] [1793534604.403726607] [robot1.open3d_global_localization]: ICP tracking: fitness=0.791 rmse=0.045 source=34210 target=184324 cost=461.7 ms accepted
+[global_localization_node-14] [INFO] [1793534605.420087035] [robot1.open3d_global_localization]: ICP tracking: fitness=0.786 rmse=0.044 source=35224 target=184324 cost=450.0 ms accepted
+[global_localization_node-14] [INFO] [1793534606.437403152] [robot1.open3d_global_localization]: ICP tracking: fitness=0.776 rmse=0.045 source=36234 target=184324 cost=462.3 ms accepted
+[global_localization_node-14] [INFO] [1793534607.469120989] [robot1.open3d_global_localization]: ICP tracking: fitness=0.762 rmse=0.045 source=36530 target=184324 cost=468.4 ms accepted
+[runtime_monitor-8] [INFO] [1793534607.963410950] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[global_localization_node-14] [INFO] [1793534608.543247506] [robot1.open3d_global_localization]: ICP tracking: fitness=0.847 rmse=0.045 source=37051 target=184324 cost=513.9 ms accepted
+[global_localization_node-14] [INFO] [1793534609.448586691] [robot1.open3d_global_localization]: ICP tracking: fitness=0.790 rmse=0.045 source=37953 target=184324 cost=412.7 ms accepted
+[global_localization_node-14] [INFO] [1793534610.531076627] [robot1.open3d_global_localization]: ICP tracking: fitness=0.756 rmse=0.044 source=38579 target=184324 cost=478.2 ms accepted
+[global_localization_node-14] [INFO] [1793534611.594262014] [robot1.open3d_global_localization]: ICP tracking: fitness=0.753 rmse=0.044 source=38990 target=184324 cost=530.6 ms accepted
+[global_localization_node-14] [INFO] [1793534612.649094553] [robot1.open3d_global_localization]: ICP tracking: fitness=0.813 rmse=0.045 source=39262 target=184324 cost=524.1 ms accepted
+[global_localization_node-14] [INFO] [1793534613.642109224] [robot1.open3d_global_localization]: ICP tracking: fitness=0.761 rmse=0.044 source=39972 target=184324 cost=498.9 ms accepted
+[global_localization_node-14] [INFO] [1793534614.737410421] [robot1.open3d_global_localization]: ICP tracking: fitness=0.758 rmse=0.044 source=40005 target=184324 cost=504.2 ms accepted
+[global_localization_node-14] [INFO] [1793534615.786091720] [robot1.open3d_global_localization]: ICP tracking: fitness=0.779 rmse=0.045 source=40082 target=184324 cost=504.4 ms accepted
+[runtime_monitor-8] [INFO] [1793534616.038602262] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[global_localization_node-14] [INFO] [1793534616.816796700] [robot1.open3d_global_localization]: ICP tracking: fitness=0.795 rmse=0.045 source=40468 target=184324 cost=518.6 ms accepted
+[global_localization_node-14] [INFO] [1793534617.824691108] [robot1.open3d_global_localization]: ICP tracking: fitness=0.861 rmse=0.046 source=40168 target=184324 cost=507.2 ms accepted
+[global_localization_node-14] [INFO] [1793534618.742919524] [robot1.open3d_global_localization]: ICP tracking: fitness=0.783 rmse=0.045 source=41091 target=184324 cost=419.8 ms accepted
+[global_localization_node-14] [INFO] [1793534619.846408414] [robot1.open3d_global_localization]: ICP tracking: fitness=0.766 rmse=0.044 source=40711 target=184324 cost=507.1 ms accepted
+[global_localization_node-14] [INFO] [1793534620.864160432] [robot1.open3d_global_localization]: ICP tracking: fitness=0.751 rmse=0.044 source=40643 target=184324 cost=520.2 ms accepted
+[global_localization_node-14] [INFO] [1793534621.907391243] [robot1.open3d_global_localization]: ICP tracking: fitness=0.871 rmse=0.046 source=41531 target=184324 cost=544.9 ms accepted
+[global_localization_node-14] [INFO] [1793534622.885997513] [robot1.open3d_global_localization]: ICP tracking: fitness=0.845 rmse=0.045 source=40967 target=184324 cost=494.1 ms accepted
+[global_localization_node-14] [INFO] [1793534623.905051090] [robot1.open3d_global_localization]: ICP tracking: fitness=0.804 rmse=0.045 source=41716 target=184324 cost=493.4 ms accepted
+[runtime_monitor-8] [INFO] [1793534623.986097876] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[global_localization_node-14] [INFO] [1793534624.935185309] [robot1.open3d_global_localization]: ICP tracking: fitness=0.757 rmse=0.044 source=41625 target=184324 cost=516.0 ms accepted
+[global_localization_node-14] [INFO] [1793534625.962977666] [robot1.open3d_global_localization]: ICP tracking: fitness=0.847 rmse=0.045 source=41470 target=184324 cost=527.0 ms accepted
+[global_localization_node-14] [INFO] [1793534626.963115091] [robot1.open3d_global_localization]: ICP tracking: fitness=0.840 rmse=0.046 source=40996 target=184324 cost=502.8 ms accepted
+[global_localization_node-14] [INFO] [1793534627.996968523] [robot1.open3d_global_localization]: ICP tracking: fitness=0.736 rmse=0.043 source=41037 target=184324 cost=499.1 ms accepted
+[nav3d_bridge_node-5] [WARN] [1793534628.312440919] [robot1.nav3d_bridge_node]: tracking_goal_reached: published zero cmd_vel
+[nav3d_bridge_node-5] [INFO] [1793534628.312612624] [robot1.nav3d_bridge_node]: navigate_goal_reached
+[global_localization_node-14] [INFO] [1793534629.055937086] [robot1.open3d_global_localization]: ICP tracking: fitness=0.729 rmse=0.043 source=41304 target=184324 cost=536.6 ms accepted
+[global_localization_node-14] [INFO] [1793534630.083021752] [robot1.open3d_global_localization]: ICP tracking: fitness=0.736 rmse=0.044 source=41320 target=184324 cost=538.9 ms accepted
+[global_localization_node-14] [INFO] [1793534631.113020739] [robot1.open3d_global_localization]: ICP tracking: fitness=0.734 rmse=0.044 source=41596 target=184324 cost=552.7 ms accepted
+[runtime_monitor-8] [INFO] [1793534631.956127336] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[global_localization_node-14] [INFO] [1793534632.127672726] [robot1.open3d_global_localization]: ICP tracking: fitness=0.737 rmse=0.044 source=40298 target=184324 cost=541.1 ms accepted
+[global_localization_node-14] [INFO] [1793534633.148038901] [robot1.open3d_global_localization]: ICP tracking: fitness=0.750 rmse=0.044 source=40693 target=184324 cost=526.4 ms accepted
+[global_localization_node-14] [INFO] [1793534634.173853531] [robot1.open3d_global_localization]: ICP tracking: fitness=0.748 rmse=0.044 source=40894 target=184324 cost=524.9 ms accepted
+[global_localization_node-14] [INFO] [1793534635.221997822] [robot1.open3d_global_localization]: ICP tracking: fitness=0.841 rmse=0.047 source=41071 target=184324 cost=542.0 ms accepted
+[mission_server-12] [INFO] [1793534635.700732927] [robot1.mission_server]: mission.state PLACE 
+[global_localization_node-14] [INFO] [1793534635.702820002] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.009 yaw=0.016)
+[global_localization_node-14] [INFO] [1793534637.308362536] [robot1.open3d_global_localization]: ICP tracking: fitness=0.866 rmse=0.045 source=41223 target=184324 cost=513.6 ms accepted
+[global_localization_node-14] [INFO] [1793534639.427618582] [robot1.open3d_global_localization]: ICP tracking: fitness=0.869 rmse=0.046 source=40876 target=184324 cost=517.3 ms accepted
+[runtime_monitor-8] [INFO] [1793534639.826598662] [robot1.runtime_monitor]: waiting for demo readiness: stable
+[global_localization_node-14] [INFO] [1793534643.074600498] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.002 yaw=0.011)
+[runtime_monitor-8] [INFO] [1793534644.657706423] [robot1.runtime_monitor]: DEMO_READY robot=/robot1 confidence=0.869
+[gzserver-1] [INFO] [1793534644.861327240] [robot1.exp6_attach]: detached cube_red_f1_a1
+[global_localization_node-14] [INFO] [1793534650.359102874] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.003 yaw=0.001)
+[mission_server-12] [INFO] [1793534651.764548872] [robot1.mission_server]: mission.state VERIFY 
+[mission_server-12] [INFO] [1793534653.272987138] [robot1.mission_server]: task finished success=True code= elapsed=152.4s
+[global_localization_node-14] [INFO] [1793534657.735321447] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.009 yaw=0.001)
+[gzserver-1] [WARN] [1793534664.904846089] [gazebo.gazebo_ros_state.rclcpp]: failed to send response to /gazebo/get_entity_state (timeout): client will not receive response, at ./src/rmw_response.cpp:154, at ./src/rcl/service.c:314
+[global_localization_node-14] [INFO] [1793534665.067026970] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.006 yaw=0.002)
+[global_localization_node-14] [INFO] [1793534672.470053578] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.003 yaw=0.000)
+[global_localization_node-14] [INFO] [1793534679.815818986] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.008 yaw=0.001)
+[global_localization_node-14] [INFO] [1793534687.132846149] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.009 yaw=0.001)
+[global_localization_node-14] [INFO] [1793534694.361701181] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.006 yaw=0.002)
+[global_localization_node-14] [INFO] [1793534701.610145171] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.003 yaw=0.000)
+[global_localization_node-14] [INFO] [1793534708.927077427] [robot1.open3d_global_localization]: ICP tracking: stationary hold (translation=0.002 yaw=0.001)

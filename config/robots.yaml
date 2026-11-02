@@ -1,4 +1,4 @@
-# exp6 机器人注册表（M1 实测冻结；spawn z = 楼面 + 0.32）
+# exp6 机器人注册表（实测冻结；spawn z = 楼面 + 0.32）
 schema_version: 1
 domain_id: 92
 gazebo_master_uri: "http://localhost:11360"
