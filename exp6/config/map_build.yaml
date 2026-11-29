@@ -1,0 +1,51 @@
+# exp6 导航地图生成参数
+#
+# 主图从 Gazebo 物理实际使用的 Building_collision.stl 生成：在每层室内布置虚拟
+# 激光原点，沿水平/斜向环做可见面 raycast，只保留第一次命中面；地板按 overlay
+# 顶面解析生成，再注入桌/筐碰撞点。输出坐标系就是 Gazebo world（map）。
+schema_version: 1
+
+building:
+  collision_mesh: assets/models/Building/Building_collision.stl
+  # world include 位姿 × model link 位姿（assets/models/Building/model.sdf: link_0 有 -0.1 m z）
+  include_pose: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  link_pose: [-2.0e-6, -1.0e-6, -0.1, 0.0, 0.0, 0.0]
+
+floors:
+  F1:
+    surface_z: 0.0605
+    z_min: 0.0105
+    z_max: 1.5451
+  F2:
+    surface_z: 1.5651
+    z_min: 1.5151
+    z_max: 3.0595
+  F3:
+    surface_z: 3.0795
+    z_min: 3.0295
+    z_max: 4.4800
+
+overlay:
+  # 地板覆盖层几何来自 assets/models/exp6_floor_collision/model.sdf；
+  # 中心来自 config/bringup.yaml floor_collision.center_xy。
+  model: exp6_floor_collision
+  bringup: config/bringup.yaml
+  profile: demo
+  thickness_m: 0.01
+
+raycast:
+  origin_spacing: 0.5
+  origin_height: 0.3
+  azimuth_count: 24
+  elevations_deg: [-45.0, -20.0, 0.0, 20.0, 45.0, 65.0]
+  min_range: 0.10
+  max_range: 25.0
+  indoor_up_probe_m: 2.20
+  indoor_room_height_max_m: 1.80
+  indoor_wall_clearance_m: 0.12
+  floor_grid_step: 0.05
+  shell_voxel_m: 0.03
+
+furniture:
+  inject: true
+  fill_step: 0.02

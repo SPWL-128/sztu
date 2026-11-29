@@ -1,0 +1,35 @@
+{
+  "run_id": "demo-v030-red-pass",
+  "task_id": "pick_20261104-010903",
+  "result": "PASS",
+  "first_anomaly": null,
+  "missing_events": [],
+  "invariant_violations": [],
+  "dropped_events": 0,
+  "suggested_check": "",
+  "notes": [],
+  "bt_nodes": [
+    "NavigateObserve",
+    "Observe",
+    "PlanStance",
+    "NavigateStance",
+    "Revalidate",
+    "Grasp",
+    "Retreat",
+    "NavigateBin",
+    "Place",
+    "Verify"
+  ],
+  "bt_retries": [],
+  "bt_fallbacks": [],
+  "bt_retry_count": 0,
+  "bt_fallback_count": 0,
+  "contracts_evaluated": [
+    "pick_place"
+  ],
+  "contracts_skipped": [],
+  "unknown_events": [],
+  "schema_errors": [],
+  "event_count": 207,
+  "generated_at": "2026-11-04T01:12:41+08:00"
+}

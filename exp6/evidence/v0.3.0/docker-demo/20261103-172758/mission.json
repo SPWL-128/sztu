@@ -1,0 +1,35 @@
+{
+  "task_id": "pick_20261103-172857",
+  "color": "red",
+  "place": true,
+  "success": false,
+  "error_code": "SKILL_INTERNAL_ERROR",
+  "detail": "module 'exp6_common.error_codes' has no attribute 'FINE_ALIGN_TIMEOUT'",
+  "cube_id": "red",
+  "states": [
+    {
+      "state": "NavigateObserve",
+      "detail": "navigate_observe",
+      "t": 1793726937.5101123
+    },
+    {
+      "state": "FAILED",
+      "detail": "module 'exp6_common.error_codes' has no attribute 'FINE_ALIGN_TIMEOUT'",
+      "t": 1793727021.7149742
+    }
+  ],
+  "base_still": {
+    "result": "UNKNOWN",
+    "reason": "no arm/motion_active windows observed",
+    "windows": [],
+    "window_count": 0,
+    "thresholds": {
+      "max_speed_mps": 0.02,
+      "max_yaw_rate_radps": 0.02,
+      "max_displacement_m": 0.02,
+      "max_yaw_change_rad": 0.02,
+      "min_samples": 5.0
+    },
+    "truth_topic": "/robot1/odom_ground_truth"
+  }
+}

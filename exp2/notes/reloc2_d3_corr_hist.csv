@@ -1,0 +1,4 @@
+t,phase,x,y,yaw,confidence,note
+0.045,corr,1.392,-1.291,1.5697,0.9963,yaw_deg=90
+15.081,corr_verify,1.392,-1.291,1.5697,0.4142,conv=0
+15.082,final,,,,0.3827,success=0

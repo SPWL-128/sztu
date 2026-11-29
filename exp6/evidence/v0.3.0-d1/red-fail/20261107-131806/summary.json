@@ -1,0 +1,188 @@
+{
+  "result": "FAIL",
+  "run_id": "demo-v030d1-red-01",
+  "date": "2026-11-07T13:22:50+08:00",
+  "platform": "Docker container; ROS 2 Humble + Gazebo Classic 11",
+  "git_commit": "4b71d99",
+  "branch": "fix/v0.3.0-d1-blue",
+  "tag": "",
+  "image": "",
+  "mission_success": false,
+  "inside_bin": false,
+  "elapsed_s": 203.11,
+  "metrics": {
+    "mission_success": false,
+    "inside_bin": false,
+    "camera_valid": null,
+    "camera_max": null,
+    "camera_nonzero_ratio": null,
+    "camera_finite_ratio": null,
+    "elapsed_s": 203.11,
+    "cube_local_xy_m": [
+      -0.0017584417241095496,
+      -0.2815630355444597
+    ],
+    "cube_world": [
+      3.2021453713793067,
+      -4.599664329098197,
+      0.08049774409718125
+    ],
+    "bin_world": [
+      3.4,
+      -4.8,
+      0.0605
+    ],
+    "speed_mps": 0.0,
+    "mission_error_code": "PLACE_OUTSIDE_BIN",
+    "mission_detail": "truth inside_bin=false: {'cube_world': [3.2021453713793067, -4.599664329098197, 0.08049774409718125], 'bin_world': [3.4, -4.8, 0.0605], 'bin_yaw_rad': -2.35618, 'cube_local_xy_m': [-0.0017584417241095496, -0.2815630355444597], 'interior_half_m': 0.22, 'cube_half_m': 0.04, 'z_min_m': 0.08, 'z_max_m': 0.3, 'max_speed_mps': 0.01, 'inside_xy': False, 'inside_z': True, 'speed_mps': 0.0, 'at_rest': True, 'inside_bin': False, 'settle_s': 1.5, 'cube': 'cube_red_f1_a1', 'bin': 'bin_red_f1'}",
+    "bt_retry_count": 0,
+    "bt_fallback_count": 0,
+    "bt_nodes": [
+      "NavigateObserve",
+      "Observe",
+      "PlanStance",
+      "NavigateStance",
+      "Revalidate",
+      "Grasp",
+      "Retreat",
+      "NavigateBin",
+      "Place",
+      "Verify"
+    ],
+    "diagnose_result": "FAIL",
+    "mission_timeout_s": 300.0,
+    "base_still_result": "PASS",
+    "base_still_window_count": 5,
+    "base_still_max_speed_mps": 0.002024,
+    "base_still_max_yaw_rate_radps": 0.001578,
+    "base_still_max_displacement_m": 0.000269,
+    "base_still_max_yaw_change_rad": 0.000189
+  },
+  "thresholds": {
+    "mission_success": true,
+    "inside_bin": true,
+    "camera_valid": false,
+    "camera_max_gt_0": false,
+    "mission_timeout_s": 300.0,
+    "base_still_required": true,
+    "base_still_result": "PASS"
+  },
+  "base_still": {
+    "result": "PASS",
+    "reason": "",
+    "windows": [
+      {
+        "result": "PASS",
+        "samples": 169,
+        "duration_s": 2.619,
+        "max_speed_mps": 0.002024,
+        "max_yaw_rate_radps": 0.001578,
+        "max_displacement_m": 0.000201,
+        "max_yaw_change_rad": 0.000189,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 4942.053475076,
+        "end": 4944.692542717
+      },
+      {
+        "result": "PASS",
+        "samples": 132,
+        "duration_s": 2.11,
+        "max_speed_mps": 0.000219,
+        "max_yaw_rate_radps": 0.000316,
+        "max_displacement_m": 3e-06,
+        "max_yaw_change_rad": 3e-06,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 4945.229881366,
+        "end": 4947.357925711
+      },
+      {
+        "result": "PASS",
+        "samples": 186,
+        "duration_s": 2.72,
+        "max_speed_mps": 0.00078,
+        "max_yaw_rate_radps": 0.000893,
+        "max_displacement_m": 5.4e-05,
+        "max_yaw_change_rad": 3.2e-05,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 4965.246657083,
+        "end": 4967.985594522
+      },
+      {
+        "result": "PASS",
+        "samples": 1059,
+        "duration_s": 15.581,
+        "max_speed_mps": 0.00038,
+        "max_yaw_rate_radps": 0.0003,
+        "max_displacement_m": 7.9e-05,
+        "max_yaw_change_rad": 8.4e-05,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 4969.139502219,
+        "end": 4984.745069054
+      },
+      {
+        "result": "PASS",
+        "samples": 1108,
+        "duration_s": 16.324,
+        "max_speed_mps": 0.001654,
+        "max_yaw_rate_radps": 0.000428,
+        "max_displacement_m": 0.000269,
+        "max_yaw_change_rad": 8.4e-05,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 5101.692408541,
+        "end": 5118.034661461
+      }
+    ],
+    "window_count": 5,
+    "thresholds": {
+      "max_speed_mps": 0.02,
+      "max_yaw_rate_radps": 0.02,
+      "max_displacement_m": 0.02,
+      "max_yaw_change_rad": 0.02,
+      "min_samples": 5.0
+    },
+    "truth_topic": "/robot1/odom_ground_truth"
+  },
+  "evidence_files": [
+    "mission.json",
+    "check_bin.json",
+    "README.md",
+    "params/",
+    "diagnose.json"
+  ],
+  "notes": []
+}

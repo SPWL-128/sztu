@@ -1,0 +1,1568 @@
+t,kind,value
+0.262,odom,x=-4.015 y=-2.001 z=0.324
+0.484,wbc_ready,True
+0.77,odom,x=-4.015 y=-2.001 z=0.324
+1.279,odom,x=-4.015 y=-2.001 z=0.324
+1.789,odom,x=-4.015 y=-2.001 z=0.324
+2.299,odom,x=-4.015 y=-2.001 z=0.324
+2.809,odom,x=-4.015 y=-2.001 z=0.324
+3.309,odom,x=-4.015 y=-2.001 z=0.324
+3.819,odom,x=-4.015 y=-2.001 z=0.324
+4.32,odom,x=-4.015 y=-2.001 z=0.324
+4.82,odom,x=-4.015 y=-2.001 z=0.324
+5.32,odom,x=-4.015 y=-2.001 z=0.324
+5.82,odom,x=-4.015 y=-2.001 z=0.324
+6.33,odom,x=-4.015 y=-2.001 z=0.324
+6.831,odom,x=-4.015 y=-2.001 z=0.324
+7.331,odom,x=-4.015 y=-2.001 z=0.324
+7.841,odom,x=-4.015 y=-2.001 z=0.324
+8.341,odom,x=-4.015 y=-2.001 z=0.324
+8.842,odom,x=-4.015 y=-2.001 z=0.324
+9.342,odom,x=-4.015 y=-2.001 z=0.324
+9.842,odom,x=-4.015 y=-2.001 z=0.324
+10.342,odom,x=-4.015 y=-2.001 z=0.324
+10.843,odom,x=-4.015 y=-2.001 z=0.324
+11.343,odom,x=-4.015 y=-2.001 z=0.324
+11.843,odom,x=-4.015 y=-2.001 z=0.324
+12.343,odom,x=-4.015 y=-2.001 z=0.324
+12.843,odom,x=-4.015 y=-2.001 z=0.324
+13.344,odom,x=-4.015 y=-2.001 z=0.324
+13.844,odom,x=-4.006 y=-2.012 z=0.327
+14.345,odom,x=-4.047 y=-2.111 z=0.342
+14.854,odom,x=-4.149 y=-2.226 z=0.341
+15.354,odom,x=-4.341 y=-2.326 z=0.360
+15.855,odom,x=-4.489 y=-2.356 z=0.440
+16.355,odom,x=-4.495 y=-2.369 z=0.414
+16.865,odom,x=-4.495 y=-2.369 z=0.414
+17.366,odom,x=-4.495 y=-2.369 z=0.414
+17.87,odom,x=-4.495 y=-2.369 z=0.414
+18.37,odom,x=-4.495 y=-2.369 z=0.414
+18.878,odom,x=-4.495 y=-2.369 z=0.414
+19.388,odom,x=-4.495 y=-2.369 z=0.414
+19.897,odom,x=-4.495 y=-2.369 z=0.414
+20.407,odom,x=-4.495 y=-2.369 z=0.414
+20.908,odom,x=-4.495 y=-2.369 z=0.414
+21.417,odom,x=-4.495 y=-2.369 z=0.414
+21.917,odom,x=-4.495 y=-2.369 z=0.414
+22.418,odom,x=-4.495 y=-2.369 z=0.414
+22.928,odom,x=-4.495 y=-2.369 z=0.414
+23.428,odom,x=-4.495 y=-2.369 z=0.414
+23.929,odom,x=-4.495 y=-2.369 z=0.414
+24.438,odom,x=-4.495 y=-2.369 z=0.414
+24.939,odom,x=-4.495 y=-2.369 z=0.414
+25.45,odom,x=-4.495 y=-2.369 z=0.414
+25.959,odom,x=-4.495 y=-2.369 z=0.414
+26.461,odom,x=-4.495 y=-2.369 z=0.414
+26.971,odom,x=-4.495 y=-2.369 z=0.414
+27.472,odom,x=-4.495 y=-2.369 z=0.414
+27.981,odom,x=-4.495 y=-2.369 z=0.414
+28.491,odom,x=-4.495 y=-2.369 z=0.414
+29.001,odom,x=-4.495 y=-2.369 z=0.414
+29.501,odom,x=-4.495 y=-2.369 z=0.414
+30.004,odom,x=-4.495 y=-2.369 z=0.414
+30.512,odom,x=-4.495 y=-2.369 z=0.414
+31.022,odom,x=-4.495 y=-2.369 z=0.414
+31.532,odom,x=-4.495 y=-2.369 z=0.414
+32.032,odom,x=-4.495 y=-2.369 z=0.414
+32.542,odom,x=-4.495 y=-2.369 z=0.414
+33.043,odom,x=-4.479 y=-2.371 z=0.408
+33.552,odom,x=-4.448 y=-2.385 z=0.394
+34.053,odom,x=-4.448 y=-2.385 z=0.394
+34.553,odom,x=-4.448 y=-2.385 z=0.393
+35.053,odom,x=-4.448 y=-2.385 z=0.393
+35.563,odom,x=-4.448 y=-2.385 z=0.393
+36.074,odom,x=-4.448 y=-2.385 z=0.393
+36.584,odom,x=-4.448 y=-2.385 z=0.393
+37.084,odom,x=-4.448 y=-2.385 z=0.393
+37.586,odom,x=-4.448 y=-2.385 z=0.393
+38.095,odom,x=-4.448 y=-2.385 z=0.393
+38.595,odom,x=-4.448 y=-2.385 z=0.393
+39.096,odom,x=-4.448 y=-2.385 z=0.393
+39.605,odom,x=-4.448 y=-2.385 z=0.393
+40.108,odom,x=-4.448 y=-2.385 z=0.392
+40.616,odom,x=-4.448 y=-2.385 z=0.392
+41.117,odom,x=-4.448 y=-2.385 z=0.392
+41.627,odom,x=-4.448 y=-2.384 z=0.392
+42.128,odom,x=-4.448 y=-2.384 z=0.392
+42.637,odom,x=-4.448 y=-2.384 z=0.392
+43.137,odom,x=-4.448 y=-2.384 z=0.392
+43.638,odom,x=-4.448 y=-2.384 z=0.392
+44.138,odom,x=-4.448 y=-2.384 z=0.392
+44.638,odom,x=-4.448 y=-2.384 z=0.391
+45.139,odom,x=-4.448 y=-2.384 z=0.391
+45.649,odom,x=-4.448 y=-2.384 z=0.391
+46.158,odom,x=-4.448 y=-2.384 z=0.391
+46.659,odom,x=-4.448 y=-2.384 z=0.390
+47.159,odom,x=-4.448 y=-2.384 z=0.390
+47.66,odom,x=-4.448 y=-2.383 z=0.389
+48.16,odom,x=-4.448 y=-2.383 z=0.389
+48.66,odom,x=-4.448 y=-2.383 z=0.389
+49.161,odom,x=-4.448 y=-2.383 z=0.389
+49.661,odom,x=-4.448 y=-2.383 z=0.389
+50.161,odom,x=-4.448 y=-2.383 z=0.389
+50.661,odom,x=-4.448 y=-2.383 z=0.389
+51.162,odom,x=-4.448 y=-2.383 z=0.389
+51.662,odom,x=-4.448 y=-2.383 z=0.389
+52.163,odom,x=-4.448 y=-2.383 z=0.389
+52.672,odom,x=-4.448 y=-2.383 z=0.388
+53.172,odom,x=-4.448 y=-2.383 z=0.388
+53.673,odom,x=-4.448 y=-2.382 z=0.388
+54.173,odom,x=-4.448 y=-2.382 z=0.388
+54.673,odom,x=-4.448 y=-2.382 z=0.387
+55.173,odom,x=-4.448 y=-2.382 z=0.387
+55.683,odom,x=-4.448 y=-2.382 z=0.386
+56.183,odom,x=-4.448 y=-2.382 z=0.386
+56.693,odom,x=-4.448 y=-2.382 z=0.386
+57.194,odom,x=-4.448 y=-2.382 z=0.386
+57.696,odom,x=-4.448 y=-2.382 z=0.386
+58.196,odom,x=-4.448 y=-2.381 z=0.386
+58.706,odom,x=-4.448 y=-2.381 z=0.386
+59.215,odom,x=-4.445 y=-2.381 z=0.334
+59.715,odom,x=-4.310 y=-2.435 z=0.342
+60.225,odom,x=-4.106 y=-2.398 z=0.286
+60.726,odom,x=-3.952 y=-2.357 z=0.339
+61.229,odom,x=-3.941 y=-2.357 z=0.335
+61.738,odom,x=-3.886 y=-2.346 z=0.323
+62.247,odom,x=-3.765 y=-2.316 z=0.318
+62.747,odom,x=-3.512 y=-2.313 z=0.348
+63.248,odom,x=-3.282 y=-2.342 z=0.341
+63.748,odom,x=-3.038 y=-2.375 z=0.337
+64.248,odom,x=-2.794 y=-2.414 z=0.346
+64.748,odom,x=-2.682 y=-2.454 z=0.331
+65.248,odom,x=-2.686 y=-2.461 z=0.343
+65.758,odom,x=-2.687 y=-2.463 z=0.344
+66.269,odom,x=-2.687 y=-2.463 z=0.344
+66.769,odom,x=-2.687 y=-2.463 z=0.344
+67.269,odom,x=-2.687 y=-2.463 z=0.344
+67.77,odom,x=-2.687 y=-2.463 z=0.344
+68.27,odom,x=-2.687 y=-2.463 z=0.344
+68.771,odom,x=-2.666 y=-2.407 z=0.345
+69.28,odom,x=-2.643 y=-2.247 z=0.344
+69.783,odom,x=-2.683 y=-2.005 z=0.344
+70.293,odom,x=-2.742 y=-1.842 z=0.350
+70.802,odom,x=-2.788 y=-1.718 z=0.334
+71.312,odom,x=-2.817 y=-1.583 z=0.347
+71.812,odom,x=-2.813 y=-1.418 z=0.341
+72.313,odom,x=-2.749 y=-1.177 z=0.332
+72.815,odom,x=-2.650 y=-0.952 z=0.337
+73.323,odom,x=-2.583 y=-0.793 z=0.340
+73.833,odom,x=-2.568 y=-0.727 z=0.343
+74.333,odom,x=-2.568 y=-0.727 z=0.343
+74.833,odom,x=-2.568 y=-0.727 z=0.343
+75.333,odom,x=-2.568 y=-0.727 z=0.343
+75.833,odom,x=-2.568 y=-0.727 z=0.343
+76.344,odom,x=-2.568 y=-0.727 z=0.343
+76.844,odom,x=-2.568 y=-0.727 z=0.343
+77.344,odom,x=-2.568 y=-0.727 z=0.343
+77.844,odom,x=-2.568 y=-0.727 z=0.343
+78.354,odom,x=-2.568 y=-0.727 z=0.343
+78.854,odom,x=-2.568 y=-0.727 z=0.343
+79.354,odom,x=-2.568 y=-0.727 z=0.343
+79.855,odom,x=-2.568 y=-0.727 z=0.343
+80.355,odom,x=-2.568 y=-0.727 z=0.343
+80.855,odom,x=-2.568 y=-0.727 z=0.343
+81.355,odom,x=-2.568 y=-0.727 z=0.343
+81.865,odom,x=-2.568 y=-0.727 z=0.343
+82.366,odom,x=-2.568 y=-0.727 z=0.343
+82.866,odom,x=-2.568 y=-0.727 z=0.343
+83.366,odom,x=-2.568 y=-0.727 z=0.343
+83.867,odom,x=-2.642 y=-0.699 z=0.362
+84.368,odom,x=-2.852 y=-0.619 z=0.324
+84.869,odom,x=-2.837 y=-0.585 z=0.372
+85.378,odom,x=-2.837 y=-0.585 z=0.372
+85.878,odom,x=-2.826 y=-0.591 z=0.329
+86.378,odom,x=-2.826 y=-0.591 z=0.329
+86.888,odom,x=-2.826 y=-0.591 z=0.329
+87.388,odom,x=-2.826 y=-0.591 z=0.329
+87.889,odom,x=-2.826 y=-0.591 z=0.329
+88.398,odom,x=-2.826 y=-0.591 z=0.329
+88.908,odom,x=-2.826 y=-0.591 z=0.329
+89.409,odom,x=-2.826 y=-0.591 z=0.329
+89.909,odom,x=-2.826 y=-0.591 z=0.329
+90.42,odom,x=-2.826 y=-0.591 z=0.329
+90.922,odom,x=-2.826 y=-0.591 z=0.329
+91.431,odom,x=-2.826 y=-0.591 z=0.329
+91.941,odom,x=-2.826 y=-0.591 z=0.329
+92.441,odom,x=-2.826 y=-0.591 z=0.329
+92.941,odom,x=-2.826 y=-0.591 z=0.329
+93.451,odom,x=-2.826 y=-0.591 z=0.329
+93.961,odom,x=-2.826 y=-0.591 z=0.329
+94.471,odom,x=-2.826 y=-0.591 z=0.329
+94.971,odom,x=-2.826 y=-0.591 z=0.329
+95.481,odom,x=-2.826 y=-0.591 z=0.329
+95.982,odom,x=-2.826 y=-0.591 z=0.329
+96.482,odom,x=-2.826 y=-0.591 z=0.329
+96.982,odom,x=-2.826 y=-0.591 z=0.329
+97.484,odom,x=-2.826 y=-0.591 z=0.329
+97.986,odom,x=-2.826 y=-0.591 z=0.329
+98.495,odom,x=-2.826 y=-0.591 z=0.329
+99.004,odom,x=-2.826 y=-0.591 z=0.329
+99.507,odom,x=-2.826 y=-0.591 z=0.329
+100.015,odom,x=-2.826 y=-0.591 z=0.329
+100.525,odom,x=-2.826 y=-0.591 z=0.329
+101.025,odom,x=-2.826 y=-0.591 z=0.329
+101.534,odom,x=-2.826 y=-0.591 z=0.329
+102.044,odom,x=-2.826 y=-0.591 z=0.329
+102.544,odom,x=-2.826 y=-0.591 z=0.329
+103.044,odom,x=-2.826 y=-0.591 z=0.329
+103.554,odom,x=-2.826 y=-0.591 z=0.329
+104.054,odom,x=-2.826 y=-0.591 z=0.329
+104.555,odom,x=-2.826 y=-0.591 z=0.329
+105.055,odom,x=-2.826 y=-0.591 z=0.329
+105.566,odom,x=-2.826 y=-0.591 z=0.329
+106.076,odom,x=-2.826 y=-0.591 z=0.329
+106.585,odom,x=-2.826 y=-0.591 z=0.329
+107.085,odom,x=-2.826 y=-0.591 z=0.329
+107.586,odom,x=-2.826 y=-0.591 z=0.329
+108.087,odom,x=-2.826 y=-0.591 z=0.329
+108.587,odom,x=-2.826 y=-0.591 z=0.329
+109.087,odom,x=-2.826 y=-0.591 z=0.329
+109.588,odom,x=-2.826 y=-0.591 z=0.329
+110.088,odom,x=-2.826 y=-0.591 z=0.329
+110.588,odom,x=-2.826 y=-0.591 z=0.329
+111.088,odom,x=-2.826 y=-0.591 z=0.329
+111.588,odom,x=-2.826 y=-0.591 z=0.329
+112.088,odom,x=-2.826 y=-0.591 z=0.329
+112.598,odom,x=-2.826 y=-0.591 z=0.329
+113.1,odom,x=-2.826 y=-0.591 z=0.329
+113.61,odom,x=-2.826 y=-0.591 z=0.329
+114.12,odom,x=-2.826 y=-0.591 z=0.329
+114.62,odom,x=-2.826 y=-0.591 z=0.329
+115.12,odom,x=-2.826 y=-0.591 z=0.329
+115.62,odom,x=-2.826 y=-0.591 z=0.329
+116.121,odom,x=-2.826 y=-0.591 z=0.329
+116.631,odom,x=-2.826 y=-0.591 z=0.329
+117.14,odom,x=-2.826 y=-0.591 z=0.329
+117.64,odom,x=-2.826 y=-0.591 z=0.329
+118.141,odom,x=-2.826 y=-0.591 z=0.329
+118.641,odom,x=-2.826 y=-0.591 z=0.329
+119.145,odom,x=-2.826 y=-0.591 z=0.329
+119.653,odom,x=-2.826 y=-0.591 z=0.329
+120.162,odom,x=-2.826 y=-0.591 z=0.329
+120.665,odom,x=-2.826 y=-0.591 z=0.329
+121.167,odom,x=-2.826 y=-0.591 z=0.329
+121.674,odom,x=-2.826 y=-0.591 z=0.329
+122.183,odom,x=-2.826 y=-0.591 z=0.329
+122.693,odom,x=-2.826 y=-0.591 z=0.329
+123.194,odom,x=-2.826 y=-0.591 z=0.329
+123.695,odom,x=-2.826 y=-0.591 z=0.329
+124.204,odom,x=-2.826 y=-0.591 z=0.329
+124.714,odom,x=-2.826 y=-0.591 z=0.329
+125.224,odom,x=-2.825 y=-0.595 z=0.278
+125.724,odom,x=-2.825 y=-0.595 z=0.278
+126.224,odom,x=-2.825 y=-0.595 z=0.278
+126.724,odom,x=-2.825 y=-0.595 z=0.278
+127.224,odom,x=-2.825 y=-0.595 z=0.278
+127.724,odom,x=-2.825 y=-0.595 z=0.278
+128.227,odom,x=-2.825 y=-0.595 z=0.278
+128.736,odom,x=-2.825 y=-0.595 z=0.278
+129.246,odom,x=-2.825 y=-0.595 z=0.278
+129.746,odom,x=-2.825 y=-0.595 z=0.278
+130.256,odom,x=-2.825 y=-0.595 z=0.278
+130.756,odom,x=-2.825 y=-0.595 z=0.278
+131.256,odom,x=-2.825 y=-0.595 z=0.278
+131.766,odom,x=-2.825 y=-0.595 z=0.278
+132.276,odom,x=-2.825 y=-0.595 z=0.278
+132.777,odom,x=-2.825 y=-0.595 z=0.278
+133.277,odom,x=-2.825 y=-0.595 z=0.278
+133.778,odom,x=-2.825 y=-0.595 z=0.278
+134.287,odom,x=-2.825 y=-0.595 z=0.278
+134.788,odom,x=-2.825 y=-0.595 z=0.278
+135.288,odom,x=-2.825 y=-0.595 z=0.278
+135.788,odom,x=-2.825 y=-0.595 z=0.278
+136.289,odom,x=-2.825 y=-0.595 z=0.278
+136.79,odom,x=-2.825 y=-0.595 z=0.278
+137.299,odom,x=-2.825 y=-0.595 z=0.278
+137.799,odom,x=-2.825 y=-0.595 z=0.278
+138.299,odom,x=-2.825 y=-0.595 z=0.278
+138.799,odom,x=-2.825 y=-0.595 z=0.278
+139.3,odom,x=-2.825 y=-0.595 z=0.278
+139.8,odom,x=-2.825 y=-0.595 z=0.278
+140.301,odom,x=-2.825 y=-0.595 z=0.278
+140.811,odom,x=-2.825 y=-0.595 z=0.278
+141.321,odom,x=-2.825 y=-0.595 z=0.278
+141.821,odom,x=-2.825 y=-0.595 z=0.278
+142.321,odom,x=-2.825 y=-0.595 z=0.278
+142.822,odom,x=-2.825 y=-0.595 z=0.278
+143.331,odom,x=-2.825 y=-0.595 z=0.278
+143.831,odom,x=-2.825 y=-0.595 z=0.278
+144.342,odom,x=-2.825 y=-0.595 z=0.278
+144.842,odom,x=-2.825 y=-0.595 z=0.278
+145.342,odom,x=-2.825 y=-0.595 z=0.278
+145.843,odom,x=-2.825 y=-0.595 z=0.278
+146.343,odom,x=-2.825 y=-0.595 z=0.278
+146.843,odom,x=-2.825 y=-0.595 z=0.278
+147.343,odom,x=-2.825 y=-0.595 z=0.278
+147.843,odom,x=-2.825 y=-0.595 z=0.278
+148.344,odom,x=-2.825 y=-0.595 z=0.278
+148.844,odom,x=-2.825 y=-0.595 z=0.278
+149.344,odom,x=-2.825 y=-0.595 z=0.278
+149.844,odom,x=-2.825 y=-0.595 z=0.278
+150.344,odom,x=-2.825 y=-0.595 z=0.278
+150.844,odom,x=-2.825 y=-0.595 z=0.278
+151.345,odom,x=-2.825 y=-0.595 z=0.278
+151.845,odom,x=-2.825 y=-0.595 z=0.278
+152.355,odom,x=-2.825 y=-0.595 z=0.278
+152.855,odom,x=-2.825 y=-0.595 z=0.278
+153.355,odom,x=-2.825 y=-0.595 z=0.278
+153.855,odom,x=-2.825 y=-0.595 z=0.278
+154.355,odom,x=-2.825 y=-0.595 z=0.278
+154.865,odom,x=-2.825 y=-0.595 z=0.278
+155.375,odom,x=-2.825 y=-0.595 z=0.278
+155.875,odom,x=-2.825 y=-0.595 z=0.278
+156.385,odom,x=-2.825 y=-0.595 z=0.278
+156.886,odom,x=-2.825 y=-0.595 z=0.278
+157.386,odom,x=-2.825 y=-0.595 z=0.278
+157.887,odom,x=-2.825 y=-0.595 z=0.278
+158.397,odom,x=-2.825 y=-0.595 z=0.278
+158.898,odom,x=-2.825 y=-0.595 z=0.278
+159.408,odom,x=-2.825 y=-0.595 z=0.278
+159.908,odom,x=-2.825 y=-0.595 z=0.278
+160.408,odom,x=-2.825 y=-0.595 z=0.278
+160.908,odom,x=-2.825 y=-0.595 z=0.278
+161.408,odom,x=-2.825 y=-0.595 z=0.278
+161.91,odom,x=-2.835 y=-0.558 z=0.302
+162.419,odom,x=-2.830 y=-0.567 z=0.304
+162.919,odom,x=-2.830 y=-0.571 z=0.308
+163.419,odom,x=-2.830 y=-0.571 z=0.308
+163.92,odom,x=-2.830 y=-0.571 z=0.308
+164.429,odom,x=-2.830 y=-0.571 z=0.308
+164.932,odom,x=-2.830 y=-0.571 z=0.308
+165.44,odom,x=-2.830 y=-0.571 z=0.308
+165.951,odom,x=-2.830 y=-0.571 z=0.308
+166.46,odom,x=-2.830 y=-0.571 z=0.308
+166.971,odom,x=-2.830 y=-0.571 z=0.308
+167.481,odom,x=-2.830 y=-0.571 z=0.308
+167.981,odom,x=-2.830 y=-0.571 z=0.308
+168.481,odom,x=-2.830 y=-0.571 z=0.308
+168.981,odom,x=-2.830 y=-0.571 z=0.308
+169.481,odom,x=-2.830 y=-0.571 z=0.308
+169.991,odom,x=-2.830 y=-0.571 z=0.308
+170.491,odom,x=-2.830 y=-0.571 z=0.308
+171.001,odom,x=-2.830 y=-0.571 z=0.308
+171.502,odom,x=-2.830 y=-0.571 z=0.308
+172.003,odom,x=-2.830 y=-0.571 z=0.308
+172.503,odom,x=-2.830 y=-0.571 z=0.308
+173.013,odom,x=-2.835 y=-0.575 z=0.309
+173.513,odom,x=-2.835 y=-0.575 z=0.309
+174.013,odom,x=-2.835 y=-0.575 z=0.309
+174.514,odom,x=-2.835 y=-0.575 z=0.309
+175.014,odom,x=-2.835 y=-0.575 z=0.309
+175.514,odom,x=-2.803 y=-0.497 z=0.338
+176.014,odom,x=-2.822 y=-0.288 z=0.339
+176.514,odom,x=-2.889 y=-0.073 z=0.337
+177.024,odom,x=-2.932 y=0.055 z=0.337
+177.524,odom,x=-2.939 y=0.080 z=0.333
+178.034,odom,x=-2.953 y=0.205 z=0.319
+178.544,odom,x=-2.922 y=0.446 z=0.334
+179.055,odom,x=-2.844 y=0.676 z=0.347
+179.555,odom,x=-2.757 y=0.903 z=0.340
+180.056,odom,x=-2.681 y=1.144 z=0.329
+180.565,odom,x=-2.627 y=1.290 z=0.339
+181.066,odom,x=-2.624 y=1.294 z=0.343
+181.566,odom,x=-2.620 y=1.289 z=0.346
+182.076,odom,x=-2.620 y=1.289 z=0.346
+182.577,odom,x=-2.620 y=1.289 z=0.346
+183.078,odom,x=-2.620 y=1.289 z=0.346
+183.588,odom,x=-2.620 y=1.289 z=0.346
+184.088,odom,x=-2.620 y=1.289 z=0.346
+184.598,odom,x=-2.554 y=1.272 z=0.334
+185.098,odom,x=-2.422 y=1.177 z=0.348
+185.598,odom,x=-2.275 y=0.997 z=0.343
+186.108,odom,x=-2.186 y=0.833 z=0.338
+186.618,odom,x=-2.153 y=0.747 z=0.342
+187.119,odom,x=-2.074 y=0.628 z=0.335
+187.619,odom,x=-1.944 y=0.515 z=0.344
+188.119,odom,x=-1.731 y=0.404 z=0.335
+188.62,odom,x=-1.509 y=0.324 z=0.344
+189.12,odom,x=-1.336 y=0.261 z=0.339
+189.62,odom,x=-1.224 y=0.200 z=0.339
+190.12,odom,x=-1.109 y=0.070 z=0.333
+190.62,odom,x=-0.995 y=-0.141 z=0.347
+191.121,odom,x=-0.935 y=-0.301 z=0.342
+191.63,odom,x=-0.895 y=-0.386 z=0.337
+192.131,odom,x=-0.859 y=-0.440 z=0.330
+192.631,odom,x=-0.804 y=-0.494 z=0.339
+193.132,odom,x=-0.768 y=-0.518 z=0.333
+193.641,odom,x=-0.766 y=-0.517 z=0.335
+194.151,odom,x=-0.766 y=-0.517 z=0.335
+194.661,odom,x=-0.766 y=-0.517 z=0.335
+195.162,odom,x=-0.766 y=-0.517 z=0.335
+195.662,odom,x=-0.727 y=-0.501 z=0.338
+196.163,odom,x=-0.637 y=-0.450 z=0.326
+196.663,odom,x=-0.545 y=-0.403 z=0.341
+197.163,odom,x=-0.429 y=-0.373 z=0.342
+197.664,odom,x=-0.254 y=-0.389 z=0.333
+198.173,odom,x=-0.018 y=-0.466 z=0.338
+198.674,odom,x=0.181 y=-0.553 z=0.346
+199.184,odom,x=0.295 y=-0.600 z=0.335
+199.684,odom,x=0.350 y=-0.614 z=0.344
+200.184,odom,x=0.572 y=-0.612 z=0.336
+200.684,odom,x=0.813 y=-0.585 z=0.340
+201.185,odom,x=1.046 y=-0.568 z=0.342
+201.685,odom,x=1.183 y=-0.570 z=0.346
+202.19,odom,x=1.199 y=-0.562 z=0.327
+202.697,odom,x=1.196 y=-0.554 z=0.322
+203.206,odom,x=1.196 y=-0.554 z=0.322
+203.716,odom,x=1.196 y=-0.554 z=0.322
+204.217,odom,x=1.196 y=-0.554 z=0.322
+204.726,odom,x=1.208 y=-0.569 z=0.338
+205.226,odom,x=1.247 y=-0.683 z=0.339
+205.737,odom,x=1.244 y=-0.883 z=0.346
+206.247,odom,x=1.208 y=-1.126 z=0.336
+206.747,odom,x=1.154 y=-1.358 z=0.331
+207.249,odom,x=1.123 y=-1.542 z=0.340
+207.757,odom,x=1.138 y=-1.745 z=0.345
+208.258,odom,x=1.204 y=-1.984 z=0.342
+208.768,odom,x=1.276 y=-2.219 z=0.343
+209.268,odom,x=1.309 y=-2.367 z=0.344
+209.768,odom,x=1.313 y=-2.407 z=0.343
+210.268,odom,x=1.313 y=-2.407 z=0.343
+210.768,odom,x=1.313 y=-2.407 z=0.343
+211.269,odom,x=1.313 y=-2.407 z=0.343
+211.779,odom,x=1.313 y=-2.407 z=0.343
+212.279,odom,x=1.313 y=-2.407 z=0.343
+212.78,odom,x=1.313 y=-2.407 z=0.343
+213.28,odom,x=1.313 y=-2.407 z=0.338
+213.781,odom,x=1.313 y=-2.407 z=0.338
+214.281,odom,x=1.313 y=-2.408 z=0.338
+214.781,odom,x=1.382 y=-2.457 z=0.341
+215.282,odom,x=1.496 y=-2.485 z=0.340
+215.782,odom,x=1.717 y=-2.469 z=0.324
+216.282,odom,x=1.956 y=-2.405 z=0.327
+216.782,odom,x=2.185 y=-2.337 z=0.329
+217.292,odom,x=2.420 y=-2.298 z=0.334
+217.792,odom,x=2.657 y=-2.309 z=0.331
+218.302,odom,x=2.916 y=-2.370 z=0.334
+218.803,odom,x=3.105 y=-2.445 z=0.342
+219.303,odom,x=3.156 y=-2.482 z=0.342
+219.803,odom,x=3.156 y=-2.482 z=0.342
+220.303,odom,x=3.156 y=-2.482 z=0.342
+220.804,odom,x=3.156 y=-2.482 z=0.342
+221.304,odom,x=3.156 y=-2.482 z=0.342
+221.804,odom,x=3.156 y=-2.482 z=0.342
+222.305,odom,x=3.156 y=-2.482 z=0.342
+222.806,odom,x=3.156 y=-2.482 z=0.343
+223.315,odom,x=3.199 y=-2.385 z=0.336
+223.825,odom,x=3.205 y=-2.166 z=0.348
+224.325,odom,x=3.166 y=-1.914 z=0.352
+224.826,odom,x=3.117 y=-1.696 z=0.309
+225.336,odom,x=3.096 y=-1.461 z=0.343
+225.836,odom,x=3.120 y=-1.240 z=0.345
+226.336,odom,x=3.185 y=-1.003 z=0.338
+226.836,odom,x=3.250 y=-0.781 z=0.332
+227.336,odom,x=3.271 y=-0.691 z=0.342
+227.837,odom,x=3.271 y=-0.688 z=0.343
+228.337,odom,x=3.271 y=-0.688 z=0.343
+228.837,odom,x=3.271 y=-0.688 z=0.343
+229.337,odom,x=3.271 y=-0.688 z=0.343
+229.837,odom,x=3.271 y=-0.688 z=0.343
+230.347,odom,x=3.271 y=-0.688 z=0.343
+230.849,odom,x=3.271 y=-0.688 z=0.343
+231.357,odom,x=3.271 y=-0.688 z=0.343
+231.867,odom,x=3.271 y=-0.688 z=0.343
+232.369,odom,x=3.271 y=-0.688 z=0.343
+232.879,odom,x=3.271 y=-0.688 z=0.343
+233.379,odom,x=3.271 y=-0.688 z=0.343
+233.879,odom,x=3.271 y=-0.688 z=0.343
+234.382,odom,x=3.284 y=-0.680 z=0.338
+234.891,odom,x=3.317 y=-0.545 z=0.341
+235.4,odom,x=3.293 y=-0.324 z=0.330
+235.91,odom,x=3.231 y=-0.126 z=0.337
+236.41,odom,x=3.203 y=-0.022 z=0.332
+236.91,odom,x=3.150 y=0.130 z=0.344
+237.41,odom,x=3.138 y=0.376 z=0.344
+237.592,detection,green x=4.424 y=2.289 z=0.529 conf=0.77
+237.911,odom,x=3.196 y=0.611 z=0.334
+238.129,detection,green x=4.431 y=2.286 z=0.540 conf=0.96
+238.157,detection,green x=4.432 y=2.286 z=0.540 conf=0.96
+238.197,detection,green x=4.430 y=2.287 z=0.539 conf=0.96
+238.229,detection,green x=4.430 y=2.288 z=0.537 conf=0.96
+238.262,detection,green x=4.431 y=2.289 z=0.536 conf=0.95
+238.294,detection,green x=4.430 y=2.288 z=0.533 conf=0.96
+238.334,detection,green x=4.431 y=2.288 z=0.537 conf=0.97
+238.358,detection,green x=4.430 y=2.287 z=0.539 conf=0.96
+238.394,detection,green x=4.431 y=2.288 z=0.543 conf=0.96
+238.411,odom,x=3.253 y=0.727 z=0.345
+238.427,detection,green x=4.431 y=2.289 z=0.540 conf=0.96
+238.457,detection,green x=4.431 y=2.289 z=0.538 conf=0.92
+238.494,detection,green x=4.430 y=2.288 z=0.537 conf=0.96
+238.532,detection,green x=4.430 y=2.288 z=0.538 conf=0.97
+238.557,detection,green x=4.430 y=2.288 z=0.539 conf=0.92
+238.592,detection,green x=4.430 y=2.288 z=0.539 conf=0.95
+238.629,detection,green x=4.430 y=2.289 z=0.539 conf=0.92
+238.663,detection,green x=4.429 y=2.289 z=0.539 conf=0.96
+238.693,detection,green x=4.430 y=2.288 z=0.539 conf=0.95
+238.728,detection,green x=4.430 y=2.289 z=0.538 conf=0.96
+238.757,detection,green x=4.430 y=2.288 z=0.533 conf=0.96
+238.911,odom,x=3.306 y=0.841 z=0.346
+238.929,detection,green x=4.426 y=2.291 z=0.540 conf=0.96
+238.96,detection,green x=4.427 y=2.292 z=0.540 conf=0.96
+238.995,detection,green x=4.427 y=2.292 z=0.538 conf=0.96
+239.029,detection,green x=4.427 y=2.293 z=0.539 conf=0.97
+239.063,detection,green x=4.426 y=2.292 z=0.539 conf=0.97
+239.093,detection,green x=4.427 y=2.290 z=0.538 conf=0.96
+239.132,detection,green x=4.425 y=2.290 z=0.539 conf=0.97
+239.159,detection,green x=4.422 y=2.291 z=0.539 conf=0.97
+239.193,detection,green x=4.418 y=2.296 z=0.537 conf=0.87
+239.411,odom,x=3.343 y=0.946 z=0.341
+239.921,odom,x=3.338 y=1.136 z=0.344
+240.422,odom,x=3.308 y=1.255 z=0.341
+240.931,odom,x=3.305 y=1.260 z=0.346
+241.441,odom,x=3.305 y=1.260 z=0.346
+241.942,odom,x=3.305 y=1.260 z=0.346
+242.442,odom,x=3.305 y=1.260 z=0.345
+242.943,odom,x=3.305 y=1.260 z=0.345
+243.443,odom,x=3.305 y=1.260 z=0.345
+243.943,odom,x=3.305 y=1.260 z=0.345
+244.152,nav,"PICKUP_GOAL_SNAPPED: requested=(3.55,2.30),fixed=(3.55,2.30,0.00)"
+244.154,nav,NAVIGATING_TO_TABLE
+244.155,nav,NAVIGATING:0.14m
+244.175,nav,NAVIGATING:1.10m
+244.33,detection,green x=4.425 y=2.295 z=0.537 conf=0.96
+244.335,nav,NAVIGATING:1.10m
+244.362,detection,green x=4.429 y=2.290 z=0.537 conf=0.97
+244.365,nav,NAVIGATING:1.10m
+244.375,nav,NAVIGATING:1.07m
+244.394,detection,green x=4.429 y=2.290 z=0.538 conf=0.96
+244.395,nav,NAVIGATING:1.07m
+244.43,detection,green x=4.430 y=2.290 z=0.539 conf=0.97
+244.435,nav,NAVIGATING:1.07m
+244.443,odom,x=3.312 y=1.271 z=0.338
+244.445,nav,NAVIGATING:1.07m
+244.46,detection,green x=4.430 y=2.291 z=0.541 conf=0.96
+244.465,nav,NAVIGATING:1.07m
+244.496,detection,green x=4.430 y=2.290 z=0.541 conf=0.96
+244.505,nav,NAVIGATING:1.07m
+244.53,detection,green x=4.430 y=2.290 z=0.540 conf=0.96
+244.535,nav,NAVIGATING:1.07m
+244.562,detection,green x=4.430 y=2.291 z=0.540 conf=0.96
+244.565,nav,NAVIGATING:1.07m
+244.585,nav,NAVIGATING:1.05m
+244.6,detection,green x=4.432 y=2.291 z=0.539 conf=0.96
+244.605,nav,NAVIGATING:1.05m
+244.63,detection,green x=4.431 y=2.291 z=0.539 conf=0.96
+244.635,nav,NAVIGATING:1.05m
+244.664,detection,green x=4.432 y=2.291 z=0.540 conf=0.96
+244.665,nav,NAVIGATING:1.05m
+244.697,detection,green x=4.431 y=2.292 z=0.540 conf=0.96
+244.705,nav,NAVIGATING:1.05m
+244.741,detection,green x=4.433 y=2.291 z=0.539 conf=0.96
+244.745,nav,NAVIGATING:1.05m
+244.755,nav,NAVIGATING:1.02m
+244.765,detection,green x=4.433 y=2.291 z=0.539 conf=0.96
+244.765,nav,NAVIGATING:1.02m
+244.796,detection,green x=4.433 y=2.291 z=0.538 conf=0.97
+244.805,nav,NAVIGATING:1.02m
+244.83,detection,green x=4.431 y=2.292 z=0.539 conf=0.96
+244.835,nav,NAVIGATING:1.02m
+244.864,detection,green x=4.431 y=2.292 z=0.538 conf=0.96
+244.865,nav,NAVIGATING:1.02m
+244.895,detection,green x=4.430 y=2.293 z=0.539 conf=0.96
+244.905,nav,NAVIGATING:1.02m
+244.931,detection,green x=4.430 y=2.293 z=0.540 conf=0.96
+244.935,nav,NAVIGATING:1.02m
+244.953,odom,x=3.363 y=1.341 z=0.334
+244.955,nav,NAVIGATING:1.00m
+244.96,detection,green x=4.430 y=2.293 z=0.541 conf=0.96
+244.965,nav,NAVIGATING:1.00m
+244.999,detection,green x=4.430 y=2.293 z=0.541 conf=0.96
+245.005,nav,NAVIGATING:1.00m
+245.03,detection,green x=4.430 y=2.294 z=0.539 conf=0.96
+245.035,nav,NAVIGATING:1.00m
+245.061,detection,green x=4.430 y=2.294 z=0.538 conf=0.96
+245.065,nav,NAVIGATING:1.00m
+245.085,nav,NAVIGATING:0.97m
+245.099,detection,green x=4.431 y=2.294 z=0.538 conf=0.96
+245.105,nav,NAVIGATING:0.97m
+245.132,detection,green x=4.430 y=2.294 z=0.540 conf=0.96
+245.135,nav,NAVIGATING:0.97m
+245.161,detection,green x=4.430 y=2.294 z=0.542 conf=0.96
+245.165,nav,NAVIGATING:0.97m
+245.2,detection,green x=4.429 y=2.293 z=0.542 conf=0.96
+245.205,nav,NAVIGATING:0.93m
+245.23,detection,green x=4.429 y=2.292 z=0.542 conf=0.96
+245.235,nav,NAVIGATING:0.93m
+245.265,detection,green x=4.429 y=2.292 z=0.541 conf=0.96
+245.265,nav,NAVIGATING:0.93m
+245.295,detection,green x=4.429 y=2.292 z=0.541 conf=0.96
+245.295,nav,NAVIGATING:0.93m
+245.336,detection,green x=4.429 y=2.293 z=0.540 conf=0.96
+245.345,nav,NAVIGATING:0.93m
+245.36,detection,green x=4.429 y=2.293 z=0.540 conf=0.96
+245.365,nav,NAVIGATING:0.93m
+245.4,detection,green x=4.429 y=2.293 z=0.540 conf=0.96
+245.405,nav,NAVIGATING:0.93m
+245.432,detection,green x=4.429 y=2.293 z=0.540 conf=0.96
+245.435,nav,NAVIGATING:0.93m
+245.455,odom,x=3.386 y=1.376 z=0.339
+245.455,nav,NAVIGATING:0.93m
+245.46,detection,green x=4.429 y=2.293 z=0.540 conf=0.96
+245.465,nav,NAVIGATING:0.93m
+245.5,detection,green x=4.429 y=2.294 z=0.539 conf=0.96
+245.505,nav,NAVIGATING:0.93m
+245.53,detection,green x=4.429 y=2.294 z=0.539 conf=0.96
+245.535,nav,NAVIGATING:0.93m
+245.561,detection,green x=4.429 y=2.295 z=0.539 conf=0.96
+245.565,nav,NAVIGATING:0.93m
+245.596,detection,green x=4.429 y=2.294 z=0.539 conf=0.96
+245.605,nav,NAVIGATING:0.93m
+245.63,detection,green x=4.429 y=2.294 z=0.539 conf=0.96
+245.635,nav,NAVIGATING:0.93m
+245.662,detection,green x=4.429 y=2.294 z=0.539 conf=0.97
+245.665,nav,NAVIGATING:0.93m
+245.697,detection,green x=4.429 y=2.294 z=0.539 conf=0.97
+245.705,nav,NAVIGATING:0.93m
+245.735,detection,green x=4.429 y=2.294 z=0.539 conf=0.96
+245.745,nav,NAVIGATING:0.93m
+245.764,detection,green x=4.429 y=2.295 z=0.540 conf=0.97
+245.766,nav,NAVIGATING:0.93m
+245.797,detection,green x=4.429 y=2.295 z=0.539 conf=0.97
+245.805,nav,NAVIGATING:0.93m
+245.835,detection,green x=4.429 y=2.295 z=0.541 conf=0.97
+245.846,nav,NAVIGATING:0.93m
+245.862,detection,green x=4.428 y=2.295 z=0.541 conf=0.97
+245.865,nav,NAVIGATING:0.93m
+245.9,detection,green x=4.427 y=2.296 z=0.541 conf=0.96
+245.905,nav,NAVIGATING:0.93m
+245.934,detection,green x=4.426 y=2.296 z=0.540 conf=0.96
+245.935,nav,NAVIGATING:0.93m
+245.966,odom,x=3.451 y=1.392 z=0.336
+245.966,detection,green x=4.427 y=2.295 z=0.540 conf=0.97
+245.975,nav,NAVIGATING:0.93m
+246.0,detection,green x=4.426 y=2.295 z=0.541 conf=0.96
+246.005,nav,NAVIGATING:0.93m
+246.036,detection,green x=4.426 y=2.295 z=0.541 conf=0.96
+246.046,nav,NAVIGATING:0.93m
+246.063,detection,green x=4.425 y=2.296 z=0.540 conf=0.96
+246.065,nav,NAVIGATING:0.93m
+246.096,detection,green x=4.426 y=2.295 z=0.540 conf=0.96
+246.105,nav,NAVIGATING:0.93m
+246.135,detection,green x=4.426 y=2.295 z=0.539 conf=0.96
+246.135,nav,NAVIGATING:0.93m
+246.163,detection,green x=4.426 y=2.295 z=0.539 conf=0.97
+246.165,nav,NAVIGATING:0.93m
+246.196,detection,green x=4.426 y=2.295 z=0.539 conf=0.96
+246.205,nav,NAVIGATING:0.93m
+246.232,detection,green x=4.426 y=2.295 z=0.539 conf=0.95
+246.235,nav,NAVIGATING:0.92m
+246.262,detection,green x=4.424 y=2.296 z=0.539 conf=0.97
+246.265,nav,NAVIGATING:0.92m
+246.296,detection,green x=4.421 y=2.299 z=0.538 conf=0.97
+246.305,nav,NAVIGATING:0.92m
+246.33,detection,green x=4.418 y=2.306 z=0.535 conf=0.96
+246.335,nav,NAVIGATING:0.92m
+246.474,odom,x=3.453 y=1.392 z=0.332
+246.475,nav,NAVIGATING:0.92m
+246.665,nav,NAVIGATING:0.90m
+246.765,nav,NAVIGATING:0.87m
+246.855,nav,NAVIGATING:0.85m
+246.925,nav,NAVIGATING:0.82m
+246.974,odom,x=3.477 y=1.521 z=0.334
+246.975,nav,NAVIGATING:0.80m
+247.035,nav,NAVIGATING:0.77m
+247.095,nav,NAVIGATING:0.75m
+247.155,nav,NAVIGATING:0.72m
+247.205,nav,NAVIGATING:0.70m
+247.256,nav,NAVIGATING:0.67m
+247.315,nav,NAVIGATING:0.62m
+247.385,nav,NAVIGATING:0.60m
+247.435,nav,NAVIGATING:0.57m
+247.475,odom,x=3.464 y=1.767 z=0.333
+247.475,nav,NAVIGATING:0.57m
+247.485,nav,NAVIGATING:0.55m
+247.525,nav,NAVIGATING:0.52m
+247.585,nav,NAVIGATING:0.50m
+247.655,nav,NAVIGATING:0.47m
+247.715,nav,NAVIGATING:0.45m
+247.765,nav,NAVIGATING:0.42m
+247.815,nav,NAVIGATING:0.40m
+247.865,nav,NAVIGATING:0.37m
+247.925,nav,NAVIGATING:0.35m
+247.975,odom,x=3.422 y=1.984 z=0.334
+247.975,nav,NAVIGATING:0.35m
+248.005,nav,NAVIGATING:0.32m
+248.086,nav,NAVIGATING:0.30m
+248.276,nav,NAVIGATING:0.27m
+248.296,nav,NAVIGATING:0.30m
+248.476,odom,x=3.396 y=2.064 z=0.343
+248.485,nav,NAVIGATING:0.30m
+248.986,odom,x=3.395 y=2.065 z=0.342
+248.995,nav,NAVIGATING:0.30m
+249.135,nav,NAVIGATING:0.27m
+249.325,nav,NAVIGATING:0.25m
+249.486,odom,x=3.397 y=2.105 z=0.333
+249.495,nav,NAVIGATING:0.25m
+249.615,nav,NAVIGATING:0.22m
+249.915,nav,NAVIGATING:0.20m
+249.986,odom,x=3.411 y=2.154 z=0.345
+249.995,nav,NAVIGATING:0.20m
+250.185,nav,NAVIGATING:0.17m
+250.356,nav,NAVIGATING:0.14m
+250.496,odom,x=3.438 y=2.198 z=0.333
+250.505,nav,NAVIGATING:0.14m
+250.516,nav,WAITING_FOR_PICK_CONFIRM: press P in teleop window
+250.996,odom,x=3.438 y=2.198 z=0.333
+251.152,nav,PICK_STARTING: keyboard control locked
+251.154,mission,WBC_STAND
+251.154,nav,PICK:WBC_STAND:5%
+251.193,mission,DRIVE_PICK
+251.193,mission,STABILIZE_PICK
+251.193,nav,PICK:DRIVE_PICK:12%
+251.193,nav,PICK:STABILIZE_PICK:18%
+251.496,odom,x=3.438 y=2.198 z=0.333
+251.996,odom,x=3.440 y=2.192 z=0.331
+252.215,mission,DETECT
+252.215,nav,PICK:DETECT:22%
+252.465,mission,COARSE_AIM
+252.466,nav,PICK:COARSE_AIM:20%
+252.496,odom,x=3.440 y=2.192 z=0.331
+252.574,detection,green x=4.430 y=2.310 z=0.542 conf=0.97
+252.589,mission,DETECT
+252.59,nav,PICK:DETECT:22%
+252.59,mission,DETECT
+252.59,nav,PICK:DETECT:22%
+252.597,detection,green x=4.430 y=2.310 z=0.542 conf=0.97
+252.633,detection,green x=4.430 y=2.310 z=0.542 conf=0.97
+252.664,detection,green x=4.431 y=2.309 z=0.542 conf=0.97
+252.702,detection,green x=4.431 y=2.309 z=0.542 conf=0.97
+252.733,detection,green x=4.430 y=2.308 z=0.542 conf=0.97
+252.768,detection,green x=4.430 y=2.308 z=0.543 conf=0.97
+252.798,detection,green x=4.430 y=2.308 z=0.543 conf=0.97
+252.832,detection,green x=4.430 y=2.308 z=0.542 conf=0.97
+252.863,detection,green x=4.430 y=2.308 z=0.541 conf=0.97
+252.903,detection,green x=4.431 y=2.308 z=0.540 conf=0.97
+252.934,detection,green x=4.432 y=2.308 z=0.539 conf=0.97
+252.962,detection,green x=4.432 y=2.308 z=0.539 conf=0.97
+252.999,detection,green x=4.432 y=2.308 z=0.538 conf=0.97
+253.006,odom,x=3.473 y=2.199 z=0.322
+253.037,detection,green x=4.432 y=2.308 z=0.539 conf=0.97
+253.067,detection,green x=4.432 y=2.308 z=0.540 conf=0.97
+253.098,detection,green x=4.431 y=2.308 z=0.541 conf=0.97
+253.138,detection,green x=4.432 y=2.308 z=0.540 conf=0.97
+253.164,detection,green x=4.432 y=2.308 z=0.540 conf=0.97
+253.197,detection,green x=4.432 y=2.308 z=0.540 conf=0.98
+253.237,detection,green x=4.432 y=2.308 z=0.541 conf=0.97
+253.268,detection,green x=4.432 y=2.308 z=0.541 conf=0.97
+253.299,detection,green x=4.432 y=2.308 z=0.542 conf=0.98
+253.334,detection,green x=4.432 y=2.308 z=0.542 conf=0.97
+253.365,detection,green x=4.432 y=2.307 z=0.542 conf=0.97
+253.397,detection,green x=4.432 y=2.308 z=0.542 conf=0.97
+253.434,detection,green x=4.432 y=2.308 z=0.542 conf=0.97
+253.464,detection,green x=4.432 y=2.308 z=0.541 conf=0.97
+253.503,detection,green x=4.433 y=2.308 z=0.542 conf=0.97
+253.507,odom,x=3.547 y=2.227 z=0.333
+253.535,detection,green x=4.433 y=2.307 z=0.541 conf=0.97
+253.563,detection,green x=4.433 y=2.307 z=0.541 conf=0.97
+253.598,detection,green x=4.433 y=2.307 z=0.541 conf=0.97
+253.633,detection,green x=4.433 y=2.307 z=0.541 conf=0.97
+253.665,detection,green x=4.433 y=2.307 z=0.541 conf=0.97
+253.699,detection,green x=4.433 y=2.307 z=0.541 conf=0.97
+253.738,detection,green x=4.434 y=2.307 z=0.540 conf=0.97
+253.768,detection,green x=4.434 y=2.307 z=0.540 conf=0.97
+253.798,detection,green x=4.434 y=2.307 z=0.540 conf=0.97
+253.839,detection,green x=4.434 y=2.307 z=0.540 conf=0.98
+253.866,detection,green x=4.434 y=2.307 z=0.540 conf=0.98
+253.898,detection,green x=4.434 y=2.307 z=0.540 conf=0.98
+253.936,detection,green x=4.434 y=2.307 z=0.540 conf=0.98
+253.964,detection,green x=4.434 y=2.307 z=0.541 conf=0.98
+254.0,detection,green x=4.435 y=2.306 z=0.541 conf=0.98
+254.007,odom,x=3.638 y=2.195 z=0.300
+254.036,detection,green x=4.435 y=2.306 z=0.541 conf=0.98
+254.063,detection,green x=4.434 y=2.306 z=0.541 conf=0.98
+254.099,detection,green x=4.434 y=2.306 z=0.541 conf=0.98
+254.134,detection,green x=4.434 y=2.306 z=0.541 conf=0.98
+254.169,detection,green x=4.434 y=2.307 z=0.541 conf=0.98
+254.198,detection,green x=4.434 y=2.307 z=0.542 conf=0.98
+254.24,detection,green x=4.434 y=2.307 z=0.542 conf=0.98
+254.266,detection,green x=4.435 y=2.307 z=0.542 conf=0.98
+254.299,detection,green x=4.434 y=2.307 z=0.542 conf=0.98
+254.334,detection,green x=4.434 y=2.307 z=0.542 conf=0.97
+254.365,detection,green x=4.434 y=2.307 z=0.542 conf=0.96
+254.398,detection,green x=4.433 y=2.307 z=0.542 conf=0.95
+254.439,detection,green x=4.433 y=2.306 z=0.542 conf=0.92
+254.466,detection,green x=4.432 y=2.305 z=0.542 conf=0.92
+254.504,detection,green x=4.432 y=2.307 z=0.541 conf=0.91
+254.507,odom,x=3.712 y=2.223 z=0.293
+254.538,detection,green x=4.432 y=2.309 z=0.539 conf=0.87
+254.569,detection,green x=4.430 y=2.311 z=0.533 conf=0.97
+254.602,detection,green x=4.428 y=2.314 z=0.526 conf=0.95
+255.007,odom,x=3.755 y=2.263 z=0.270
+255.507,odom,x=3.801 y=2.244 z=0.264
+256.017,odom,x=3.802 y=2.221 z=0.261
+256.518,odom,x=3.831 y=2.247 z=0.282
+257.018,odom,x=3.852 y=2.237 z=0.291
+257.518,odom,x=3.873 y=2.221 z=0.280
+257.766,detection,green x=4.464 y=2.310 z=0.556 conf=0.95
+257.8,detection,green x=4.463 y=2.310 z=0.556 conf=0.96
+257.835,detection,green x=4.463 y=2.310 z=0.556 conf=0.95
+257.869,detection,green x=4.462 y=2.310 z=0.556 conf=0.95
+257.901,detection,green x=4.462 y=2.310 z=0.556 conf=0.96
+257.94,detection,green x=4.462 y=2.310 z=0.556 conf=0.97
+257.97,detection,green x=4.461 y=2.310 z=0.556 conf=0.96
+258.0,detection,green x=4.461 y=2.310 z=0.556 conf=0.95
+258.028,odom,x=3.864 y=2.216 z=0.282
+258.035,detection,green x=4.461 y=2.310 z=0.555 conf=0.96
+258.069,detection,green x=4.461 y=2.310 z=0.555 conf=0.95
+258.105,detection,green x=4.461 y=2.310 z=0.555 conf=0.96
+258.134,detection,green x=4.461 y=2.310 z=0.555 conf=0.96
+258.171,detection,green x=4.460 y=2.310 z=0.556 conf=0.96
+258.206,detection,green x=4.460 y=2.309 z=0.556 conf=0.95
+258.24,detection,green x=4.460 y=2.309 z=0.555 conf=0.96
+258.266,detection,green x=4.460 y=2.309 z=0.555 conf=0.97
+258.305,detection,green x=4.459 y=2.309 z=0.555 conf=0.97
+258.335,detection,green x=4.458 y=2.309 z=0.555 conf=0.97
+258.37,detection,green x=4.457 y=2.309 z=0.555 conf=0.98
+258.4,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+258.439,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+258.464,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+258.5,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+258.529,odom,x=3.864 y=2.216 z=0.282
+258.536,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+258.57,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+258.582,mission,PREGRASP
+258.582,nav,PICK:PREGRASP:32%
+258.601,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+258.635,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+258.666,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+258.705,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+258.736,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+258.765,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+258.806,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+258.835,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+258.865,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+258.9,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+258.936,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+258.965,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.006,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.029,odom,x=3.864 y=2.216 z=0.282
+259.039,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.076,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.1,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.137,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.168,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.205,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.236,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.271,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.307,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.341,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.366,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.402,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.436,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.47,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.502,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.53,odom,x=3.864 y=2.216 z=0.282
+259.538,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.572,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.607,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.64,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.668,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.701,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.741,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.767,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.803,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.838,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.866,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.902,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.937,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+259.977,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.003,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.03,odom,x=3.864 y=2.216 z=0.282
+260.038,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.069,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.107,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.137,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.168,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.201,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.241,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.272,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.307,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.336,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.371,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.401,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.437,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.467,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.502,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.53,odom,x=3.864 y=2.216 z=0.282
+260.537,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.57,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.613,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.639,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.667,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.69,mission,DESCEND
+260.69,nav,PICK:DESCEND:42%
+260.708,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.737,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.769,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.802,detection,green x=4.457 y=2.309 z=0.555 conf=0.97
+260.839,detection,green x=4.459 y=2.308 z=0.555 conf=0.82
+260.867,detection,green x=4.460 y=2.308 z=0.554 conf=0.82
+260.906,detection,green x=4.461 y=2.307 z=0.553 conf=0.82
+260.938,detection,green x=4.463 y=2.308 z=0.554 conf=0.92
+260.972,detection,green x=4.464 y=2.308 z=0.555 conf=0.92
+261.003,detection,green x=4.466 y=2.308 z=0.556 conf=0.92
+261.031,odom,x=3.864 y=2.216 z=0.282
+261.041,detection,green x=4.467 y=2.309 z=0.556 conf=0.96
+261.067,detection,green x=4.467 y=2.309 z=0.556 conf=0.96
+261.103,detection,green x=4.468 y=2.310 z=0.556 conf=0.96
+261.137,detection,green x=4.468 y=2.310 z=0.556 conf=0.87
+261.168,detection,green x=4.469 y=2.310 z=0.556 conf=0.87
+261.202,detection,green x=4.469 y=2.311 z=0.556 conf=0.87
+261.241,detection,green x=4.470 y=2.310 z=0.556 conf=0.78
+261.267,detection,green x=4.470 y=2.308 z=0.556 conf=0.78
+261.302,detection,green x=4.471 y=2.307 z=0.556 conf=0.78
+261.336,detection,green x=4.471 y=2.307 z=0.556 conf=0.87
+261.367,detection,green x=4.470 y=2.307 z=0.556 conf=0.87
+261.403,detection,green x=4.470 y=2.306 z=0.556 conf=0.87
+261.437,detection,green x=4.469 y=2.306 z=0.556 conf=0.91
+261.467,detection,green x=4.468 y=2.306 z=0.556 conf=0.91
+261.506,detection,green x=4.468 y=2.306 z=0.556 conf=0.91
+261.531,odom,x=3.864 y=2.216 z=0.282
+261.54,detection,green x=4.467 y=2.307 z=0.556 conf=0.95
+261.569,detection,green x=4.466 y=2.307 z=0.556 conf=0.95
+261.602,detection,green x=4.465 y=2.307 z=0.556 conf=0.95
+261.638,detection,green x=4.465 y=2.307 z=0.556 conf=0.97
+261.669,detection,green x=4.464 y=2.308 z=0.556 conf=0.97
+261.704,detection,green x=4.464 y=2.308 z=0.556 conf=0.97
+261.737,detection,green x=4.463 y=2.308 z=0.556 conf=0.97
+261.768,detection,green x=4.462 y=2.308 z=0.555 conf=0.97
+261.807,detection,green x=4.461 y=2.308 z=0.555 conf=0.97
+261.838,detection,green x=4.461 y=2.308 z=0.555 conf=0.96
+261.873,detection,green x=4.460 y=2.308 z=0.555 conf=0.97
+261.903,detection,green x=4.460 y=2.308 z=0.555 conf=0.97
+261.94,detection,green x=4.459 y=2.308 z=0.555 conf=0.96
+261.969,detection,green x=4.458 y=2.309 z=0.555 conf=0.97
+261.984,mission,CLOSE
+261.984,nav,PICK:CLOSE:50%
+262.003,detection,green x=4.458 y=2.309 z=0.555 conf=0.97
+262.031,odom,x=3.864 y=2.216 z=0.282
+262.04,detection,green x=4.457 y=2.309 z=0.556 conf=0.97
+262.068,detection,green x=4.457 y=2.309 z=0.556 conf=0.96
+262.103,detection,green x=4.457 y=2.309 z=0.555 conf=0.96
+262.14,detection,green x=4.457 y=2.309 z=0.555 conf=0.96
+262.168,detection,green x=4.457 y=2.309 z=0.555 conf=0.96
+262.204,detection,green x=4.457 y=2.309 z=0.555 conf=0.96
+262.238,detection,green x=4.457 y=2.309 z=0.556 conf=0.96
+262.269,detection,green x=4.456 y=2.311 z=0.558 conf=0.97
+262.295,mission,LIFT_STOW
+262.295,nav,PICK:LIFT_STOW:64%
+262.303,detection,green x=4.455 y=2.313 z=0.561 conf=0.97
+262.339,detection,green x=4.454 y=2.314 z=0.562 conf=0.97
+262.369,detection,green x=4.455 y=2.314 z=0.562 conf=0.97
+262.403,detection,green x=4.455 y=2.314 z=0.562 conf=0.96
+262.438,detection,green x=4.455 y=2.314 z=0.562 conf=0.97
+262.469,detection,green x=4.455 y=2.314 z=0.562 conf=0.97
+262.503,detection,green x=4.455 y=2.315 z=0.562 conf=0.97
+262.531,odom,x=3.864 y=2.216 z=0.282
+262.539,detection,green x=4.455 y=2.315 z=0.563 conf=0.97
+262.574,detection,green x=4.454 y=2.316 z=0.564 conf=0.97
+262.602,detection,green x=4.454 y=2.317 z=0.565 conf=0.97
+262.64,detection,green x=4.454 y=2.317 z=0.567 conf=0.98
+262.669,detection,green x=4.453 y=2.318 z=0.568 conf=0.98
+262.703,detection,green x=4.453 y=2.319 z=0.569 conf=0.98
+262.738,detection,green x=4.453 y=2.320 z=0.570 conf=0.98
+262.77,detection,green x=4.453 y=2.320 z=0.571 conf=0.98
+262.803,detection,green x=4.453 y=2.321 z=0.572 conf=0.98
+262.838,detection,green x=4.453 y=2.321 z=0.573 conf=0.98
+262.868,detection,green x=4.454 y=2.322 z=0.574 conf=0.98
+262.903,detection,green x=4.454 y=2.322 z=0.575 conf=0.98
+262.938,detection,green x=4.454 y=2.322 z=0.576 conf=0.99
+262.969,detection,green x=4.455 y=2.322 z=0.576 conf=0.99
+263.003,detection,green x=4.456 y=2.323 z=0.577 conf=0.99
+263.031,odom,x=3.864 y=2.216 z=0.282
+263.039,detection,green x=4.456 y=2.323 z=0.578 conf=0.98
+263.068,detection,green x=4.456 y=2.323 z=0.579 conf=0.98
+263.103,detection,green x=4.457 y=2.324 z=0.580 conf=0.98
+263.143,detection,green x=4.457 y=2.324 z=0.581 conf=0.95
+263.17,detection,green x=4.458 y=2.324 z=0.582 conf=0.95
+263.203,detection,green x=4.458 y=2.324 z=0.583 conf=0.95
+263.237,detection,green x=4.459 y=2.324 z=0.584 conf=0.95
+263.269,detection,green x=4.460 y=2.324 z=0.585 conf=0.95
+263.304,detection,green x=4.460 y=2.324 z=0.586 conf=0.95
+263.338,detection,green x=4.461 y=2.324 z=0.587 conf=0.94
+263.369,detection,green x=4.461 y=2.324 z=0.588 conf=0.94
+263.402,detection,green x=4.462 y=2.324 z=0.588 conf=0.94
+263.44,detection,green x=4.463 y=2.324 z=0.589 conf=0.94
+263.47,detection,green x=4.463 y=2.324 z=0.590 conf=0.94
+263.508,detection,green x=4.464 y=2.324 z=0.591 conf=0.94
+263.531,odom,x=3.864 y=2.216 z=0.282
+263.538,detection,green x=4.464 y=2.324 z=0.592 conf=0.94
+263.569,detection,green x=4.465 y=2.325 z=0.593 conf=0.94
+263.603,detection,green x=4.465 y=2.325 z=0.593 conf=0.94
+263.64,detection,green x=4.466 y=2.325 z=0.594 conf=0.97
+263.685,detection,green x=4.467 y=2.325 z=0.595 conf=0.97
+263.701,detection,green x=4.467 y=2.325 z=0.596 conf=0.97
+263.74,detection,green x=4.468 y=2.324 z=0.597 conf=0.79
+263.768,detection,green x=4.469 y=2.324 z=0.598 conf=0.79
+263.803,detection,green x=4.469 y=2.324 z=0.599 conf=0.79
+263.837,detection,green x=4.470 y=2.324 z=0.600 conf=0.43
+263.867,detection,green x=4.470 y=2.324 z=0.601 conf=0.43
+263.903,detection,green x=4.471 y=2.324 z=0.601 conf=0.43
+264.032,odom,x=3.864 y=2.216 z=0.282
+264.394,mission,VERIFY
+264.395,nav,PICK:VERIFY:68%
+264.416,mission,PLACE_BASKET
+264.417,nav,PICK:PLACE_BASKET:80%
+264.535,odom,x=3.864 y=2.216 z=0.282
+265.043,odom,x=3.864 y=2.216 z=0.282
+265.553,odom,x=3.864 y=2.216 z=0.282
+266.053,odom,x=3.864 y=2.216 z=0.282
+266.563,odom,x=3.864 y=2.216 z=0.282
+267.063,odom,x=3.864 y=2.216 z=0.282
+267.55,detection,green x=4.462 y=2.328 z=0.599 conf=0.88
+267.57,detection,green x=4.459 y=2.329 z=0.596 conf=0.90
+267.573,odom,x=3.864 y=2.216 z=0.282
+267.605,detection,green x=4.456 y=2.329 z=0.594 conf=0.94
+267.641,detection,green x=4.454 y=2.330 z=0.591 conf=0.97
+267.676,detection,green x=4.452 y=2.330 z=0.589 conf=0.97
+267.705,detection,green x=4.452 y=2.330 z=0.586 conf=0.98
+267.74,detection,green x=4.455 y=2.326 z=0.581 conf=0.97
+267.77,detection,green x=4.461 y=2.318 z=0.571 conf=0.96
+267.804,detection,green x=4.468 y=2.310 z=0.561 conf=0.97
+268.073,odom,x=3.864 y=2.216 z=0.282
+268.574,odom,x=3.864 y=2.216 z=0.282
+269.074,odom,x=3.864 y=2.216 z=0.282
+269.41,detection,green x=4.473 y=2.285 z=0.526 conf=0.97
+269.54,detection,green x=4.473 y=2.285 z=0.526 conf=0.97
+269.572,detection,green x=4.474 y=2.285 z=0.527 conf=0.97
+269.575,odom,x=3.864 y=2.216 z=0.282
+269.608,detection,green x=4.475 y=2.285 z=0.527 conf=0.97
+269.641,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+269.677,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+269.708,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+269.753,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+269.771,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+269.811,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+269.847,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+269.875,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+269.907,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+269.942,detection,green x=4.475 y=2.285 z=0.528 conf=0.96
+269.973,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+270.006,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+270.043,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+270.075,odom,x=3.864 y=2.216 z=0.282
+270.076,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+270.106,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+270.145,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+270.173,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+270.206,detection,green x=4.475 y=2.285 z=0.527 conf=0.97
+270.242,detection,green x=4.475 y=2.285 z=0.527 conf=0.96
+270.275,detection,green x=4.474 y=2.285 z=0.527 conf=0.96
+270.31,detection,green x=4.474 y=2.285 z=0.527 conf=0.96
+270.343,detection,green x=4.473 y=2.285 z=0.526 conf=0.63
+270.371,detection,green x=4.471 y=2.286 z=0.526 conf=0.63
+270.407,detection,green x=4.470 y=2.286 z=0.526 conf=0.63
+270.584,odom,x=3.864 y=2.216 z=0.282
+271.095,odom,x=3.864 y=2.216 z=0.282
+271.596,odom,x=3.864 y=2.216 z=0.282
+272.105,odom,x=3.864 y=2.216 z=0.282
+272.542,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+272.588,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+272.605,odom,x=3.864 y=2.216 z=0.282
+272.608,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+272.644,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+272.674,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+272.708,detection,green x=4.475 y=2.285 z=0.528 conf=0.97
+273.115,odom,x=3.864 y=2.216 z=0.282
+273.518,mission,RELEASE_BASKET
+273.518,nav,PICK:RELEASE_BASKET:90%
+273.615,odom,x=3.864 y=2.216 z=0.282
+274.115,odom,x=3.864 y=2.216 z=0.282
+274.616,odom,x=3.864 y=2.216 z=0.282
+275.116,odom,x=3.864 y=2.216 z=0.282
+275.616,odom,x=3.864 y=2.216 z=0.282
+275.813,detection,green x=4.433 y=2.481 z=0.559 conf=0.98
+275.847,detection,green x=4.434 y=2.481 z=0.560 conf=0.98
+275.873,detection,green x=4.434 y=2.481 z=0.559 conf=0.98
+275.909,detection,green x=4.436 y=2.481 z=0.560 conf=0.97
+275.945,detection,green x=4.436 y=2.481 z=0.560 conf=0.98
+276.117,odom,x=3.864 y=2.216 z=0.282
+276.626,odom,x=3.864 y=2.216 z=0.282
+277.126,odom,x=3.864 y=2.216 z=0.282
+277.626,odom,x=3.864 y=2.216 z=0.282
+278.136,odom,x=3.864 y=2.216 z=0.282
+278.286,mission,DONE
+278.287,nav,PICK:DONE:100%
+278.288,nav,PICK_COMPLETE:cube picked and placed into basket
+278.637,odom,x=3.864 y=2.220 z=0.293
+279.137,odom,x=3.864 y=2.217 z=0.290
+279.648,odom,x=3.867 y=2.215 z=0.314
+280.148,odom,x=3.868 y=2.212 z=0.302
+280.648,odom,x=3.868 y=2.210 z=0.305
+281.148,odom,x=3.879 y=2.192 z=0.306
+281.648,odom,x=3.881 y=2.192 z=0.305
+282.158,odom,x=3.882 y=2.192 z=0.305
+282.66,odom,x=3.882 y=2.192 z=0.305
+283.169,odom,x=3.883 y=2.192 z=0.304
+283.669,odom,x=3.883 y=2.192 z=0.304
+284.17,odom,x=3.883 y=2.192 z=0.304
+284.67,odom,x=3.882 y=2.191 z=0.304
+285.18,odom,x=3.882 y=2.191 z=0.304
+285.68,odom,x=3.882 y=2.191 z=0.304
+286.19,odom,x=3.882 y=2.191 z=0.304
+286.69,odom,x=3.882 y=2.190 z=0.304
+287.192,odom,x=3.882 y=2.190 z=0.304
+287.701,odom,x=3.882 y=2.190 z=0.303
+288.211,odom,x=3.882 y=2.190 z=0.303
+288.711,odom,x=3.881 y=2.189 z=0.303
+289.211,odom,x=3.881 y=2.189 z=0.303
+289.721,odom,x=3.881 y=2.189 z=0.303
+290.222,odom,x=3.881 y=2.189 z=0.303
+290.722,odom,x=3.881 y=2.189 z=0.303
+291.222,odom,x=3.881 y=2.189 z=0.303
+291.722,odom,x=3.881 y=2.189 z=0.303
+292.223,odom,x=3.881 y=2.189 z=0.303
+292.723,odom,x=3.881 y=2.189 z=0.303
+293.233,odom,x=3.881 y=2.189 z=0.303
+293.733,odom,x=3.881 y=2.189 z=0.303
+294.244,odom,x=3.881 y=2.189 z=0.303
+294.747,odom,x=3.881 y=2.189 z=0.303
+295.255,odom,x=3.881 y=2.189 z=0.303
+295.764,odom,x=3.881 y=2.189 z=0.303
+296.268,odom,x=3.881 y=2.189 z=0.303
+296.776,odom,x=3.881 y=2.189 z=0.303
+297.285,odom,x=3.881 y=2.189 z=0.303
+297.795,odom,x=3.881 y=2.188 z=0.302
+298.295,odom,x=3.881 y=2.188 z=0.302
+298.795,odom,x=3.881 y=2.188 z=0.302
+299.296,odom,x=3.881 y=2.188 z=0.302
+299.796,odom,x=3.881 y=2.188 z=0.302
+300.296,odom,x=3.881 y=2.188 z=0.302
+300.806,odom,x=3.881 y=2.188 z=0.302
+301.307,odom,x=3.881 y=2.188 z=0.302
+301.807,odom,x=3.881 y=2.188 z=0.302
+302.308,odom,x=3.881 y=2.188 z=0.302
+302.818,odom,x=3.881 y=2.188 z=0.302
+303.327,odom,x=3.881 y=2.188 z=0.302
+303.828,odom,x=3.881 y=2.188 z=0.302
+304.328,odom,x=3.881 y=2.188 z=0.302
+304.828,odom,x=3.881 y=2.188 z=0.302
+305.328,odom,x=3.881 y=2.188 z=0.302
+305.828,odom,x=3.881 y=2.188 z=0.302
+306.338,odom,x=3.881 y=2.188 z=0.302
+306.838,odom,x=3.881 y=2.188 z=0.300
+307.341,odom,x=3.881 y=2.188 z=0.300
+307.85,odom,x=3.881 y=2.188 z=0.300
+308.36,odom,x=3.881 y=2.188 z=0.300
+308.86,odom,x=3.881 y=2.188 z=0.300
+309.37,odom,x=3.881 y=2.188 z=0.300
+309.872,odom,x=3.881 y=2.188 z=0.300
+310.381,odom,x=3.881 y=2.188 z=0.300
+310.891,odom,x=3.881 y=2.188 z=0.300
+311.391,odom,x=3.881 y=2.188 z=0.300
+311.892,odom,x=3.881 y=2.188 z=0.300
+312.392,odom,x=3.881 y=2.188 z=0.300
+312.902,odom,x=3.881 y=2.188 z=0.300
+313.412,odom,x=3.881 y=2.188 z=0.300
+313.912,odom,x=3.881 y=2.188 z=0.300
+314.413,odom,x=3.881 y=2.188 z=0.300
+314.922,odom,x=3.880 y=2.187 z=0.299
+315.432,odom,x=3.880 y=2.187 z=0.299
+315.934,odom,x=3.880 y=2.187 z=0.299
+316.444,odom,x=3.880 y=2.187 z=0.299
+316.954,odom,x=3.880 y=2.187 z=0.299
+317.454,odom,x=3.880 y=2.187 z=0.299
+317.964,odom,x=3.880 y=2.187 z=0.299
+318.467,odom,x=3.880 y=2.187 z=0.299
+318.976,odom,x=3.880 y=2.187 z=0.299
+319.485,odom,x=3.880 y=2.187 z=0.299
+319.985,odom,x=3.880 y=2.187 z=0.299
+320.486,odom,x=3.880 y=2.187 z=0.299
+320.996,odom,x=3.880 y=2.186 z=0.298
+321.505,odom,x=3.880 y=2.186 z=0.298
+322.006,odom,x=3.880 y=2.186 z=0.298
+322.507,odom,x=3.880 y=2.186 z=0.298
+323.007,odom,x=3.880 y=2.186 z=0.298
+323.507,odom,x=3.880 y=2.186 z=0.298
+324.007,odom,x=3.880 y=2.186 z=0.298
+324.509,odom,x=3.880 y=2.186 z=0.298
+325.018,odom,x=3.880 y=2.186 z=0.298
+325.519,odom,x=3.880 y=2.186 z=0.298
+326.028,odom,x=3.880 y=2.185 z=0.297
+326.528,odom,x=3.880 y=2.185 z=0.297
+327.038,odom,x=3.880 y=2.185 z=0.297
+327.538,odom,x=3.880 y=2.185 z=0.297
+328.039,odom,x=3.880 y=2.185 z=0.297
+328.539,odom,x=3.880 y=2.185 z=0.297
+329.039,odom,x=3.880 y=2.185 z=0.297
+329.54,odom,x=3.880 y=2.185 z=0.297
+330.041,odom,x=3.880 y=2.185 z=0.297
+330.541,odom,x=3.879 y=2.184 z=0.297
+331.041,odom,x=3.879 y=2.184 z=0.297
+331.541,odom,x=3.879 y=2.184 z=0.297
+332.042,odom,x=3.879 y=2.184 z=0.297
+332.552,odom,x=3.879 y=2.184 z=0.297
+333.062,odom,x=3.879 y=2.184 z=0.297
+333.562,odom,x=3.879 y=2.184 z=0.297
+334.062,odom,x=3.879 y=2.183 z=0.297
+334.562,odom,x=3.879 y=2.183 z=0.297
+335.072,odom,x=3.879 y=2.183 z=0.297
+335.573,odom,x=3.879 y=2.183 z=0.297
+336.073,odom,x=3.879 y=2.183 z=0.297
+336.583,odom,x=3.879 y=2.183 z=0.296
+337.083,odom,x=3.878 y=2.182 z=0.296
+337.583,odom,x=3.878 y=2.182 z=0.296
+338.083,odom,x=3.878 y=2.182 z=0.296
+338.584,odom,x=3.878 y=2.182 z=0.296
+339.084,odom,x=3.878 y=2.182 z=0.296
+339.584,odom,x=3.878 y=2.182 z=0.296
+340.084,odom,x=3.878 y=2.182 z=0.296
+340.594,odom,x=3.878 y=2.182 z=0.296
+341.095,odom,x=3.878 y=2.182 z=0.296
+341.595,odom,x=3.878 y=2.181 z=0.296
+342.095,odom,x=3.878 y=2.181 z=0.296
+342.596,odom,x=3.878 y=2.181 z=0.296
+343.096,odom,x=3.878 y=2.181 z=0.296
+343.596,odom,x=3.877 y=2.181 z=0.296
+344.096,odom,x=3.877 y=2.181 z=0.296
+344.597,odom,x=3.877 y=2.181 z=0.296
+345.097,odom,x=3.877 y=2.180 z=0.296
+345.597,odom,x=3.877 y=2.180 z=0.296
+346.097,odom,x=3.877 y=2.180 z=0.296
+346.597,odom,x=3.877 y=2.180 z=0.296
+347.099,odom,x=3.876 y=2.180 z=0.295
+347.6,odom,x=3.876 y=2.180 z=0.295
+348.101,odom,x=3.876 y=2.180 z=0.295
+348.609,odom,x=3.876 y=2.179 z=0.295
+349.11,odom,x=3.876 y=2.179 z=0.295
+349.61,odom,x=3.875 y=2.179 z=0.295
+350.11,odom,x=3.875 y=2.179 z=0.295
+350.61,odom,x=3.875 y=2.179 z=0.295
+351.111,odom,x=3.875 y=2.179 z=0.295
+351.62,odom,x=3.875 y=2.179 z=0.295
+352.131,odom,x=3.874 y=2.178 z=0.295
+352.64,odom,x=3.874 y=2.178 z=0.295
+353.142,odom,x=3.874 y=2.178 z=0.295
+353.652,odom,x=3.874 y=2.178 z=0.295
+354.162,odom,x=3.874 y=2.178 z=0.295
+354.662,odom,x=3.874 y=2.178 z=0.295
+355.162,odom,x=3.873 y=2.177 z=0.295
+355.662,odom,x=3.873 y=2.177 z=0.295
+356.165,odom,x=3.873 y=2.177 z=0.295
+356.673,odom,x=3.873 y=2.177 z=0.295
+357.173,odom,x=3.872 y=2.177 z=0.295
+357.673,odom,x=3.872 y=2.176 z=0.295
+358.173,odom,x=3.872 y=2.176 z=0.295
+358.683,odom,x=3.872 y=2.176 z=0.295
+359.183,odom,x=3.871 y=2.176 z=0.295
+359.684,odom,x=3.871 y=2.176 z=0.295
+360.185,odom,x=3.871 y=2.176 z=0.295
+360.694,odom,x=3.871 y=2.176 z=0.295
+361.195,odom,x=3.870 y=2.175 z=0.295
+361.705,odom,x=3.870 y=2.175 z=0.295
+362.205,odom,x=3.870 y=2.175 z=0.295
+362.706,odom,x=3.870 y=2.175 z=0.295
+363.215,odom,x=3.869 y=2.175 z=0.295
+363.716,odom,x=3.869 y=2.174 z=0.295
+364.225,odom,x=3.869 y=2.174 z=0.295
+364.725,odom,x=3.869 y=2.174 z=0.295
+365.235,odom,x=3.868 y=2.174 z=0.295
+365.736,odom,x=3.868 y=2.174 z=0.295
+366.237,odom,x=3.868 y=2.174 z=0.295
+366.737,odom,x=3.867 y=2.173 z=0.295
+367.237,odom,x=3.867 y=2.173 z=0.295
+367.738,odom,x=3.867 y=2.173 z=0.295
+368.238,odom,x=3.866 y=2.173 z=0.295
+368.747,odom,x=3.866 y=2.172 z=0.295
+369.247,odom,x=3.866 y=2.172 z=0.295
+369.758,odom,x=3.865 y=2.172 z=0.295
+370.267,odom,x=3.865 y=2.172 z=0.295
+370.768,odom,x=3.865 y=2.172 z=0.295
+371.268,odom,x=3.864 y=2.171 z=0.295
+371.768,odom,x=3.864 y=2.171 z=0.295
+372.269,odom,x=3.864 y=2.171 z=0.295
+372.769,odom,x=3.864 y=2.171 z=0.295
+373.269,odom,x=3.864 y=2.171 z=0.295
+373.779,odom,x=3.864 y=2.171 z=0.295
+374.28,odom,x=3.863 y=2.171 z=0.295
+374.78,odom,x=3.863 y=2.171 z=0.295
+375.281,odom,x=3.863 y=2.170 z=0.295
+375.781,odom,x=3.863 y=2.170 z=0.295
+376.281,odom,x=3.863 y=2.170 z=0.295
+376.791,odom,x=3.863 y=2.170 z=0.295
+377.291,odom,x=3.863 y=2.170 z=0.295
+377.792,odom,x=3.863 y=2.170 z=0.295
+378.292,odom,x=3.863 y=2.170 z=0.295
+378.792,odom,x=3.863 y=2.170 z=0.295
+379.292,odom,x=3.863 y=2.170 z=0.295
+379.792,odom,x=3.863 y=2.170 z=0.295
+380.293,odom,x=3.862 y=2.170 z=0.295
+380.802,odom,x=3.862 y=2.169 z=0.294
+381.303,odom,x=3.862 y=2.169 z=0.294
+381.803,odom,x=3.862 y=2.169 z=0.294
+382.305,odom,x=3.862 y=2.169 z=0.294
+382.814,odom,x=3.862 y=2.169 z=0.294
+383.316,odom,x=3.862 y=2.169 z=0.294
+383.825,odom,x=3.862 y=2.169 z=0.294
+384.325,odom,x=3.862 y=2.169 z=0.294
+384.835,odom,x=3.862 y=2.169 z=0.294
+385.335,odom,x=3.862 y=2.169 z=0.294
+385.835,odom,x=3.862 y=2.169 z=0.294
+386.335,odom,x=3.862 y=2.168 z=0.294
+386.835,odom,x=3.861 y=2.168 z=0.294
+387.335,odom,x=3.861 y=2.168 z=0.294
+387.846,odom,x=3.861 y=2.168 z=0.294
+388.346,odom,x=3.861 y=2.168 z=0.294
+388.855,odom,x=3.861 y=2.168 z=0.294
+389.365,odom,x=3.861 y=2.168 z=0.295
+389.866,odom,x=3.849 y=2.183 z=0.323
+390.367,odom,x=3.849 y=2.183 z=0.323
+390.867,odom,x=3.849 y=2.183 z=0.323
+391.367,odom,x=3.849 y=2.183 z=0.323
+391.877,odom,x=3.835 y=2.190 z=0.329
+392.378,odom,x=3.835 y=2.190 z=0.329
+392.878,odom,x=3.835 y=2.190 z=0.329
+393.378,odom,x=3.835 y=2.190 z=0.329
+393.878,odom,x=3.835 y=2.190 z=0.329
+394.388,odom,x=3.835 y=2.190 z=0.329
+394.899,odom,x=3.835 y=2.190 z=0.329
+395.409,odom,x=3.835 y=2.190 z=0.329
+395.91,odom,x=3.835 y=2.190 z=0.329
+396.419,odom,x=3.835 y=2.190 z=0.329
+396.92,odom,x=3.835 y=2.190 z=0.329
+397.43,odom,x=3.835 y=2.190 z=0.329
+397.941,odom,x=3.835 y=2.190 z=0.329
+398.451,odom,x=3.835 y=2.190 z=0.329
+398.951,odom,x=3.835 y=2.190 z=0.329
+399.451,odom,x=3.835 y=2.190 z=0.329
+399.952,odom,x=3.835 y=2.190 z=0.329
+400.452,odom,x=3.835 y=2.190 z=0.329
+400.962,odom,x=3.835 y=2.190 z=0.329
+401.462,odom,x=3.835 y=2.190 z=0.329
+401.962,odom,x=3.835 y=2.190 z=0.329
+402.464,odom,x=3.835 y=2.190 z=0.329
+402.973,odom,x=3.835 y=2.190 z=0.329
+403.473,odom,x=3.835 y=2.190 z=0.329
+403.973,odom,x=3.835 y=2.190 z=0.329
+404.473,odom,x=3.835 y=2.190 z=0.329
+404.974,odom,x=3.835 y=2.190 z=0.329
+405.474,odom,x=3.835 y=2.190 z=0.329
+405.974,odom,x=3.835 y=2.190 z=0.329
+406.474,odom,x=3.835 y=2.190 z=0.329
+406.975,odom,x=3.835 y=2.190 z=0.329
+407.475,odom,x=3.835 y=2.190 z=0.329
+407.975,odom,x=3.835 y=2.190 z=0.329
+408.475,odom,x=3.835 y=2.190 z=0.329
+408.975,odom,x=3.835 y=2.190 z=0.329
+409.476,odom,x=3.835 y=2.190 z=0.329
+409.978,odom,x=3.835 y=2.190 z=0.329
+410.487,odom,x=3.835 y=2.190 z=0.329
+410.997,odom,x=3.835 y=2.190 z=0.329
+411.497,odom,x=3.835 y=2.190 z=0.329
+411.997,odom,x=3.835 y=2.190 z=0.329
+412.497,odom,x=3.835 y=2.190 z=0.329
+412.997,odom,x=3.835 y=2.190 z=0.329
+413.497,odom,x=3.835 y=2.190 z=0.329
+413.998,odom,x=3.835 y=2.190 z=0.329
+414.498,odom,x=3.835 y=2.190 z=0.329
+415.008,odom,x=3.835 y=2.190 z=0.329
+415.508,odom,x=3.835 y=2.190 z=0.329
+416.019,odom,x=3.835 y=2.190 z=0.329
+416.519,odom,x=3.835 y=2.190 z=0.329
+417.019,odom,x=3.835 y=2.190 z=0.329
+417.529,odom,x=3.835 y=2.190 z=0.329
+418.029,odom,x=3.835 y=2.190 z=0.329
+418.539,odom,x=3.835 y=2.190 z=0.329
+419.04,odom,x=3.835 y=2.190 z=0.329
+419.54,odom,x=3.835 y=2.190 z=0.329
+420.05,odom,x=3.835 y=2.190 z=0.329
+420.55,odom,x=3.835 y=2.190 z=0.329
+421.05,odom,x=3.835 y=2.190 z=0.329
+421.552,odom,x=3.835 y=2.190 z=0.329
+422.062,odom,x=3.835 y=2.190 z=0.329
+422.562,odom,x=3.835 y=2.190 z=0.329
+423.063,odom,x=3.835 y=2.190 z=0.329
+423.572,odom,x=3.835 y=2.190 z=0.329
+424.082,odom,x=3.835 y=2.190 z=0.329
+424.583,odom,x=3.835 y=2.190 z=0.329
+425.092,odom,x=3.835 y=2.190 z=0.329
+425.592,odom,x=3.835 y=2.190 z=0.329
+426.092,odom,x=3.835 y=2.190 z=0.329
+426.592,odom,x=3.835 y=2.190 z=0.329
+427.093,odom,x=3.835 y=2.190 z=0.329
+427.593,odom,x=3.835 y=2.190 z=0.329
+428.096,odom,x=3.835 y=2.190 z=0.329
+428.604,odom,x=3.835 y=2.190 z=0.329
+429.114,odom,x=3.835 y=2.190 z=0.329
+429.624,odom,x=3.835 y=2.190 z=0.329
+430.124,odom,x=3.835 y=2.190 z=0.329
+430.624,odom,x=3.835 y=2.190 z=0.329
+431.135,odom,x=3.835 y=2.190 z=0.329
+431.645,odom,x=3.835 y=2.190 z=0.329
+432.145,odom,x=3.835 y=2.190 z=0.329
+432.655,odom,x=3.835 y=2.190 z=0.329
+433.155,odom,x=3.835 y=2.190 z=0.329
+433.655,odom,x=3.835 y=2.190 z=0.329
+434.156,odom,x=3.835 y=2.190 z=0.329
+434.666,odom,x=3.835 y=2.190 z=0.329
+435.175,odom,x=3.835 y=2.190 z=0.329
+435.676,odom,x=3.835 y=2.190 z=0.329
+436.176,odom,x=3.835 y=2.190 z=0.329
+436.676,odom,x=3.835 y=2.190 z=0.329
+437.186,odom,x=3.835 y=2.190 z=0.329
+437.686,odom,x=3.835 y=2.190 z=0.329
+438.186,odom,x=3.835 y=2.190 z=0.329
+438.687,odom,x=3.835 y=2.190 z=0.329
+439.188,odom,x=3.835 y=2.190 z=0.329
+439.688,odom,x=3.835 y=2.190 z=0.329
+440.188,odom,x=3.835 y=2.190 z=0.329
+440.688,odom,x=3.835 y=2.190 z=0.329
+441.188,odom,x=3.835 y=2.190 z=0.329
+441.688,odom,x=3.835 y=2.190 z=0.329
+442.189,odom,x=3.835 y=2.190 z=0.329
+442.689,odom,x=3.835 y=2.190 z=0.329
+443.189,odom,x=3.835 y=2.190 z=0.329
+443.69,odom,x=3.835 y=2.190 z=0.329
+444.19,odom,x=3.835 y=2.190 z=0.329
+444.692,odom,x=3.835 y=2.190 z=0.329
+445.201,odom,x=3.835 y=2.190 z=0.329
+445.711,odom,x=3.835 y=2.190 z=0.329
+446.212,odom,x=3.835 y=2.190 z=0.329
+446.722,odom,x=3.835 y=2.190 z=0.329
+447.231,odom,x=3.835 y=2.190 z=0.329
+447.732,odom,x=3.835 y=2.190 z=0.329
+448.241,odom,x=3.835 y=2.190 z=0.329
+448.751,odom,x=3.835 y=2.190 z=0.329
+449.252,odom,x=3.835 y=2.190 z=0.329
+449.752,odom,x=3.835 y=2.190 z=0.329
+450.252,odom,x=3.835 y=2.190 z=0.329
+450.762,odom,x=3.835 y=2.190 z=0.329
+451.272,odom,x=3.835 y=2.190 z=0.329
+451.773,odom,x=3.835 y=2.190 z=0.329
+452.273,odom,x=3.835 y=2.190 z=0.329
+452.774,odom,x=3.835 y=2.190 z=0.329
+453.283,odom,x=3.835 y=2.190 z=0.329
+453.783,odom,x=3.835 y=2.190 z=0.329
+454.283,odom,x=3.835 y=2.190 z=0.329
+454.785,odom,x=3.835 y=2.190 z=0.329
+455.295,odom,x=3.835 y=2.190 z=0.329
+455.805,odom,x=3.835 y=2.190 z=0.329
+456.305,odom,x=3.835 y=2.190 z=0.329
+456.805,odom,x=3.835 y=2.190 z=0.329
+457.305,odom,x=3.835 y=2.190 z=0.329
+457.805,odom,x=3.835 y=2.190 z=0.329
+458.305,odom,x=3.835 y=2.190 z=0.329
+458.806,odom,x=3.835 y=2.190 z=0.329
+459.306,odom,x=3.830 y=2.192 z=0.313
+459.806,odom,x=3.824 y=2.194 z=0.305
+460.316,odom,x=3.821 y=2.190 z=0.302
+460.817,odom,x=3.821 y=2.190 z=0.302
+461.317,odom,x=3.821 y=2.190 z=0.302
+461.817,odom,x=3.821 y=2.190 z=0.302
+462.317,odom,x=3.821 y=2.190 z=0.302
+462.818,odom,x=3.821 y=2.190 z=0.302
+463.327,odom,x=3.821 y=2.190 z=0.302
+463.827,odom,x=3.821 y=2.190 z=0.302
+464.328,odom,x=3.821 y=2.190 z=0.302
+464.828,odom,x=3.821 y=2.190 z=0.302
+465.328,odom,x=3.821 y=2.190 z=0.302
+465.828,odom,x=3.821 y=2.190 z=0.302
+466.329,odom,x=3.821 y=2.190 z=0.302
+466.829,odom,x=3.821 y=2.190 z=0.302
+467.331,odom,x=3.821 y=2.190 z=0.302
+467.84,odom,x=3.821 y=2.190 z=0.302
+468.35,odom,x=3.821 y=2.190 z=0.302
+468.85,odom,x=3.821 y=2.190 z=0.302
+469.35,odom,x=3.821 y=2.190 z=0.302
+469.86,odom,x=3.821 y=2.190 z=0.302
+470.37,odom,x=3.821 y=2.190 z=0.302
+470.881,odom,x=3.821 y=2.190 z=0.302
+471.381,odom,x=3.821 y=2.190 z=0.302
+471.885,odom,x=3.821 y=2.190 z=0.302
+472.393,odom,x=3.821 y=2.190 z=0.302
+472.902,odom,x=3.821 y=2.190 z=0.302
+473.412,odom,x=3.818 y=2.184 z=0.292
+473.912,odom,x=3.818 y=2.184 z=0.292
+474.422,odom,x=3.818 y=2.184 z=0.292
+474.923,odom,x=3.818 y=2.184 z=0.292
+475.423,odom,x=3.818 y=2.184 z=0.292
+475.923,odom,x=3.818 y=2.184 z=0.292
+476.423,odom,x=3.818 y=2.184 z=0.292
+476.924,odom,x=3.818 y=2.184 z=0.292
+477.424,odom,x=3.818 y=2.184 z=0.292
+477.924,odom,x=3.818 y=2.184 z=0.292
+478.424,odom,x=3.818 y=2.184 z=0.292
+478.924,odom,x=3.818 y=2.184 z=0.292
+479.424,odom,x=3.818 y=2.184 z=0.292
+479.925,odom,x=3.818 y=2.184 z=0.292
+480.425,odom,x=3.818 y=2.184 z=0.292
+480.925,odom,x=3.818 y=2.184 z=0.292
+481.426,odom,x=3.818 y=2.184 z=0.292
+481.936,odom,x=3.818 y=2.184 z=0.292
+482.446,odom,x=3.818 y=2.184 z=0.292
+482.946,odom,x=3.818 y=2.184 z=0.292
+483.446,odom,x=3.818 y=2.184 z=0.292
+483.95,odom,x=3.818 y=2.184 z=0.292
+484.459,odom,x=3.818 y=2.184 z=0.292
+484.968,odom,x=3.818 y=2.184 z=0.292
+485.468,odom,x=3.818 y=2.184 z=0.292
+485.977,odom,x=3.818 y=2.184 z=0.292
+486.478,odom,x=3.818 y=2.184 z=0.292
+486.978,odom,x=3.818 y=2.184 z=0.292
+487.478,odom,x=3.818 y=2.184 z=0.292
+487.978,odom,x=3.818 y=2.184 z=0.292
+488.478,odom,x=3.818 y=2.184 z=0.292
+488.979,odom,x=3.818 y=2.184 z=0.292
+489.479,odom,x=3.818 y=2.184 z=0.292
+489.979,odom,x=3.818 y=2.184 z=0.292
+490.489,odom,x=3.818 y=2.184 z=0.292
+490.99,odom,x=3.818 y=2.184 z=0.292
+491.49,odom,x=3.818 y=2.184 z=0.292
+491.99,odom,x=3.818 y=2.184 z=0.292
+492.491,odom,x=3.818 y=2.184 z=0.292
+493.0,odom,x=3.818 y=2.184 z=0.292
+493.5,odom,x=3.818 y=2.184 z=0.292
+494.0,odom,x=3.818 y=2.184 z=0.292
+494.501,odom,x=3.818 y=2.184 z=0.292
+495.001,odom,x=3.818 y=2.184 z=0.292
+495.501,odom,x=3.818 y=2.184 z=0.292
+496.011,odom,x=3.818 y=2.184 z=0.292
+496.514,odom,x=3.818 y=2.184 z=0.292
+497.022,odom,x=3.818 y=2.184 z=0.292
+497.532,odom,x=3.818 y=2.184 z=0.292
+498.042,odom,x=3.818 y=2.184 z=0.292
+498.542,odom,x=3.818 y=2.184 z=0.292
+499.042,odom,x=3.818 y=2.184 z=0.292
+499.552,odom,x=3.818 y=2.184 z=0.292
+500.052,odom,x=3.818 y=2.184 z=0.292
+500.553,odom,x=3.818 y=2.184 z=0.292
+501.053,odom,x=3.818 y=2.184 z=0.292
+501.554,odom,x=3.818 y=2.184 z=0.292
+502.063,odom,x=3.818 y=2.184 z=0.292
+502.563,odom,x=3.818 y=2.184 z=0.292
+503.063,odom,x=3.818 y=2.184 z=0.292
+503.565,odom,x=3.818 y=2.184 z=0.292
+504.073,odom,x=3.818 y=2.184 z=0.292
+504.573,odom,x=3.818 y=2.184 z=0.292
+505.083,odom,x=3.818 y=2.184 z=0.292
+505.584,odom,x=3.818 y=2.184 z=0.292
+506.084,odom,x=3.818 y=2.184 z=0.292
+506.584,odom,x=3.818 y=2.184 z=0.292
+507.085,odom,x=3.818 y=2.184 z=0.292
+507.585,odom,x=3.818 y=2.184 z=0.292
+508.097,odom,x=3.818 y=2.184 z=0.292
+508.605,odom,x=3.818 y=2.184 z=0.292
+509.106,odom,x=3.818 y=2.184 z=0.292
+509.606,odom,x=3.818 y=2.184 z=0.292
+510.106,odom,x=3.818 y=2.184 z=0.292
+510.606,odom,x=3.818 y=2.184 z=0.292
+511.106,odom,x=3.818 y=2.184 z=0.292
+511.616,odom,x=3.818 y=2.184 z=0.292
+512.117,odom,x=3.818 y=2.184 z=0.292
+512.617,odom,x=3.818 y=2.184 z=0.292
+513.118,odom,x=3.818 y=2.184 z=0.292
+513.618,odom,x=3.818 y=2.184 z=0.292
+514.118,odom,x=3.818 y=2.184 z=0.292
+514.619,odom,x=3.818 y=2.184 z=0.292
+515.119,odom,x=3.818 y=2.184 z=0.292
+515.62,odom,x=3.818 y=2.184 z=0.292
+516.129,odom,x=3.816 y=2.182 z=0.291
+516.629,odom,x=3.814 y=2.181 z=0.290
+517.139,odom,x=3.814 y=2.181 z=0.290
+517.641,odom,x=3.814 y=2.181 z=0.290
+518.15,odom,x=3.814 y=2.181 z=0.290
+518.651,odom,x=3.814 y=2.181 z=0.290
+519.151,odom,x=3.814 y=2.181 z=0.290
+519.203,wbc_ready,False
+519.651,odom,x=3.810 y=2.184 z=0.295
+519.707,wbc_ready,True

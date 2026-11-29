@@ -1,0 +1,50 @@
+tracker_node:
+  ros__parameters:
+    rgb_topic: "/camera/image_raw"
+    depth_topic: "/camera/depth/image_raw"
+    # Red cube: hue wraps around the ends of OpenCV's [0, 179] range.
+    red_hsv_lower_1: [0, 60, 40]
+    red_hsv_upper_1: [12, 255, 255]
+    red_hsv_lower_2: [168, 60, 40]
+    red_hsv_upper_2: [179, 255, 255]
+    # Blue cart is used only when no red target is visible.
+    blue_hsv_lower: [90, 60, 40]
+    blue_hsv_upper: [140, 255, 255]
+    min_bbox_area: 300
+    depth_sample_ratio: 0.33
+
+# 阶段2（集成）专用：开启扫描避障 + 转向偏置。
+# /scan 由 nav2_fastlio.launch.py 里的 pointcloud_to_laserscan 提供（/livox/lidar → /scan）。
+follow_controller:
+  ros__parameters:
+    target_distance: 0.3
+    distance_tolerance: 0.05
+    kp_yaw: 0.005
+    kp_dist: 0.5
+    max_linear: 0.4
+    max_angular: 0.6
+    search_yaw_rate: 0.3
+    lost_count_threshold: 5
+    search_min_duration: 1.0
+    relock_consecutive_frames: 3
+    search_timeout: 30.0
+    image_width: 640
+    cmd_vel_topic: "/cmd_vel_follow"
+    enable_obstacle_avoidance: true
+    scan_topic: "/scan"
+    obstacle_safety_distance: 0.35
+    obstacle_slow_distance: 0.8
+    obstacle_front_angle_rad: 0.6
+    avoid_steer_gain: 0.6
+    avoid_steer_max: 0.5
+    avoid_side_angle_min: 0.35
+    avoid_side_angle_max: 1.4
+    avoid_side_clearance: 1.5
+
+dog_command_mux:
+  ros__parameters:
+    auto_topic: "/cmd_vel_follow"
+    keyboard_topic: "/cmd_vel_keyboard"
+    output_topic: "/cmd_vel"
+    keyboard_timeout: 0.25
+    publish_rate: 30.0

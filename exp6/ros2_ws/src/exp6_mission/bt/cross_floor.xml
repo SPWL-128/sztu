@@ -1,0 +1,208 @@
+<?xml version="1.0"?>
+<root main_tree_to_execute="CrossFloor">
+  <BehaviorTree ID="CrossFloor">
+    <Sequence name="CrossFloor">
+      <RetryIfRetryable name="NavigateStairsUpRetry" max_retries="{retry_navigate_stairs}">
+        <Skill name="NavigateStairsUp" skill="navigate_stairs"
+               params="{stairs_up_params}"
+               timeout_s="{timeout_navigate_stairs}"
+               output_key="stairs_up"/>
+      </RetryIfRetryable>
+      <RetryIfRetryable name="SetFloorF2Retry" max_retries="{retry_set_floor}">
+        <Skill name="SetFloorF2" skill="set_floor"
+               params="{floor_f2_params}"
+               timeout_s="{timeout_set_floor}"
+               output_key="floor_f2"/>
+      </RetryIfRetryable>
+
+      <Sequence name="LegGreenF2">
+        <RetryIfRetryable name="NavigateObserveLeg1Retry" max_retries="{retry_navigate_observe}">
+          <Skill name="NavigateObserveLeg1" skill="navigate_observe"
+                 params="{leg1_observe_params}" timeout_s="{timeout_navigate_observe}"
+                 output_key="nav_observe_leg1"/>
+        </RetryIfRetryable>
+        <RetryIfRetryable name="ObserveLeg1Retry" max_retries="{retry_observe}">
+          <Skill name="ObserveLeg1" skill="observe"
+                 params="{leg1_observe_params}" timeout_s="{timeout_observe}"
+                 output_key="detection_leg1"/>
+        </RetryIfRetryable>
+        <Skill name="PlanStanceLeg1" skill="plan_stance"
+               params="{detection_leg1}" timeout_s="{timeout_plan_stance}"
+               output_key="stance_leg1"/>
+        <RetryIfRetryable name="NavigateStanceLeg1Retry" max_retries="{retry_navigate_stance}">
+          <Skill name="NavigateStanceLeg1" skill="navigate_stance"
+                 params="{stance_leg1}" timeout_s="{timeout_navigate_stance}"
+                 output_key="stance_nav_leg1"/>
+        </RetryIfRetryable>
+        <RecoveryFallback name="GraspRecoveryLeg1">
+          <RetryIfRetryable name="RevalidateGraspLeg1Retry" max_retries="{retry_grasp}">
+            <Sequence name="RevalidateThenGraspLeg1">
+              <Skill name="RevalidateLeg1" skill="revalidate"
+                     params="{stance_leg1}" timeout_s="{timeout_revalidate}"
+                     output_key="detection_leg1"/>
+              <Skill name="GraspLeg1" skill="grasp"
+                     params="{detection_leg1}" timeout_s="{timeout_grasp}"
+                     output_key="grasp_result_leg1"/>
+            </Sequence>
+          </RetryIfRetryable>
+          <Sequence name="ReobserveThenGraspLeg1">
+            <CheckErrorCode code="REVALIDATE_FAILED"/>
+            <Skill name="RecoverNavigateObserveLeg1" skill="navigate_observe"
+                   params="{leg1_observe_params}" timeout_s="{timeout_navigate_observe}"
+                   output_key="nav_observe_leg1"/>
+            <Skill name="RecoverObserveLeg1" skill="observe"
+                   params="{leg1_observe_params}" timeout_s="{timeout_observe}"
+                   output_key="detection_leg1"/>
+            <Skill name="RecoverPlanStanceLeg1" skill="plan_stance"
+                   params="{detection_leg1}" timeout_s="{timeout_plan_stance}"
+                   output_key="stance_leg1"/>
+            <Skill name="RecoverNavigateStanceLeg1" skill="navigate_stance"
+                   params="{stance_leg1}" timeout_s="{timeout_navigate_stance}"
+                   output_key="stance_nav_leg1"/>
+            <Skill name="RecoverRevalidateLeg1" skill="revalidate"
+                   params="{stance_leg1}" timeout_s="{timeout_revalidate}"
+                   output_key="detection_leg1"/>
+            <Skill name="RecoverGraspLeg1" skill="grasp"
+                   params="{detection_leg1}" timeout_s="{timeout_grasp}"
+                   output_key="grasp_result_leg1"/>
+          </Sequence>
+        </RecoveryFallback>
+        <RetryIfRetryable name="RetreatLeg1Retry" max_retries="{retry_retreat}">
+          <Skill name="RetreatLeg1" skill="retreat"
+                 params="{stance_leg1}" timeout_s="{timeout_retreat}"
+                 output_key="retreat_result_leg1"/>
+        </RetryIfRetryable>
+        <Fallback name="PlaceOrSkipLeg1">
+          <Sequence name="SkipPlaceLeg1">
+            <Inverter>
+              <CheckFlag flag="leg1_place"/>
+            </Inverter>
+          </Sequence>
+          <Sequence name="PlaceSequenceLeg1">
+            <RetryIfRetryable name="NavigateBinLeg1Retry" max_retries="{retry_navigate_bin}">
+              <Skill name="NavigateBinLeg1" skill="navigate_bin"
+                     params="{leg1_bin_params}" timeout_s="{timeout_navigate_bin}"
+                     output_key="nav_bin_leg1"/>
+            </RetryIfRetryable>
+            <RetryIfRetryable name="PlaceLeg1Retry" max_retries="{retry_place}">
+              <Skill name="PlaceLeg1" skill="place"
+                     params="{detection_leg1}" timeout_s="{timeout_place}"
+                     output_key="place_result_leg1"/>
+            </RetryIfRetryable>
+            <RetryIfRetryable name="VerifyLeg1Retry" max_retries="{retry_verify}">
+              <Skill name="VerifyLeg1" skill="verify"
+                     params="{detection_leg1}" timeout_s="{timeout_verify}"
+                     output_key="verify_result_leg1"/>
+            </RetryIfRetryable>
+          </Sequence>
+        </Fallback>
+        <RetryIfRetryable name="StowAfterLeg1Retry" max_retries="{retry_stow_arm}">
+          <Skill name="StowAfterLeg1" skill="stow_arm"
+                 params="{stow_params}" timeout_s="{timeout_stow_arm}"
+                 output_key="stow_leg1"/>
+        </RetryIfRetryable>
+      </Sequence>
+
+      <RetryIfRetryable name="NavigateStairsDownRetry" max_retries="{retry_navigate_stairs}">
+        <Skill name="NavigateStairsDown" skill="navigate_stairs"
+               params="{stairs_down_params}"
+               timeout_s="{timeout_navigate_stairs}"
+               output_key="stairs_down"/>
+      </RetryIfRetryable>
+      <RetryIfRetryable name="SetFloorF1Retry" max_retries="{retry_set_floor}">
+        <Skill name="SetFloorF1" skill="set_floor"
+               params="{floor_f1_params}"
+               timeout_s="{timeout_set_floor}"
+               output_key="floor_f1"/>
+      </RetryIfRetryable>
+
+      <Sequence name="LegRedF1">
+        <RetryIfRetryable name="NavigateObserveLeg2Retry" max_retries="{retry_navigate_observe}">
+          <Skill name="NavigateObserveLeg2" skill="navigate_observe"
+                 params="{leg2_observe_params}" timeout_s="{timeout_navigate_observe}"
+                 output_key="nav_observe_leg2"/>
+        </RetryIfRetryable>
+        <RetryIfRetryable name="ObserveLeg2Retry" max_retries="{retry_observe}">
+          <Skill name="ObserveLeg2" skill="observe"
+                 params="{leg2_observe_params}" timeout_s="{timeout_observe}"
+                 output_key="detection_leg2"/>
+        </RetryIfRetryable>
+        <Skill name="PlanStanceLeg2" skill="plan_stance"
+               params="{detection_leg2}" timeout_s="{timeout_plan_stance}"
+               output_key="stance_leg2"/>
+        <RetryIfRetryable name="NavigateStanceLeg2Retry" max_retries="{retry_navigate_stance}">
+          <Skill name="NavigateStanceLeg2" skill="navigate_stance"
+                 params="{stance_leg2}" timeout_s="{timeout_navigate_stance}"
+                 output_key="stance_nav_leg2"/>
+        </RetryIfRetryable>
+        <RecoveryFallback name="GraspRecoveryLeg2">
+          <RetryIfRetryable name="RevalidateGraspLeg2Retry" max_retries="{retry_grasp}">
+            <Sequence name="RevalidateThenGraspLeg2">
+              <Skill name="RevalidateLeg2" skill="revalidate"
+                     params="{stance_leg2}" timeout_s="{timeout_revalidate}"
+                     output_key="detection_leg2"/>
+              <Skill name="GraspLeg2" skill="grasp"
+                     params="{detection_leg2}" timeout_s="{timeout_grasp}"
+                     output_key="grasp_result_leg2"/>
+            </Sequence>
+          </RetryIfRetryable>
+          <Sequence name="ReobserveThenGraspLeg2">
+            <CheckErrorCode code="REVALIDATE_FAILED"/>
+            <Skill name="RecoverNavigateObserveLeg2" skill="navigate_observe"
+                   params="{leg2_observe_params}" timeout_s="{timeout_navigate_observe}"
+                   output_key="nav_observe_leg2"/>
+            <Skill name="RecoverObserveLeg2" skill="observe"
+                   params="{leg2_observe_params}" timeout_s="{timeout_observe}"
+                   output_key="detection_leg2"/>
+            <Skill name="RecoverPlanStanceLeg2" skill="plan_stance"
+                   params="{detection_leg2}" timeout_s="{timeout_plan_stance}"
+                   output_key="stance_leg2"/>
+            <Skill name="RecoverNavigateStanceLeg2" skill="navigate_stance"
+                   params="{stance_leg2}" timeout_s="{timeout_navigate_stance}"
+                   output_key="stance_nav_leg2"/>
+            <Skill name="RecoverRevalidateLeg2" skill="revalidate"
+                   params="{stance_leg2}" timeout_s="{timeout_revalidate}"
+                   output_key="detection_leg2"/>
+            <Skill name="RecoverGraspLeg2" skill="grasp"
+                   params="{detection_leg2}" timeout_s="{timeout_grasp}"
+                   output_key="grasp_result_leg2"/>
+          </Sequence>
+        </RecoveryFallback>
+        <RetryIfRetryable name="RetreatLeg2Retry" max_retries="{retry_retreat}">
+          <Skill name="RetreatLeg2" skill="retreat"
+                 params="{stance_leg2}" timeout_s="{timeout_retreat}"
+                 output_key="retreat_result_leg2"/>
+        </RetryIfRetryable>
+        <Fallback name="PlaceOrSkipLeg2">
+          <Sequence name="SkipPlaceLeg2">
+            <Inverter>
+              <CheckFlag flag="leg2_place"/>
+            </Inverter>
+          </Sequence>
+          <Sequence name="PlaceSequenceLeg2">
+            <RetryIfRetryable name="NavigateBinLeg2Retry" max_retries="{retry_navigate_bin}">
+              <Skill name="NavigateBinLeg2" skill="navigate_bin"
+                     params="{leg2_bin_params}" timeout_s="{timeout_navigate_bin}"
+                     output_key="nav_bin_leg2"/>
+            </RetryIfRetryable>
+            <RetryIfRetryable name="PlaceLeg2Retry" max_retries="{retry_place}">
+              <Skill name="PlaceLeg2" skill="place"
+                     params="{detection_leg2}" timeout_s="{timeout_place}"
+                     output_key="place_result_leg2"/>
+            </RetryIfRetryable>
+            <RetryIfRetryable name="VerifyLeg2Retry" max_retries="{retry_verify}">
+              <Skill name="VerifyLeg2" skill="verify"
+                     params="{detection_leg2}" timeout_s="{timeout_verify}"
+                     output_key="verify_result_leg2"/>
+            </RetryIfRetryable>
+          </Sequence>
+        </Fallback>
+        <RetryIfRetryable name="StowAfterLeg2Retry" max_retries="{retry_stow_arm}">
+          <Skill name="StowAfterLeg2" skill="stow_arm"
+                 params="{stow_params}" timeout_s="{timeout_stow_arm}"
+                 output_key="stow_leg2"/>
+        </RetryIfRetryable>
+      </Sequence>
+    </Sequence>
+  </BehaviorTree>
+</root>

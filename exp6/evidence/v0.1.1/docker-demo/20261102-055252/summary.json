@@ -1,0 +1,56 @@
+{
+  "result": "PASS",
+  "run_id": "docker-v011-retry",
+  "date": "2026-11-02T05:56:57+00:00",
+  "platform": "Docker container; ROS 2 Humble + Gazebo Classic 11",
+  "git_commit": "baf58bb",
+  "branch": "UNKNOWN",
+  "tag": "v0.1.1",
+  "image": "exp6:humble-v0.1.1",
+  "mission_success": true,
+  "inside_bin": true,
+  "elapsed_s": 188.41,
+  "metrics": {
+    "mission_success": true,
+    "inside_bin": true,
+    "camera_valid": true,
+    "camera_max": 4.285856246948242,
+    "camera_nonzero_ratio": 1.0,
+    "camera_finite_ratio": 1.0,
+    "elapsed_s": 188.41,
+    "cube_local_xy_m": [
+      -0.13719711329855033,
+      -0.1792018728385693
+    ],
+    "cube_world": [
+      3.3702949078304107,
+      -4.576272561750906,
+      0.10050000011540765
+    ],
+    "bin_world": [
+      3.4,
+      -4.8,
+      0.0605
+    ],
+    "speed_mps": 0.007412133706292526,
+    "mission_error_code": "",
+    "mission_detail": "ok"
+  },
+  "thresholds": {
+    "mission_success": true,
+    "inside_bin": true,
+    "camera_valid": true,
+    "camera_max_gt_0": true,
+    "mission_timeout_s": 360
+  },
+  "evidence_files": [
+    "mission.json",
+    "check_bin.json",
+    "camera_frame.json",
+    "README.md",
+    "params/"
+  ],
+  "notes": [
+    "container docker compose demo"
+  ]
+}

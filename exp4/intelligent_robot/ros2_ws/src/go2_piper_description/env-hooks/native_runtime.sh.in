@@ -1,0 +1,9 @@
+# Select the middleware as well as its configuration. Merely setting a Fast DDS
+# profile leaves an inherited rmw_cyclonedds_cpp and stale CYCLONEDDS_URI active.
+# Keep ROS_DOMAIN_ID / ROS_LOCALHOST_ONLY under the user's communication setup.
+export RMW_IMPLEMENTATION="rmw_fastrtps_cpp"
+unset CYCLONEDDS_URI
+export FASTRTPS_DEFAULT_PROFILES_FILE="@CMAKE_INSTALL_PREFIX@/share/go2_piper_description/config/fastdds_go2arm.xml"
+export FASTDDS_DEFAULT_PROFILES_FILE="$FASTRTPS_DEFAULT_PROFILES_FILE"
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
+export GAZEBO_MODEL_DATABASE_URI=""

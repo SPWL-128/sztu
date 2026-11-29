@@ -1,0 +1,9 @@
+string floor_id
+string pcd_path
+float32 surface_z
+float32 planning_z
+float32 grid_min_z
+float32 grid_max_z
+---
+bool success
+string message

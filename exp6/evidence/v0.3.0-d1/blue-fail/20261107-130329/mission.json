@@ -1,0 +1,176 @@
+{
+  "task_id": "pick_20261107-130329",
+  "color": "blue",
+  "place": true,
+  "success": false,
+  "error_code": "PLACE_OUTSIDE_BIN",
+  "detail": "truth inside_bin=false: {'cube_world': [3.6696046495159464, -4.481382708383285, 0.08049116363932333], 'bin_world': [3.4, -4.8, 0.0605], 'bin_yaw_rad': -2.35618, 'cube_local_xy_m': [-0.41593622556303517, -0.034651144601048706], 'interior_half_m': 0.22, 'cube_half_m': 0.04, 'z_min_m': 0.08, 'z_max_m': 0.3, 'max_speed_mps': 0.01, 'inside_xy': False, 'inside_z': True, 'speed_mps': 0.0, 'at_rest': True, 'inside_bin': False, 'settle_s': 1.5, 'cube': 'cube_blue_f1_a1', 'bin': 'bin_red_f1'}",
+  "cube_id": "cube_blue_f1_a1",
+  "states": [
+    {
+      "state": "NavigateObserve",
+      "detail": "navigate_observe",
+      "t": 1794027810.051007
+    },
+    {
+      "state": "Observe",
+      "detail": "observe",
+      "t": 1794027834.5038671
+    },
+    {
+      "state": "PlanStance",
+      "detail": "plan_stance",
+      "t": 1794027841.7188783
+    },
+    {
+      "state": "NavigateStance",
+      "detail": "navigate_stance",
+      "t": 1794027841.8197315
+    },
+    {
+      "state": "Revalidate",
+      "detail": "revalidate",
+      "t": 1794027912.524155
+    },
+    {
+      "state": "Grasp",
+      "detail": "grasp",
+      "t": 1794027916.833909
+    },
+    {
+      "state": "Retreat",
+      "detail": "retreat",
+      "t": 1794027933.0593665
+    },
+    {
+      "state": "NavigateBin",
+      "detail": "navigate_bin",
+      "t": 1794027940.276582
+    },
+    {
+      "state": "Place",
+      "detail": "place",
+      "t": 1794028009.6565852
+    },
+    {
+      "state": "Verify",
+      "detail": "verify",
+      "t": 1794028027.2866635
+    },
+    {
+      "state": "FAILED",
+      "detail": "truth inside_bin=false: {'cube_world': [3.6696046495159464, -4.481382708383285, 0.08049116363932333], 'bin_world': [3.4, -4.8, 0.0605], 'bin_yaw_rad': -2.35618, 'cube_local_xy_m': [-0.41593622556303517, -0.034651144601048706], 'interior_half_m': 0.22, 'cube_half_m': 0.04, 'z_min_m': 0.08, 'z_max_m': 0.3, 'max_speed_mps': 0.01, 'inside_xy': False, 'inside_z': True, 'speed_mps': 0.0, 'at_rest': True, 'inside_bin': False, 'settle_s': 1.5, 'cube': 'cube_blue_f1_a1', 'bin': 'bin_red_f1'}",
+      "t": 1794028028.8891814
+    }
+  ],
+  "base_still": {
+    "result": "PASS",
+    "reason": "",
+    "windows": [
+      {
+        "result": "PASS",
+        "samples": 175,
+        "duration_s": 2.601,
+        "max_speed_mps": 0.001885,
+        "max_yaw_rate_radps": 0.001366,
+        "max_displacement_m": 8.8e-05,
+        "max_yaw_change_rad": 0.000175,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 4066.051476741,
+        "end": 4068.671805124
+      },
+      {
+        "result": "PASS",
+        "samples": 141,
+        "duration_s": 2.122,
+        "max_speed_mps": 0.000218,
+        "max_yaw_rate_radps": 0.000281,
+        "max_displacement_m": 5e-06,
+        "max_yaw_change_rad": 2e-06,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 4069.186503719,
+        "end": 4071.318954573
+      },
+      {
+        "result": "PASS",
+        "samples": 184,
+        "duration_s": 2.737,
+        "max_speed_mps": 0.000499,
+        "max_yaw_rate_radps": 0.000239,
+        "max_displacement_m": 2.2e-05,
+        "max_yaw_change_rad": 9e-06,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 4144.136964294,
+        "end": 4146.890620811
+      },
+      {
+        "result": "PASS",
+        "samples": 1089,
+        "duration_s": 15.563,
+        "max_speed_mps": 0.000425,
+        "max_yaw_rate_radps": 0.000471,
+        "max_displacement_m": 8.3e-05,
+        "max_yaw_change_rad": 5e-05,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 4147.839482955,
+        "end": 4163.417773958
+      },
+      {
+        "result": "PASS",
+        "samples": 1091,
+        "duration_s": 16.336,
+        "max_speed_mps": 0.000921,
+        "max_yaw_rate_radps": 0.000438,
+        "max_displacement_m": 0.000272,
+        "max_yaw_change_rad": 3.5e-05,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 4241.339847029,
+        "end": 4257.683953573
+      }
+    ],
+    "window_count": 5,
+    "thresholds": {
+      "max_speed_mps": 0.02,
+      "max_yaw_rate_radps": 0.02,
+      "max_displacement_m": 0.02,
+      "max_yaw_change_rad": 0.02,
+      "min_samples": 5.0
+    },
+    "truth_topic": "/robot1/odom_ground_truth"
+  }
+}

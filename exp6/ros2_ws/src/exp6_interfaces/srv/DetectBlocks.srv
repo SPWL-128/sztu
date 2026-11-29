@@ -1,0 +1,8 @@
+# 单帧检测（抓取前调用）
+string color_filter      # 空 = 全部颜色
+string floor             # F1/F2；空 = 兼容旧行为（F1）
+---
+bool success
+string message
+std_msgs/Header header
+BlockDetection[] detections

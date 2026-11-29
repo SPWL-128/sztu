@@ -1,0 +1,29 @@
+{
+  "cube_world": [
+    3.320271356808366,
+    -4.701656611002814,
+    0.10049720496094747
+  ],
+  "bin_world": [
+    3.4,
+    -4.8,
+    0.0605
+  ],
+  "bin_yaw_rad": -2.35618,
+  "cube_local_xy_m": [
+    -0.013164437533998964,
+    -0.1259157507583704
+  ],
+  "interior_half_m": 0.22,
+  "cube_half_m": 0.04,
+  "z_min_m": 0.08,
+  "z_max_m": 0.3,
+  "max_speed_mps": 0.01,
+  "inside_xy": true,
+  "inside_z": true,
+  "speed_mps": 0.0,
+  "at_rest": true,
+  "inside_bin": true,
+  "cube": "cube_red_f1_a1",
+  "bin": "bin_red_f1"
+}

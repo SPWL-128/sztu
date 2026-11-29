@@ -1,0 +1,66 @@
+{
+  "task_id": "pick_20261103-193946",
+  "color": "red",
+  "place": true,
+  "success": false,
+  "error_code": "PLACE_OUTSIDE_BIN",
+  "detail": "truth inside_bin=false: {'cube_world': [3.4551496716580976, -4.527107277023325, 0.2904958748788884], 'bin_world': [3.4, -4.8, 0.0605], 'bin_yaw_rad': -2.35618, 'cube_local_xy_m': [-0.23196323275853611, -0.1539642269679203], 'interior_half_m': 0.22, 'cube_half_m': 0.04, 'z_min_m': 0.08, 'z_max_m': 0.3, 'max_speed_mps': 0.01, 'inside_xy': False, 'inside_z': True, 'speed_mps': 0.00543437263172242, 'at_rest': True, 'inside_bin': False, 'settle_s': 1.5, 'cube': 'cube_red_f1_a1', 'bin': 'bin_red_f1'}",
+  "cube_id": "cube_red_f1_a1",
+  "states": [
+    {
+      "state": "NavigateObserve",
+      "detail": "navigate_observe",
+      "t": 1793705986.079233
+    },
+    {
+      "state": "Observe",
+      "detail": "observe",
+      "t": 1793706013.4227884
+    },
+    {
+      "state": "PlanStance",
+      "detail": "plan_stance",
+      "t": 1793706016.1257315
+    },
+    {
+      "state": "NavigateStance",
+      "detail": "navigate_stance",
+      "t": 1793706016.2262042
+    },
+    {
+      "state": "Revalidate",
+      "detail": "revalidate",
+      "t": 1793706030.9528875
+    },
+    {
+      "state": "Grasp",
+      "detail": "grasp",
+      "t": 1793706033.7559078
+    },
+    {
+      "state": "Retreat",
+      "detail": "retreat",
+      "t": 1793706049.0746732
+    },
+    {
+      "state": "NavigateBin",
+      "detail": "navigate_bin",
+      "t": 1793706054.4880295
+    },
+    {
+      "state": "Place",
+      "detail": "place",
+      "t": 1793706120.317971
+    },
+    {
+      "state": "Verify",
+      "detail": "verify",
+      "t": 1793706136.5354564
+    },
+    {
+      "state": "FAILED",
+      "detail": "truth inside_bin=false: {'cube_world': [3.4551496716580976, -4.527107277023325, 0.2904958748788884], 'bin_world': [3.4, -4.8, 0.0605], 'bin_yaw_rad': -2.35618, 'cube_local_xy_m': [-0.23196323275853611, -0.1539642269679203], 'interior_half_m': 0.22, 'cube_half_m': 0.04, 'z_min_m': 0.08, 'z_max_m': 0.3, 'max_speed_mps': 0.01, 'inside_xy': False, 'inside_z': True, 'speed_mps': 0.00543437263172242, 'at_rest': True, 'inside_bin': False, 'settle_s': 1.5, 'cube': 'cube_red_f1_a1', 'bin': 'bin_red_f1'}",
+      "t": 1793706138.1373224
+    }
+  ]
+}

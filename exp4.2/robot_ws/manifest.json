@@ -1,0 +1,36 @@
+{
+  "release_version": "2026.10.04-r1",
+  "created_utc": "2026-10-03T18:03:16.924618+00:00",
+  "base_git_commit": "a94b0f8b9bc41b437fcd8ed4670d3c7902c6180a",
+  "includes_working_tree_changes": true,
+  "platform": "Ubuntu 22.04 amd64; ROS 2 Humble; Python 3.10",
+  "scope": "A1 Gazebo Classic CPU RL, FAST-LIO2 mapping, Open3D PCD localization, jie OctoMap/global planning and EGO-based navigation",
+  "libtorch": {
+    "version": "2.3.0+cpu cxx11 ABI",
+    "archive": ".deps/downloads/libtorch-cxx11-abi-2.3.0-cpu.zip",
+    "sha256": "f60009d2a74b6c8bdb174e398c70d217b7d12a4d3d358cd1db0690b32f6e193b"
+  },
+  "apt_dependencies": "deploy/apt-packages.txt (download using installer; no .deb files bundled)",
+  "source_directories": [
+    "src/Mid360_imu_sim",
+    "src/livox_ros_driver2",
+    "src/fast_lio",
+    "src/open3d_loc",
+    "src/jie_3d_nav",
+    "src/planner",
+    "src/quadruped_navigation",
+    "src/uav_simulator/Utils/quadrotor_msgs",
+    "src/uav_simulator/Utils/waypoint_generator",
+    "src/unitree_guide/models",
+    "src/unitree_guide/unitree_guide/unitree_guide",
+    "src/unitree_guide/unitree_ros/unitree_controller",
+    "src/unitree_guide/unitree_ros/unitree_gazebo",
+    "src/unitree_guide/unitree_ros/unitree_legged_control",
+    "src/unitree_guide/unitree_ros/robots/a1_description",
+    "src/unitree_guide/unitree_ros_to_real/unitree_legged_msgs"
+  ],
+  "pcd_maps": [
+    "maps/fastlio_20260921_212438.pcd",
+    "maps/cutz.pcd"
+  ]
+}

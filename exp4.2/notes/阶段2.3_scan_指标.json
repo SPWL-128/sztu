@@ -1,0 +1,51 @@
+{
+  "samples": 5962,
+  "start": [
+    -0.24,
+    0.03,
+    -0.122
+  ],
+  "end": [
+    -0.368,
+    -11.192,
+    1.378
+  ],
+  "z_rise": 1.5,
+  "moved_distance": 12.68,
+  "max_abs_vx": 0.35,
+  "duration_s": 86.8,
+  "drive_time_s": 57.1,
+  "arrival_status": "aligning final heading",
+  "goal_reached_at_s": 66.3,
+  "status_sequence": [
+    "idle",
+    "new goal: waiting for global path",
+    "waiting for valid EGO trajectory",
+    "aligning to local trajectory",
+    "following EGO trajectory",
+    "aligning to local trajectory",
+    "following EGO trajectory",
+    "aligning to local trajectory",
+    "following EGO trajectory",
+    "aligning final heading",
+    "goal reached",
+    "idle"
+  ],
+  "mean_confidence": 0.8812,
+  "goal": [
+    -0.15,
+    -11.35,
+    1.45
+  ],
+  "arrival_pose": [
+    -0.371,
+    -11.149,
+    1.383
+  ],
+  "final_goal_error_xyz": [
+    -0.221,
+    0.201,
+    -0.067
+  ],
+  "final_goal_error_xy": 0.299
+}

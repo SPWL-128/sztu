@@ -1,0 +1,161 @@
+# exp6 依赖导入清单（vendor manifest）
+# 规则：全部复制进本仓库，禁止 symlink / 运行时 source 其他实验。
+schema_version: 2
+updated: "2026-11-01"
+
+sources:
+  exp4_root: "/home/spwl/week3/exp4/intelligent_robot/ros2_ws/src"
+  exp4_2_root: "/home/spwl/week3/exp4.2"
+  exp5_root: "/home/spwl/week3/exp5"
+
+packages:
+  # ---------- A1 + ViperX-300 + D435i（vendored assets） ----------
+  - name: a1_vx300_description
+    source: vendor/a1 + vendor/vx300 + vendor/d435i
+    target: ros2_ws/src/a1_vx300_description
+    purpose: A1 + ViperX-300 + D435i + MID-360 组合模型、SDF 生成
+    status: created
+    modifications:
+      - vendor/a1 来自 Unitree 官方 A1 description（BSD-3-Clause）
+      - vendor/vx300 来自 Interbotix xsarm descriptions（BSD-3-Clause）
+      - vendor/d435i 来自 realsense-ros description（Apache-2.0）
+      - vendor/a1 加 COLCON_IGNORE，避免子目录 package.xml 被当成重复包
+  - name: unitree_guide
+    source: exp4_2_root/unitree_guide
+    target: ros2_ws/src/unitree_guide
+    purpose: A1 运控；RL plane 正式基线，trot 回退
+    status: modified
+    modifications:
+      - 保留 State_RL_test / State_Trotting / FixedStand
+      - 增加 frame_prefix、命名空间、/cmd_vel 接口
+      - RL 策略文件在 models/policy_act_inference_{plane,stair}.pt
+  - name: unitree_legged_control
+    source: exp4_2_root/unitree_legged_control
+    target: ros2_ws/src/unitree_legged_control
+    purpose: UnitreeJointController
+    status: copied
+  - name: unitree_legged_msgs
+    source: exp4_2_root/unitree_legged_msgs
+    target: ros2_ws/src/unitree_legged_msgs
+    purpose: 原生控制器消息
+    status: copied
+
+  # ---------- 导航/定位/仿真（vendored） ----------
+  - name: FAST_LIO_ROS2
+    source: exp4_root/FAST_LIO_ROS2
+    target: ros2_ws/src/FAST_LIO_ROS2
+    purpose: LiDAR 里程计与配准点云
+    status: modified
+    modifications:
+      - 增加 frame_prefix 参数；话题由 launch remap
+      - 使用 config/fastlio.yaml 运行时参数
+  - name: open3d_loc
+    source: exp4_root/open3d_loc
+    target: ros2_ws/src/open3d_loc
+    purpose: PCD 全局定位（ICP）
+    status: modified
+    modifications:
+      - 参数化 map/odom/base frame、话题、initial_pose
+      - 增加 localization/status、IMU yaw、prior gate、recovery
+  - name: livox_laser_simulation
+    source: exp4_root/livox_laser_simulation
+    target: ros2_ws/src/livox_laser_simulation
+    purpose: MID-360 仿真 mesh/插件
+    status: copied
+  - name: nav3d_core
+    source: exp5_root/3D-Nav-Dynamic-EGO/core
+    target: ros2_ws/src/nav3d/core
+    purpose: 3D A*/JPS、体素地图、轨迹
+    status: copied
+    modifications:
+      - COLCON_IGNORE；由 nav3d_ros2_bridge 的 CMake add_subdirectory 构建
+  - name: nav3d_tools
+    source: exp5_root/3D-Nav-Dynamic-EGO/tools
+    target: ros2_ws/src/nav3d/tools
+    purpose: PCD 加载/工具
+    status: copied
+    modifications:
+      - COLCON_IGNORE；同上
+  - name: nav3d_ros2_bridge
+    source: exp5_root/3D-Nav-Dynamic-EGO/ros2_bridge/nav3d_ros2_bridge
+    target: ros2_ws/src/nav3d/ros2_bridge/nav3d_ros2_bridge
+    purpose: 3D 规划 ROS 2 接口
+    status: modified
+    modifications:
+      - 话题/节点/TF 参数化，支持每机实例
+      - local grid 默认关闭；safety 默认关闭
+  - name: Building_world
+    source: exp5_root/reference/3D-Nav-ROS2/src/unitree_guide/unitree_ros/unitree_gazebo/worlds/Building.world
+    target: assets/worlds/exp6_building.world
+    purpose: 三层建筑世界
+    status: modified
+    modifications:
+      - 物理 0.001 s / 1000 Hz
+      - 清理绝对路径；保留 gazebo_ros_state
+  - name: Building_model
+    source: exp5_root/reference/3D-Nav-ROS2/src/unitree_guide/unitree_ros/unitree_gazebo/models/Building
+    target: assets/models/Building
+    purpose: 建筑 mesh
+    status: copied
+  - name: building2_9_pcd
+    source: exp5_root/reference/3D-Nav-ROS2/PCT_planner/rsc/pcd/building2_9.pcd
+    target: assets/maps/exp6_prior.pcd
+    purpose: 建图源地图
+    status: copied
+
+  # ---------- exp6 自研包 ----------
+  - name: exp6_common
+    target: ros2_ws/src/exp6_common
+    status: created
+    purpose: schema v2 JSONL 事件日志、run_id
+  - name: exp6_interfaces
+    target: ros2_ws/src/exp6_interfaces
+    status: created
+    purpose: 任务/抓取/感知消息、服务、动作
+  - name: exp6_bringup
+    target: ros2_ws/src/exp6_bringup
+    status: created
+    purpose: launch、世界/家具 spawn、机器人生成、控制器激活
+  - name: exp6_locomotion
+    target: ros2_ws/src/exp6_locomotion
+    status: created
+    purpose: unitree_supervisor 就绪/状态
+  - name: exp6_navigation
+    target: ros2_ws/src/exp6_navigation
+    status: created
+    purpose: navigate_server、runtime_monitor、body_to_base、initial_pose_bootstrap
+  - name: exp6_perception
+    target: ros2_ws/src/exp6_perception
+    status: created
+    purpose: YOLO-OBB / color_obb 感知节点
+  - name: exp6_grasp
+    target: ros2_ws/src/exp6_grasp
+    status: created
+    purpose: 抓取/放置 action、站位规划、IK/arm client
+  - name: exp6_grasp_gazebo
+    target: ros2_ws/src/exp6_grasp_gazebo
+    status: created
+    purpose: 运行时吸附/释放 Gazebo 插件
+  - name: exp6_mission
+    target: ros2_ws/src/exp6_mission
+    status: created
+    purpose: ExecuteTask 单机任务状态机
+
+# 运行资产
+assets:
+  maps: assets/maps
+  models: assets/models
+  worlds: assets/worlds
+  weights: assets/weights
+  datasets: assets/datasets
+
+system_dependencies:
+  - ros-humble-gazebo-ros
+  - ros-humble-ros2-control / ros-humble-ros2-controllers
+  - ros-humble-controller-manager
+  - ros-humble-twist-mux
+  - ros-humble-nav2-msgs
+  - ros-humble-octomap-msgs
+  - libpcl-dev
+  - python3-open3d（或 pip open3d）
+  - ultralytics + torch（CPU）

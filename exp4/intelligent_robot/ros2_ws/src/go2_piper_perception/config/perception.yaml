@@ -1,0 +1,17 @@
+go2_piper_color_detector:
+  ros__parameters:
+    rgb_topic: /demo_camera/image_raw
+    depth_topic: /demo_camera/depth/image_raw
+    info_topic: /demo_camera/camera_info
+    output_frame: odom
+    min_area: 250
+    # Three fresh 30 Hz frames lock in about 0.10 s. The window is reset as
+    # soon as the target leaves view during an active camera search.
+    stable_frames: 3
+    stable_max_std: 0.015
+    h_min: 45
+    h_max: 85
+    s_min: 100
+    # Include the shadowed front face of the Gazebo cube. Hue/saturation keep
+    # the grey floor, brown table and walls outside the mask.
+    v_min: 25

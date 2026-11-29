@@ -1,0 +1,226 @@
+{
+  "result": "PASS",
+  "run_id": "demo-v030d1-blue-center-01",
+  "date": "2026-11-07T14:33:52+08:00",
+  "platform": "Docker container; ROS 2 Humble + Gazebo Classic 11",
+  "git_commit": "4d10d3d",
+  "branch": "dev",
+  "tag": "",
+  "image": "",
+  "mission_success": true,
+  "inside_bin": true,
+  "elapsed_s": 202.37,
+  "metrics": {
+    "mission_success": true,
+    "inside_bin": true,
+    "camera_valid": null,
+    "camera_max": null,
+    "camera_nonzero_ratio": null,
+    "camera_finite_ratio": null,
+    "elapsed_s": 202.37,
+    "cube_local_xy_m": [
+      0.024571107413155005,
+      -0.14116066336156657
+    ],
+    "cube_world": [
+      3.2828087464496467,
+      -4.7175604324885,
+      0.10049360748220505
+    ],
+    "bin_world": [
+      3.4,
+      -4.8,
+      0.0605
+    ],
+    "speed_mps": 0.007171598736853828,
+    "mission_error_code": "",
+    "mission_detail": "ok",
+    "bt_retry_count": 0,
+    "bt_fallback_count": 0,
+    "bt_nodes": [
+      "NavigateObserve",
+      "Observe",
+      "PlanStance",
+      "NavigateStance",
+      "Revalidate",
+      "Grasp",
+      "Retreat",
+      "NavigateBin",
+      "Place",
+      "Verify"
+    ],
+    "diagnose_result": "PASS",
+    "mission_timeout_s": 300.0,
+    "base_still_result": "PASS",
+    "base_still_window_count": 7,
+    "base_still_max_speed_mps": 0.00161,
+    "base_still_max_yaw_rate_radps": 0.000862,
+    "base_still_max_displacement_m": 0.000288,
+    "base_still_max_yaw_change_rad": 0.000254
+  },
+  "thresholds": {
+    "mission_success": true,
+    "inside_bin": true,
+    "camera_valid": false,
+    "camera_max_gt_0": false,
+    "mission_timeout_s": 300.0,
+    "base_still_required": true,
+    "base_still_result": "PASS"
+  },
+  "base_still": {
+    "result": "PASS",
+    "reason": "",
+    "windows": [
+      {
+        "result": "PASS",
+        "samples": 184,
+        "duration_s": 2.598,
+        "max_speed_mps": 0.000286,
+        "max_yaw_rate_radps": 0.000278,
+        "max_displacement_m": 1.8e-05,
+        "max_yaw_change_rad": 2e-06,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 9271.481842151,
+        "end": 9274.090460693
+      },
+      {
+        "result": "PASS",
+        "samples": 143,
+        "duration_s": 2.085,
+        "max_speed_mps": 0.000216,
+        "max_yaw_rate_radps": 0.000274,
+        "max_displacement_m": 1.3e-05,
+        "max_yaw_change_rad": 1e-06,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 9274.618568291,
+        "end": 9276.71613068
+      },
+      {
+        "result": "PASS",
+        "samples": 113,
+        "duration_s": 1.579,
+        "max_speed_mps": 0.00024,
+        "max_yaw_rate_radps": 0.000251,
+        "max_displacement_m": 2.2e-05,
+        "max_yaw_change_rad": 2e-06,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 9277.813475447,
+        "end": 9279.408570579
+      },
+      {
+        "result": "PASS",
+        "samples": 199,
+        "duration_s": 2.686,
+        "max_speed_mps": 0.000326,
+        "max_yaw_rate_radps": 0.000246,
+        "max_displacement_m": 5.2e-05,
+        "max_yaw_change_rad": 2.7e-05,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 9344.777353336,
+        "end": 9347.485124754
+      },
+      {
+        "result": "PASS",
+        "samples": 113,
+        "duration_s": 1.583,
+        "max_speed_mps": 0.000239,
+        "max_yaw_rate_radps": 0.000216,
+        "max_displacement_m": 2.6e-05,
+        "max_yaw_change_rad": 3e-06,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 9348.336161975,
+        "end": 9349.930946411
+      },
+      {
+        "result": "PASS",
+        "samples": 1156,
+        "duration_s": 15.403,
+        "max_speed_mps": 0.000396,
+        "max_yaw_rate_radps": 0.000279,
+        "max_displacement_m": 6e-05,
+        "max_yaw_change_rad": 3.8e-05,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 9351.024068993,
+        "end": 9366.449536769
+      },
+      {
+        "result": "PASS",
+        "samples": 1160,
+        "duration_s": 16.198,
+        "max_speed_mps": 0.00161,
+        "max_yaw_rate_radps": 0.000862,
+        "max_displacement_m": 0.000288,
+        "max_yaw_change_rad": 0.000254,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 9442.85341166,
+        "end": 9459.070766659
+      }
+    ],
+    "window_count": 7,
+    "thresholds": {
+      "max_speed_mps": 0.02,
+      "max_yaw_rate_radps": 0.02,
+      "max_displacement_m": 0.02,
+      "max_yaw_change_rad": 0.02,
+      "min_samples": 5.0
+    },
+    "truth_topic": "/robot1/odom_ground_truth"
+  },
+  "evidence_files": [
+    "mission.json",
+    "check_bin.json",
+    "README.md",
+    "params/",
+    "diagnose.json"
+  ],
+  "notes": []
+}

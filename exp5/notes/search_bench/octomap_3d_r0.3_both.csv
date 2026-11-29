@@ -1,0 +1,6 @@
+scene,map_backend,resolution,mode,algorithm,pair,status,iterations,path_cost_m,path_len_m,wall_ms
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,3d,astar,0,success,5413,14.2292,14.2292,98.9479
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,3d,jps,0,success,5586,14.2292,14.2292,21493.6480
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,3d,astar,1,success,17371,17.1369,17.1369,466.1706
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,3d,jps,1,success,18589,17.1369,17.1369,71745.4589
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,3d,astar,2,success,45132,23.0735,23.0735,1268.8043

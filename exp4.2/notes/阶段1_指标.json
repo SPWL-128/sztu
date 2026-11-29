@@ -1,0 +1,57 @@
+{
+  "samples": 38037,
+  "start": [
+    -0.24,
+    0.032,
+    -0.122
+  ],
+  "end": [
+    -0.741,
+    -10.615,
+    1.363
+  ],
+  "z_rise": 1.485,
+  "moved_distance": 21.35,
+  "max_abs_vx": 0.35,
+  "duration_s": 600.7,
+  "drive_time_s": 55.7,
+  "arrival_status": "aligning final heading",
+  "goal_reached_at_s": 314.0,
+  "status_sequence": [
+    "waiting for safe final heading",
+    "aligning final heading",
+    "waiting for safe final heading",
+    "aligning final heading",
+    "waiting for safe final heading",
+    "aligning final heading",
+    "waiting for safe final heading",
+    "aligning final heading",
+    "waiting for safe final heading",
+    "aligning final heading",
+    "cancelled",
+    "idle"
+  ],
+  "mean_confidence": 0.9235,
+  "goal": [
+    -0.15,
+    -11.35,
+    1.45
+  ],
+  "arrival_pose": [
+    -0.301,
+    -11.28,
+    1.384
+  ],
+  "final_goal_error_xyz": [
+    -0.151,
+    0.07,
+    -0.066
+  ],
+  "final_goal_error_xy": 0.166,
+  "planned_waypoints": 60,
+  "planned_length": 12.01,
+  "planned_z": [
+    -0.05,
+    1.45
+  ]
+}

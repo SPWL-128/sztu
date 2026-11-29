@@ -1,0 +1,13 @@
+{
+  "mode": "corr",
+  "success": false,
+  "elapsed": 53.0352737903595,
+  "hypotheses": 0,
+  "best_conf": 0.0,
+  "err_xy": null,
+  "err_yaw": null,
+  "converged_pose": null,
+  "gt_pose": null,
+  "baseline_success": true,
+  "baseline_conf": 0.7653221487998962
+}

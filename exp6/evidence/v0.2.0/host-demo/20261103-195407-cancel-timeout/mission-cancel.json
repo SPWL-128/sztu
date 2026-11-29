@@ -1,0 +1,6 @@
+{
+  "task_id": "cancel-probe2",
+  "success": false,
+  "error_code": "TASK_CANCELED",
+  "detail": "mission cancel requested"
+}

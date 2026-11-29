@@ -1,0 +1,86 @@
+{
+  "result": "FAIL",
+  "run_id": "docker-v030",
+  "date": "2026-11-03T17:30:32+00:00",
+  "platform": "Docker container; ROS 2 Humble + Gazebo Classic 11",
+  "git_commit": "9ab9b67",
+  "branch": "UNKNOWN",
+  "tag": "v0.3.0",
+  "image": "exp6:humble-v0.3.0",
+  "mission_success": false,
+  "inside_bin": false,
+  "elapsed_s": 86.68,
+  "metrics": {
+    "mission_success": false,
+    "inside_bin": false,
+    "camera_valid": true,
+    "camera_max": 4.2848734855651855,
+    "camera_nonzero_ratio": 1.0,
+    "camera_finite_ratio": 1.0,
+    "elapsed_s": 86.68,
+    "cube_local_xy_m": [
+      5.373974650445812,
+      -2.5456622824651656
+    ],
+    "cube_world": [
+      -2.199999999999999,
+      -6.799999999999991,
+      0.8304999999987212
+    ],
+    "bin_world": [
+      3.4,
+      -4.8,
+      0.0605
+    ],
+    "speed_mps": 0.0,
+    "mission_error_code": "SKILL_INTERNAL_ERROR",
+    "mission_detail": "module 'exp6_common.error_codes' has no attribute 'FINE_ALIGN_TIMEOUT'",
+    "bt_retry_count": 0,
+    "bt_fallback_count": 0,
+    "bt_nodes": [
+      "NavigateObserve"
+    ],
+    "diagnose_result": "FAIL",
+    "mission_timeout_s": 360.0,
+    "base_still_result": "UNKNOWN",
+    "base_still_window_count": 0,
+    "base_still_max_speed_mps": null,
+    "base_still_max_yaw_rate_radps": null,
+    "base_still_max_displacement_m": null,
+    "base_still_max_yaw_change_rad": null
+  },
+  "thresholds": {
+    "mission_success": true,
+    "inside_bin": true,
+    "camera_valid": true,
+    "camera_max_gt_0": true,
+    "mission_timeout_s": 360.0,
+    "base_still_required": true,
+    "base_still_result": "PASS"
+  },
+  "base_still": {
+    "result": "UNKNOWN",
+    "reason": "no arm/motion_active windows observed",
+    "windows": [],
+    "window_count": 0,
+    "thresholds": {
+      "max_speed_mps": 0.02,
+      "max_yaw_rate_radps": 0.02,
+      "max_displacement_m": 0.02,
+      "max_yaw_change_rad": 0.02,
+      "min_samples": 5.0
+    },
+    "truth_topic": "/robot1/odom_ground_truth"
+  },
+  "evidence_files": [
+    "mission.json",
+    "check_bin.json",
+    "README.md",
+    "params/",
+    "camera_frame.json",
+    "diagnose.json"
+  ],
+  "notes": [
+    "container docker compose demo v0.3.0"
+  ]
+}

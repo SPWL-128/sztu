@@ -1,0 +1,9 @@
+t,kind,value
+0.197,map,220x140
+2.365,detection,green conf=0.98
+2.366,detection,green conf=0.98
+2.366,detection,green conf=0.98
+8.019,direct,table approach
+8.019,found,直接前往桌前识别目标
+9.019,handoff_goal,published
+14.02,confirm,WAITING_FOR_PICK_CONFIRM

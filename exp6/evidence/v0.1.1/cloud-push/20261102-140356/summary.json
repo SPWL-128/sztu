@@ -1,0 +1,31 @@
+{
+  "result": "PASS",
+  "remote": "origin",
+  "remote_url": "git@github.com:SPWL-128/sztu.git",
+  "branch": "exp6-main",
+  "local_main": "64416fd40f13371bbe65fee25adc3fcadc2471f4",
+  "remote_head": "64416fd40f13371bbe65fee25adc3fcadc2471f4",
+  "local_tree": "30868218b8c8c0caa23ff732e8a699fa2a84458b",
+  "remote_tree": "30868218b8c8c0caa23ff732e8a699fa2a84458b",
+  "tags": {
+    "v0.1.0": "b96c5315f023af72d95f20caa35e1f569b86946d",
+    "v0.1.1": "64416fd40f13371bbe65fee25adc3fcadc2471f4"
+  },
+  "other_remote_branches": [
+    "docs",
+    "master",
+    "ros2-docker-patrol"
+  ],
+  "pushed_by_this_release": [
+    "exp6-main",
+    "v0.1.0",
+    "v0.1.1"
+  ],
+  "verified_at": "2026-11-02T06:04:00+00:00",
+  "notes": [
+    "本地 main 与 origin/exp6-main 的 tree hash 一致。",
+    "本次只推送 exp6-main 与两个版本 tag；未推送 dev/feature 分支。",
+    "云端其他分支 docs/master/ros2-docker-patrol 不是本次推送内容。",
+    "云端默认分支仍为 master；exp6 短 README 在 exp6-main 分支页显示。"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "run_id": "demo-v020",
+  "task_id": "pick_20261103-191915",
+  "result": "FAIL",
+  "first_anomaly": {
+    "sim_time": 170.037,
+    "event": "place.verified",
+    "reason": "place.verified inside_bin=false",
+    "error_code": "PLACE_OUTSIDE_BIN",
+    "caused_by": ""
+  },
+  "missing_events": [],
+  "invariant_violations": [],
+  "dropped_events": 0,
+  "suggested_check": "检查第一个异常事件前后的日志与真值",
+  "notes": [],
+  "bt_nodes": [
+    "NavigateObserve",
+    "Observe",
+    "PlanStance",
+    "NavigateStance",
+    "Revalidate",
+    "Grasp",
+    "Retreat",
+    "NavigateBin",
+    "Place",
+    "Verify"
+  ],
+  "bt_retries": [],
+  "bt_fallbacks": [],
+  "bt_retry_count": 0,
+  "bt_fallback_count": 0,
+  "contracts_evaluated": [
+    "pick_place"
+  ],
+  "contracts_skipped": [],
+  "unknown_events": [],
+  "schema_errors": [],
+  "event_count": 215,
+  "generated_at": "2026-11-03T19:24:16+08:00"
+}

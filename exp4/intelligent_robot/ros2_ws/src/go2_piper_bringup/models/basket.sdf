@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- 拓展1：实验桌上的蓝色开口筐（实体模型，静态）。
+     内口 0.20 m、壁高 0.10 m、底厚 0.008 m；模型原点在筐底。
+     口够宽（> 夹爪张开范围），可让夹爪伸入筐内把方块轻放到筐底。
+     mission.yaml 的 basket_floor_z / basket_rim_z 需与摆放高度一致。 -->
+<sdf version="1.6">
+  <model name="pickup_basket">
+    <static>true</static>
+    <link name="link">
+      <collision name="floor"><pose>0 0 .004 0 0 0</pose><geometry><box><size>.224 .224 .008</size></box></geometry></collision>
+      <visual name="floor_v"><pose>0 0 .004 0 0 0</pose><geometry><box><size>.224 .224 .008</size></box></geometry>
+        <material><ambient>.05 .15 .80 1</ambient><diffuse>.10 .25 1.0 1</diffuse></material></visual>
+      <collision name="wall_xp"><pose>.106 0 .058 0 0 0</pose><geometry><box><size>.012 .224 .10</size></box></geometry></collision>
+      <visual name="wall_xp_v"><pose>.106 0 .058 0 0 0</pose><geometry><box><size>.012 .224 .10</size></box></geometry>
+        <material><ambient>.05 .15 .80 1</ambient><diffuse>.10 .25 1.0 1</diffuse></material></visual>
+      <collision name="wall_xn"><pose>-.106 0 .058 0 0 0</pose><geometry><box><size>.012 .224 .10</size></box></geometry></collision>
+      <visual name="wall_xn_v"><pose>-.106 0 .058 0 0 0</pose><geometry><box><size>.012 .224 .10</size></box></geometry>
+        <material><ambient>.05 .15 .80 1</ambient><diffuse>.10 .25 1.0 1</diffuse></material></visual>
+      <collision name="wall_yp"><pose>0 .106 .058 0 0 0</pose><geometry><box><size>.224 .012 .10</size></box></geometry></collision>
+      <visual name="wall_yp_v"><pose>0 .106 .058 0 0 0</pose><geometry><box><size>.224 .012 .10</size></box></geometry>
+        <material><ambient>.05 .15 .80 1</ambient><diffuse>.10 .25 1.0 1</diffuse></material></visual>
+      <collision name="wall_yn"><pose>0 -.106 .058 0 0 0</pose><geometry><box><size>.224 .012 .10</size></box></geometry></collision>
+      <visual name="wall_yn_v"><pose>0 -.106 .058 0 0 0</pose><geometry><box><size>.224 .012 .10</size></box></geometry>
+        <material><ambient>.05 .15 .80 1</ambient><diffuse>.10 .25 1.0 1</diffuse></material></visual>
+    </link>
+  </model>
+</sdf>

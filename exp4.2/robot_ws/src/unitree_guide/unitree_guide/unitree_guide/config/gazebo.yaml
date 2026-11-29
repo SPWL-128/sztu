@@ -1,0 +1,4 @@
+gazebo:
+  ros__parameters:
+    # The gait controller samples simulation time every 4 ms.
+    publish_rate: 1000.0

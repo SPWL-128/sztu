@@ -1,0 +1,9 @@
+bench_map map_backend=octomap resolution=0.5000 raw_points=853227 occupied_voxels=9666 octomap_leafs=6726 voxel_build_ms=72.2874 octomap_build_ms=84.5418 bounds_min=-14.8889,-6.4210,-0.9000 bounds_max=14.1577,9.1536,15.5000
+bench_pairs requested=10 sampled=10 mode=3d plane_z=-0.4000 allow_diagonal=true
+run pair=0 algorithm=astar status=success iterations=2885 path_len_m=17.4873 wall_ms=51.6533
+run pair=0 algorithm=jps status=success iterations=2914 path_len_m=17.4873 wall_ms=4154.7956
+run pair=1 algorithm=astar status=success iterations=426 path_len_m=17.5331 wall_ms=5.8542
+run pair=1 algorithm=jps status=success iterations=430 path_len_m=17.5331 wall_ms=862.3477
+run pair=2 algorithm=astar status=success iterations=5346 path_len_m=23.6848 wall_ms=94.7136
+run pair=2 algorithm=jps status=success iterations=5354 path_len_m=23.6848 wall_ms=11141.8076
+run pair=3 algorithm=astar status=success iterations=3126 path_len_m=20.1835 wall_ms=71.9841

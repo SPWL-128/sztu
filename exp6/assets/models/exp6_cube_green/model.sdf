@@ -1,0 +1,48 @@
+<sdf version="1.6">
+  <model name="exp6_cube_green">
+    <static>false</static>
+    <allow_auto_disable>true</allow_auto_disable>
+    <link name="body">
+      <inertial>
+        <mass>0.1</mass>
+        <inertia>
+          <ixx>2.66666667e-05</ixx>
+          <iyy>2.66666667e-05</iyy>
+          <izz>2.66666667e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <pose>0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.04 0.04 0.04</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.05 0.55 0.10 1</ambient>
+          <diffuse>0.10 0.70 0.15 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+      <collision name="collision">
+        <pose>0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.04 0.04 0.04</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>3</mu>
+              <mu2>3</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+  </model>
+</sdf>

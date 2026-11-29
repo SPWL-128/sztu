@@ -1,0 +1,17 @@
+scene,map_backend,resolution,mode,algorithm,pair,status,iterations,path_cost_m,path_len_m,wall_ms
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,2d,astar,0,success,593,22.4698,22.4698,4.4226
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,2d,jps,0,success,670,22.4698,22.4698,278.6395
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,2d,astar,1,success,141,7.2941,7.2941,0.9265
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,2d,jps,1,success,146,7.2941,7.2941,85.1402
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,2d,astar,2,success,949,25.5426,25.5426,6.4332
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,2d,jps,2,success,1040,25.5426,25.5426,479.6656
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,2d,astar,3,success,140,16.5728,16.5728,1.0826
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,2d,jps,3,success,140,16.5728,16.5728,69.7816
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,2d,astar,4,success,548,12.5095,12.5095,2.7741
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,2d,jps,4,success,570,12.5095,12.5095,185.2382
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,2d,astar,5,success,388,19.8213,19.8213,2.6320
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,2d,jps,5,success,418,19.8213,19.8213,171.7838
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,2d,astar,6,success,411,24.0213,24.0213,2.9656
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,2d,jps,6,success,446,24.0213,24.0213,145.3035
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,2d,astar,7,success,315,12.9338,12.9338,1.7374
+/home/spwl/week3/exp5/3D-Nav-Dynamic-EGO/reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,octomap,0.3000,2d,jps,7,success,319,12.9338,12.9338,62.2048

@@ -1,0 +1,8 @@
+scene,map_backend,resolution,mode,algorithm,pair,status,iterations,path_cost_m,path_len_m,wall_ms
+reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,voxel,0.5000,3d,astar,0,success,2272,17.3284,17.3284,119.9913
+reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,voxel,0.5000,3d,jps,0,success,2300,17.3284,17.3284,15594.9942
+reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,voxel,0.5000,3d,astar,1,success,444,17.1671,17.1671,22.0083
+reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,voxel,0.5000,3d,jps,1,success,447,17.1671,17.1671,4788.8858
+reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,voxel,0.5000,3d,astar,2,success,5346,23.6848,23.6848,285.6010
+reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,voxel,0.5000,3d,jps,2,success,5354,23.6848,23.6848,52486.7001
+reference/OctoPlanner3D-ROS2/octomap/pcd_files/building2_9.pcd,voxel,0.5000,3d,astar,3,success,3353,20.2317,20.2317,255.7171

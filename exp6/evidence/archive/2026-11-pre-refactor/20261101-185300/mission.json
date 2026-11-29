@@ -1,0 +1,61 @@
+{
+  "task_id": "pick_20261101-185043",
+  "color": "red",
+  "place": true,
+  "success": true,
+  "error_code": "",
+  "detail": "ok",
+  "cube_id": "cube_red_f1_a1",
+  "states": [
+    {
+      "state": "NAV_OBSERVE",
+      "detail": "",
+      "t": 1793530243.0439565
+    },
+    {
+      "state": "OBSERVE",
+      "detail": "",
+      "t": 1793530268.1378982
+    },
+    {
+      "state": "SELECT",
+      "detail": "cube_red_f1_a1",
+      "t": 1793530271.0490086
+    },
+    {
+      "state": "NAV_STANCE",
+      "detail": "",
+      "t": 1793530271.0719893
+    },
+    {
+      "state": "REVALIDATE",
+      "detail": "",
+      "t": 1793530287.253149
+    },
+    {
+      "state": "GRASP",
+      "detail": "",
+      "t": 1793530290.0696208
+    },
+    {
+      "state": "RETREAT",
+      "detail": "",
+      "t": 1793530305.3173254
+    },
+    {
+      "state": "NAV_BIN",
+      "detail": "",
+      "t": 1793530310.8395302
+    },
+    {
+      "state": "PLACE",
+      "detail": "",
+      "t": 1793530375.61068
+    },
+    {
+      "state": "VERIFY",
+      "detail": "",
+      "t": 1793530391.6717
+    }
+  ]
+}

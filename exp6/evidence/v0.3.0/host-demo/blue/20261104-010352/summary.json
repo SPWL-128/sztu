@@ -1,0 +1,171 @@
+{
+  "result": "PASS",
+  "run_id": "demo-v030-blue-pass",
+  "date": "2026-11-04T01:43:40+08:00",
+  "platform": "Docker container; ROS 2 Humble + Gazebo Classic 11",
+  "git_commit": "9ab9b67",
+  "branch": "feat/v0.3.0-arm-base-interlock",
+  "tag": "v0.3.0",
+  "image": "",
+  "mission_success": true,
+  "inside_bin": true,
+  "elapsed_s": 192.73,
+  "metrics": {
+    "mission_success": true,
+    "inside_bin": true,
+    "camera_valid": null,
+    "camera_max": null,
+    "camera_nonzero_ratio": null,
+    "camera_finite_ratio": null,
+    "elapsed_s": 192.73,
+    "cube_local_xy_m": [
+      -0.14545595412561452,
+      -0.1732703229950153
+    ],
+    "cube_world": [
+      3.3803290054545507,
+      -4.574626773118494,
+      0.1004938067909881
+    ],
+    "bin_world": [
+      3.4,
+      -4.8,
+      0.0605
+    ],
+    "speed_mps": 0.00661809757473953,
+    "mission_error_code": "",
+    "mission_detail": "ok",
+    "bt_retry_count": 0,
+    "bt_fallback_count": 0,
+    "bt_nodes": [
+      "NavigateObserve",
+      "Observe",
+      "PlanStance",
+      "NavigateStance",
+      "Revalidate",
+      "Grasp",
+      "Retreat",
+      "NavigateBin",
+      "Place",
+      "Verify"
+    ],
+    "diagnose_result": "PASS",
+    "mission_timeout_s": 300.0,
+    "base_still_result": "PASS",
+    "base_still_window_count": 4,
+    "base_still_max_speed_mps": 0.001642,
+    "base_still_max_yaw_rate_radps": 0.00091,
+    "base_still_max_displacement_m": 0.000328,
+    "base_still_max_yaw_change_rad": 0.000212
+  },
+  "thresholds": {
+    "mission_success": true,
+    "inside_bin": true,
+    "camera_valid": false,
+    "camera_max_gt_0": false,
+    "mission_timeout_s": 300.0,
+    "base_still_required": true,
+    "base_still_result": "PASS"
+  },
+  "base_still": {
+    "result": "PASS",
+    "reason": "",
+    "windows": [
+      {
+        "result": "PASS",
+        "samples": 186,
+        "duration_s": 2.585,
+        "max_speed_mps": 0.000752,
+        "max_yaw_rate_radps": 0.00091,
+        "max_displacement_m": 9.2e-05,
+        "max_yaw_change_rad": 0.000212,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 4351.158689404,
+        "end": 4353.767673022
+      },
+      {
+        "result": "PASS",
+        "samples": 200,
+        "duration_s": 2.695,
+        "max_speed_mps": 0.000974,
+        "max_yaw_rate_radps": 0.000282,
+        "max_displacement_m": 5.6e-05,
+        "max_yaw_change_rad": 9e-06,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 4416.842507743,
+        "end": 4419.547097918
+      },
+      {
+        "result": "PASS",
+        "samples": 1159,
+        "duration_s": 15.432,
+        "max_speed_mps": 0.000412,
+        "max_yaw_rate_radps": 0.000323,
+        "max_displacement_m": 8e-05,
+        "max_yaw_change_rad": 0.000198,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 4420.163412913,
+        "end": 4435.61655167
+      },
+      {
+        "result": "PASS",
+        "samples": 1166,
+        "duration_s": 16.172,
+        "max_speed_mps": 0.001642,
+        "max_yaw_rate_radps": 0.000522,
+        "max_displacement_m": 0.000328,
+        "max_yaw_change_rad": 1.6e-05,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 4502.511374564,
+        "end": 4518.708320647
+      }
+    ],
+    "window_count": 4,
+    "thresholds": {
+      "max_speed_mps": 0.02,
+      "max_yaw_rate_radps": 0.02,
+      "max_displacement_m": 0.02,
+      "max_yaw_change_rad": 0.02,
+      "min_samples": 5.0
+    },
+    "truth_topic": "/robot1/odom_ground_truth"
+  },
+  "evidence_files": [
+    "mission.json",
+    "check_bin.json",
+    "README.md",
+    "params/",
+    "diagnose.json"
+  ],
+  "notes": [
+    "host run at 9ab9b67; FINE_ALIGN_TIMEOUT fix added in 085ef86, not exercised on success path"
+  ]
+}

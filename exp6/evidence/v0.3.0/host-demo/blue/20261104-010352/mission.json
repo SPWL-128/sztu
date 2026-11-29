@@ -1,0 +1,157 @@
+{
+  "task_id": "pick_20261104-010352",
+  "color": "blue",
+  "place": true,
+  "success": true,
+  "error_code": "",
+  "detail": "ok",
+  "cube_id": "cube_blue_f1_a1",
+  "states": [
+    {
+      "state": "NavigateObserve",
+      "detail": "navigate_observe",
+      "t": 1793725433.0418112
+    },
+    {
+      "state": "Observe",
+      "detail": "observe",
+      "t": 1793725455.3739913
+    },
+    {
+      "state": "PlanStance",
+      "detail": "plan_stance",
+      "t": 1793725459.382477
+    },
+    {
+      "state": "NavigateStance",
+      "detail": "navigate_stance",
+      "t": 1793725459.4828925
+    },
+    {
+      "state": "Revalidate",
+      "detail": "revalidate",
+      "t": 1793725521.1989133
+    },
+    {
+      "state": "Grasp",
+      "detail": "grasp",
+      "t": 1793725525.0047293
+    },
+    {
+      "state": "Retreat",
+      "detail": "retreat",
+      "t": 1793725541.121887
+    },
+    {
+      "state": "NavigateBin",
+      "detail": "navigate_bin",
+      "t": 1793725546.931063
+    },
+    {
+      "state": "Place",
+      "detail": "place",
+      "t": 1793725607.0478263
+    },
+    {
+      "state": "Verify",
+      "detail": "verify",
+      "t": 1793725624.1670847
+    },
+    {
+      "state": "SUCCEEDED",
+      "detail": "ok",
+      "t": 1793725625.77105
+    }
+  ],
+  "base_still": {
+    "result": "PASS",
+    "reason": "",
+    "windows": [
+      {
+        "result": "PASS",
+        "samples": 186,
+        "duration_s": 2.585,
+        "max_speed_mps": 0.000752,
+        "max_yaw_rate_radps": 0.00091,
+        "max_displacement_m": 9.2e-05,
+        "max_yaw_change_rad": 0.000212,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 4351.158689404,
+        "end": 4353.767673022
+      },
+      {
+        "result": "PASS",
+        "samples": 200,
+        "duration_s": 2.695,
+        "max_speed_mps": 0.000974,
+        "max_yaw_rate_radps": 0.000282,
+        "max_displacement_m": 5.6e-05,
+        "max_yaw_change_rad": 9e-06,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 4416.842507743,
+        "end": 4419.547097918
+      },
+      {
+        "result": "PASS",
+        "samples": 1159,
+        "duration_s": 15.432,
+        "max_speed_mps": 0.000412,
+        "max_yaw_rate_radps": 0.000323,
+        "max_displacement_m": 8e-05,
+        "max_yaw_change_rad": 0.000198,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 4420.163412913,
+        "end": 4435.61655167
+      },
+      {
+        "result": "PASS",
+        "samples": 1166,
+        "duration_s": 16.172,
+        "max_speed_mps": 0.001642,
+        "max_yaw_rate_radps": 0.000522,
+        "max_displacement_m": 0.000328,
+        "max_yaw_change_rad": 1.6e-05,
+        "thresholds": {
+          "max_speed_mps": 0.02,
+          "max_yaw_rate_radps": 0.02,
+          "max_displacement_m": 0.02,
+          "max_yaw_change_rad": 0.02,
+          "min_samples": 5.0
+        },
+        "reason": "",
+        "start": 4502.511374564,
+        "end": 4518.708320647
+      }
+    ],
+    "window_count": 4,
+    "thresholds": {
+      "max_speed_mps": 0.02,
+      "max_yaw_rate_radps": 0.02,
+      "max_displacement_m": 0.02,
+      "max_yaw_change_rad": 0.02,
+      "min_samples": 5.0
+    },
+    "truth_topic": "/robot1/odom_ground_truth"
+  }
+}

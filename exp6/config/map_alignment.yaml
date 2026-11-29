@@ -1,0 +1,14 @@
+# Furniture placement in the map frame.
+#
+# Maps are generated directly in Gazebo world coordinates (map == world),
+# so these offsets are zero and only kept as a guard for future map sources.
+# The runtime no longer has a world->map offset layer.
+schema_version: 1
+
+floors:
+  F1:
+    xy: [0.0, 0.0]
+  F2:
+    xy: [0.0, 0.0]
+  F3:
+    xy: [0.0, 0.0]

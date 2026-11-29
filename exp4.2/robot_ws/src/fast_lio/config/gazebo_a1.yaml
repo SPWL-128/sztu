@@ -1,0 +1,43 @@
+/**:
+  ros__parameters:
+    feature_extract_enable: false
+    point_filter_num: 3
+    max_iteration: 3
+    filter_size_surf: 0.2
+    filter_size_map: 0.2
+    cube_side_length: 1000.0
+    runtime_pos_log_enable: false
+    common:
+      lid_topic: /scan
+      imu_topic: /livox/imu
+      time_sync_en: false
+      time_offset_lidar_to_imu: 0.0
+    preprocess:
+      lidar_type: 5  # Gazebo sensor_msgs/PointCloud snapshot, no invented point times.
+      blind: 0.5
+      max_range: 40.0  # Bound occasional distant Gazebo ray returns to the configured range.
+      scan_rate: 10
+    mapping:
+      acc_cov: 0.1
+      gyr_cov: 0.1
+      b_acc_cov: 0.0001
+      b_gyr_cov: 0.0001
+      det_range: 40.0
+      fov_degree: 360.0
+      extrinsic_est_en: false
+      gravity_align_en: true
+      imu_init_duration: 1.0  # Keep robot stationary for this many simulation seconds.
+      # URDF laser_livox -> livox_imu_link = [-.011, -.02329, .04412].
+      # FAST-LIO needs the INVERSE: LiDAR origin expressed in the IMU frame.
+      extrinsic_T: [0.011, 0.02329, -0.04412]
+      extrinsic_R: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+    publish:
+      path_en: true
+      effect_map_en: false
+      map_en: true
+      scan_publish_en: true
+      dense_publish_en: false
+      scan_bodyframe_pub_en: true
+    pcd_save:
+      pcd_save_en: true
+      resolution: 0.02  # Accumulated original valid rays; independent of the 0.2 m tracking map.

@@ -1,0 +1,27 @@
+{
+  "task_id": "probe_1794027391",
+  "skill": "observe",
+  "success": true,
+  "error_code": "",
+  "detail": "ok",
+  "retryable": false,
+  "result": {
+    "block_id": "cube_blue_f1_a1",
+    "color": "blue",
+    "confidence": 1.0,
+    "block_base": [
+      1.1183548531829688,
+      -0.2462999664206058,
+      0.4398732647859423
+    ],
+    "yaw": -0.13544017645107598,
+    "base_pose": [
+      -0.9048249662097747,
+      -6.536764607056025,
+      0.441321900305868,
+      -3.0098691095076022
+    ],
+    "preferred_yaw": -3.1415853071795867,
+    "target_id": "f1_observe_table_a"
+  }
+}

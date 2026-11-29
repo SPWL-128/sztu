@@ -1,0 +1,52 @@
+{
+  "run_id": "docker-v030",
+  "task_id": "pick_20261103-172857",
+  "result": "FAIL",
+  "first_anomaly": {
+    "sim_time": 104.664,
+    "event": "task.result",
+    "reason": "task.result success=false",
+    "error_code": "SKILL_INTERNAL_ERROR",
+    "caused_by": ""
+  },
+  "missing_events": [
+    "bt.node_enter:Grasp",
+    "bt.node_enter:NavigateBin",
+    "bt.node_enter:NavigateStance",
+    "bt.node_enter:Observe",
+    "bt.node_enter:Place",
+    "bt.node_enter:PlanStance",
+    "bt.node_enter:Retreat",
+    "bt.node_enter:Revalidate",
+    "bt.node_enter:Verify",
+    "grasp.attach",
+    "grasp.detach",
+    "grasp.ik",
+    "grasp.lift",
+    "grasp.revalidate",
+    "nav.goal_sent",
+    "nav.result",
+    "perception.detections",
+    "place.verified",
+    "stance.planned"
+  ],
+  "invariant_violations": [],
+  "dropped_events": 0,
+  "suggested_check": "检查第一个异常事件前后的日志与真值",
+  "notes": [],
+  "bt_nodes": [
+    "NavigateObserve"
+  ],
+  "bt_retries": [],
+  "bt_fallbacks": [],
+  "bt_retry_count": 0,
+  "bt_fallback_count": 0,
+  "contracts_evaluated": [
+    "pick_place"
+  ],
+  "contracts_skipped": [],
+  "unknown_events": [],
+  "schema_errors": [],
+  "event_count": 98,
+  "generated_at": "2026-11-03T17:30:32+00:00"
+}

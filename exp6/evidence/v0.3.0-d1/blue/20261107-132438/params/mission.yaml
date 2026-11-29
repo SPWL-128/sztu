@@ -1,0 +1,174 @@
+# 单机任务参数（单块搬运实测后冻结）
+schema_version: 1
+
+# BehaviorTree.CPP 任务编排参数（exp6_mission）。
+bt:
+  tree_file: pick_place.xml
+  tick_period_ms: 100
+  mission_timeout_s: 300.0
+  retry:
+    navigate_observe: 1
+    observe: 1
+    navigate_stance: 1
+    revalidate: 1
+    grasp: 1
+    retreat: 1
+    navigate_bin: 1
+    place: 1
+    verify: 2
+
+# 技能网关默认超时（SkillCommand.Goal.timeout_s<=0 时使用）。
+skills:
+  navigate_observe: {timeout_s: 1200.0}
+  observe:          {timeout_s: 120.0}
+  plan_stance:      {timeout_s: 15.0}
+  navigate_stance:  {timeout_s: 1200.0}
+  revalidate:       {timeout_s: 120.0}
+  grasp:            {timeout_s: 90.0}
+  retreat:          {timeout_s: 30.0}
+  navigate_bin:     {timeout_s: 1200.0}
+  place:            {timeout_s: 60.0}
+  verify:           {timeout_s: 15.0}
+  stop:             {timeout_s: 5.0}
+
+navigation:
+  # 实际导航门限以 config/navigation.yaml 为准（终点 0.40 m / yaw 3.15）。
+  # 这里保留任务层的名义值，到站后再用 cmd_vel_fine 精对准。
+  position_tolerance: 0.40       # m
+  yaw_tolerance: 3.15            # rad
+  observation_distance: 1.20     # m，桌中心到观察点
+  bin_standoff: 0.40             # m，从筐外壁算起；中心距 = 0.24 + 0.40
+  retry_count: 1
+
+arm:
+  # [waist, shoulder, elbow, wrist_angle, wrist_rotate, gripper]
+  observe_pose: [0.0, -0.40, 0.40, 0.0, 0.0, 0.0]
+  # 二次站位专用近距观察：相机 base (0.25,0,0.66)，离 0.57 m 处方块中心约
+  # 0.36 m、前表面约 0.32 m，避开 0.20 m 近裁剪；肘部世界高约 0.87 m。
+  near_observe_pose: [0.0, -0.4917, -0.3399, 1.5662, 0.0, 0.0]
+  # 已验证的折叠行走姿态。
+  travel_pose: [0.0, -1.10, 1.50, -0.40, 0.0, 0.0]
+  gripper_open: [0.057, -0.057]
+  # 4 cm 方块：指部实际内表面在 link_y ±0.0135；闭合 0.030 净宽约 3.3 cm。
+  gripper_closed: [0.030, -0.030]
+
+grasp:
+  grasp_standoff: 0.57           # m，方块中心到 base 中心；水平抓取
+  approach_height: 0.10          # m，水平接近距离（pitch=0 时沿接近方向后退）
+  lift_height: 0.04              # m，抬升（站位后移后 2R 仍可达）
+  pregrasp_align_tolerance: 0.015  # m，平面对准容差
+  descend_speed: 0.03            # m/s
+  gripper_open: [0.057, -0.057]
+  gripper_closed: [0.030, -0.030]
+  cube_half_size_m: 0.02         # 4 cm 方块；工具中心对前表面外表面中心
+  attach_after_close: true
+  max_reach: 0.70                # m，水平抓取的实际可达范围
+  tool_pitch: 0.0                # rad，工具轴水平；相机平视方块
+  tool_offset_m: 0.064375        # m，工具法兰(ee_arm)到 ee_gripper_link；URDF: 0.025875 + 0.0385
+  gripper_yaw_offset: 0.0        # rad，wrist_rotate 方向标定
+  attach_max_distance: 0.30      # m，腕部 link 到方块中心的固有距离约 0.22
+  # 吸附前对中门限：二次识别的方块中心 vs 实际夹持中心，超过即失败。
+  align_tolerance_m: 0.02
+  # 抓取后沿当前 base -x 直线后退（不是导航点），再折臂。
+  retreat_distance_m: 0.35       # m
+  back_speed: 0.20               # m/s（RL 低速区约 0.1，用 0.2 才稳定起步）
+  # demo 默认保持高位姿搬运；折叠臂会让方块靠近身体，行走中更易丢。
+  carry_after_retreat: false
+
+place:
+  # 浅筐（0.48x0.48x0.22）筐沿世界高约 0.2705 m；竖直放置点在 base 系
+  # x=0.57（离筐心 0.07 m）、z=0.01（方块中心高于筐沿约 0.14 m）。
+  point: [0.57, 0.0, 0.01]
+  tool_pitch: 1.5708             # rad，放置时工具轴竖直向下
+  approach_height: 0.10          # m
+  retreat_height: 0.10           # m
+  drop_height_above_rim: 0.10    # m
+  settle_time: 1.5               # s
+  verify_inside_bin: true
+  # 放置后真值验收阈值；与 v0.1.1 相同，不做放宽。
+  verify:
+    interior_half_m: 0.22
+    cube_half_m: 0.04
+    z_min_m: 0.08
+    z_max_m: 0.30
+    max_speed_mps: 0.01
+
+fine_align:
+  linear_tolerance: 0.06         # m
+  yaw_tolerance: 0.06            # rad
+  max_linear_speed: 0.15         # m/s（RL 0.10 能用，0.15 更快且仍稳）
+  max_yaw_rate: 0.35             # rad/s
+  # Trot lifts its feet above 0.12 rad/s; the RL policy has its own low-speed
+  # dead zone.  Never send a slower command while outside the tolerance.
+  min_linear_speed: 0.12         # m/s
+  min_yaw_rate: 0.30             # rad/s
+  segment_angle: 0.80            # rad per settled turn segment
+  segment_settle_s: 0.8          # s stopped between segments
+  timeout_s: 60.0
+
+selection:
+  require_detection: true        # 必须先检测到目标颜色
+  min_confidence: 0.40
+  stable_frames: 3
+  max_detection_attempts: 3
+  observe_scan:
+    offsets: [0.0, 0.2, -0.2, 0.4, -0.4, 0.6, -0.6, 0.8, -0.8]
+    step_duration_s: 2.0         # 腰部每步转动时间；原 1.2
+    settle_s: 0.5                # 运动结束后等待新帧
+    attempts: 2                  # 每个偏移最多检测 2 次
+    retry_gap_s: 0.15
+  revalidate_scan:
+    offsets: [0.0, -0.15, 0.15, -0.30, 0.30]
+    settle_s: 0.3
+    attempts: 2
+    retry_gap_s: 0.10
+
+# 抓取站位计算（ADR-0007）：输入是检测到的方块 6D 位姿，输出是狗的导航点。
+# 优先沿“站位→方块”的法线正对站位（preferred_yaw），不再围绕接近方向 ±60° 采样。
+grasp_point:
+  standoff_nominal: 0.59         # m，桌沿外约 0.29 m；0.64 实测超出抓取上限
+  standoff_min: 0.57             # m
+  standoff_max: 0.60             # m，更大抬升会超出 2R
+  reach_margin: 0.05             # m，从 grasp.max_reach 中预留
+  footprint_radius: 0.26         # m，站位处底盘足迹半径
+  stance_clearance: 0.05         # m，demo 口径；站位到桌腿/墙的最小净空
+  exclude_block_radius: 0.10     # m，只排除方块本体，保留桌沿/桌腿
+  map_max_height: 0.55           # m，净空查询只看到狗身高度，排除桌面
+  max_approach_yaw_delta: 1.047  # rad（60°），仅 fallback 用
+  approach_samples: 9
+  standoff_samples: 3
+  revalidate_position_tolerance: 0.02  # m，到站后复检；超过则重算站位
+  revalidate_yaw_tolerance: 0.10       # rad
+  allow_prior_fallback: true     # 仅当检测成功但 yaw 不可靠时影响接近方向
+  # nav3d 的膨胀障碍覆盖桌沿 0.45 m；先导航到站位外侧这个距离，
+  # 最后一段用 cmd_vel_fine 精对准进入抓取站位。
+  nav_pre_offset_m: 0.35
+  # 预站位点靠近桌角/墙时 nav3d 可能长时间卡住；超时后从当前安全位置
+  # 直接 rotate + fine_align，避免拖垮整个任务。
+  nav_pre_timeout_s: 45.0
+
+safety:
+  max_linear_speed: 0.30         # m/s
+  max_angular_speed: 0.30        # rad/s
+  max_roll: 0.30                 # rad
+  max_pitch: 0.40                # rad
+  estop_on_attitude_violation: true
+
+# 机械臂动作期间底盘硬冻结：exp6_grasp 发心跳，unitree_guide 切 fixed stand。
+arm_guard:
+  required: true
+  heartbeat_hz: 10.0
+  hold_timeout_s: 6.0
+  settle_s: 0.5
+  max_speed_mps: 0.05            # 运行时中止阈值；验收用真值 0.02
+  max_yaw_rate_radps: 0.10
+  violation_s: 0.3
+  motion_lock_timeout_s: 5.0
+
+# 验收真值门限：每个 arm motion 窗口。
+base_still:
+  max_speed_mps: 0.02
+  max_yaw_rate_radps: 0.02
+  max_displacement_m: 0.02
+  max_yaw_change_rad: 0.02
+  min_samples: 5

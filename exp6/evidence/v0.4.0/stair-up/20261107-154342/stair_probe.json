@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "reason": "target",
+  "direction": "up",
+  "speed_mps": 0.45,
+  "duration_s": 34.828,
+  "truth_z_start": 0.37087620909026203,
+  "truth_z_end": 1.7798315057881238,
+  "truth_dz": 1.4089552966978618,
+  "max_pitch_deg": 44.96031880076408,
+  "max_roll_deg": 11.997094713721408,
+  "lateral_max_m": 0.9025931340210693,
+  "fsm_passive": false,
+  "rl_status": "active: plane, input=cmd_vel",
+  "rl_command": {
+    "t": 13175.830822635,
+    "vx": 0.0,
+    "vy": 0.0,
+    "wz": 0.0
+  },
+  "thresholds": {
+    "min_dz_m": 1.4,
+    "z_end_limit": 1.7,
+    "max_pitch_deg": 50.0,
+    "lateral_limit_m": 1.0
+  },
+  "samples": {
+    "truth": 479,
+    "state": 188,
+    "commands": 320
+  }
+}

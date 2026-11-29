@@ -1,0 +1,59 @@
+{
+  "result": "FAIL",
+  "run_id": "demo-v020",
+  "date": "2026-11-03T19:33:39+08:00",
+  "platform": "Docker container; ROS 2 Humble + Gazebo Classic 11",
+  "git_commit": "f48d4e5",
+  "branch": "feat/v0.2.0-bt-skills",
+  "tag": "",
+  "image": "",
+  "mission_success": false,
+  "inside_bin": false,
+  "elapsed_s": 152.26,
+  "metrics": {
+    "mission_success": false,
+    "inside_bin": false,
+    "camera_valid": null,
+    "camera_max": null,
+    "camera_nonzero_ratio": null,
+    "camera_finite_ratio": null,
+    "elapsed_s": 152.26,
+    "cube_local_xy_m": null,
+    "cube_world": null,
+    "bin_world": null,
+    "speed_mps": null,
+    "mission_error_code": "PLACE_OUTSIDE_BIN",
+    "mission_detail": "truth inside_bin=false: {'cube_world': [3.4385757906847068, -4.571861646180253, 0.10049517110293417], 'bin_world': [3.4, -4.8, 0.0605], 'bin_yaw_rad': -2.35618, 'cube_local_xy_m': [-0.18859732247716207, -0.1340382410544835], 'interior_half_m': 0.22, 'cube_half_m': 0.04, 'z_min_m': 0.08, 'z_max_m': 0.3, 'max_speed_mps': 0.01, 'inside_xy': False, 'inside_z': True, 'speed_mps': 0.005948982636119815, 'at_rest': True, 'inside_bin': False, 'settle_s': 1.5, 'cube': 'cube_green_f1_a1', 'bin': 'bin_red_f1'}",
+    "bt_retry_count": 0,
+    "bt_fallback_count": 0,
+    "bt_nodes": [
+      "NavigateObserve",
+      "Observe",
+      "PlanStance",
+      "NavigateStance",
+      "Revalidate",
+      "Grasp",
+      "Retreat",
+      "NavigateBin",
+      "Place",
+      "Verify"
+    ],
+    "diagnose_result": "FAIL",
+    "mission_timeout_s": 300.0
+  },
+  "thresholds": {
+    "mission_success": true,
+    "inside_bin": true,
+    "camera_valid": false,
+    "camera_max_gt_0": false,
+    "mission_timeout_s": 300.0
+  },
+  "evidence_files": [
+    "mission.json",
+    "check_bin.json",
+    "README.md",
+    "params/",
+    "diagnose.json"
+  ],
+  "notes": []
+}

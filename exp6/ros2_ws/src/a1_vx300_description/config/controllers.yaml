@@ -1,0 +1,98 @@
+controller_manager:
+  ros__parameters:
+    use_sim_time: true
+    update_rate: 1000
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    FL_hip_controller:
+      type: unitree_legged_control/UnitreeJointController
+    FL_thigh_controller:
+      type: unitree_legged_control/UnitreeJointController
+    FL_calf_controller:
+      type: unitree_legged_control/UnitreeJointController
+    FR_hip_controller:
+      type: unitree_legged_control/UnitreeJointController
+    FR_thigh_controller:
+      type: unitree_legged_control/UnitreeJointController
+    FR_calf_controller:
+      type: unitree_legged_control/UnitreeJointController
+    RL_hip_controller:
+      type: unitree_legged_control/UnitreeJointController
+    RL_thigh_controller:
+      type: unitree_legged_control/UnitreeJointController
+    RL_calf_controller:
+      type: unitree_legged_control/UnitreeJointController
+    RR_hip_controller:
+      type: unitree_legged_control/UnitreeJointController
+    RR_thigh_controller:
+      type: unitree_legged_control/UnitreeJointController
+    RR_calf_controller:
+      type: unitree_legged_control/UnitreeJointController
+
+    arm_position_controller:
+      type: forward_command_controller/ForwardCommandController
+    gripper_position_controller:
+      type: forward_command_controller/ForwardCommandController
+
+FL_hip_controller:
+  ros__parameters:
+    use_sim_time: true
+    joint: FL_hip_joint
+FL_thigh_controller:
+  ros__parameters:
+    use_sim_time: true
+    joint: FL_thigh_joint
+FL_calf_controller:
+  ros__parameters:
+    use_sim_time: true
+    joint: FL_calf_joint
+FR_hip_controller:
+  ros__parameters:
+    use_sim_time: true
+    joint: FR_hip_joint
+FR_thigh_controller:
+  ros__parameters:
+    use_sim_time: true
+    joint: FR_thigh_joint
+FR_calf_controller:
+  ros__parameters:
+    use_sim_time: true
+    joint: FR_calf_joint
+RL_hip_controller:
+  ros__parameters:
+    use_sim_time: true
+    joint: RL_hip_joint
+RL_thigh_controller:
+  ros__parameters:
+    use_sim_time: true
+    joint: RL_thigh_joint
+RL_calf_controller:
+  ros__parameters:
+    use_sim_time: true
+    joint: RL_calf_joint
+RR_hip_controller:
+  ros__parameters:
+    use_sim_time: true
+    joint: RR_hip_joint
+RR_thigh_controller:
+  ros__parameters:
+    use_sim_time: true
+    joint: RR_thigh_joint
+RR_calf_controller:
+  ros__parameters:
+    use_sim_time: true
+    joint: RR_calf_joint
+
+arm_position_controller:
+  ros__parameters:
+    use_sim_time: true
+    joints: [waist, shoulder, elbow, wrist_angle, wrist_rotate, gripper]
+    interface_name: position
+
+gripper_position_controller:
+  ros__parameters:
+    use_sim_time: true
+    joints: [left_finger, right_finger]
+    interface_name: position

@@ -1,0 +1,282 @@
+go2_piper_mission:
+  ros__parameters:
+    # Start is captured from odometry at runtime. Drive 1.50 m along the flat
+    # corridor to the fixed workstation before perception begins.
+    pick_waypoint: [1.40, 0.20, 0.0]
+    drop_waypoint: [0.16, 0.16, 0.0]
+    drop_object_pose: [0.56, 0.16, 0.531]
+    drop_table_center: [0.56, 0.16]
+    drop_table_size: [0.24, 0.20]
+    # The gripper closes directly on a 5 cm green cube.
+    cube_size: 0.050
+    object_footprint: [0.05, 0.05]
+    # Match the 1.20 Hz walking gait: during its 65% support phase the body
+    # now travels no farther than the configured 0.10 m foot stroke.
+    max_linear_speed: 0.50
+    walking_min_speed: 0.25
+    carrying_linear_speed: 0.16
+    carrying_min_speed: 0.14
+    max_angular_speed: 0.40
+    turn_min_speed: 0.16
+    position_tolerance: 0.15
+    yaw_tolerance: 0.15
+    detection_timeout: 10.0
+    post_alignment_detection_wait: 0.25
+    # If Nav2 reaches the table with a loose final yaw and the forward camera
+    # cannot see the cube yet, first move to a map-prior standoff pose, then
+    # reacquire with RGB-D. This is deterministic coarse alignment, not blind
+    # body search.
+    pre_detection_coarse_align_enabled: true
+    pre_detection_target_xy: [4.45, 2.30]
+    pre_detection_standoff: 0.44
+    # Gazebo demo fallback: if Nav2 arrives with the camera outside the cube
+    # view, snap only the robot model yaw toward the known table cube before
+    # RGB-D detection. This avoids the inherited gait's non-monotonic pure yaw
+    # response near the table; disable for strict physical yaw-control tests.
+    pre_detection_sim_yaw_align_enabled: true
+    pre_detection_sim_yaw_align_settle: 0.35
+    pre_detection_sim_yaw_align_tolerance: 0.05
+    pre_detection_alignment_timeout: 45.0
+    pre_detection_retry_timeout: 3.0
+    # Do not switch this coarse step into pure yaw. The inherited Go2 gait can
+    # rotate non-monotonically in place; keep low-speed forward foot exchange.
+    pre_detection_heading_turn_threshold: 1.30
+    pre_detection_linear_speed: 0.16
+    pre_detection_angular_speed: 0.25
+    pre_detection_max_displacement: 0.80
+    # Once the map-prior bearing is inside the forward camera cone, stop and
+    # let the 3-frame detector stabilize instead of walking past the view.
+    pre_detection_view_heading_tolerance: 0.40
+    pre_detection_view_dwell: 3.0
+    # Nav2 only guarantees coarse table arrival. Give the camera a short
+    # immediate-look window, then scan slowly and stop on the first stable
+    # RGB-D target; the same roll/pitch/height gates protect this motion.
+    # The camera is now genuinely forward-facing. Keep body search opt-in until
+    # the inherited gait has a monotonic yaw response.
+    visual_search_enabled: false
+    visual_search_initial_wait: 0.25
+    # Pure yaw is non-monotonic on the inherited gait. Search with the same
+    # low-curvature forward motion already validated by visual alignment.
+    visual_search_linear_speed: 0.12
+    visual_search_angular_speed: 0.18
+    visual_search_timeout: 15.0
+    visual_search_max_displacement: 0.22
+    visual_search_max_yaw_offset: 0.25
+    physical_grasp: true
+    # Link7 and Link8 must both contact opposite sides of the cube before the
+    # plugin creates a Link6-to-body fixed joint. No pre-contact pose overwrite.
+    assisted_grasp: true
+    # Keep the fixed joint for lift and transport. The old mission-side
+    # SetEntityState fallback remains opt-in only for regression experiments.
+    virtualize_physical_transport: false
+    # 拓展1：抓取抬升后把方块放进实验桌上的实体蓝筐（从上方放入）。
+    # basket_center 为 odom/world 坐标（floor1 场景 map→odom 恒等），
+    # 需与 worlds/floor1_navigation.world 中 pickup_basket 的摆放一致。
+    # 筐从 y=2.48 移到 2.58：与方块 (y=2.30) 留出约 0.14 m 净空，
+    # 避免夹爪抓取/下降时碰到筐壁。
+    basket_place_enabled: true
+    basket_center: [4.45, 2.58]
+    basket_opening: [0.20, 0.20]
+    basket_floor_z: 0.514
+    basket_rim_z: 0.614
+    # 放筐时 TCP 比筐口高 5 cm，避免指尖蹭筐壁。
+    basket_release_height: 0.05
+    basket_settle: 1.0
+    # 夹取抬升后先收臂、退出桌面，再导航到筐前方放；避免在方块抓取位
+    # 直接把手臂伸到筐上（原位置会碰筐壁，且超出 Piper 工作空间）。
+    basket_navigation_enabled: true
+    basket_standoff: 0.40
+    basket_clearance_backoff: 0.20
+    basket_navigation_timeout: 20.0
+    basket_navigation_position_tolerance: 0.06
+    basket_navigation_yaw_tolerance: 0.12
+    # 抓取位直接套返回流程的 0.40 m 会往筐方向伸；这里先收到 0.20 m。
+    basket_stow_intermediate_forward: 0.28
+    basket_stow_forward: 0.20
+    basket_stow_lateral: -0.06
+    # 拓展3：抬升后解除接触辅助固定关节，改用夹持力/摩擦力握持搬运。
+    friction_transport: true
+    # 摩擦运输时夹爪只闭合到方块半宽，避免过行程把轻方块推离两指中心。
+    friction_gripper_closed: [0.020, -0.020]
+    cube_entity: target_cube
+    robot_entity: go2_piper
+    # Grasp the cube at its model-frame centre.
+    grasp_point_offset: [0.0, 0.0, 0.0]
+    # Pure-contact experiments reset the light cube immediately before
+    # detection so startup settling drift does not dominate grasp tuning.
+    reset_cube_on_start: false
+    # In assisted mode the reset x/y is derived from the live finger-pad
+    # midpoint so every run starts inside Piper's stable local workspace.
+    cube_reset_pose: [0.48, 0.20, 0.531]
+    # Pure-contact Gazebo tuning is very sensitive to centimetre-level target
+    # bias. Keep RGB-D detection as the trigger, then use Gazebo truth for the
+    # physical target so contact tuning is not dominated by perception error.
+    physical_target_from_gazebo: true
+    # If the open fingers move the cube during PREGRASP, refresh the physical
+    # x/y target once before DESCEND instead of closing behind the moved cube.
+    physical_refresh_target_after_pregrasp: true
+    physical_pregrasp_refresh_threshold: 0.02
+    target_center_z: 0.531
+    # Depth is measured on the visible surface; compensate along the live
+    # camera-to-point ray rather than assuming the base heading is identical.
+    target_depth_offset: 0.025
+    minimum_lift: 0.010
+    # Do not allow a visually fake grasp to pass: the cube must actually lift
+    # before the demo can switch to any transport hold.
+    require_physical_lift: true
+    # During gait the floating base bobs and the cube can ride on the finger
+    # edge, so the midpoint offset is only a loose guard; z/aperture reject
+    # actual drops and empty closes.
+    minimum_transport_z: 0.10
+    maximum_transport_offset: 0.20
+    minimum_gripper_aperture: 0.010
+    minimum_base_transport: 1.30
+    drop_z_tolerance: 0.10
+    navigation_timeout: 120.0
+    transport_timeout: 120.0
+    # Keep a continuous gait on the corridor; stabilization is explicit at
+    # the workstation and home instead of periodic mid-route pauses.
+    motion_burst: 120.0
+    settle_duration: 0.0
+    skip_pick_navigation: false
+    # Explicit zero-command dwell prevents arm motion from starting while the
+    # outbound gait is still settling.
+    pick_stabilize_duration: 1.0
+    # Carry the cube back to the dynamically captured start and finish while
+    # retaining it. Set hold_payload_at_start=false to use the legacy place path.
+    return_to_start: true
+    # Retreat outside the table sweep, turn in the open corridor, then use a
+    # normal forward loaded gait instead of dragging the rear legs backward.
+    # Loaded in-place yaw remains experimental for the inherited gait.  The
+    # default stable mission reverses at the calibrated low speed and enforces
+    # the same calf collision-envelope gate on the complete return leg.
+    reverse_return_without_turn: true
+    # Stop closer than the generic 15 cm station band so measured payload
+    # travel clears the strict 1.30 m acceptance threshold with margin.
+    return_position_tolerance: 0.10
+    hold_payload_at_start: true
+    # Finish facing along the return direction. A second loaded 180-degree
+    # turn at home adds no task value and needlessly stresses the grasp.
+    restore_start_heading: false
+    home_stabilize_duration: 3.0
+    # Back straight out of the arm/table workspace before rotating the loaded
+    # robot. This keeps the 0.50 m payload sweep outside the near table edge.
+    turn_clearance_distance: 0.40
+    clearance_reverse_speed: 0.12
+    pickup_table_near_edge_x: 1.73
+    turn_payload_sweep_radius: 0.50
+    turn_clearance_margin: 0.10
+    # A route only passes when measured joint-state kinematics show a real
+    # swing foot lifting at least 25 mm relative to the nominal stance.
+    require_demo_gait_lift: true
+    minimum_swing_foot_lift: 0.025
+    # Directly guard the lowest point of each URDF calf collision cylinder;
+    # foot lift alone cannot detect a folded knee/calf touching the ground.
+    minimum_calf_clearance: 0.008
+    # Deep desired closure guarantees contact with both sides of the cube.
+    gripper_closed: [0.0, 0.0]
+    # Open wider than the 50 mm cube before approaching it.
+    physical_gripper_open: [0.048, -0.048]
+    # Stop just past the 50 mm cube half-width (0.025 m); closing to 0.004
+    # over-travels ~21 mm and pushes the cube before the fixed joint attaches.
+    physical_gripper_closed: [0.020, -0.020]
+    gripper_close_wait: 2.20
+    # Contact-aware close: hold at the first finger-effort contact instead of
+    # driving the pads through the cube; abort if the cube is pushed >5 mm.
+    gripper_contact_effort: 2.0
+    grasp_cube_shift_limit: 0.005
+    descend_cube_shift_limit: 0.005
+    pregrasp_planar_tolerance: 0.015
+    pregrasp_settle: 0.5
+    station_keeping_speed: 0.05
+    initial_arm_settle: 0.0
+    # Keep the physical pregrasp target inside the Gazebo/WBC Piper workspace.
+    # A 15 cm high pregrasp was unreachable for the learned IK adapter and
+    # caused PREGRASP timeout; this height lets the arm align in x/y before
+    # the short descent.
+    pregrasp_height: 0.070
+    # Keep the WBC base stopped during PREGRASP/DESCEND.  The GraspNet/MoveIt
+    # reference logic separates arm approach from base motion; otherwise base
+    # station-keeping adds lateral sweep at the fingers and pushes the object.
+    physical_grasp_approach_offset: 0.0
+    # Pad-vs-cube residual is calibrated after the stance/yaw fix.  With the
+    # base actually facing the cube the residual is only a few millimetres,
+    # so keep the forward offset at zero and apply a small height bias.  The
+    # strict geometry gate below (off_finger_line <= 1.5 cm) rejects any run
+    # that still lands on the top/rear edge.
+    grasp_forward_offset: 0.0
+    # Pure physical pregrasp only: keep the open finger-pad front edge slightly
+    # behind the cube before the final descend target returns to cube centre.
+    physical_pregrasp_forward_offset: 0.0
+    # The mirrored pad midpoint sits slightly to the negative-y side of the
+    # cube at contact; a small pure-physical y offset centres the cube between
+    # the fingers before close.
+    physical_grasp_lateral_offset: 0.0
+    # Piper reach from link0.  Basket transfer targets are clamped to this
+    # radius so the IK cannot drive the wrist into its joint limits.
+    arm_max_reach: 0.54
+    arm_link0_z: 0.06
+    # Close around the cube centre instead of catching its top edge.
+    grasp_height_offset: -0.003
+    lift_height: 0.06
+    # Command enough clearance that the fixed-joint payload still exceeds the
+    # 10 mm physical-lift gate after Gazebo constraint and sampling lag.
+    # Raise the cube clearly above the tabletop before returning to a
+    # zero-command nominal quadruped stance.  The bilateral fixed joint stays
+    # attached, so this remains a real held payload rather than a pose rewrite.
+    physical_lift_height: 0.080
+    post_pick_stand_settle_duration: 2.0
+    # Retract the physically attached cube before unlocking the base so its
+    # moment arm does not destabilize the loaded reverse gait.
+    # Retract in two reachable physical arm motions so the attached cube has a
+    # shorter moment arm before the deliberately slow loaded turn.
+    transport_stow_intermediate_forward: 0.46
+    transport_stow_forward: 0.40
+    transport_stow_lateral: 0.0
+    visual_servo_timeout: 15.0
+    visual_servo_tolerance: 0.02
+    # The learned policy has centimetre-scale endpoint oscillation; requiring
+    # repeated samples caused it to sweep a correctly aligned cube off-table.
+    visual_servo_stable_samples: 1
+    visual_servo_max_step: 0.18
+    # The cube station is inside the arm's mid-reach workspace, so the fine
+    # visual servo closes the planar gap; the learned locomotion policy is not
+    # a reliable holonomic servo in Gazebo (it yaws instead of translating),
+    # so avoid base motion entirely at this fixed workstation.
+    coarse_alignment_threshold: 0.30
+    coarse_alignment_gain: 0.85
+    # Face the RGB-D target and establish Piper's nominal reach, then reacquire
+    # the cube from the moved camera before commanding the arm.
+    align_body_to_target: true
+    # Stand slightly closer so the cube and the basket are both inside the
+    # Piper workspace after the basket-aware stance centres the base between
+    # them (see _execute).
+    grasp_standoff: 0.38
+    alignment_timeout: 60.0
+    # The arm needs the planned stand-off, not a 15 cm-short version of it.
+    # A loose tolerance left the Piper at full extension, where the wrist
+    # cannot descend to the cube and the open fingers push it off-centre.
+    alignment_position_tolerance: 0.08
+    # RGB-D station correction is a short, high-curvature manoeuvre. Keep it
+    # slower than corridor Nav2 motion and stop before a transient becomes a
+    # fall; an unsafe run must never continue into arm motion.
+    alignment_max_linear_speed: 0.25
+    alignment_min_linear_speed: 0.12
+    alignment_max_angular_speed: 0.25
+    alignment_turn_angular_speed: 0.35
+    # Rotate in place before translating when visual heading error is large;
+    # reserve abort for genuinely extreme/misdirected detections.
+    alignment_heading_turn_threshold: 0.30
+    alignment_max_heading_error: 1.30
+    alignment_max_roll: 0.30
+    alignment_max_pitch: 0.35
+    alignment_min_base_height: 0.24
+    alignment_attitude_violation_samples: 4
+    pick_position_tolerance: 0.15
+    pick_yaw_tolerance: 0.60
+    # Keep modest heading corrections coupled to forward foot contact. Large
+    # in-place turns are intentionally avoided in this stable transport demo.
+    # Table alignment must keep translational foot exchange active.  The
+    # inherited pure-yaw gait can remain friction-locked around 0.6 rad;
+    # Piper IK and the diagonal camera can absorb this modest residual angle.
+    heading_turn_threshold: 0.50

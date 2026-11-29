@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<root main_tree_to_execute="PickPlace">
+  <BehaviorTree ID="PickPlace">
+    <Sequence name="PickPlace">
+      <RetryIfRetryable name="NavigateObserveRetry" max_retries="{retry_navigate_observe}">
+        <Skill name="NavigateObserve" skill="navigate_observe"
+               params="{observe_params}" timeout_s="{timeout_navigate_observe}"
+               output_key="nav_observe"/>
+      </RetryIfRetryable>
+
+      <RetryIfRetryable name="ObserveRetry" max_retries="{retry_observe}">
+        <Skill name="Observe" skill="observe"
+               params="{observe_params}" timeout_s="{timeout_observe}"
+               output_key="detection"/>
+      </RetryIfRetryable>
+
+      <Skill name="PlanStance" skill="plan_stance"
+             params="{detection}" timeout_s="{timeout_plan_stance}"
+             output_key="stance"/>
+
+      <RetryIfRetryable name="NavigateStanceRetry" max_retries="{retry_navigate_stance}">
+        <Skill name="NavigateStance" skill="navigate_stance"
+               params="{stance}" timeout_s="{timeout_navigate_stance}"
+               output_key="stance_nav"/>
+      </RetryIfRetryable>
+
+      <RecoveryFallback name="GraspRecovery">
+        <RetryIfRetryable name="RevalidateGraspRetry" max_retries="{retry_grasp}">
+          <Sequence name="RevalidateThenGrasp">
+            <Skill name="Revalidate" skill="revalidate"
+                   params="{stance}" timeout_s="{timeout_revalidate}"
+                   output_key="detection"/>
+            <Skill name="Grasp" skill="grasp"
+                   params="{detection}" timeout_s="{timeout_grasp}"
+                   output_key="grasp_result"/>
+          </Sequence>
+        </RetryIfRetryable>
+        <Sequence name="ReobserveThenGrasp">
+          <CheckErrorCode code="REVALIDATE_FAILED"/>
+          <Skill name="RecoverNavigateObserve" skill="navigate_observe"
+                 params="{observe_params}" timeout_s="{timeout_navigate_observe}"
+                 output_key="nav_observe"/>
+          <Skill name="RecoverObserve" skill="observe"
+                 params="{observe_params}" timeout_s="{timeout_observe}"
+                 output_key="detection"/>
+          <Skill name="RecoverPlanStance" skill="plan_stance"
+                 params="{detection}" timeout_s="{timeout_plan_stance}"
+                 output_key="stance"/>
+          <Skill name="RecoverNavigateStance" skill="navigate_stance"
+                 params="{stance}" timeout_s="{timeout_navigate_stance}"
+                 output_key="stance_nav"/>
+          <Skill name="RecoverRevalidate" skill="revalidate"
+                 params="{stance}" timeout_s="{timeout_revalidate}"
+                 output_key="detection"/>
+          <Skill name="RecoverGrasp" skill="grasp"
+                 params="{detection}" timeout_s="{timeout_grasp}"
+                 output_key="grasp_result"/>
+        </Sequence>
+      </RecoveryFallback>
+
+      <RetryIfRetryable name="RetreatRetry" max_retries="{retry_retreat}">
+        <Skill name="Retreat" skill="retreat"
+               params="{stance}" timeout_s="{timeout_retreat}"
+               output_key="retreat_result"/>
+      </RetryIfRetryable>
+
+      <Fallback name="PlaceOrSkip">
+        <Sequence name="SkipPlace">
+          <Inverter>
+            <CheckFlag flag="place"/>
+          </Inverter>
+        </Sequence>
+        <Sequence name="PlaceSequence">
+          <RetryIfRetryable name="NavigateBinRetry" max_retries="{retry_navigate_bin}">
+            <Skill name="NavigateBin" skill="navigate_bin"
+                   params="{bin_params}" timeout_s="{timeout_navigate_bin}"
+                   output_key="nav_bin"/>
+          </RetryIfRetryable>
+          <RetryIfRetryable name="PlaceRetry" max_retries="{retry_place}">
+            <Skill name="Place" skill="place"
+                   params="{detection}" timeout_s="{timeout_place}"
+                   output_key="place_result"/>
+          </RetryIfRetryable>
+          <RetryIfRetryable name="VerifyRetry" max_retries="{retry_verify}">
+            <Skill name="Verify" skill="verify"
+                   params="{detection}" timeout_s="{timeout_verify}"
+                   output_key="verify_result"/>
+          </RetryIfRetryable>
+        </Sequence>
+      </Fallback>
+    </Sequence>
+  </BehaviorTree>
+</root>

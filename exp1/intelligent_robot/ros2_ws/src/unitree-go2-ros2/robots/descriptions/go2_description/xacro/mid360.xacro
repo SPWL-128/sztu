@@ -1,0 +1,154 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!--
+    Livox MID-360 simulation.
+
+    The ray sensor runs at 200 Hz. Each update traces 1000 rays and the plugin
+    combines 20 updates into one 10 Hz PointCloud2 frame (200 kpts/s before
+    invalid returns are removed). Set downsample above 1 here when a lower CPU
+    load is preferable to full nominal point density.
+  -->
+  <xacro:property name="mid360_point_rate" value="200000"/>
+  <xacro:property name="mid360_publish_rate" value="10"/>
+  <xacro:property name="mid360_downsample" value="1"/>
+
+  <joint name="mid360_mount_joint" type="fixed">
+    <!-- Match the reference robot's 45 degree forward pitch. -->
+    <origin xyz="0.2 0 0.12" rpy="0 0.785 0"/>
+    <parent link="base_link"/>
+    <child link="mid360_base_link"/>
+  </joint>
+
+  <link name="mid360_base_link">
+    <inertial>
+      <mass value="0.265"/>
+      <origin xyz="0 0 0.030" rpy="0 0 0"/>
+      <inertia ixx="0.00010" ixy="0" ixz="0"
+               iyy="0.00010" iyz="0" izz="0.00010"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <!-- Gazebo-compatible, flattened MID-360 mesh with Livox materials. -->
+        <mesh filename="package://livox_laser_simulation/meshes/livox_mid360_gazebo.dae"/>
+      </geometry>
+    </visual>
+    <!-- A simple collision keeps the imported high-detail mesh out of ODE. -->
+    <collision>
+      <origin xyz="0 0 0.030" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.065 0.065 0.060"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- MID-360 optical center, matching the reference simulator model. -->
+  <joint name="mid360_scan_joint" type="fixed">
+    <origin xyz="-0.012 0 0.047" rpy="0 0 0"/>
+    <parent link="mid360_base_link"/>
+    <child link="livox_frame"/>
+  </joint>
+  <link name="livox_frame">
+    <inertial>
+      <mass value="0.001"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="1e-7" ixy="0" ixz="0" iyy="1e-7" iyz="0" izz="1e-7"/>
+    </inertial>
+  </link>
+
+  <!-- Built-in IMU position expressed in the lidar optical frame. -->
+  <joint name="mid360_imu_joint" type="fixed">
+    <origin xyz="0.011 0.02329 -0.04412" rpy="0 0 0"/>
+    <parent link="livox_frame"/>
+    <child link="livox_imu_frame"/>
+  </joint>
+  <link name="livox_imu_frame">
+    <inertial>
+      <mass value="0.001"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="1e-7" ixy="0" ixz="0" iyy="1e-7" iyz="0" izz="1e-7"/>
+    </inertial>
+  </link>
+
+  <gazebo reference="livox_frame">
+    <sensor name="mid360_lidar" type="ray">
+      <pose>0 0 0 0 0 0</pose>
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <update_rate>200</update_rate>
+      <!-- Gazebo requires a ray element; scan directions come from the CSV. -->
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>1</samples>
+            <resolution>1</resolution>
+            <min_angle>0</min_angle>
+            <max_angle>0</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.1</min>
+          <max>70.0</max>
+          <resolution>0.002</resolution>
+        </range>
+      </ray>
+      <plugin name="mid360_points" filename="liblivox_laser_simulation.so">
+        <ros>
+          <namespace>/</namespace>
+          <remapping>~/out:=livox/lidar</remapping>
+        </ros>
+        <frame_name>livox_frame</frame_name>
+        <csv_file_name>package://livox_laser_simulation/scan_mode/mid360.csv</csv_file_name>
+        <point_rate>${mid360_point_rate}</point_rate>
+        <publish_rate>${mid360_publish_rate}</publish_rate>
+        <downsample>${mid360_downsample}</downsample>
+        <noise_stddev>0.02</noise_stddev>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>1</samples>
+              <resolution>1</resolution>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.1</min>
+            <max>70.0</max>
+            <resolution>0.002</resolution>
+          </range>
+        </ray>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="livox_imu_frame">
+    <sensor name="mid360_imu" type="imu">
+      <pose>0 0 0 0 0 0</pose>
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <update_rate>200</update_rate>
+      <imu>
+        <angular_velocity>
+          <x><noise type="gaussian"><mean>0</mean><stddev>0.0002</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>0.0002</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>0.0002</stddev></noise></z>
+        </angular_velocity>
+        <linear_acceleration>
+          <x><noise type="gaussian"><mean>0</mean><stddev>0.017</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>0.017</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>0.017</stddev></noise></z>
+        </linear_acceleration>
+      </imu>
+      <plugin name="mid360_imu_plugin" filename="libgazebo_ros_imu_sensor.so">
+        <ros>
+          <namespace>/</namespace>
+          <remapping>~/out:=livox/imu</remapping>
+        </ros>
+        <frame_name>livox_imu_frame</frame_name>
+        <initial_orientation_as_reference>false</initial_orientation_as_reference>
+      </plugin>
+    </sensor>
+  </gazebo>
+</robot>

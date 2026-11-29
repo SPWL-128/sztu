@@ -1,0 +1,41 @@
+{
+  "milestone": "M4/M5",
+  "result": "PASS",
+  "run_id": "m5-visual-7",
+  "date": "2026-10-29",
+  "scope": "抓取后高位姿先退 0.35 m 再收臂（避免收臂扫桌）",
+  "metrics": {
+    "mission_success": true,
+    "locomotion_fault": false,
+    "revalidated_block_base": [0.5905, -0.0671, 0.4649],
+    "grasp_align_error_m": 0.000141,
+    "grasp_align_tolerance_m": 0.02,
+    "grasp_attached": true,
+    "lift_height_m": 0.12,
+    "lift_segments": 3,
+    "retreat_distance_m": 0.35,
+    "retreat_arm_pose": "high_lift",
+    "fold_after_retreat": true,
+    "carry_pose": "folded",
+    "cube_local_xy_m": [-0.1064, -0.1064],
+    "cube_inside_bin": true,
+    "cube_at_rest": true,
+    "states": ["NAV_OBSERVE", "OBSERVE", "SELECT", "NAV_STANCE",
+               "REVALIDATE", "GRASP", "RETREAT", "NAV_BIN", "PLACE",
+               "VERIFY"]
+  },
+  "changes": {
+    "retreat": "GRASP 后保持高位姿，fine_align 后退 0.35 m，再 grasp/carry 收臂",
+    "defect_2": "工具末端高频抖动为 0.01x 臂质量已知代价，按用户要求暂不修改"
+  },
+  "artifacts": [
+    "evidence/m4_grasp/20261029-2119/summary.json",
+    "evidence/m4_grasp/20261029-2119/mission.json",
+    "evidence/m4_grasp/20261029-2119/bin_truth.json",
+    "evidence/m4_grasp/20261029-2119/logs/",
+    "evidence/m5_pick_place/20261029-2119/summary.json",
+    "evidence/m5_pick_place/20261029-2119/mission.json",
+    "evidence/m5_pick_place/20261029-2119/bin_truth.json",
+    "evidence/m5_pick_place/20261029-2119/logs/"
+  ]
+}

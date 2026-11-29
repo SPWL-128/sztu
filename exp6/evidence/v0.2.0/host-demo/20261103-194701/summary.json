@@ -1,0 +1,72 @@
+{
+  "result": "PASS",
+  "run_id": "demo-v020",
+  "date": "2026-11-03T20:20:32+08:00",
+  "platform": "Docker container; ROS 2 Humble + Gazebo Classic 11",
+  "git_commit": "fdb24a5",
+  "branch": "feat/v0.2.0-bt-skills",
+  "tag": "v0.2.0",
+  "image": "",
+  "mission_success": true,
+  "inside_bin": true,
+  "elapsed_s": 153.07,
+  "metrics": {
+    "mission_success": true,
+    "inside_bin": true,
+    "camera_valid": null,
+    "camera_max": null,
+    "camera_nonzero_ratio": null,
+    "camera_finite_ratio": null,
+    "elapsed_s": 153.07,
+    "cube_local_xy_m": [
+      -0.013164437533998964,
+      -0.1259157507583704
+    ],
+    "cube_world": [
+      3.320271356808366,
+      -4.701656611002814,
+      0.10049720496094747
+    ],
+    "bin_world": [
+      3.4,
+      -4.8,
+      0.0605
+    ],
+    "speed_mps": 0.0,
+    "mission_error_code": "",
+    "mission_detail": "ok",
+    "bt_retry_count": 0,
+    "bt_fallback_count": 0,
+    "bt_nodes": [
+      "NavigateObserve",
+      "Observe",
+      "PlanStance",
+      "NavigateStance",
+      "Revalidate",
+      "Grasp",
+      "Retreat",
+      "NavigateBin",
+      "Place",
+      "Verify"
+    ],
+    "diagnose_result": "PASS",
+    "mission_timeout_s": 300.0
+  },
+  "thresholds": {
+    "mission_success": true,
+    "inside_bin": true,
+    "camera_valid": false,
+    "camera_max_gt_0": false,
+    "mission_timeout_s": 300.0
+  },
+  "evidence_files": [
+    "mission.json",
+    "check_bin.json",
+    "README.md",
+    "params/",
+    "diagnose.json"
+  ],
+  "notes": [
+    "host demo v0.2.0"
+  ]
+}

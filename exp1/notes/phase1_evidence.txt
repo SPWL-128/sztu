@@ -1,0 +1,170 @@
+########## 实验一 阶段1 验证数据 ##########
+2026年 10月 13日 星期二 20:54:22 CST
+
+===== 1. 话题列表 =====
+/amcl_pose
+/amcl/transition_event
+/base_to_footprint_pose
+/behavior_server/transition_event
+/behavior_tree_log
+/body_pose
+/bond
+/bt_navigator/transition_event
+/camera/camera_info
+/camera/depth/camera_info
+/camera/depth/image_raw
+/camera/image_raw
+/camera/points
+/clock
+/cmd_vel
+/cmd_vel_nav
+/controller_server/transition_event
+/cost_cloud
+/diagnostics
+/dynamic_joint_states
+/evaluation
+/foot
+/foot_contacts
+/global_costmap/costmap
+/global_costmap/costmap_raw
+/global_costmap/costmap_updates
+/global_costmap/footprint
+/global_costmap/global_costmap/transition_event
+/global_costmap/published_footprint
+/goal_pose
+/imu/data
+/initialpose
+/joint_group_effort_controller/controller_state
+/joint_group_effort_controller/joint_trajectory
+/joint_group_effort_controller/state
+/joint_group_effort_controller/transition_event
+/joint_states
+/joint_states_controller/transition_event
+/local_costmap/costmap
+/local_costmap/costmap_raw
+/local_costmap/costmap_updates
+/local_costmap/footprint
+/local_costmap/local_costmap/transition_event
+/local_costmap/published_footprint
+/local_plan
+/map
+/map_server/transition_event
+/marker
+/odom
+/odom/ground_truth
+/odom/raw
+/parameter_events
+/particle_cloud
+/performance_metrics
+/plan
+/planner_server/transition_event
+/plan_smoothed
+/received_global_plan
+/robot_description
+/rosout
+/scan
+/smoother_server/transition_event
+/speed_limit
+/tf
+/tf_static
+/transformed_global_plan
+/velocity_smoother/transition_event
+/velodyne_points
+/velodyne_points_2d
+/waypoint_follower/transition_event
+
+===== 2. 节点列表 =====
+/amcl
+/behavior_server
+/bt_navigator
+/bt_navigator_navigate_through_poses_rclcpp_node
+/bt_navigator_navigate_to_pose_rclcpp_node
+/camera_controller
+/controller_manager
+/controller_server
+/gazebo
+/gazebo_ros2_control
+/gazebo_ros_laser_controller
+/global_costmap/global_costmap
+/go2_2d_odom_tf_bridge
+/imu/imu_plugin
+/joint_group_effort_controller
+/joint_states_controller
+/lifecycle_manager_localization
+/lifecycle_manager_navigation
+/local_costmap/local_costmap
+/map_server
+/p3d_base_controller
+/planner_server
+/pointcloud_to_laserscan
+/quadruped_controller_node
+/robot_state_publisher
+/smoother_server
+/state_estimation_node
+/transform_listener_impl_557793661220
+/transform_listener_impl_58a9697e8510
+/transform_listener_impl_59ce8c63ecb0
+/transform_listener_impl_5a4912051030
+/transform_listener_impl_61c1e8dc64f0
+/transform_listener_impl_62f7378f0140
+/velocity_smoother
+/velodyne_ring_filter
+/waypoint_follower
+
+===== 3. 关键话题频率 =====
+--- /scan ---
+average rate: 7.386
+--- /velodyne_points ---
+average rate: 8.284
+--- /velodyne_points_2d ---
+average rate: 7.541
+--- /odom ---
+average rate: 8.317
+--- /map ---
+--- /amcl_pose ---
+
+===== 4. 话题信息 =====
+Type: sensor_msgs/msg/LaserScan
+Publisher count: 1
+Subscription count: 3
+Type: nav_msgs/msg/Odometry
+Publisher count: 1
+Subscription count: 2
+
+===== 5. AMCL 位姿 =====
+header:
+  stamp:
+    sec: 151
+    nanosec: 812000000
+  frame_id: map
+pose:
+  pose:
+    position:
+      x: 2.1867565961731827
+      y: -2.334048778345265
+      z: 0.0
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: -0.09525482449152566
+      w: 0.9954529212429328
+  covariance:
+  - 0.6389986612725878
+  - 0.06916811964496983
+  - 0.0
+
+===== 6. TF map->odom =====
+- Translation: [0.015, -0.080, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.040, 0.999]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.079]
+- Rotation: in RPY (degree) [0.000, -0.000, 4.551]
+- Matrix:
+
+===== 7. 地图元数据 =====
+image: my_map.pgm
+mode: trinary
+resolution: 0.05
+origin: [-4.96, -3.96, 0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.25

@@ -1,0 +1,13 @@
+intelligent_robot/ros2_ws/build/
+intelligent_robot/ros2_ws/install/
+intelligent_robot/ros2_ws/log/
+*.pyc
+__pycache__/
+captures/
+logs/*.log
+logs/*/
+*.pt
+train_runs/
+datasets/
+!weights/*.pt
+notes/frames/

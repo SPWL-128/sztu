@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<package format="3">
+  <name>jie_octomap</name>
+  <version>0.0.0</version>
+  <description>Combined OctoMap tools, map package manager, import GUIs, and navigation map viewers.</description>
+  <maintainer email="zhangwanjie@126.com">robot</maintainer>
+  <license>MIT</license>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>octomap_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>liboctomap-dev</depend>
+  <depend>libopen3d-dev</depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>octo_planner</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>rcl_interfaces</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>sensor_msgs_py</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>jie_map_msgs</exec_depend>
+  <exec_depend>python3-pyqt5</exec_depend>
+  <exec_depend>python3-vtk9</exec_depend>
+  <exec_depend>python3-open3d</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+</package>

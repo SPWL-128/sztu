@@ -1,0 +1,9 @@
+std_msgs/Header header
+bool detected
+float32 confidence
+float32 center_x
+float32 center_y
+float32 size_x
+float32 size_y
+uint32 image_width
+uint32 image_height

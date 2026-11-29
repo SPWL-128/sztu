@@ -1,0 +1,117 @@
+schema_version: 1
+
+a1_only:
+  profile: a1_only
+  service_timeout_s: 180.0
+  controller_timeout_s: 180.0
+  entity_timeout_s: 10.0
+  settle_seconds: 2.0
+  spawn_height_m: 0.34
+  controllers:
+    - joint_state_broadcaster
+    - FL_hip_controller
+    - FL_thigh_controller
+    - FL_calf_controller
+    - FR_hip_controller
+    - FR_thigh_controller
+    - FR_calf_controller
+    - RL_hip_controller
+    - RL_thigh_controller
+    - RL_calf_controller
+    - RR_hip_controller
+    - RR_thigh_controller
+    - RR_calf_controller
+  unpause_services:
+    - /unpause_physics
+    - /gazebo/unpause_physics
+  arm_hold:
+    positions: []
+    gripper_positions: []
+    rate_hz: 2.0
+    duration_s: 0.5
+  floor_collision:
+    enabled: true
+    model: exp6_floor_collision
+    center_xy: [1.455, -0.39]
+    top_offset_m: 0.0
+  expected_base_height_m: 0.338
+  standing_z_tolerance_m: 0.03
+  tilt_tolerance_deg: 5.0
+demo:
+  # 单块搬运演示场景：building world 的 F1 + 完整导航栈 + 感知 + 抓取/任务节点。
+  # 手臂在出生和导航时保持已验证的折叠姿态；到站后由 grasp_server 展开。
+  profile: demo
+  service_timeout_s: 240.0
+  controller_timeout_s: 180.0
+  entity_timeout_s: 30.0
+  settle_seconds: 3.0
+  spawn_height_m: 0.34
+  controllers:
+    - joint_state_broadcaster
+    - FL_hip_controller
+    - FL_thigh_controller
+    - FL_calf_controller
+    - FR_hip_controller
+    - FR_thigh_controller
+    - FR_calf_controller
+    - RL_hip_controller
+    - RL_thigh_controller
+    - RL_calf_controller
+    - RR_hip_controller
+    - RR_thigh_controller
+    - RR_calf_controller
+    - arm_position_controller
+    - gripper_position_controller
+  arm_hold:
+    positions: [0.0, -1.10, 1.50, -0.40, 0.0, 0.0]
+    gripper_positions: [0.030, -0.030]
+    rate_hz: 20.0
+    duration_s: 2.0
+    ramp_seconds: 0.0
+  # 折叠姿态出生：已验证的行走姿态。
+  startup_pose: startup_pose.json
+  # RL 策略在裸 A1 上训练；为适配带臂整机，臂质量缩放到 0.01x（约 0.036 kg），
+  # collision 关闭，保留重力。arm_virtualized=false 表示保留重力，不是未轻量化。
+  arm_mass_scale: 0.01
+  arm_virtualized: false
+  # Match the 12.778 kg exp4.2 bare-A1 leg mass the RL policy was trained on.
+  match_bare_a1: true
+  # 12.778 A1 + 0.339 sensors + 0.0355 arm = 13.1525 kg；与 BalanceCtrl 同步。
+  robot_mass_kg: 13.1525
+  # demo 默认用 A1 RL 步态（plane，平地图）；trot 保留为回退。
+  gait_backend: rl
+  rl_policy: plane
+  # 运行时吸附插件（exp6_grasp_gazebo）；只对带臂 profile 生效。
+  attach_plugin: true
+  # 手臂是 position/kinematic 控制，collision 既挡不住桌子，也会挡住
+  # MID-360 使 FAST-LIO 失效。因此保持剥离手臂 collision，靠抬臂轨迹避桌。
+  arm_collision: false
+  layout_floors: [F1]
+  unpause_services:
+    - /unpause_physics
+    - /gazebo/unpause_physics
+  floor_collision:
+    enabled: true
+    model: exp6_floor_collision
+    center_xy: [1.455, -0.39]
+    top_offset_m: 0.0
+  sensors:
+    livox: true
+    livox_imu: true
+    base_imu: true
+    camera: true
+    nav_laser: false
+  expected_base_height_m: 0.338
+  sensor_ready_timeout_s: 60.0
+  localization_ready_timeout_s: 180.0
+  localization:
+    confidence_min: 0.40
+    stable_seconds: 5.0
+    position_tolerance_m: 0.15
+    yaw_tolerance_deg: 10.0
+  navigation:
+    # 实际门限以 navigation.yaml 为准。
+    goal_timeout_s: 1200.0
+    arrival_position_tolerance_m: 0.20
+    arrival_yaw_tolerance_rad: 0.10
+

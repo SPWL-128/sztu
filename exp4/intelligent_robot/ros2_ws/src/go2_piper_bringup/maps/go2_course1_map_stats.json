@@ -1,0 +1,62 @@
+{
+  "input": "/workspace/Go2Arm_sim2sim/maps/go2_course1_map.pcd",
+  "outputs": {
+    "pgm": "/workspace/Go2Arm_sim2sim/maps/go2_course1_map.pgm",
+    "yaml": "/workspace/Go2Arm_sim2sim/maps/go2_course1_map.yaml",
+    "preview": "/workspace/Go2Arm_sim2sim/maps/go2_course1_map_preview.png",
+    "stats": "/workspace/Go2Arm_sim2sim/maps/go2_course1_map_stats.json"
+  },
+  "points": {
+    "input": 8482478,
+    "after_radius_filter": 8482478,
+    "after_crop": 8482478,
+    "obstacle_slice": 5990968
+  },
+  "map": {
+    "resolution": 0.05,
+    "origin": [
+      -2.2992888689041138,
+      -2.1216354370117188,
+      0.0
+    ],
+    "width": 240,
+    "height": 166,
+    "occupied_cells": 5411,
+    "free_cells": 23971,
+    "unknown_cells": 10458,
+    "occupied_percent": 13.581827309236948,
+    "free_percent": 60.16817269076305,
+    "unknown_percent": 26.25
+  },
+  "parameters": {
+    "z_min": 0.1,
+    "z_max": 1.0,
+    "min_points_per_cell": 2,
+    "padding": 0.5,
+    "crop": {
+      "min_x": null,
+      "max_x": null,
+      "min_y": null,
+      "max_y": null
+    },
+    "free_space_mode": "flood_fill",
+    "flood_barrier_radius_metres": 0.25,
+    "flood_barrier_radius_cells": 5,
+    "seeds": [
+      {
+        "requested": [
+          0.0,
+          0.0
+        ],
+        "used": [
+          -0.02428886890411386,
+          0.00336456298828125
+        ],
+        "adjusted": false
+      }
+    ],
+    "flood_touches_boundary": false,
+    "radius_outlier_radius": 0.0,
+    "radius_outlier_min_neighbors": 2
+  }
+}

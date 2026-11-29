@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Run A1 junior_ctrl in a pty and inject the mode keys.
+
+The A1 `KeyBoard` uses termios on stdin, so a plain pipe is unreliable.
+This wrapper gives it a pty, sends '2' (stand) then '6' (RL stair policy),
+and forwards all controller output to stdout.
+"""
+import os
+import pty
+import select
+import sys
+import time
+
+REPO = "/home/spwl/week3/exp5/reference/3D-Nav-ROS2"
+EXE = REPO + "/install/unitree_guide/lib/unitree_guide/junior_ctrl"
+
+
+def main():
+    if not os.path.isfile(EXE):
+        print(f"junior_ctrl not found: {EXE}", file=sys.stderr)
+        return 1
+
+    pid, fd = pty.fork()
+    if pid == 0:
+        os.chdir(REPO)
+        os.execv(EXE, [EXE])
+
+    start = time.monotonic()
+    last_2 = 0.0
+    last_6 = 0.0
+    while True:
+        now = time.monotonic()
+        elapsed = now - start
+        # Repeat the keys a few times; the FSM ignores redundant commands.
+        if elapsed > 7.0 and elapsed < 12.0 and now - last_2 > 1.0:
+            try:
+                os.write(fd, b"2")
+            except OSError:
+                break
+            last_2 = now
+        if elapsed > 30.0 and now - last_6 > 1.0:
+            try:
+                os.write(fd, b"6")
+            except OSError:
+                break
+            last_6 = now
+
+        r, _, _ = select.select([fd], [], [], 0.1)
+        if r:
+            try:
+                data = os.read(fd, 4096)
+            except OSError:
+                break
+            if not data:
+                break
+            sys.stdout.buffer.write(data)
+            sys.stdout.buffer.flush()
+
+    try:
+        os.waitpid(pid, 0)
+    except ChildProcessError:
+        pass
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,55 @@
+{
+  "result": "PASS",
+  "run_id": "demo-v010",
+  "task_id": "pick_20261101-200140",
+  "date": "2026-11-01",
+  "platform": "Unitree A1 + ViperX-300 + D435i + MID-360; Gazebo Classic + ROS 2 Humble",
+  "git_commit": "d5a151f",
+  "branch": "feat/v0.1.0-refactor",
+  "mission_success": true,
+  "inside_bin": true,
+  "elapsed_s": 152.4,
+  "metrics": {
+    "mission_success": true,
+    "inside_bin": true,
+    "elapsed_s": 152.4,
+    "grasp_align_error_m": 0.000027948189889097997,
+    "cube_local_xy_m": [-0.12399041676377554, -0.15318071066831385],
+    "cube_world": [3.3793565053106733, -4.604010715351282, 0.10050000010080082],
+    "bin_world": [3.4, -4.8, 0.0605],
+    "build_packages": 17,
+    "isolation_check": "PASS",
+    "anti_cheat_check": "PASS"
+  },
+  "thresholds": {
+    "mission_success": true,
+    "inside_bin": true,
+    "grasp_align_tolerance_m": 0.02,
+    "elapsed_timeout_s": 240
+  },
+  "evidence_files": [
+    "mission.json",
+    "check_bin.json",
+    "README.md",
+    "demo-v010-launch.log",
+    "exp6_mission.jsonl",
+    "exp6_grasp.jsonl",
+    "runtime_monitor.jsonl",
+    "navigate_server.jsonl",
+    "perception.jsonl",
+    "initial_pose_bootstrap.jsonl",
+    "params/mission.yaml",
+    "params/perception.yaml",
+    "params/bringup.yaml",
+    "params/locomotion.yaml",
+    "params/navigation.yaml",
+    "params/open3d_loc.yaml",
+    "params/world_layout.yaml"
+  ],
+  "notes": [
+    "v0.1.0 重构后复跑；资产从 assets/ 加载。",
+    "grasp.align 事件值 2.79e-5 m，容差 0.02 m。",
+    "check_bin.py 第一次服务响应超时，重试 PASS；mission 内部 place.verified 同样为 inside_bin=true。",
+    "构建为串行 colcon build --symlink-install --parallel-workers 1；并行构建曾因内存不足失败。"
+  ]
+}

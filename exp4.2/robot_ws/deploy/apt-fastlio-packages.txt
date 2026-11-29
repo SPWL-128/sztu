@@ -1,0 +1,4 @@
+# Compatibility note for older instructions.
+# FAST-LIO2, Open3D localization and navigation dependencies are now all in
+# apt-packages.txt, which is installed by scripts/install_cpu_dependencies.sh.
+# This file intentionally contains no second installation list.

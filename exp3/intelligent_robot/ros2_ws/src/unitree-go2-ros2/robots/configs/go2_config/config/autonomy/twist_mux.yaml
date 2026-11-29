@@ -1,0 +1,20 @@
+twist_mux:
+  ros__parameters:
+    topics:
+      navigation:
+        topic: /cmd_vel_nav_smooth
+        timeout: 0.5
+        priority: 10
+      tracking:
+        # 实验3 集成：视觉跟随输出（follow_controller 空闲时静默，超时后自动让位）
+        topic: /cmd_vel_follow
+        timeout: 0.5
+        priority: 80
+      behavior:
+        topic: /cmd_vel_behavior
+        timeout: 0.5
+        priority: 50
+      teleop:
+        topic: /cmd_vel_teleop
+        timeout: 0.5
+        priority: 100

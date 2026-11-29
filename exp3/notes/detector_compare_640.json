@@ -1,0 +1,36 @@
+{
+ "frames": 132,
+ "stats": {
+  "hsv300": {
+   "hit": 69,
+   "miss": 15,
+   "extra": 0,
+   "hit_small": 0,
+   "teacher_small": 15
+  },
+  "hsv80": {
+   "hit": 84,
+   "miss": 0,
+   "extra": 0,
+   "hit_small": 15,
+   "teacher_small": 15
+  },
+  "yolo": {
+   "hit": 69,
+   "miss": 15,
+   "extra": 1,
+   "hit_small": 0,
+   "teacher_small": 15
+  }
+ },
+ "per_class": {
+  "red_cube": {
+   "teacher": 33,
+   "yolo": 33
+  },
+  "blue_cart": {
+   "teacher": 51,
+   "yolo": 37
+  }
+ }
+}

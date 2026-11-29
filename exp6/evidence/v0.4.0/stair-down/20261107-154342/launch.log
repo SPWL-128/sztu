@@ -1,0 +1,248 @@
+[INFO] [launch]: All log files can be found below /home/spwl/.ros/log/2026-11-07-15-42-40-784105-UT-40975
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [40977]
+[INFO] [m1_bringup-2]: process started with pid [40979]
+[INFO] [unitree_supervisor-3]: process started with pid [40981]
+[unitree_supervisor-3] [INFO] [1794037361.518891478] [robot1.unitree_supervisor]: unitree supervisor for robot1; controller_manager=/robot1/controller_manager
+[gzserver-1] Gazebo multi-robot simulator, version 11.10.2
+[gzserver-1] Copyright (C) 2012 Open Source Robotics Foundation.
+[gzserver-1] Released under the Apache 2 License.
+[gzserver-1] http://gazebosim.org
+[gzserver-1] 
+[gzserver-1] [1;33m[Wrn] [gazebo_ros_init.cpp:178] [0m[1;33m
+[gzserver-1] #     # ####### ####### ###  #####  #######
+[gzserver-1] ##    # #     #    #     #  #     # #
+[gzserver-1] # #   # #     #    #     #  #       #
+[gzserver-1] #  #  # #     #    #     #  #       #####
+[gzserver-1] #   # # #     #    #     #  #       #
+[gzserver-1] #    ## #     #    #     #  #     # #
+[gzserver-1] #     # #######    #    ###  #####  #######
+[gzserver-1] 
+[gzserver-1] This version of Gazebo, now called Gazebo classic, reaches end-of-life
+[gzserver-1] in January 2025. Users are highly encouraged to migrate to the new Gazebo
+[gzserver-1] using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration?utm_source=gazebo_ros_pkgs&utm_medium=cli)
+[gzserver-1] 
+[gzserver-1] [0m[1;33m
+[gzserver-1] [1;32m[Msg] [0m[1;32mWaiting for master.[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mConnected to gazebo master @ [0m[1;32mhttp://127.0.0.1:11360[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mPublicized address: [0m[1;32m10.161.219.3[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mLoading world file [[0m[1;32m/home/spwl/week3/exp6/assets/worlds/exp6_building.world[0m[1;32m][0m[1;32m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;31m[Err] [Server.cc:403] [0m[1;31mSpecified profile [[0m[1;31mstair_test[0m[1;31m] was not found.[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[INFO] [1794037361.995540998] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1794037361.995901914] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[m1_bringup-2] [INFO] [1794037362.070960524] [exp6_bringup]: paused via /pause_physics
+[m1_bringup-2] wrote /home/spwl/week3/exp6/logs/stair-down-06/models/a1_vx300_1.urdf and /home/spwl/week3/exp6/logs/stair-down-06/models/a1_vx300_1.controllers.yaml
+[m1_bringup-2] wrote /home/spwl/week3/exp6/logs/stair-down-06/models/a1_vx300_1.sdf (20 initial joint positions)
+[m1_bringup-2] [INFO] [1794037362.685771615] [exp6_bringup]: robot1: robot_state_publisher pid=41133
+[m1_bringup-2] [INFO] [1794037362.686016374] [exp6_bringup]: robot1: spawn override [-5.28, -3.93, 1.9051, 1.5708] (robots.yaml [0.0, -5.5, 0.4005, 3.605])
+[gzserver-1] [1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[INFO] [1794037363.871167428] [robot1.gazebo_ros_lidar]: MID-360 ready: 200000 raw points/s, 10.0 Hz frames, 1000 rays/batch, downsample=1, pattern=800000 directions
+[gzserver-1] [1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Sensor.cc:510] [0m[1;31mGet noise index not valid[0m[1;31m
+[m1_bringup-2] [INFO] [1794037363.883831361] [exp6_bringup]: spawned a1_vx300_1 (a1_vx300_1.sdf)
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;33m[Wrn] [Event.cc:61] [0m[1;33mWarning: Deleting a connection right after creation. [0m[1;33mMake sure to save the ConnectionPtr from a Connect call
+[gzserver-1] [0m[INFO] [1794037363.982160783] [robot1.d435_ros]: Publishing camera info to [/robot1/camera/camera_info]
+[gzserver-1] [INFO] [1794037363.982516108] [robot1.d435_ros]: Publishing depth camera info to [/robot1/camera/depth/camera_info]
+[gzserver-1] [INFO] [1794037363.982756789] [robot1.d435_ros]: Publishing pointcloud to [/robot1/camera/points]
+[gzserver-1] [INFO] [1794037364.004507202] [gazebo_ros2_control]: Loading gazebo_ros2_control plugin
+[gzserver-1] [INFO] [1794037364.007649308] [robot1.gazebo_ros2_control]: Starting gazebo_ros2_control plugin in namespace: /robot1
+[gzserver-1] [INFO] [1794037364.007675858] [robot1.gazebo_ros2_control]: Starting gazebo_ros2_control plugin in ros 2 node: gazebo_ros2_control
+[gzserver-1] [INFO] [1794037364.010114135] [robot1.gazebo_ros2_control]: connected to service!! robot_state_publisher
+[gzserver-1] [INFO] [1794037364.010553689] [robot1.gazebo_ros2_control]: Received urdf from param server, parsing...
+[gzserver-1] [INFO] [1794037364.010579607] [robot1.gazebo_ros2_control]: Loading parameter files /home/spwl/week3/exp6/logs/stair-down-06/models/a1_vx300_1.controllers.yaml
+[gzserver-1] [INFO] [1794037364.018680001] [robot1.gazebo_ros2_control]: Loading joint: FL_hip_joint
+[gzserver-1] [INFO] [1794037364.018698786] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.018704447] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.018709697] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.018713835] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.018717762] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.018744692] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.018753259] [robot1.gazebo_ros2_control]: Loading joint: FL_thigh_joint
+[gzserver-1] [INFO] [1794037364.018759260] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.018764770] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.018769940] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.018775160] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.018779438] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.018784707] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.018789286] [robot1.gazebo_ros2_control]: Loading joint: FL_calf_joint
+[gzserver-1] [INFO] [1794037364.018793314] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.018796930] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.018800667] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.018804394] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.018808492] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.018813582] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.018818150] [robot1.gazebo_ros2_control]: Loading joint: FR_hip_joint
+[gzserver-1] [INFO] [1794037364.018822027] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.018825714] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.018829331] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.018833128] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.018836845] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.018845742] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.018849890] [robot1.gazebo_ros2_control]: Loading joint: FR_thigh_joint
+[gzserver-1] [INFO] [1794037364.018853737] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.018857343] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.018860990] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.018864607] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.018868364] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.018873153] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.018877491] [robot1.gazebo_ros2_control]: Loading joint: FR_calf_joint
+[gzserver-1] [INFO] [1794037364.018881188] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.018903300] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.018907337] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.018911675] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.018915442] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.018920382] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.018924800] [robot1.gazebo_ros2_control]: Loading joint: RL_hip_joint
+[gzserver-1] [INFO] [1794037364.018928637] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.018932474] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.018936291] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.018940038] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.018943635] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.018952903] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.018957361] [robot1.gazebo_ros2_control]: Loading joint: RL_thigh_joint
+[gzserver-1] [INFO] [1794037364.018961228] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.018964865] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.018968472] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.018972038] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.018975635] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.018980344] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.018984672] [robot1.gazebo_ros2_control]: Loading joint: RL_calf_joint
+[gzserver-1] [INFO] [1794037364.018988399] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.018992156] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.018995833] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.018999420] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.019003076] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.019007735] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.019012394] [robot1.gazebo_ros2_control]: Loading joint: RR_hip_joint
+[gzserver-1] [INFO] [1794037364.019016161] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.019020038] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019023735] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.019034195] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.019039134] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.019051046] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.019055374] [robot1.gazebo_ros2_control]: Loading joint: RR_thigh_joint
+[gzserver-1] [INFO] [1794037364.019059292] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.019063169] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019067066] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.019070853] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.019075172] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.019080161] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.019084469] [robot1.gazebo_ros2_control]: Loading joint: RR_calf_joint
+[gzserver-1] [INFO] [1794037364.019088276] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.019091843] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019095470] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.019099287] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.019102863] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.019107572] [robot1.gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1794037364.019111980] [robot1.gazebo_ros2_control]: Loading joint: waist
+[gzserver-1] [INFO] [1794037364.019115798] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.019119555] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019123332] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.019126959] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.019130866] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019243707] [robot1.gazebo_ros2_control]: Loading joint: shoulder
+[gzserver-1] [INFO] [1794037364.019250370] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.019254477] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019266971] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.019270898] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.019274785] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019328015] [robot1.gazebo_ros2_control]: Loading joint: elbow
+[gzserver-1] [INFO] [1794037364.019334257] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.019338024] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019341891] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.019345718] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.019349555] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019387777] [robot1.gazebo_ros2_control]: Loading joint: wrist_angle
+[gzserver-1] [INFO] [1794037364.019392265] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.019396113] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019400100] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.019403717] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.019407624] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019444573] [robot1.gazebo_ros2_control]: Loading joint: wrist_rotate
+[gzserver-1] [INFO] [1794037364.019449332] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.019453079] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019456746] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.019460543] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.019464280] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019506770] [robot1.gazebo_ros2_control]: Loading joint: gripper
+[gzserver-1] [INFO] [1794037364.019511148] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.019514925] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019518612] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.019523551] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.019527288] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019568706] [robot1.gazebo_ros2_control]: Loading joint: left_finger
+[gzserver-1] [INFO] [1794037364.019573214] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.019576901] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019580578] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.019584275] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.019587942] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019656230] [robot1.gazebo_ros2_control]: Loading joint: right_finger
+[gzserver-1] [INFO] [1794037364.019661940] [robot1.gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1794037364.019665778] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019669635] [robot1.gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1794037364.019673412] [robot1.gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1794037364.019676989] [robot1.gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1794037364.019748142] [resource_manager]: Initialize hardware 'A1ViperXSystem' 
+[gzserver-1] [INFO] [1794037364.019831658] [resource_manager]: Successful initialization of hardware 'A1ViperXSystem'
+[gzserver-1] [INFO] [1794037364.019888825] [resource_manager]: 'configure' hardware 'A1ViperXSystem' 
+[gzserver-1] [INFO] [1794037364.019894807] [resource_manager]: Successful 'configure' of hardware 'A1ViperXSystem'
+[gzserver-1] [INFO] [1794037364.019903874] [resource_manager]: 'activate' hardware 'A1ViperXSystem' 
+[gzserver-1] [INFO] [1794037364.019908122] [resource_manager]: Successful 'activate' of hardware 'A1ViperXSystem'
+[gzserver-1] [INFO] [1794037364.019948367] [robot1.gazebo_ros2_control]: Loading controller_manager
+[gzserver-1] [INFO] [1794037364.036281593] [robot1.gazebo_ros2_control]: Loaded gazebo_ros2_control.
+[gzserver-1] [INFO] [1794037364.139220481] [robot1.controller_manager]: Loading controller 'joint_state_broadcaster'
+[gzserver-1] [INFO] [1794037364.148994720] [robot1.controller_manager]: Loading controller 'FL_hip_controller'
+[gzserver-1] [INFO] [1794037364.162543270] [robot1.controller_manager]: Loading controller 'FL_thigh_controller'
+[gzserver-1] [INFO] [1794037364.166642479] [robot1.controller_manager]: Loading controller 'FL_calf_controller'
+[gzserver-1] [INFO] [1794037364.171046729] [robot1.controller_manager]: Loading controller 'FR_hip_controller'
+[gzserver-1] [INFO] [1794037364.175382901] [robot1.controller_manager]: Loading controller 'FR_thigh_controller'
+[gzserver-1] [INFO] [1794037364.179467423] [robot1.controller_manager]: Loading controller 'FR_calf_controller'
+[gzserver-1] [INFO] [1794037364.183836157] [robot1.controller_manager]: Loading controller 'RL_hip_controller'
+[gzserver-1] [INFO] [1794037364.189516527] [robot1.controller_manager]: Loading controller 'RL_thigh_controller'
+[gzserver-1] [INFO] [1794037364.194489633] [robot1.controller_manager]: Loading controller 'RL_calf_controller'
+[gzserver-1] [INFO] [1794037364.199317266] [robot1.controller_manager]: Loading controller 'RR_hip_controller'
+[gzserver-1] [INFO] [1794037364.204386903] [robot1.controller_manager]: Loading controller 'RR_thigh_controller'
+[gzserver-1] [INFO] [1794037364.209460126] [robot1.controller_manager]: Loading controller 'RR_calf_controller'
+[gzserver-1] [INFO] [1794037364.214823102] [robot1.controller_manager]: Loading controller 'arm_position_controller'
+[gzserver-1] [INFO] [1794037364.223339345] [robot1.controller_manager]: Loading controller 'gripper_position_controller'
+[gzserver-1] [INFO] [1794037364.230765806] [robot1.controller_manager]: Configuring controller 'joint_state_broadcaster'
+[gzserver-1] [INFO] [1794037364.230984065] [robot1.joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[gzserver-1] [INFO] [1794037364.235755804] [robot1.controller_manager]: Configuring controller 'FL_hip_controller'
+[gzserver-1] [INFO] [1794037364.251308397] [robot1.controller_manager]: Configuring controller 'FL_thigh_controller'
+[gzserver-1] [INFO] [1794037364.255224744] [robot1.controller_manager]: Configuring controller 'FL_calf_controller'
+[gzserver-1] [INFO] [1794037364.259470978] [robot1.controller_manager]: Configuring controller 'FR_hip_controller'
+[gzserver-1] [INFO] [1794037364.263787233] [robot1.controller_manager]: Configuring controller 'FR_thigh_controller'
+[gzserver-1] [INFO] [1794037364.267519504] [robot1.controller_manager]: Configuring controller 'FR_calf_controller'
+[gzserver-1] [INFO] [1794037364.271041512] [robot1.controller_manager]: Configuring controller 'RL_hip_controller'
+[gzserver-1] [INFO] [1794037364.274660030] [robot1.controller_manager]: Configuring controller 'RL_thigh_controller'
+[gzserver-1] [INFO] [1794037364.278699076] [robot1.controller_manager]: Configuring controller 'RL_calf_controller'
+[gzserver-1] [INFO] [1794037364.282781654] [robot1.controller_manager]: Configuring controller 'RR_hip_controller'
+[gzserver-1] [INFO] [1794037364.286546116] [robot1.controller_manager]: Configuring controller 'RR_thigh_controller'
+[gzserver-1] [INFO] [1794037364.289960231] [robot1.controller_manager]: Configuring controller 'RR_calf_controller'
+[gzserver-1] [INFO] [1794037364.293517865] [robot1.controller_manager]: Configuring controller 'arm_position_controller'
+[gzserver-1] [INFO] [1794037364.294215171] [robot1.arm_position_controller]: configure successful
+[gzserver-1] [INFO] [1794037364.294529951] [robot1.controller_manager]: Configuring controller 'gripper_position_controller'
+[gzserver-1] [INFO] [1794037364.294835313] [robot1.gripper_position_controller]: configure successful
+[m1_bringup-2] [INFO] [1794037364.296126522] [exp6_bringup]: robot1: controllers configured
+[m1_bringup-2] [INFO] [1794037364.811423371] [exp6_bringup]: robot1: hold published to legs/arm/gripper
+[m1_bringup-2] [INFO] [1794037364.813464424] [exp6_bringup]: unpaused via /unpause_physics
+[gzserver-1] [INFO] [1794037364.815968615] [robot1.arm_position_controller]: activate successful
+[gzserver-1] [INFO] [1794037364.815997890] [robot1.gripper_position_controller]: activate successful
+[m1_bringup-2] [INFO] [1794037364.817934257] [exp6_bringup]: robot1: controllers active ['joint_state_broadcaster', 'FL_hip_controller', 'FL_thigh_controller', 'FL_calf_controller', 'FR_hip_controller', 'FR_thigh_controller', 'FR_calf_controller', 'RL_hip_controller', 'RL_thigh_controller', 'RL_calf_controller', 'RR_hip_controller', 'RR_thigh_controller', 'RR_calf_controller', 'arm_position_controller', 'gripper_position_controller']
+[unitree_supervisor-3] [INFO] [1794037365.432530212] [robot1.unitree_supervisor]: all leg/arm controllers active
+[unitree_supervisor-3] [INFO] [1794037366.514584833] [robot1.unitree_supervisor]: junior_ctrl started pid=41237; log=/home/spwl/week3/exp6/logs/stair-down-06/robot1/unitree_guide.log
+[m1_bringup-2] [INFO] [1794037366.837134042] [exp6_bringup]: robot1: hold published to legs/arm/gripper
+[unitree_supervisor-3] [INFO] [1794037367.796936785] [robot1.unitree_supervisor]: locomotion ready: ok
+[unitree_supervisor-3] [INFO] [1794037368.330811835] [robot1.unitree_supervisor]: stair_mode=on
+[m1_bringup-2] [INFO] [1794037369.854074776] [exp6_bringup]: BRINGUP_READY run_id=stair-down-06 entities=1 controllers=15
+[INFO] [m1_bringup-2]: process has finished cleanly [pid 40979]
+[unitree_supervisor-3] [INFO] [1794037400.986571278] [robot1.unitree_supervisor]: stair_mode=off

@@ -1,0 +1,34 @@
+/**:
+  ros__parameters:
+    frame_id: map
+    # Global A* collision radius around the body centre.  It deliberately
+    # exceeds the 0.22 m physical body model used by local EGO validation,
+    # so global routes stay 0.4 m clear of walls and stair-side obstacles.
+    planning_radius: 0.40
+    quadruped_mode: true
+    robot_radius: 0.22
+    body_height: 0.30
+    body_height_tolerance: 0.15
+    # Keep the physical lower-body clearance.  GroundGrid evaluates the
+    # continuous body/voxel overlap and ignores only overlaps below the
+    # epsilon, preventing a 10 cm voxel-boundary artifact at stair treads.
+    body_below: 0.08
+    body_above: 0.15
+    body_collision_epsilon: 0.02
+    # Continuous local pose checks may tolerate a little height quantization.
+    # Global terrain states are anchored strictly by GroundGrid instead, so a
+    # route cannot use this tolerance to rise beside a wall.
+    support_height_tolerance: 0.05
+    max_step_height: 0.20
+    # A certified stair edge may connect canonical tread centres within this
+    # horizontal distance. Its virtual clearance pose is never published as a
+    # path waypoint, so this is not a general free-air planning radius.
+    stair_transition_search_radius: 0.50
+    # Extra height above the higher tread used only for the global horizontal
+    # clearance sweep of a certified stair edge.
+    stair_transition_clearance_lift: 0.20
+    snap_max_xy: 0.50
+    snap_max_z: 0.20
+    max_iterations: 500000
+    enable_preblocked_costmap: false
+    publish_traversable: false

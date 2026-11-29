@@ -1,0 +1,42 @@
+# ---------- 构建产物 ----------
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+**/build/
+**/install/
+**/log/
+
+# ---------- 运行日志（保留目录占位） ----------
+logs/*
+!logs/.gitkeep
+
+# ---------- Python ----------
+*.pyc
+__pycache__/
+.pytest_cache/
+
+# ---------- 仿真抓帧 / 截图 ----------
+captures/
+
+# ---------- YOLO 数据集 ----------
+# 图片和标签体积大、可由脚本重建；data.yaml 与生成脚本入库
+assets/datasets/**/images/
+assets/datasets/**/labels/
+assets/datasets/**/raw/
+assets/datasets/**/*.cache
+
+# ---------- 证据中的 raw 日志 ----------
+evidence/**/logs/
+
+# ---------- 临时文件 ----------
+*.tmp
+*.swp
+
+# ---------- 数据集中间产物 / 预训练下载 ----------
+/yolov8*.pt
+
+# ---------- 第三方依赖 ----------
+.deps/
+
+# ---------- Docker 本地覆盖 ----------
+docker-compose.override.yml

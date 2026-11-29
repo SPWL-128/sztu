@@ -1,0 +1,17 @@
+robot_ws/build*/
+robot_ws/install*/
+robot_ws/log*/
+robot_ws/.deps/
+robot_ws/maps/*.pcd
+robot_ws/maps/*.ply
+logs/
+__pycache__/
+*.pyc
+.DS_Store
+unitree-navigation-cpu-ubuntu22.04-amd64.*
+【实验四】实验指导书.pdf
+robot_ws/.lab_network.env
+maps/*.pcd
+!maps/exp4_map.pcd
+maps/*.ply
+.commandcode/

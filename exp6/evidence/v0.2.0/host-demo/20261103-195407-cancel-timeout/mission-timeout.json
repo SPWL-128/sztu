@@ -1,0 +1,21 @@
+{
+  "task_id": "pick_20261103-195336",
+  "color": "red",
+  "place": true,
+  "success": false,
+  "error_code": "MISSION_TIMEOUT",
+  "detail": "mission deadline exceeded",
+  "cube_id": "red",
+  "states": [
+    {
+      "state": "NavigateObserve",
+      "detail": "navigate_observe",
+      "t": 1793706817.4422774
+    },
+    {
+      "state": "TIMEOUT",
+      "detail": "mission deadline exceeded",
+      "t": 1793706819.457085
+    }
+  ]
+}

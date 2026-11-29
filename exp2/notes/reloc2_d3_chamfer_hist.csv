@@ -1,0 +1,4 @@
+t,phase,x,y,yaw,confidence,note
+0.857,chamfer_best,0.0,0.0,1.5708,-0.0104,mean=0.010 p90=0.100
+2.606,chamfer_verify,-0.012,0.076,1.5692,0.7325,conv=1
+5.611,final,,,,0.7273,success=1

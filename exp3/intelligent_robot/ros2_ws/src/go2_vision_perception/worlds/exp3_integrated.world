@@ -1,0 +1,178 @@
+<?xml version="1.0"?>
+<!-- 实验3 集成场景（阶段2）：
+     在 exp1_vision.world 基础上加入静态障碍——
+       两面北墙（中间留 2.4m 门洞用于通行）、东侧圆柱、西南方箱、西侧矮墙。
+     原场景（纸箱/红方块/蓝小车）保持不变，5 项基础验证仍用 exp1_vision.world。 -->
+<sdf version="1.6">
+  <world name="exp3_integrated">
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation><range>1000</range><constant>0.9</constant><linear>0.01</linear><quadratic>0.001</quadratic></attenuation>
+      <direction>-0.3 0.2 -1</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision"><geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry></collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============ 原场景元素 ============ -->
+    <model name="cardboard_box_left">
+      <static>true</static>
+      <pose>2.2 -1.4 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.5 0.5 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.5 0.5 0.5</size></box></geometry>
+          <material><ambient>0.52 0.30 0.12 1</ambient><diffuse>0.65 0.40 0.18 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="ground_red_cube">
+      <static>true</static>
+      <pose>2.8 1.8 0.08 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.16 0.16 0.16</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.16 0.16 0.16</size></box></geometry>
+          <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://simple_cart</uri>
+      <name>simple_cart_target</name>
+      <pose>1.5 0 0.06 0 0 0</pose>
+    </include>
+
+    <!-- ============ 新增静态障碍 ============ -->
+    <!-- 四周外墙（围成 19x19 房间：给 ICP 定位足够的几何特征） -->
+    <model name="wall_perimeter_west">
+      <static>true</static>
+      <pose>-9.5 0 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.25 19.0 1.2</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.25 19.0 1.2</size></box></geometry>
+          <material><ambient>0.60 0.60 0.62 1</ambient><diffuse>0.72 0.72 0.74 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_perimeter_east">
+      <static>true</static>
+      <pose>9.5 0 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.25 19.0 1.2</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.25 19.0 1.2</size></box></geometry>
+          <material><ambient>0.60 0.60 0.62 1</ambient><diffuse>0.72 0.72 0.74 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_perimeter_south">
+      <static>true</static>
+      <pose>0 -9.5 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>19.0 0.25 1.2</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>19.0 0.25 1.2</size></box></geometry>
+          <material><ambient>0.60 0.60 0.62 1</ambient><diffuse>0.72 0.72 0.74 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_perimeter_north">
+      <static>true</static>
+      <pose>0 9.5 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>19.0 0.25 1.2</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>19.0 0.25 1.2</size></box></geometry>
+          <material><ambient>0.60 0.60 0.62 1</ambient><diffuse>0.72 0.72 0.74 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 北墙 A（东段）：x 1.2~4.2 -->
+    <model name="wall_north_east">
+      <static>true</static>
+      <pose>2.7 4.2 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>3.0 0.25 1.2</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>3.0 0.25 1.2</size></box></geometry>
+          <material><ambient>0.55 0.55 0.60 1</ambient><diffuse>0.70 0.70 0.75 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 北墙 B（西段）：x -4.2~-1.2，与 A 之间留 2.4m 门洞 -->
+    <model name="wall_north_west">
+      <static>true</static>
+      <pose>-2.7 4.2 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>3.0 0.25 1.2</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>3.0 0.25 1.2</size></box></geometry>
+          <material><ambient>0.55 0.55 0.60 1</ambient><diffuse>0.70 0.70 0.75 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 东侧圆柱（跟随避障演示用） -->
+    <model name="pillar_east">
+      <static>true</static>
+      <pose>5.0 0.0 0.65 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.35</radius><length>1.3</length></cylinder></geometry></collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.35</radius><length>1.3</length></cylinder></geometry>
+          <material><ambient>0.75 0.35 0.05 1</ambient><diffuse>0.90 0.45 0.10 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 西南方箱 -->
+    <model name="box_southwest">
+      <static>true</static>
+      <pose>-2.5 -4.6 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.8 0.8 0.8</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.8 0.8 0.8</size></box></geometry>
+          <material><ambient>0.35 0.55 0.30 1</ambient><diffuse>0.45 0.70 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 西侧矮墙 -->
+    <model name="box_west">
+      <static>true</static>
+      <pose>-5.2 1.6 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.2 0.6 0.8</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>1.2 0.6 0.8</size></box></geometry>
+          <material><ambient>0.35 0.55 0.30 1</ambient><diffuse>0.45 0.70 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <physics name="default_physics" default="true" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <scene><ambient>0.45 0.45 0.45 1</ambient><background>0.8 0.8 0.8 1</background><shadows>true</shadows></scene>
+  </world>
+</sdf>

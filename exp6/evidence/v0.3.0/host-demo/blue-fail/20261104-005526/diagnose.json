@@ -1,0 +1,51 @@
+{
+  "run_id": "demo-v030-blue",
+  "task_id": "pick_20261104-005526",
+  "result": "FAIL",
+  "first_anomaly": {
+    "sim_time": 251.606,
+    "event": "task.result",
+    "reason": "task.result success=false",
+    "error_code": "MISSION_TIMEOUT",
+    "caused_by": ""
+  },
+  "missing_events": [
+    "bt.node_enter:Grasp",
+    "bt.node_enter:NavigateBin",
+    "bt.node_enter:Place",
+    "bt.node_enter:Retreat",
+    "bt.node_enter:Revalidate",
+    "bt.node_enter:Verify",
+    "grasp.attach",
+    "grasp.detach",
+    "grasp.ik",
+    "grasp.lift",
+    "grasp.revalidate",
+    "nav.goal_sent",
+    "nav.result",
+    "place.verified",
+    "task.result"
+  ],
+  "invariant_violations": [],
+  "dropped_events": 0,
+  "suggested_check": "检查 bt.tick_period_ms、技能超时和总 timeout_s",
+  "notes": [],
+  "bt_nodes": [
+    "NavigateObserve",
+    "Observe",
+    "PlanStance",
+    "NavigateStance"
+  ],
+  "bt_retries": [],
+  "bt_fallbacks": [],
+  "bt_retry_count": 0,
+  "bt_fallback_count": 0,
+  "contracts_evaluated": [
+    "pick_place"
+  ],
+  "contracts_skipped": [],
+  "unknown_events": [],
+  "schema_errors": [],
+  "event_count": 118,
+  "generated_at": "2026-11-04T01:00:39+08:00"
+}

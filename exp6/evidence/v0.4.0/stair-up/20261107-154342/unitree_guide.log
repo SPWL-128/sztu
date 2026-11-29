@@ -1,0 +1,57 @@
+[ERROR] Function setProcessScheduler failed.
+The control interface for ROS Gazebo simulation
+robot_name: robot1
+[INFO] [1794036910.461436981] [robot1.ioros_node]: Gazebo ground-truth recording subscriptions: disabled
+[INFO] [1794036911.521958744] [robot1.state_rl]: RL policy loaded: /home/spwl/week3/exp6/ros2_ws/install/unitree_guide/share/unitree_guide/models/policy_act_inference_plane.pt (CPU, 50 Hz simulation time); input=cmd_vel
+[INFO] [1794036911.534599406] [robot1.state_rl]: RL policy loaded: /home/spwl/week3/exp6/ros2_ws/install/unitree_guide/share/unitree_guide/models/policy_act_inference_stair.pt (CPU, 50 Hz simulation time); input=cmd_vel
+[INFO] [1794036911.893756538] [robot1.state_rl]: RL policy switched to stair
+Switched from fixed stand to RL
+[INFO] [1794036912.621487577] [robot1.state_rl]: RL ACTIVE [stair, cmd_vel]: WASD move, J/L turn, SPACE resumes program input, 2 stand. Target vx=0 vy=0 yaw=0.
+[INFO] [1794036912.718794142] [robot1.state_rl]: RL target: vx=+0.45 m/s, vy=+0.00 m/s, yaw=+0.00 rad/s
+[INFO] [1794036913.761954858] [robot1.state_rl]: RL transition complete
+[INFO] [1794036913.762533565] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=1.135, measured joint dq|max|=0.907
+[INFO] [1794036914.783623013] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=3.824, measured joint dq|max|=11.923
+[INFO] [1794036915.801341906] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=1.593, measured joint dq|max|=2.794
+[INFO] [1794036916.817072467] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=1.962, measured joint dq|max|=1.886
+[INFO] [1794036917.840282994] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=1.508, measured joint dq|max|=3.396
+[INFO] [1794036918.841122631] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=1.436, measured joint dq|max|=3.862
+[INFO] [1794036919.859853026] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=2.846, measured joint dq|max|=2.318
+[INFO] [1794036920.866562539] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=1.910, measured joint dq|max|=3.365
+[INFO] [1794036921.874833348] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=3.952, measured joint dq|max|=7.360
+[INFO] [1794036922.874955101] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=4.720, measured joint dq|max|=14.458
+[INFO] [1794036923.882230353] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=1.773, measured joint dq|max|=1.373
+[INFO] [1794036924.890194376] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=3.514, measured joint dq|max|=6.544
+[INFO] [1794036925.902478952] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=3.668, measured joint dq|max|=8.776
+[INFO] [1794036926.910596207] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=1.545, measured joint dq|max|=3.790
+[INFO] [1794036927.932566066] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=2.700, measured joint dq|max|=8.660
+[INFO] [1794036928.935514403] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=2.895, measured joint dq|max|=5.352
+[INFO] [1794036929.958587865] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=1.421, measured joint dq|max|=2.618
+[INFO] [1794036930.968567772] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=2.916, measured joint dq|max|=3.659
+[INFO] [1794036931.975830758] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=2.849, measured joint dq|max|=4.841
+[INFO] [1794036932.994365744] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=1.284, measured joint dq|max|=2.428
+[INFO] [1794036934.004442467] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=1.973, measured joint dq|max|=8.779
+[INFO] [1794036935.007723781] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=2.053, measured joint dq|max|=5.813
+[INFO] [1794036936.025000419] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=1.729, measured joint dq|max|=3.006
+[INFO] [1794036937.043566887] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=3.012, measured joint dq|max|=1.995
+[INFO] [1794036938.046205387] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=1.691, measured joint dq|max|=3.135
+[INFO] [1794036939.064501578] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=1.744, measured joint dq|max|=15.117
+[INFO] [1794036940.064893848] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=3.694, measured joint dq|max|=11.230
+[INFO] [1794036941.086318703] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=1.614, measured joint dq|max|=2.958
+[INFO] [1794036942.091609231] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=2.042, measured joint dq|max|=8.050
+[INFO] [1794036943.092922759] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=1.466, measured joint dq|max|=3.716
+[INFO] [1794036944.114215821] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.45 vy=+0.00 yaw=+0.00, policy action|max|=1.558, measured joint dq|max|=3.559
+[INFO] [1794036944.358268612] [robot1.state_rl]: RL target: vx=+0.00 m/s, vy=+0.00 m/s, yaw=+0.00 rad/s
+[INFO] [1794036944.858359662] [robot1.state_rl]: RL policy switched to plane
+[INFO] [1794036945.125336070] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.00 vy=+0.00 yaw=+0.00, policy action|max|=1.157, measured joint dq|max|=0.782
+[INFO] [1794036946.138642690] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.00 vy=+0.00 yaw=+0.00, policy action|max|=1.444, measured joint dq|max|=0.883
+[INFO] [1794036947.146772563] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.00 vy=+0.00 yaw=+0.00, policy action|max|=1.132, measured joint dq|max|=0.754
+[INFO] [1794036948.150567728] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.00 vy=+0.00 yaw=+0.00, policy action|max|=1.254, measured joint dq|max|=1.539
+[INFO] [1794036949.167566246] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.00 vy=+0.00 yaw=+0.00, policy action|max|=1.374, measured joint dq|max|=1.133
+[INFO] [1794036950.182562743] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.00 vy=+0.00 yaw=+0.00, policy action|max|=1.136, measured joint dq|max|=0.116
+[INFO] [1794036951.195826187] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.00 vy=+0.00 yaw=+0.00, policy action|max|=1.310, measured joint dq|max|=1.368
+[INFO] [1794036952.199396409] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.00 vy=+0.00 yaw=+0.00, policy action|max|=1.326, measured joint dq|max|=0.993
+[INFO] [1794036953.222871422] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.00 vy=+0.00 yaw=+0.00, policy action|max|=1.391, measured joint dq|max|=0.935
+[INFO] [1794036954.224618691] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.00 vy=+0.00 yaw=+0.00, policy action|max|=1.184, measured joint dq|max|=1.564
+[INFO] [1794036955.229342470] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.00 vy=+0.00 yaw=+0.00, policy action|max|=1.278, measured joint dq|max|=0.781
+[INFO] [1794036956.237781359] [robot1.state_rl]: RL control alive: input=cmd_vel, target vx=+0.00 vy=+0.00 yaw=+0.00, policy action|max|=1.210, measured joint dq|max|=0.889
+[INFO] [1794036956.380818029] [rclcpp]: signal_handler(SIGINT/SIGTERM)

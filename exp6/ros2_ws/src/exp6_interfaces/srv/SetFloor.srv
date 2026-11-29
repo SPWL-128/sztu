@@ -1,0 +1,11 @@
+string floor
+string pcd_path
+float32 surface_z
+float32 planning_z
+float32 grid_min_z
+float32 grid_max_z
+geometry_msgs/PoseStamped initial_pose
+bool relocalize
+---
+bool success
+string message

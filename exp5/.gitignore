@@ -1,0 +1,11 @@
+3D-Nav-Dynamic-EGO/build/
+3D-Nav-Dynamic-EGO/install/
+3D-Nav-Dynamic-EGO/log/
+3D-Nav-Dynamic-EGO/web_ui/node_modules/
+3D-Nav-Dynamic-EGO/web_ui/test-results/
+*.pyc
+__pycache__/
+captures/
+logs/*.log
+logs/*/
+reference/3D-Nav-ROS2/

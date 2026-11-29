@@ -1,0 +1,564 @@
+{
+  "generated_at": "2026-11-07T14:30:08",
+  "robot": "robot1",
+  "observe_pose": [
+    0.0,
+    -0.4,
+    0.4,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "gripper": [
+    0.057,
+    -0.057
+  ],
+  "offsets": [
+    0.0,
+    0.2,
+    -0.2,
+    0.4,
+    -0.4,
+    0.6,
+    -0.6,
+    0.8,
+    -0.8
+  ],
+  "duration_s": 2.0,
+  "settle_s": 0.5,
+  "attempts": 2,
+  "retry_gap_s": 0.15,
+  "samples": [
+    {
+      "index": 0,
+      "offset": 0.0,
+      "positions": [
+        0.0,
+        -0.4,
+        0.4,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "arm_success": true,
+      "arm_message": "ok",
+      "base_pose": {
+        "frame": "map",
+        "xyz": [
+          -0.92761,
+          -6.57104,
+          0.44052
+        ],
+        "yaw": 3.24197
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "success": true,
+          "message": "",
+          "detections": [
+            {
+              "color": "blue",
+              "block_id": "cube_blue_f1_a1",
+              "confidence": 1.0,
+              "xyz": [
+                1.16252,
+                -0.20626,
+                0.44282
+              ],
+              "yaw": -0.10388,
+              "yaw_valid": true
+            },
+            {
+              "color": "green",
+              "block_id": "cube_green_f1_a1",
+              "confidence": 1.0,
+              "xyz": [
+                1.18278,
+                -0.01193,
+                0.44228
+              ],
+              "yaw": -0.10388,
+              "yaw_valid": true
+            },
+            {
+              "color": "red",
+              "block_id": "cube_red_f1_a1",
+              "confidence": 1.0,
+              "xyz": [
+                1.20357,
+                0.18595,
+                0.4418
+              ],
+              "yaw": -0.08067,
+              "yaw_valid": true
+            }
+          ]
+        }
+      ],
+      "images": {
+        "raw": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_00_raw.png",
+        "debug": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_00_debug.png",
+        "raw_stamp": 63.834,
+        "debug_stamp": 63.634
+      }
+    },
+    {
+      "index": 1,
+      "offset": 0.2,
+      "positions": [
+        0.2,
+        -0.4,
+        0.4,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "arm_success": true,
+      "arm_message": "ok",
+      "base_pose": {
+        "frame": "map",
+        "xyz": [
+          -0.9287,
+          -6.57174,
+          0.43609
+        ],
+        "yaw": 3.24094
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "success": true,
+          "message": "",
+          "detections": [
+            {
+              "color": "blue",
+              "block_id": "cube_blue_f1_a1",
+              "confidence": 0.989923357963562,
+              "xyz": [
+                1.16216,
+                -0.20722,
+                0.44162
+              ],
+              "yaw": -0.12047,
+              "yaw_valid": true
+            },
+            {
+              "color": "green",
+              "block_id": "cube_green_f1_a1",
+              "confidence": 1.0,
+              "xyz": [
+                1.18254,
+                -0.00968,
+                0.44119
+              ],
+              "yaw": -0.10292,
+              "yaw_valid": true
+            },
+            {
+              "color": "red",
+              "block_id": "cube_red_f1_a1",
+              "confidence": 1.0,
+              "xyz": [
+                1.20305,
+                0.18646,
+                0.44046
+              ],
+              "yaw": -0.07933,
+              "yaw_valid": true
+            }
+          ]
+        }
+      ],
+      "images": {
+        "raw": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_01_raw.png",
+        "debug": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_01_debug.png",
+        "raw_stamp": 66.1,
+        "debug_stamp": 65.968
+      }
+    },
+    {
+      "index": 2,
+      "offset": -0.2,
+      "positions": [
+        -0.2,
+        -0.4,
+        0.4,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "arm_success": true,
+      "arm_message": "ok",
+      "base_pose": {
+        "frame": "map",
+        "xyz": [
+          -0.93104,
+          -6.57169,
+          0.43652
+        ],
+        "yaw": 3.24324
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "success": true,
+          "message": "",
+          "detections": [
+            {
+              "color": "blue",
+              "block_id": "cube_blue_f1_a1",
+              "confidence": 1.0,
+              "xyz": [
+                1.16267,
+                -0.20825,
+                0.44034
+              ],
+              "yaw": -0.10404,
+              "yaw_valid": true
+            },
+            {
+              "color": "green",
+              "block_id": "cube_green_f1_a1",
+              "confidence": 1.0,
+              "xyz": [
+                1.18309,
+                -0.01272,
+                0.43929
+              ],
+              "yaw": -0.10404,
+              "yaw_valid": true
+            },
+            {
+              "color": "red",
+              "block_id": "cube_red_f1_a1",
+              "confidence": 1.0,
+              "xyz": [
+                1.2041,
+                0.18572,
+                0.43835
+              ],
+              "yaw": -0.06269,
+              "yaw_valid": true
+            }
+          ]
+        }
+      ],
+      "images": {
+        "raw": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_02_raw.png",
+        "debug": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_02_debug.png",
+        "raw_stamp": 68.234,
+        "debug_stamp": 67.966999999
+      }
+    },
+    {
+      "index": 3,
+      "offset": 0.4,
+      "positions": [
+        0.4,
+        -0.4,
+        0.4,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "arm_success": true,
+      "arm_message": "ok",
+      "base_pose": {
+        "frame": "map",
+        "xyz": [
+          -0.92832,
+          -6.57057,
+          0.43347
+        ],
+        "yaw": 3.24287
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "success": true,
+          "message": "",
+          "detections": [
+            {
+              "color": "green",
+              "block_id": "cube_green_f1_a1",
+              "confidence": 1.0,
+              "xyz": [
+                1.18213,
+                -0.00847,
+                0.43486
+              ],
+              "yaw": -0.10044,
+              "yaw_valid": true
+            },
+            {
+              "color": "red",
+              "block_id": "cube_red_f1_a1",
+              "confidence": 1.0,
+              "xyz": [
+                1.20249,
+                0.18782,
+                0.43897
+              ],
+              "yaw": -0.08857,
+              "yaw_valid": true
+            }
+          ]
+        }
+      ],
+      "images": {
+        "raw": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_03_raw.png",
+        "debug": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_03_debug.png",
+        "raw_stamp": 70.5,
+        "debug_stamp": 70.299999999
+      }
+    },
+    {
+      "index": 4,
+      "offset": -0.4,
+      "positions": [
+        -0.4,
+        -0.4,
+        0.4,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "arm_success": true,
+      "arm_message": "ok",
+      "base_pose": {
+        "frame": "map",
+        "xyz": [
+          -0.9322,
+          -6.57352,
+          0.43887
+        ],
+        "yaw": 3.24174
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "success": true,
+          "message": "",
+          "detections": [
+            {
+              "color": "blue",
+              "block_id": "cube_blue_f1_a1",
+              "confidence": 1.0,
+              "xyz": [
+                1.16321,
+                -0.20912,
+                0.44663
+              ],
+              "yaw": -0.10414,
+              "yaw_valid": true
+            },
+            {
+              "color": "green",
+              "block_id": "cube_green_f1_a1",
+              "confidence": 1.0,
+              "xyz": [
+                1.18396,
+                -0.012,
+                0.44865
+              ],
+              "yaw": -0.08504,
+              "yaw_valid": true
+            }
+          ]
+        }
+      ],
+      "images": {
+        "raw": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_04_raw.png",
+        "debug": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_04_debug.png",
+        "raw_stamp": 72.767,
+        "debug_stamp": 72.634
+      }
+    },
+    {
+      "index": 5,
+      "offset": 0.6,
+      "positions": [
+        0.6,
+        -0.4,
+        0.4,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "arm_success": true,
+      "arm_message": "ok",
+      "base_pose": {
+        "frame": "map",
+        "xyz": [
+          -0.92811,
+          -6.57127,
+          0.43661
+        ],
+        "yaw": 3.24321
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "success": false,
+          "message": "no block pose; 2d=red:1 reject=red=border:1",
+          "detections": []
+        },
+        {
+          "attempt": 2,
+          "success": false,
+          "message": "no block pose; 2d=red:1 reject=red=border:1",
+          "detections": []
+        }
+      ],
+      "images": {
+        "raw": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_05_raw.png",
+        "debug": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_05_debug.png",
+        "raw_stamp": 75.267,
+        "debug_stamp": 74.966999999
+      }
+    },
+    {
+      "index": 6,
+      "offset": -0.6,
+      "positions": [
+        -0.6,
+        -0.4,
+        0.4,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "arm_success": true,
+      "arm_message": "ok",
+      "base_pose": {
+        "frame": "map",
+        "xyz": [
+          -0.92775,
+          -6.57,
+          0.43528
+        ],
+        "yaw": 3.24221
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "success": false,
+          "message": "no block pose; 2d=blue:1 reject=blue=border:1",
+          "detections": []
+        },
+        {
+          "attempt": 2,
+          "success": false,
+          "message": "no block pose; 2d=blue:1 reject=blue=border:1",
+          "detections": []
+        }
+      ],
+      "images": {
+        "raw": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_06_raw.png",
+        "debug": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_06_debug.png",
+        "raw_stamp": 77.634,
+        "debug_stamp": 77.299999999
+      }
+    },
+    {
+      "index": 7,
+      "offset": 0.8,
+      "positions": [
+        0.8,
+        -0.4,
+        0.4,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "arm_success": true,
+      "arm_message": "ok",
+      "base_pose": {
+        "frame": "map",
+        "xyz": [
+          -0.93284,
+          -6.57145,
+          0.4374
+        ],
+        "yaw": 3.24144
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "success": false,
+          "message": "no_2d_blocks",
+          "detections": []
+        },
+        {
+          "attempt": 2,
+          "success": false,
+          "message": "no_2d_blocks",
+          "detections": []
+        }
+      ],
+      "images": {
+        "raw": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_07_raw.png",
+        "debug": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_07_debug.png",
+        "raw_stamp": 80.368,
+        "debug_stamp": 80.299999999
+      }
+    },
+    {
+      "index": 8,
+      "offset": -0.8,
+      "positions": [
+        -0.8,
+        -0.4,
+        0.4,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "arm_success": true,
+      "arm_message": "ok",
+      "base_pose": {
+        "frame": "map",
+        "xyz": [
+          -0.92382,
+          -6.57049,
+          0.43544
+        ],
+        "yaw": 3.24354
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "success": false,
+          "message": "no_2d_blocks",
+          "detections": []
+        },
+        {
+          "attempt": 2,
+          "success": false,
+          "message": "no_2d_blocks",
+          "detections": []
+        }
+      ],
+      "images": {
+        "raw": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_08_raw.png",
+        "debug": "/home/spwl/week3/exp6/logs/demo-v030d1-blue-center-01/scan/offset_08_debug.png",
+        "raw_stamp": 83.3,
+        "debug_stamp": 82.966999999
+      }
+    }
+  ],
+  "summary": {
+    "colors": [
+      "blue",
+      "green",
+      "red"
+    ],
+    "blue_offsets": [
+      0.0,
+      0.2,
+      -0.2,
+      -0.4
+    ]
+  }
+}

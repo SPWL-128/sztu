@@ -1,0 +1,198 @@
+# 事件契约：期望事件序列、不变量、超时（ADR-0011 / docs/09-observability.md）
+# 用途：tools/diagnose_run.py 在每次仿真测试后做运行诊断。
+# 边界：诊断结果只用于定位问题，不作为验收 PASS/FAIL；验收仍看真值和实体状态。
+schema_version: 1
+
+common:
+  required_terminal_events: [task.result]
+  max_event_bytes: 4096
+  dropped_events_policy: unknown      # 有丢事件时诊断结果必须是 UNKNOWN
+
+tasks:
+  bringup:
+    required_sequence:
+      - run.start
+      - run.end
+    invariants:
+      - "run.end is terminal"
+    timeouts_s:
+      run.end: 180
+
+  pick_place:
+    required_sequence:
+      - task.assigned
+      - "bt.node_enter:NavigateObserve"
+      - nav.goal_sent
+      - nav.result
+      - "bt.node_enter:Observe"
+      - perception.detections
+      - "bt.node_enter:PlanStance"
+      - stance.planned
+      - "bt.node_enter:NavigateStance"
+      - nav.goal_sent
+      - nav.result
+      - "bt.node_enter:Revalidate"
+      - grasp.revalidate
+      - "bt.node_enter:Grasp"
+      - grasp.ik
+      - grasp.attach
+      - grasp.lift
+      - "bt.node_enter:Retreat"
+      - "bt.node_enter:NavigateBin"
+      - nav.goal_sent
+      - nav.result
+      - "bt.node_enter:Place"
+      - grasp.detach
+      - "bt.node_enter:Verify"
+      - place.verified
+      - task.result
+    invariants:
+      - "grasp.ik before grasp.attach"
+      - "grasp.attach before grasp.lift"
+      - "grasp.detach before place.verified"
+      - "stance.planned before nav.goal_sent"
+      - "task.result is terminal"
+    timeouts_s:
+      bt.node_enter: 300
+      nav.result: 360
+      grasp.attach: 60
+      place.verified: 30
+    optional_events:
+      - arm.motion_start
+      - arm.motion_end
+      - arm.base_hold_timeout
+      - arm.base_moved
+
+  cross_floor:
+    required_sequence:
+      - task.assigned
+      - "bt.node_enter:NavigateStairsUp"
+      - stair.approach
+      - stair.traverse_start
+      - stair.traverse_end
+      - "bt.node_enter:SetFloorF2"
+      - floor.switch_end
+      - "bt.node_enter:NavigateObserveLeg1"
+      - perception.detections
+      - "bt.node_enter:PlanStanceLeg1"
+      - stance.planned
+      - "bt.node_enter:NavigateStanceLeg1"
+      - nav.goal_sent
+      - nav.result
+      - "bt.node_enter:RevalidateLeg1"
+      - grasp.revalidate
+      - "bt.node_enter:GraspLeg1"
+      - grasp.ik
+      - grasp.attach
+      - grasp.lift
+      - "bt.node_enter:RetreatLeg1"
+      - "bt.node_enter:NavigateBinLeg1"
+      - nav.goal_sent
+      - nav.result
+      - "bt.node_enter:PlaceLeg1"
+      - grasp.detach
+      - "bt.node_enter:VerifyLeg1"
+      - place.verified
+      - "bt.node_enter:StowAfterLeg1"
+      - "bt.node_enter:NavigateStairsDown"
+      - stair.traverse_start
+      - stair.traverse_end
+      - "bt.node_enter:SetFloorF1"
+      - floor.switch_end
+      - "bt.node_enter:NavigateObserveLeg2"
+      - perception.detections
+      - "bt.node_enter:PlanStanceLeg2"
+      - stance.planned
+      - "bt.node_enter:NavigateStanceLeg2"
+      - nav.goal_sent
+      - nav.result
+      - "bt.node_enter:RevalidateLeg2"
+      - grasp.revalidate
+      - "bt.node_enter:GraspLeg2"
+      - grasp.ik
+      - grasp.attach
+      - grasp.lift
+      - "bt.node_enter:RetreatLeg2"
+      - "bt.node_enter:NavigateBinLeg2"
+      - nav.goal_sent
+      - nav.result
+      - "bt.node_enter:PlaceLeg2"
+      - grasp.detach
+      - "bt.node_enter:VerifyLeg2"
+      - place.verified
+      - task.result
+    invariants:
+      - "grasp.ik before grasp.attach"
+      - "grasp.attach before grasp.lift"
+      - "grasp.detach before place.verified"
+      - "stance.planned before nav.goal_sent"
+      - "stair.traverse_start before stair.traverse_end"
+      - "floor.switch_end before nav.goal_sent"
+      - "task.result is terminal"
+    timeouts_s:
+      bt.node_enter: 300
+      stair.traverse_end: 180
+      floor.switch_end: 120
+      nav.result: 1200
+      grasp.attach: 60
+      place.verified: 30
+    optional_events:
+      - arm.motion_start
+      - arm.motion_end
+      - stair.stow
+      - stair.policy_switch
+      - stair.policy_restore
+      - floor.ready
+
+  navigate:
+    required_sequence:
+      - nav.requested
+      - nav.goal_sent
+      - nav.result
+    invariants:
+      - "nav.goal_sent after nav.requested"
+      - "nav.result is terminal"
+    timeouts_s:
+      nav.result: 360
+
+  locomotion:
+    required_sequence:
+      - locomotion.ready
+      - locomotion.command
+      - locomotion.result
+    invariants:
+      - "locomotion.command after locomotion.ready"
+      - "locomotion.result is terminal"
+    timeouts_s:
+      locomotion.result: 120
+
+  grasp:
+    required_sequence:
+      - grasp.ik
+      - grasp.attach
+      - grasp.lift
+    invariants:
+      - "grasp.ik before grasp.attach"
+      - "grasp.attach before grasp.lift"
+    timeouts_s:
+      grasp.attach: 60
+
+  place:
+    required_sequence:
+      - grasp.detach
+      - place.verified
+    invariants:
+      - "grasp.detach before place.verified"
+    timeouts_s:
+      place.verified: 30
+
+fleet:
+  required_sequence:
+    - task.assigned
+    - task.result
+  invariants:
+    - "no duplicate cube grab"
+    - "resource grant/release paired"
+    - "no cross-floor task when allow_cross_floor=false"
+  timeouts_s:
+    task.result: 300

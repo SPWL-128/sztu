@@ -1,0 +1,49 @@
+open3d_global_localization:
+  ros__parameters:
+    # Fast-LIO ROS 2 defaults used by this workspace.
+    map_frame: map
+    odom_frame: camera_init
+    base_frame: nav_base
+    odom_topic: /Odometry
+    scan_topic: /cloud_registered
+    initial_pose_topic: /initialpose
+
+    # Accumulate several registered scans before each localization pass.
+    pcd_queue_size: 10
+    minimum_scan_frames: 10
+    localization_interval: 2.5
+
+    # Parameters retained from the ROS 1 reference implementation.
+    voxel_size_coarse: 0.15
+    voxel_size_fine: 0.10
+    initialization_fitness_threshold: 0.50
+    tracking_fitness_threshold: 0.50
+    required_initial_successes: 2
+    initial_icp_scales: [6.0, 4.0, 1.0]
+    icp_iterations: 30
+    # 0: point-to-point, 1: point-to-plane, 2: generalized ICP.
+    icp_method: 1
+    evaluation_distance_multiplier: 4.0
+
+    # Local map dimensions in metres: x, y, z.
+    crop_extent: [60.0, 60.0, 40.0]
+    submap_update_distance: 3.5
+
+    # Bounds registration cost on large maps/scans.
+    maximum_source_points: 80000
+    maximum_target_points: 400000
+    minimum_source_points: 300
+    minimum_target_points: 1000
+
+    # Default to the mapping origin. Start localization with the robot near the
+    # mapping start pose and heading. Format: x, y, z, roll, pitch, yaw; angles
+    # are in degrees. RViz's 2D Pose Estimate can override it at runtime.
+    initial_pose: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+    publish_debug_clouds: true
+
+    odom_child_frame: body
+    odom_child_to_base: [-0.0739316393450107, 0.02329, -0.24207609775444916, 0.0, -44.97718691776963, 0.0]
+    initial_pose_is_map_to_odom: true
+    freshness_timeout: 8.0
+    max_registration_rmse: 0.15

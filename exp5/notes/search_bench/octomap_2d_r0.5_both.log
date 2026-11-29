@@ -1,0 +1,25 @@
+bench_map map_backend=octomap resolution=0.5000 raw_points=853227 occupied_voxels=9666 octomap_leafs=6726 voxel_build_ms=66.0147 octomap_build_ms=77.2950 bounds_min=-14.8889,-6.4210,-0.9000 bounds_max=14.1577,9.1536,15.5000
+bench_pairs requested=10 sampled=10 mode=2d plane_z=-0.4000 allow_diagonal=true
+run pair=0 algorithm=astar status=success iterations=167 path_len_m=16.9853 wall_ms=0.8813
+run pair=0 algorithm=jps status=success iterations=166 path_len_m=16.9853 wall_ms=35.7486
+run pair=1 algorithm=astar status=success iterations=232 path_len_m=24.9497 wall_ms=1.3149
+run pair=1 algorithm=jps status=success iterations=242 path_len_m=24.9497 wall_ms=73.0053
+run pair=2 algorithm=astar status=success iterations=113 path_len_m=14.2782 wall_ms=0.6334
+run pair=2 algorithm=jps status=success iterations=111 path_len_m=14.2782 wall_ms=31.1007
+run pair=3 algorithm=astar status=success iterations=298 path_len_m=24.3137 wall_ms=1.4971
+run pair=3 algorithm=jps status=success iterations=312 path_len_m=24.3137 wall_ms=59.4490
+run pair=4 algorithm=astar status=success iterations=28 path_len_m=7.9142 wall_ms=0.2009
+run pair=4 algorithm=jps status=success iterations=28 path_len_m=7.9142 wall_ms=6.5853
+run pair=5 algorithm=astar status=success iterations=37 path_len_m=11.4142 wall_ms=0.2772
+run pair=5 algorithm=jps status=success iterations=37 path_len_m=11.4142 wall_ms=11.3757
+run pair=6 algorithm=astar status=success iterations=105 path_len_m=14.4853 wall_ms=0.6115
+run pair=6 algorithm=jps status=success iterations=106 path_len_m=14.4853 wall_ms=31.0164
+run pair=7 algorithm=astar status=success iterations=83 path_len_m=11.8640 wall_ms=0.4657
+run pair=7 algorithm=jps status=success iterations=85 path_len_m=11.8640 wall_ms=23.7163
+run pair=8 algorithm=astar status=success iterations=280 path_len_m=18.4853 wall_ms=1.3333
+run pair=8 algorithm=jps status=success iterations=284 path_len_m=18.4853 wall_ms=72.5799
+run pair=9 algorithm=astar status=no_path iterations=150 path_len_m=0.0000 wall_ms=0.4928
+run pair=9 algorithm=jps status=no_path iterations=160 path_len_m=0.0000 wall_ms=12.5138
+summary algorithm=astar runs=10 success=9 success_rate=0.9000 mean_iter=149.2222 median_iter=113.0000 mean_ms=0.8017 median_ms=0.6334 mean_path_m=16.0767
+summary algorithm=jps runs=10 success=9 success_rate=0.9000 mean_iter=152.3333 median_iter=111.0000 mean_ms=38.2864 median_ms=31.1007 mean_path_m=16.0767
+saved_csv=notes/search_bench/octomap_2d_r0.5_both.csv rows=20

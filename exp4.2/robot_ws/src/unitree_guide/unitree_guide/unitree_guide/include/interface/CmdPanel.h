@@ -1,0 +1,79 @@
+/**********************************************************************
+ Copyright (c) 2020-2023, Unitree Robotics.Co.Ltd. All rights reserved.
+***********************************************************************/
+#ifndef CMDPANEL_H
+#define CMDPANEL_H
+
+#include "message/unitree_joystick.h"
+#include "common/enumClass.h"
+#include <pthread.h>
+#include <mutex>
+
+#ifdef COMPILE_WITH_REAL_ROBOT
+    #ifdef ROBOT_TYPE_A1
+        #include "unitree_legged_sdk/unitree_legged_sdk.h"
+    #endif  // ROBOT_TYPE_A1
+    #ifdef ROBOT_TYPE_Go1
+        #include "unitree_legged_sdk/unitree_legged_sdk.h"
+    #endif  // ROBOT_TYPE_Go1
+#endif  // COMPILE_WITH_REAL_ROBOT
+
+struct UserValue{
+    float lx;
+    float ly;
+    float rx;
+    float ry;
+    float L2;
+    UserValue(){
+        setZero();
+    }
+    void setZero(){
+        lx = 0;
+        ly = 0;
+        rx = 0;
+        ry = 0;
+        L2 = 0;
+    }
+};
+
+class CmdPanel{
+public:
+    CmdPanel(){}
+    virtual ~CmdPanel(){}
+    UserCommand getUserCmd(){std::lock_guard<std::mutex> lock(inputMutex); return userCmd;}
+    UserValue getUserValue(){std::lock_guard<std::mutex> lock(inputMutex); return userValue;}
+    void getUserInput(UserCommand &cmd, UserValue &value){
+        std::lock_guard<std::mutex> lock(inputMutex);
+        cmd = userCmd;
+        value = userValue;
+    }
+    void setPassive(){std::lock_guard<std::mutex> lock(inputMutex); userCmd = UserCommand::L2_B;}
+    void setFixedStand(){std::lock_guard<std::mutex> lock(inputMutex); userCmd = UserCommand::L2_A;}
+    bool keyboardOverrideActive(){
+        std::lock_guard<std::mutex> lock(inputMutex);
+        return keyboardOverride;
+    }
+    void clearKeyboardOverride(){
+        std::lock_guard<std::mutex> lock(inputMutex);
+        keyboardOverride = false;
+        userValue.setZero();
+    }
+    void setZero(){
+        std::lock_guard<std::mutex> lock(inputMutex);
+        keyboardOverride = false;
+        userValue.setZero();
+    }
+#ifdef COMPILE_WITH_REAL_ROBOT
+    virtual void receiveHandle(UNITREE_LEGGED_SDK::LowState *lowState){};
+#endif  // COMPILE_WITH_REAL_ROBOT
+protected:
+    virtual void* run(void *arg){return NULL;}
+    std::mutex inputMutex;
+    UserCommand userCmd = UserCommand::NONE;
+    UserValue userValue;
+    // In hybrid RL mode, a motion key takes control from /cmd_vel.  SPACE
+    // clears this flag and returns control to the program.
+    bool keyboardOverride = false;
+};
+
+#endif  // CMDPANEL_H

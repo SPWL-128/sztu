@@ -1,0 +1,30 @@
+services:
+  exp6:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        ROS_IMAGE: ${ROS_IMAGE:-osrf/ros:humble-desktop-full}
+        BUILD_JOBS: ${BUILD_JOBS:-2}
+        GIT_COMMIT: ${GIT_COMMIT:-unknown}
+        APT_MIRROR: ${APT_MIRROR:-}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+        PYTORCH_INDEX_URL: ${PYTORCH_INDEX_URL:-https://download.pytorch.org/whl/cpu}
+        LIBTORCH_URL: ${LIBTORCH_URL:-https://download.pytorch.org/libtorch/cpu/libtorch-cxx11-abi-shared-with-deps-2.3.0%2Bcpu.zip}
+        LIBTORCH_SHA256: ${LIBTORCH_SHA256:-f60009d2a74b6c8bdb174e398c70d217b7d12a4d3d358cd1db0690b32f6e193b}
+    image: ${EXP6_IMAGE:-exp6:humble-v0.3.0}
+    platform: ${EXP6_PLATFORM:-linux/amd64}
+    init: true
+    shm_size: "2gb"
+    working_dir: /workspace/exp6
+    environment:
+      EXP6_XVFB: "${EXP6_XVFB:-1}"
+      LIBGL_ALWAYS_SOFTWARE: "${LIBGL_ALWAYS_SOFTWARE:-1}"
+      GALLIUM_DRIVER: "${GALLIUM_DRIVER:-llvmpipe}"
+      RUN_ID: "${RUN_ID:-docker-v030}"
+      MISSION_TIMEOUT: "${MISSION_TIMEOUT:-360}"
+    volumes:
+      - ./logs:/workspace/exp6/logs
+      - ./evidence:/workspace/exp6/evidence
+    stdin_open: true
+    tty: true

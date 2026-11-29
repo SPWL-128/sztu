@@ -1,0 +1,4 @@
+planner,elapsed_s,success,goals_done,map,notes
+dwb,92,1,2/2,/home/spwl/week3/exp2/maps/exp2_map.yaml,"[INFO] [1791995280.185333967] [exp2_nav_goal_sender]: 单点耗时 24.4s  累计 24.4s  进度 1/2 [INFO] [1791995345.848249566] [exp2_nav_goal_sender]: 单点耗时 64.7s  累计 90.0s  进度 2/2 "
+rpp,363,0,0/2,/home/spwl/week3/exp2/maps/exp2_map.yaml,"[INFO] [1791995850.100391869] [exp2_nav_goal_sender]: 单点耗时 180.0s  累计 180.0s  进度 0/2 [INFO] [1791996031.104357382] [exp2_nav_goal_sender]: 单点耗时 180.0s  累计 361.0s  进度 0/2 "
+mppi,0,0,0,/home/spwl/week3/exp2/maps/exp2_map.yaml,Nav2未激活
